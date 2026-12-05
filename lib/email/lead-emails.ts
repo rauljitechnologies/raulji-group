@@ -79,6 +79,38 @@ ${SITE.hours.display}`;
 
 /* ---------------------------------------------------------------- customer */
 
+/**
+ * A link that opens the lead in the CRM, or null when it is not configured.
+ *
+ * The brief asks the notification to carry "a secure CRM link to open the
+ * lead". The path a lead sits at inside the CRM portal is **not** something
+ * this repository knows: `RAULJI_CRM_BASE` is the API host that
+ * `lib/crm/lead-client.ts` POSTs to, and guessing `/leads/<id>` off it would
+ * put a URL in the team's inbox that may 404. So the template is configuration:
+ *
+ *   RAULJI_CRM_LEAD_URL=https://crm.raulji.com/leads/{id}
+ *
+ * `{id}` is substituted with the CRM's own lead id. Unset -- which is the
+ * state today -- and the row is simply left out; the lead id is in the email
+ * either way. Only https is accepted, and the id is URL-encoded, so a value
+ * from the CRM cannot break out of the link.
+ */
+export function crmLeadUrl(leadId: string | null): string | null {
+  if (!leadId) return null;
+
+  const template = process.env.RAULJI_CRM_LEAD_URL?.trim();
+  if (!template || !template.includes("{id}")) return null;
+
+  const url = template.replace("{id}", encodeURIComponent(leadId));
+  try {
+    // An http:// or javascript: template would otherwise reach the inbox.
+    if (new URL(url).protocol !== "https:") return null;
+  } catch {
+    return null;
+  }
+  return url;
+}
+
 export function customerEmail(lead: LeadEmailInput): { subject: string; html: string; text: string } {
   const service = lead.service?.trim();
   const serviceLine = service
@@ -127,8 +159,10 @@ export function adminEmail(lead: LeadEmailInput): { subject: string; html: strin
     ["Service", service],
   ];
 
+  const crmLink = crmLeadUrl(lead.leadId);
   const crmRows: [string, string][] = [
     ["CRM lead ID", lead.leadId ?? "Not returned by the CRM"],
+    ...(crmLink ? ([["Open in CRM", crmLink]] as [string, string][]) : []),
     ["Lead record", lead.duplicate ? "Updated an existing lead (duplicate enquiry)" : "New lead created"],
     ["Page", lead.pageName ? `${lead.pageName} (${lead.pageUrl ?? "-"})` : lead.pageUrl ?? "Not recorded"],
     ["Request ID", lead.requestId],
@@ -175,7 +209,18 @@ ${attribution.length ? attribution.map(([l, v]) => `${l}: ${v}`).join("\n") : "N
 --
 ${footerText}`;
 
-  return { subject: `New Website Enquiry — ${service} — ${SITE.name}`, html, text };
+  /*
+   * The lead brief fixes this wording: NEW WEBSITE LEAD — RAULJI GROUP —
+   * [Customer Name]. It replaced `New Website Enquiry — <service> — Raulji
+   * Group`, which carried the service instead of the name. The name is what
+   * the brief asks for and what matches a reply in the inbox; the service is
+   * still the first row of the body.
+   */
+  return {
+    subject: `NEW WEBSITE LEAD — ${SITE.name.toUpperCase()} — ${lead.name}`,
+    html,
+    text,
+  };
 }
 
 /* -------------------------------------------------------------- dispatcher */
@@ -202,7 +247,13 @@ export async function dispatchLeadEmails(lead: LeadEmailInput): Promise<LeadEmai
   const customerTask = async (): Promise<LeadEmailDispatch["customer"]> => {
     if (!lead.email) return { status: "skipped", detail: "no customer email provided" };
     const { subject, html, text } = customerEmail(lead);
-    return sendEmail({ to: [lead.email], subject, html, text });
+    return sendEmail({
+      to: [lead.email],
+      subject,
+      html,
+      text,
+      idempotencyKey: `${lead.requestId}-customer`,
+    });
   };
 
   const adminTask = async (): Promise<EmailResult> => {
@@ -212,7 +263,17 @@ export async function dispatchLeadEmails(lead: LeadEmailInput): Promise<LeadEmai
     const { subject, html, text } = adminEmail(lead);
     // replyTo is the only place a submitted address is used as a header, and it
     // is a reply target, never the sender.
-    return sendEmail({ to: admins, subject, html, text, replyTo: lead.email });
+    return sendEmail({
+      to: admins,
+      subject,
+      html,
+      text,
+      replyTo: lead.email,
+      // The request id is already the join between the CRM log line and the
+      // email log line, so it is the natural idempotency key: one per lead,
+      // one per message, stable across a retry.
+      idempotencyKey: `${lead.requestId}-admin`,
+    });
   };
 
   const [customer, admin] = await Promise.all([customerTask(), adminTask()]);
