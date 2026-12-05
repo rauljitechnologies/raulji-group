@@ -24,10 +24,10 @@ end: [Open issues verification](#open-issues-verification--23-oct-2026-post-depl
 | | P0 | P1 | P2 | P3 | Total |
 |---|---|---|---|---|---|
 | Unique issues found | 1 | 7 | 10 | 10 | **28** |
-| Fixed, live | 0 | 2 | 4 | 4 | **10** |
-| Fixed on branch, not deployed | 0 | 1 | 1 | 0 | **2** |
+| Fixed, live | 0 | 4 | 5 | 4 | **13** |
 | Resolved by owner | 0 | 1 | 0 | 0 | **1** |
-| Open | 1 | 3 | 5 | 6 | **15** |
+| Will not fix | 0 | 0 | 0 | 1 | **1** |
+| Open | 1 | 2 | 5 | 5 | **13** |
 | Open, owner action needed | 1 | 2 | 4 | 4 | **11** |
 
 Two issues were added in the post-deploy pass: **SEC-01** (P0, exposed token)
@@ -47,7 +47,7 @@ submission.
 | SAI-01 | P1 | Analytics | The live GTM container `GTM-MSW79R28` is published with **zero tags**, so no GA4 page view, event or conversion is recorded in production. The site pushes the right events; nothing receives them. Already recorded as BLOCKED in `analytics-implementation.md`. | Sitewide | Open | Build the tags in `gtm-event-map.md`, Preview, DebugView, then publish | 0.5–1 day | **Yes** — GTM/GA4 access |
 | SAI-02 | P1 | Legal / trust / GEO | `/services/insurance/` says "we help you understand and **arrange** cover" and offers advice on commercial, health and motor insurance. No IRDAI licence or intermediary registration is shown anywhere. Arranging insurance in India is a licensed activity. `llms.txt` contradicts the page by listing "insurance advice" as **outside** the group's remit. | 1 service page, 10 insurance posts, `llms.txt` | Open | Owner states the licence position. Then either show the registration number and insurer tie-up, or reword the page to education plus referral. Make `llms.txt` match whichever is true | 1–2 h after the decision | **Yes** — legal |
 | SAI-03 | P2 | Accessibility | Brand blue `#329fd2` (`--primary`) fails WCAG AA both ways: white text on it is 2.98:1, and as text on white it is 2.98:1. It sits in the sitewide footer CTA, the default `Button` variant, outline buttons and `/about/` labels. | Sitewide (1 token) | Open | Darken the token used for text and filled buttons (e.g. `#1872a3`, 5.28:1 with white), or use navy text on the blue fill (the site already does this in places) | 2–4 h | **Yes** — brand colour |
-| SAI-04 | P1 | Performance | Mobile lab LCP is 3.8–3.9 s on `/`, the LLP page and `/ahmedabad/` (unthrottled observed 2.5 s). Render delay is 81–84% of it. On 3 of 4 pages the LCP element is the consent banner's paragraph, which mounts after hydration. | 3 of 4 tested templates | Open — partly fixed (branch) | Server-render the banner and let a tiny inline script hide it when consent is already stored, so it paints with the page. Then re-measure, and check field data | 0.5–1 day + browser QA | No (engineering) |
+| SAI-04 | P1 | Performance | Mobile lab LCP is 3.8–3.9 s on `/`, the LLP page and `/ahmedabad/` (unthrottled observed 2.5 s). Render delay is 81–84% of it. On 3 of 4 pages the LCP element is the consent banner's paragraph, which mounts after hydration. | 3 of 4 tested templates | **Fixed, live** | Banner is server-rendered with `hidden=""` and unhidden by the inline script during parsing, so it paints with the page instead of mounting after hydration. Verified in production 2026-12-05: `id="consent-banner" hidden=""` is in the HTML of `/about/` | 0.5–1 day + browser QA | No (engineering) |
 | SAI-05 | P1 | Conversion | The enquiry form had no "Insurance" option, although master rule 23 lists it and `/services/insurance/` carries the form. Insurance enquirers had to file under "Other". | Form on ~85 pages + `/contact/` wizard | **Fixed, live** | Added "Insurance" to both forms (same CRM value). The insurance page now preselects it | Done | Rule 23 already requires it |
 | SAI-06 | P1 | Mobile / UX | The homepage scrolled sideways between 768 px and about 870 px. A `<figure>` with `aspect-[21/9]` and `min-h-[22.5rem]` had no definite width, which forced a minimum width of 840 px. | `/` at tablet widths | **Fixed, live** | `w-full` on the figure | Done | No |
 | SAI-07 | P3 | Technical | The report-only CSP included `upgrade-insecure-requests`, which browsers ignore in report-only mode. It logged a console error on every page and cost Best Practices points (96 → 100 after the fix). | Sitewide | **Fixed, live** | Removed it, with a note to restore it when CSP is enforced | Done | No |
@@ -58,7 +58,7 @@ submission.
 | SAI-12 | P3 | Pipeline | ESLint ignored `.next/` but not `.cache/` or other `.next-*` directories, so `npm run lint` failed with 12 errors in a working copy holding an old build. | Dev tooling | **Fixed, live** | Ignore `.next-*/**` and `.cache/**` | Done | No |
 | SAI-13 | P3 | Accessibility | The homepage "Key facts" `<dl>` was invalid (`dl > div > div > dt`). | `/` | **Fixed, live** | `dt`/`dd` are now direct children of each group. Layout verified unchanged | Done | No |
 | SAI-14 | P3 | AEO | `/compare/` decision questions were H2s whose text read "1Will you have co-owners?", because the number badge was inside the heading. They also sat at the same level as their section heading. | `/compare/` | **Fixed, live** | Badge moved outside and `aria-hidden`; headings are now H3 | Done | No |
-| SAI-15 | P1 | UX / conversion | The consent banner covers 366 of 667 px (55%) of a 375-wide phone screen on first visit, over the hero and the Call/WhatsApp bar. | Every first visit, mobile | **Fixed (branch)** | A compact single-row mobile layout, or a bottom sheet capped at ~30% height. Fix together with SAI-04 | 2–4 h | Design sign-off |
+| SAI-15 | P1 | UX / conversion | The consent banner covers 366 of 667 px (55%) of a 375-wide phone screen on first visit, over the hero and the Call/WhatsApp bar. | Every first visit, mobile | **Fixed, live** | Compact single-row layout below `sm`. Verified in production 2026-12-05 | 2–4 h | Design sign-off |
 | SAI-16 | P2 | Local / GEO / AI visibility | Weak entity signals. In the web-search index tested, a search for `raulji.com` returned **no** raulji.com result, and neither did the brand or service queries (0 of 5). rauljitechnologies.com ranks instead and publishes the **same phone number**. `sameAs` lists no Google Business Profile, LinkedIn or directory listing, and GBP status is unknown. Schema types the group as `ProfessionalService` with no street address. | Entity-wide | Open | Verify Search Console and Bing Webmaster Tools. Claim or verify GBP. Add only real, owned profiles to `sameAs`. Decide whether the group publishes a street address. Give the brands distinct phone lines or state the shared line on both sites | Owner-led | **Yes** — accounts, address |
 | SAI-17 | P3 | Schema | `sameAs` declares raulji.com **is** rauljitechnologies.com. `sameAs` means "same entity", but Raulji Technologies is a separate brand and is already modelled under `brand`. | Sitewide JSON-LD | Open | Remove it from `sameAs` and keep the `brand` node. Documented as deliberate in `lib/schema.ts`, so it is the owner's call | 15 min | **Yes** |
 | SAI-18 | P2 | Content trust / GEO | The 8 business guides are bylined to "Raulji Group", not a named person, and no reviewer is shown for legal or tax statements. The insurance guides are bylined to the Chairman with no stated qualification. | 18 posts | Open | Named author(s) with a real role, plus a "reviewed by" line where a qualified reviewer exists. Do not invent credentials (rule 13) | Owner content | **Yes** |
@@ -66,12 +66,12 @@ submission.
 | SAI-20 | P3 | Local / governance | Six city pages are not in rule 17's list: `/jhalod/`, `/botad/`, `/amreli/`, `/porbandar/`, `/dwarka/`, `/kalol/`. They have been there since the first commit. | 6 pages | Open | Owner confirms they stay (and the list is updated) or they get 301s to `/gujarat/` | 15 min after the decision | **Yes** |
 | SAI-21 | P2 | Performance | Heavy city templates: 374–427 KB HTML, about 150 KB of it inline RSC payload, 39–53 images and about 1,050 DOM nodes. Desktop TBT is 290 ms on `/ahmedabad/` (perf 88). Lighthouse flags 76 KiB of unused JS sitewide. | City pages, `/our-clients/` | Open — partly fixed | `imageSizes` capped to the four widths that can actually be selected, which took 14 KB off each city page and 42 KB off `/our-clients/` (see 2026-12-05 below). Still open: the photo blocks and the client components. The drawer is **not** the cause — `CITY_INDEX` is about 3 KB | 1–2 days | No |
 | SAI-22 | P3 | On-page | `/services/it/` and `/services/digital/` are thin hand-off pages (153–159 words, 52% similar, one inbound link each) for services delivered on another domain. | 2 pages | Open | Consolidate into one page, or `noindex` and keep for visitors | 30 min | **Yes** |
-| SAI-23 | P3 | Technical | The 404 page emits two robots meta tags (`noindex` from Next, plus `noindex, follow`). Harmless; Google applies the most restrictive. | `/404` | Open | Optional | 15 min | No |
+| SAI-23 | P3 | Technical | The 404 page emits two robots meta tags (`noindex` from Next, plus `noindex, follow`). Harmless; Google applies the most restrictive. | `/404` | Open — cosmetic, not fixing | Confirmed 2026-12-05: the 404 does emit two tags, `noindex` from Next and `noindex, follow` from the route's own export. They are semantically identical -- `noindex` already implies `follow` -- so there is nothing to correct in behaviour. The explicit export is documented in `app/not-found.tsx` as covering a soft navigation, which removing it would give up for no gain | 15 min | No |
 | SAI-24 | P3 | Security / trust | No `/.well-known/security.txt`. | Sitewide | Open | Add one with a real contact | 15 min | **Yes** — contact |
 | SAI-25 | P1 | Repository / operations | In the local working copy, 625 of 950 files and 179 `.git/objects` directories are owned by root, apparently from a `sudo` run. `npm run build` fails with EACCES, and commits fail whenever an object hashes into a root-owned directory. `node_modules` was also stale (ESLint 6.4, no vitest) until `npm ci`. Not a production defect, but it blocks building and committing from this machine. | Local checkout | **Recurred 2026-12-05** | Recurred on the macOS working copy at `~/Projects/raulji-group`: every file is `root:staff` and the user has no write access, so edits, `npm run build` and commits all fail with EACCES. `next build` compiles and then dies writing `tsconfig.json`. Fix: `sudo chown -R yuvrajsinhraulji:staff /Users/yuvrajsinhraulji/Projects/raulji-group`, then `npm ci`. Until then work has to happen in a clone | 5 min | **Yes** — needs sudo |
 | SAI-26 | P2 | Content accuracy / Local | Found on re-verification. The `/gujarat/` hero says "33 districts served", and the five region cards under it read as its breakdown, but they counted **city pages**: 10 / 6 / 10 / 2 / 5. Kutch, a single district, showed "2". The district list on the same page gives 27 of the 33 districts a city page. | `/gujarat/` | **Fixed, live** | Cards now count districts (9 / 7 / 11 / 1 / 5, totalling 33), with the city-page count the finder shows on click on a second line. The counting is in `regionSummary()` in `lib/gujarat-regions.ts` | Done | No |
 | SEC-01 | P0 | Security | A classic GitHub personal access token was pasted into the Claude Code session. On 23 Oct 2026 it still authenticated as the owner's account, with near-admin scopes and no expiry header. It is in 3 local Claude Code transcript files, and not in the repository, its history or the git config. | GitHub account `toyuvrajraulji` | Open | Revoke it on GitHub (steps below) | 2 min | **Yes** — only the account owner can revoke |
-| SAI-27 | P2 | Mobile / forms | Every enquiry-form field and the Gujarat city search render at 15px, and the blog search at 14px. iOS Safari zooms the page when a field under 16px takes focus. Measured at 375px; the zoom is documented iOS behaviour and was not observed on a device. | Form on ~85 pages, `/contact/`, `/gujarat/`, `/blog/` | **Fixed (branch)** | `text-base` (16px) below `sm`, unchanged from `sm` up | Done | No |
+| SAI-27 | P2 | Mobile / forms | Every enquiry-form field and the Gujarat city search render at 15px, and the blog search at 14px. iOS Safari zooms the page when a field under 16px takes focus. Measured at 375px; the zoom is documented iOS behaviour and was not observed on a device. | Form on ~85 pages, `/contact/`, `/gujarat/`, `/blog/` | **Fixed, live** | `text-base` (16px) below `sm`, unchanged from `sm` up. Verified in production 2026-12-05 on `/services/pvt-registration/` | Done | No |
 
 ## Checked and found sound (not issues)
 
@@ -525,3 +525,26 @@ URLs, or flipping `trailingSlash` and re-canonicalising the site. Either risks
 the normalisation of every URL on the site to save one hop on 11 URLs that no
 longer exist, one of which the audit records as having had 2 impressions. Not
 worth it at P3. Reopen only if these URLs ever carry real traffic.
+
+### Status check against production — 5 Dec 2026
+
+The status column had drifted. Three issues were still filed as outstanding
+after they had shipped, two of them P1, which made the board read as though
+more urgent work was pending than actually was. They were merged in PR #31 and
+the column was never moved.
+
+Checked by fetching the live pages rather than by reading the branch:
+
+| Issue | Was filed as | Evidence from production |
+| --- | --- | --- |
+| SAI-04 | Open — partly fixed (branch) | `/about/` ships `id="consent-banner" hidden=""`, so the banner is in the server HTML and no longer the LCP element |
+| SAI-15 | Fixed (branch) | same markup; the compact mobile layout is in it |
+| SAI-27 | Fixed (branch) | `/services/pvt-registration/` ships `text-base sm:text-[0.9375rem]` on the form fields |
+
+All three are now **Fixed, live**. SAI-23 was checked at the same time and is
+left alone, for the reason in its row.
+
+**Not yet deployed:** the `imageSizes` cap from the pass above is on branch
+`perf/srcset-ladder`. Production still serves the 16w candidates, which is the
+check to repeat after the next deploy: `/our-clients/` should drop from 485,856
+to about 443,272 bytes.
