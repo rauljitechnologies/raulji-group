@@ -1,0 +1,16 @@
+# Security contact for raulji.com, per RFC 9116.
+#
+# Raulji Group does not run a bug bounty and does not offer payment for
+# reports. This file exists so that someone who finds a problem has an address
+# to send it to instead of guessing, which is the whole purpose of the
+# standard.
+#
+# Please include the URL affected and what you did to reach it. Please do not
+# access, modify or retain anyone's personal data while testing, and do not
+# submit enquiries through the live form as a test -- it reaches a real inbox
+# and a real person follows it up.
+
+Contact: mailto:admin@raulji.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://www.raulji.com/.well-known/security.txt
