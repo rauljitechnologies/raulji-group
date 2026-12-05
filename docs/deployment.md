@@ -37,9 +37,19 @@ trailing-slash handling is already done by the app.
 
 ## 2b. Deploy order — preview before production
 
-Not yet exercised: this repository has never been deployed from here.
-`vercel whoami` reports logged out and there is no `.vercel/` directory, so
-every step below is written to be followed, not reported as done.
+**Superseded for production, 2026-12-05.** `main` is connected to the Vercel
+project on Vercel's side, and merging PR #41 deployed it with no CLI step and
+no preview. There is no workflow file in this repository that says so, which is
+why it was not expected -- the connection is only visible in the Vercel
+dashboard. Treat **a merge to `main` as a production deploy** and get the
+checks in section 3 done before merging, not after.
+
+The CLI route below is still the only way to get a *preview* URL, and it is
+still unexercised from here: `vercel whoami` reports logged out, there is no
+`.vercel/` directory, and the CLI cannot currently read its own credentials
+because its config directories under `~/Library` are owned by root. Fixing
+that (`sudo chown -R "$USER":staff "$HOME/Library/Application Support/com.vercel.cli" "$HOME/Library/Caches/com.vercel.cli"`)
+is what a preview deploy needs first.
 
 ```bash
 vercel login
@@ -58,7 +68,9 @@ done                                                    # all 200
 
 # The 2026-10-22 state-level section must be present and the title must be the
 # new one, not the district-directory wording it replaced.
-curl -s "$P/gujarat/" | grep -c 'Partnership firms are registered in Gujarat'  # 1
+# The wording this checked was replaced in 7d44912; the card is now titled
+# "Partnership firms are state-level". Verified live 2026-12-05.
+curl -s "$P/gujarat/" | grep -c 'Partnership firms are state-level'         # 1
 curl -s "$P/gujarat/" | grep -o '<title>[^<]*'                                 # Company, LLP & Firm...
 ```
 

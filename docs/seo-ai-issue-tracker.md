@@ -24,8 +24,7 @@ end: [Open issues verification](#open-issues-verification--23-oct-2026-post-depl
 | | P0 | P1 | P2 | P3 | Total |
 |---|---|---|---|---|---|
 | Unique issues found | 1 | 7 | 10 | 10 | **28** |
-| Fixed, live | 0 | 4 | 5 | 4 | **13** |
-| Fixed on branch, not deployed | 0 | 0 | 1 | 1 | **2** |
+| Fixed, live | 0 | 4 | 6 | 5 | **15** |
 | Resolved by owner | 0 | 1 | 0 | 0 | **1** |
 | Will not fix | 0 | 0 | 0 | 1 | **1** |
 | Open | 1 | 2 | 4 | 4 | **11** |
@@ -47,7 +46,7 @@ submission.
 |---|---|---|---|---|---|---|---|---|
 | SAI-01 | P1 | Analytics | The live GTM container `GTM-MSW79R28` is published with **zero tags**, so no GA4 page view, event or conversion is recorded in production. The site pushes the right events; nothing receives them. Already recorded as BLOCKED in `analytics-implementation.md`. | Sitewide | Open | Build the tags in `gtm-event-map.md`, Preview, DebugView, then publish | 0.5–1 day | **Yes** — GTM/GA4 access |
 | SAI-02 | P1 | Legal / trust / GEO | `/services/insurance/` says "we help you understand and **arrange** cover" and offers advice on commercial, health and motor insurance. No IRDAI licence or intermediary registration is shown anywhere. Arranging insurance in India is a licensed activity. `llms.txt` contradicts the page by listing "insurance advice" as **outside** the group's remit. | 1 service page, 10 insurance posts, `llms.txt` | Open | Owner states the licence position. Then either show the registration number and insurer tie-up, or reword the page to education plus referral. Make `llms.txt` match whichever is true | 1–2 h after the decision | **Yes** — legal |
-| SAI-03 | P2 | Accessibility | Brand blue `#329fd2` (`--primary`) fails WCAG AA both ways: white text on it is 2.98:1, and as text on white it is 2.98:1. It sits in the sitewide footer CTA, the default `Button` variant, outline buttons and `/about/` labels. | Sitewide (1 token) | **Fixed (branch)** | Client chose navy on the brand-blue fill (2026-12-05), which `/about/` already did. The fill keeps `--primary` and takes `--secondary` navy text (4.88:1); the brand blue as *text* darkens to a new `--primary-ink`, the shade `--accent-foreground` already used (5.67:1 on white). Inside a navy surface `--primary-ink` points back at the brand blue, because the darker shade falls to 2.58:1 there -- `Section tone="dark"` picks its surface at runtime, so no per-site class could decide this. The gradient's light end was deepened too: white on it was 2.99:1 on 11 CTAs | Done | **Yes** — brand colour |
+| SAI-03 | P2 | Accessibility | Brand blue `#329fd2` (`--primary`) fails WCAG AA both ways: white text on it is 2.98:1, and as text on white it is 2.98:1. It sits in the sitewide footer CTA, the default `Button` variant, outline buttons and `/about/` labels. | Sitewide (1 token) | **Fixed, live** | Client chose navy on the brand-blue fill (2026-12-05), which `/about/` already did. The fill keeps `--primary` and takes `--secondary` navy text (4.88:1); the brand blue as *text* darkens to a new `--primary-ink`, the shade `--accent-foreground` already used (5.67:1 on white). Inside a navy surface `--primary-ink` points back at the brand blue, because the darker shade falls to 2.58:1 there -- `Section tone="dark"` picks its surface at runtime, so no per-site class could decide this. The gradient's light end was deepened too: white on it was 2.99:1 on 11 CTAs | Done | **Yes** — brand colour |
 | SAI-04 | P1 | Performance | Mobile lab LCP is 3.8–3.9 s on `/`, the LLP page and `/ahmedabad/` (unthrottled observed 2.5 s). Render delay is 81–84% of it. On 3 of 4 pages the LCP element is the consent banner's paragraph, which mounts after hydration. | 3 of 4 tested templates | **Fixed, live** | Banner is server-rendered with `hidden=""` and unhidden by the inline script during parsing, so it paints with the page instead of mounting after hydration. Verified in production 2026-12-05: `id="consent-banner" hidden=""` is in the HTML of `/about/` | 0.5–1 day + browser QA | No (engineering) |
 | SAI-05 | P1 | Conversion | The enquiry form had no "Insurance" option, although master rule 23 lists it and `/services/insurance/` carries the form. Insurance enquirers had to file under "Other". | Form on ~85 pages + `/contact/` wizard | **Fixed, live** | Added "Insurance" to both forms (same CRM value). The insurance page now preselects it | Done | Rule 23 already requires it |
 | SAI-06 | P1 | Mobile / UX | The homepage scrolled sideways between 768 px and about 870 px. A `<figure>` with `aspect-[21/9]` and `min-h-[22.5rem]` had no definite width, which forced a minimum width of 840 px. | `/` at tablet widths | **Fixed, live** | `w-full` on the figure | Done | No |
@@ -65,10 +64,10 @@ submission.
 | SAI-18 | P2 | Content trust / GEO | The 8 business guides are bylined to "Raulji Group", not a named person, and no reviewer is shown for legal or tax statements. The insurance guides are bylined to the Chairman with no stated qualification. | 18 posts | Open | Named author(s) with a real role, plus a "reviewed by" line where a qualified reviewer exists. Do not invent credentials (rule 13) | Owner content | **Yes** |
 | SAI-19 | P3 | Technical | Legacy URLs requested **without** a trailing slash take two hops (308 then 301). All 7 tested do. | 7+ legacy URLs | Open — will not fix as specified | **The proposed fix cannot work.** Next normalises the trailing slash before `redirects()` is consulted, and it also appends a slash to every redirect `source`, so an unslashed source cannot be matched first. Middleware was tried and runs after the 308 as well. The only two routes left are a sitewide middleware or flipping `trailingSlash`, each of which risks the normalisation of all 103 URLs to save one hop on 11 dead ones. Verified 2026-12-05 | 1 h | No |
 | SAI-20 | P3 | Local / governance | Six city pages are not in rule 17's list: `/jhalod/`, `/botad/`, `/amreli/`, `/porbandar/`, `/dwarka/`, `/kalol/`. They have been there since the first commit. | 6 pages | Open | Owner confirms they stay (and the list is updated) or they get 301s to `/gujarat/` | 15 min after the decision | **Yes** |
-| SAI-21 | P2 | Performance | Heavy city templates: 374–427 KB HTML, about 150 KB of it inline RSC payload, 39–53 images and about 1,050 DOM nodes. Desktop TBT is 290 ms on `/ahmedabad/` (perf 88). Lighthouse flags 76 KiB of unused JS sitewide. | City pages, `/our-clients/` | Open — partly fixed | `imageSizes` capped to the four widths that can actually be selected, which took 14 KB off each city page and 42 KB off `/our-clients/` (see 2026-12-05 below). Still open: the photo blocks and the client components. The drawer is **not** the cause — `CITY_INDEX` is about 3 KB | 1–2 days | No |
+| SAI-21 | P2 | Performance | Heavy city templates: 374–427 KB HTML, about 150 KB of it inline RSC payload, 39–53 images and about 1,050 DOM nodes. Desktop TBT is 290 ms on `/ahmedabad/` (perf 88). Lighthouse flags 76 KiB of unused JS sitewide. | City pages, `/our-clients/` | Open — partly fixed, the fix is live | `imageSizes` capped to the four selectable widths; live since PR #41, and `/our-clients/` serves no `w=16` candidate. 42,416 bytes off that page comparing like-for-like builds. Still open: the Tailwind class strings serialised twice, the photographs used twice per city page, and the client-component audit. The drawer is **not** the cause -- `CITY_INDEX` is about 3 KB  | 1–2 days | No |
 | SAI-22 | P3 | On-page | `/services/it/` and `/services/digital/` are thin hand-off pages (153–159 words, 52% similar, one inbound link each) for services delivered on another domain. | 2 pages | Open | Consolidate into one page, or `noindex` and keep for visitors | 30 min | **Yes** |
 | SAI-23 | P3 | Technical | The 404 page emits two robots meta tags (`noindex` from Next, plus `noindex, follow`). Harmless; Google applies the most restrictive. | `/404` | Open — cosmetic, not fixing | Confirmed 2026-12-05: the 404 does emit two tags, `noindex` from Next and `noindex, follow` from the route's own export. They are semantically identical -- `noindex` already implies `follow` -- so there is nothing to correct in behaviour. The explicit export is documented in `app/not-found.tsx` as covering a soft navigation, which removing it would give up for no gain | 15 min | No |
-| SAI-24 | P3 | Security / trust | No `/.well-known/security.txt`. | Sitewide | **Fixed (branch)** | `public/.well-known/security.txt`, RFC 9116, contactable at the address the footer and `/contact/` already publish -- no new inbox was invented. Served 200 as `text/plain`, and not blocked by robots.txt. `tests/security-txt.test.ts` fails once the mandatory `Expires` date is within 30 days, so it cannot lapse quietly | Done | No -- uses the published address |
+| SAI-24 | P3 | Security / trust | No `/.well-known/security.txt`. | Sitewide | **Fixed, live** | `public/.well-known/security.txt`, RFC 9116, contactable at the address the footer and `/contact/` already publish -- no new inbox was invented. Served 200 as `text/plain`, and not blocked by robots.txt. `tests/security-txt.test.ts` fails once the mandatory `Expires` date is within 30 days, so it cannot lapse quietly | Done | No -- uses the published address |
 | SAI-25 | P1 | Repository / operations | In the local working copy, 625 of 950 files and 179 `.git/objects` directories are owned by root, apparently from a `sudo` run. `npm run build` fails with EACCES, and commits fail whenever an object hashes into a root-owned directory. `node_modules` was also stale (ESLint 6.4, no vitest) until `npm ci`. Not a production defect, but it blocks building and committing from this machine. | Local checkout | **Recurred 2026-12-05** | Recurred on the macOS working copy at `~/Projects/raulji-group`: every file is `root:staff` and the user has no write access, so edits, `npm run build` and commits all fail with EACCES. `next build` compiles and then dies writing `tsconfig.json`. Fix: `sudo chown -R yuvrajsinhraulji:staff /Users/yuvrajsinhraulji/Projects/raulji-group`, then `npm ci`. Until then work has to happen in a clone | 5 min | **Yes** — needs sudo |
 | SAI-26 | P2 | Content accuracy / Local | Found on re-verification. The `/gujarat/` hero says "33 districts served", and the five region cards under it read as its breakdown, but they counted **city pages**: 10 / 6 / 10 / 2 / 5. Kutch, a single district, showed "2". The district list on the same page gives 27 of the 33 districts a city page. | `/gujarat/` | **Fixed, live** | Cards now count districts (9 / 7 / 11 / 1 / 5, totalling 33), with the city-page count the finder shows on click on a second line. The counting is in `regionSummary()` in `lib/gujarat-regions.ts` | Done | No |
 | SEC-01 | P0 | Security | A classic GitHub personal access token was pasted into the Claude Code session. On 23 Oct 2026 it still authenticated as the owner's account, with near-admin scopes and no expiry header. It is in 3 local Claude Code transcript files, and not in the repository, its history or the git config. | GitHub account `toyuvrajraulji` | Open | Revoke it on GitHub (steps below) | 2 min | **Yes** — only the account owner can revoke |
@@ -549,3 +548,36 @@ left alone, for the reason in its row.
 `perf/srcset-ladder`. Production still serves the 16w candidates, which is the
 check to repeat after the next deploy: `/our-clients/` should drop from 485,856
 to about 443,272 bytes.
+
+### Post-deploy verification — 5 Dec 2026
+
+PR #41 merged `perf/srcset-ladder` into `main`, which deployed to production
+without a CLI step. The merge itself was the deploy; see the note at the top of
+`docs/deployment.md`.
+
+Checked against `https://www.raulji.com` after it landed:
+
+| Check | Result |
+| --- | --- |
+| 14 key routes | all 200 |
+| `/robots.txt`, `/sitemap.xml`, `/llms.txt` | all 200, 103 sitemap URLs |
+| `/.well-known/security.txt` | **200** — SAI-24 live |
+| `text-primary-ink` present | **yes** — SAI-03 live |
+| `w=16` srcset candidates | **0** — SAI-21's cap live |
+| `/services/legal/` | 301 |
+| `/rentals/`, `/services/land-investment/` | 410 |
+| unknown path | 404 |
+| `/gujarat/` title | unchanged, the state-level wording |
+
+**One check in `docs/deployment.md` was stale, not broken.** Section 2b greps
+`/gujarat/` for "Partnership firms are registered in Gujarat", which returns 0.
+That wording was replaced in `7d44912` and the card now reads "Partnership
+firms are state-level", which returns 1 both live and in a local build of the
+same commit. The check has been corrected so it does not read as a failed
+deploy next time.
+
+**On the byte counts.** Production serves `/our-clients/` at 449,486 bytes
+against a local build of the same commit at 443,440. The difference is not a
+deploy problem: production has `NEXT_PUBLIC_GTM_ID` set, so it also carries the
+GTM snippet and the consent banner, which a local build without a container ID
+omits. Comparing like with like, the page is down 42,416 bytes from 485,856.
