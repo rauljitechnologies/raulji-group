@@ -64,7 +64,7 @@ export function CtaBanner({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("whatsapp_click", params)}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary bg-card px-7 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary bg-card px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Talk to an Expert
@@ -74,7 +74,7 @@ export function CtaBanner({
                 <a
                   href={telHref}
                   onClick={() => track("phone_click", params)}
-                  className="whitespace-nowrap font-semibold text-secondary hover:text-primary hover:underline"
+                  className="whitespace-nowrap font-semibold text-secondary hover:text-primary-ink hover:underline"
                 >
                   {SITE.phone.display}
                 </a>

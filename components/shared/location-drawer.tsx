@@ -193,7 +193,7 @@ function LocationDrawer({
         <div className="shrink-0 border-b border-border px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:px-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary-ink">
                 Local business registration
               </p>
               <h2 id={headingId} className="mt-1.5 text-xl">
@@ -251,11 +251,11 @@ function LocationDrawer({
             <p className="rounded-xl border border-border bg-muted px-4 py-5 text-sm leading-relaxed text-muted-foreground">
               No page yet for &ldquo;{query.trim()}&rdquo;. We still work with businesses across all
               33 districts, because incorporation is filed online. Call{" "}
-              <a href="tel:+918511187689" className="font-semibold text-primary hover:underline">
+              <a href="tel:+918511187689" className="font-semibold text-primary-ink hover:underline">
                 +91 8511187689
               </a>{" "}
               or see{" "}
-              <Link href="/gujarat/" className="font-semibold text-primary hover:underline">
+              <Link href="/gujarat/" className="font-semibold text-primary-ink hover:underline">
                 Gujarat coverage
               </Link>
               .
@@ -264,7 +264,7 @@ function LocationDrawer({
             <div className="space-y-6">
               {grouped.map(([letter, cities]) => (
                 <section key={letter}>
-                  <h3 className="sticky top-0 -mx-1 bg-card py-1 text-sm font-bold text-primary">
+                  <h3 className="sticky top-0 -mx-1 bg-card py-1 text-sm font-bold text-primary-ink">
                     {letter}
                   </h3>
                   <ul className="mt-1 divide-y divide-border">
@@ -283,7 +283,7 @@ function LocationDrawer({
         <div className="shrink-0 border-t border-border bg-muted px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
           <Link
             href="/gujarat/"
-            className="flex min-h-[3rem] items-center justify-center rounded-xl border-2 border-primary px-5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+            className="flex min-h-[3rem] items-center justify-center rounded-xl border-2 border-primary px-5 text-sm font-semibold text-primary-ink hover:bg-primary hover:text-secondary"
           >
             Gujarat business registration overview
           </Link>
@@ -305,7 +305,7 @@ function CityLink({
   const className =
     variant === "card"
       ? "flex min-h-[3rem] items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-sm font-semibold text-secondary hover:border-primary hover:bg-accent"
-      : "flex min-h-[3rem] items-center justify-between gap-3 px-1 text-sm text-secondary hover:text-primary";
+      : "flex min-h-[3rem] items-center justify-between gap-3 px-1 text-sm text-secondary hover:text-primary-ink";
 
   return (
     <Link
@@ -315,7 +315,7 @@ function CityLink({
     >
       {variant === "card" ? (
         <>
-          <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <MapPin className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
           {city.name}
         </>
       ) : (

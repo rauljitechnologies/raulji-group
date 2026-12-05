@@ -65,13 +65,13 @@ export function LegalPage({
               </p>
               <p>
                 Email:{" "}
-                <a href={mailHref} className="text-primary hover:underline">
+                <a href={mailHref} className="text-primary-ink hover:underline">
                   {SITE.email}
                 </a>
               </p>
               <p>
                 Phone:{" "}
-                <a href={telHref} className="text-primary hover:underline">
+                <a href={telHref} className="text-primary-ink hover:underline">
                   {SITE.phone.display}
                 </a>
               </p>

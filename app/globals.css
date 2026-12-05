@@ -4,6 +4,7 @@
 @tailwind utilities;
 
 @layer base {
+
   :root {
     /* Brand Colors */
     --background: 210 20% 98%;
@@ -17,6 +18,19 @@
 
     --primary: 199 64% 51%;
     --primary-foreground: 0 0% 100%;
+    /*
+     * The brand blue as *text*, which is a different requirement from the brand
+     * blue as a fill (audit SAI-03). --primary is 2.99:1 on white, so it fails
+     * WCAG AA both as text and under white text on a filled button. The fill
+     * keeps the brand blue and takes navy text instead, which the /about/
+     * sections already did; text on a light surface needs the darker blue, and
+     * this is the shade --accent-foreground already uses: 5.67:1 on white and
+     * 5.11:1 on the accent tint.
+     *
+     * Re-pointed back to the brand blue inside navy surfaces below, where the
+     * light blue reaches 4.88:1 and this darker one would fall to 2.58:1.
+     */
+    --primary-ink: 199 64% 35%;
 
     --secondary: 216 48% 18%;
     --secondary-foreground: 0 0% 100%;
@@ -39,7 +53,14 @@
     /* Custom brand tokens */
     --brand-primary: 199 64% 51%;
     --brand-secondary: 216 48% 18%;
-    --brand-gradient: linear-gradient(135deg, hsl(199 64% 51%) 0%, hsl(216 48% 18%) 100%);
+    /*
+     * The light end was the brand blue, which put white text at 2.99:1 on every
+     * gradient CTA -- the header button, the mobile action bar, the numbered
+     * badges (audit SAI-03). Starting the ramp at the darker blue takes white to
+     * 5.67:1 at the lightest point and leaves the blue-to-navy direction of the
+     * design intact.
+     */
+    --brand-gradient: linear-gradient(135deg, hsl(199 64% 35%) 0%, hsl(216 48% 18%) 100%);
     --brand-gradient-soft: linear-gradient(135deg, hsl(199 64% 95%) 0%, hsl(210 20% 98%) 100%);
     --shadow-soft: 0 4px 30px rgba(49, 153, 212, 0.1);
     --shadow-elevated: 0 20px 60px rgba(25, 42, 66, 0.15);
@@ -58,6 +79,8 @@
 
     --primary: 199 64% 51%;
     --primary-foreground: 0 0% 100%;
+    /* The dark theme's surfaces are already dark, so the brand blue stands. */
+    --primary-ink: 199 64% 51%;
 
     --secondary: 199 64% 20%;
     --secondary-foreground: 210 20% 98%;
@@ -78,6 +101,22 @@
     --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.3);
     --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.4);
     --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.2);
+  }
+
+  /*
+   * Inside a navy surface the contrast requirement inverts: the brand blue
+   * reaches 4.88:1 on it, while the darker --primary-ink of the light theme
+   * falls to 2.58:1. Rather than decide this at each of the hundred-odd call
+   * sites -- and `Section tone="dark"` decides it at runtime, so a per-site
+   * class could not -- the token is re-pointed for the subtree.
+   *
+   * .text-secondary-foreground is the exact marker: it is the colour text takes
+   * *on* the navy surface, so every element carrying it is on one. The three
+   * dark surfaces on the site pair it with bg-secondary -- the footer, the
+   * header's top band and Section tone="dark".
+   */
+  .text-secondary-foreground {
+    --primary-ink: 199 64% 51%;
   }
 }
 

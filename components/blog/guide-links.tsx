@@ -60,7 +60,7 @@ export function GuideLinks({
                   />
                 ) : null}
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-primary-ink">
                     {article.category}
                   </span>
                   <span className="mt-2 font-bold leading-snug text-secondary">
@@ -69,7 +69,7 @@ export function GuideLinks({
                   <span className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {article.excerpt}
                   </span>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
                     Read the guide
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>

@@ -55,7 +55,7 @@ export function Header() {
             <a
               href={telHref}
               onClick={() => track("phone_click", { label: "header_bar" })}
-              className="flex min-h-[1.75rem] items-center gap-1.5 py-1 hover:text-primary"
+              className="flex min-h-[1.75rem] items-center gap-1.5 py-1 hover:text-primary-ink"
             >
               <Phone className="h-3 w-3" aria-hidden="true" />
               {SITE.phone.display}
@@ -63,7 +63,7 @@ export function Header() {
             <a
               href={mailHref}
               onClick={() => track("email_click", { label: "header_bar" })}
-              className="hidden min-h-[1.75rem] items-center gap-1.5 py-1 hover:text-primary sm:flex"
+              className="hidden min-h-[1.75rem] items-center gap-1.5 py-1 hover:text-primary-ink sm:flex"
             >
               <Mail className="h-3 w-3" aria-hidden="true" />
               {SITE.email}
@@ -106,7 +106,7 @@ export function Header() {
                 className={cn(
                   "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
                   isActive("/contact/")
-                    ? "bg-accent text-primary"
+                    ? "bg-accent text-primary-ink"
                     : "text-muted-foreground hover:bg-muted hover:text-secondary",
                 )}
               >
@@ -167,7 +167,7 @@ function MegaMenuItem({
           className={cn(
             "block rounded-lg px-4 py-2 text-sm font-medium transition-colors",
             active
-              ? "bg-accent text-primary"
+              ? "bg-accent text-primary-ink"
               : "text-muted-foreground hover:bg-muted hover:text-secondary",
           )}
         >
@@ -193,7 +193,7 @@ function MegaMenuItem({
         className={cn(
           "flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors",
           active || open
-            ? "bg-accent text-primary"
+            ? "bg-accent text-primary-ink"
             : "text-muted-foreground hover:bg-muted hover:text-secondary",
         )}
       >
@@ -264,7 +264,7 @@ function MegaMenuItem({
               </div>
               <Link
                 href={group.feature.href}
-                className="link-target mt-4 text-xs font-semibold text-primary underline-offset-4 hover:underline"
+                className="link-target mt-4 text-xs font-semibold text-primary-ink underline-offset-4 hover:underline"
               >
                 {group.feature.cta} &rarr;
               </Link>
@@ -339,11 +339,11 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
 
         <div className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
           <a href={telHref} className="flex items-center gap-2 text-muted-foreground">
-            <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
+            <Phone className="h-4 w-4 text-primary-ink" aria-hidden="true" />
             {SITE.phone.display}
           </a>
           <a href={mailHref} className="flex items-center gap-2 text-muted-foreground">
-            <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+            <Mail className="h-4 w-4 text-primary-ink" aria-hidden="true" />
             {SITE.email}
           </a>
         </div>

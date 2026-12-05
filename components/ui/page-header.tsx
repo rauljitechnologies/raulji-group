@@ -40,7 +40,7 @@ export function PageHeader({
 
         <div className="mt-6 max-w-3xl">
           {eyebrow ? (
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">{eyebrow}</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary-ink">{eyebrow}</p>
           ) : null}
           <h1
             className={cn(

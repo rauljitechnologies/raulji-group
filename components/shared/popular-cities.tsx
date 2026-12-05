@@ -32,10 +32,10 @@ export function PopularCities() {
               onClick={() => track("city_page_click", { city: city.name, label: "home_popular" })}
               className="group flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border border-border px-4 py-3 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:bg-accent"
             >
-              <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <MapPin className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
               <span className="flex-1">{city.name}</span>
               <ChevronRight
-                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary-ink"
                 aria-hidden="true"
               />
             </Link>
@@ -45,7 +45,7 @@ export function PopularCities() {
 
       <LocationDrawerTrigger
         source="home_popular_cities"
-        className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+        className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
       >
         Explore All Locations
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

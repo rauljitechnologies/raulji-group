@@ -68,10 +68,10 @@ export function FaqAccordion({
               aria-hidden="true"
               className={cn(
                 "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border",
-                "bg-background text-primary transition-all duration-200",
+                "bg-background text-primary-ink transition-all duration-200",
                 "group-hover:border-primary/40",
                 "group-open:rotate-45 group-open:border-primary group-open:bg-primary",
-                "group-open:text-primary-foreground",
+                "group-open:text-secondary",
               )}
             >
               <Plus className="h-4 w-4" strokeWidth={2.5} />

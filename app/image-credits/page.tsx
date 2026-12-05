@@ -31,7 +31,7 @@ const crumbs: Crumb[] = [
   { name: "Photograph Credits", path: "/image-credits/" },
 ];
 
-const LINK = "font-medium text-primary hover:underline";
+const LINK = "font-medium text-primary-ink hover:underline";
 
 export default function ImageCreditsPage() {
   return (

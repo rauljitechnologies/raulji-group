@@ -41,7 +41,7 @@ export function MobileActionBar() {
           onClick={() => track("phone_click", params)}
           className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 border-r border-border text-xs font-semibold text-secondary"
         >
-          <Phone className="h-4 w-4 text-primary" aria-hidden="true" />
+          <Phone className="h-4 w-4 text-primary-ink" aria-hidden="true" />
           Call
           <span className="sr-only">Raulji Group on {SITE.phone.display}</span>
         </a>
@@ -52,7 +52,7 @@ export function MobileActionBar() {
           onClick={() => track("whatsapp_click", params)}
           className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 border-r border-border text-xs font-semibold text-secondary"
         >
-          <MessageCircle className="h-4 w-4 text-primary" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 text-primary-ink" aria-hidden="true" />
           WhatsApp
         </a>
         <Link

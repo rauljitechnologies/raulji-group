@@ -58,7 +58,7 @@ export default async function TeamPage() {
             className="aspect-[4/5] w-full max-w-[14rem] rounded-2xl border border-border object-cover object-top"
           />
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Leadership</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary-ink">Leadership</p>
             <h2 className="mt-3 text-2xl md:text-3xl">{LEADERSHIP.chairman.name}</h2>
             <ul className="mt-3 space-y-0.5">
               {LEADERSHIP.chairman.roles.map((role) => (
@@ -73,7 +73,7 @@ export default async function TeamPage() {
               one conversation rather than three.
             </p>
             <p className="mt-6">
-              <Link href="/about/" className="link-target font-semibold text-primary hover:underline">
+              <Link href="/about/" className="link-target font-semibold text-primary-ink hover:underline">
                 More about Raulji Group &rarr;
               </Link>
             </p>
@@ -108,7 +108,7 @@ export default async function TeamPage() {
                   </span>
                 )}
                 <h2 className="mt-5 text-lg">{member.name}</h2>
-                <p className="text-sm font-medium text-primary">{member.role}</p>
+                <p className="text-sm font-medium text-primary-ink">{member.role}</p>
                 {member.bio ? (
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
                 ) : null}
@@ -117,7 +117,7 @@ export default async function TeamPage() {
                     href={member.linkedin_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink hover:underline"
                   >
                     <Linkedin className="h-4 w-4" aria-hidden="true" />
                     LinkedIn
@@ -152,16 +152,16 @@ export default async function TeamPage() {
             <div className="flex flex-col gap-3 sm:flex-row md:w-[15rem] md:flex-col">
               <a
                 href={telHref}
-                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-primary px-5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-primary px-5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {SITE.phone.display}
               </a>
               <a
                 href={mailHref}
-                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary"
+                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary-ink"
               >
-                <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-primary-ink" aria-hidden="true" />
                 {SITE.email}
               </a>
             </div>
@@ -182,7 +182,7 @@ export default async function TeamPage() {
           </div>
           <a
             href={mailHref}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             {SITE.email}

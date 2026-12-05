@@ -25,11 +25,11 @@ end: [Open issues verification](#open-issues-verification--23-oct-2026-post-depl
 |---|---|---|---|---|---|
 | Unique issues found | 1 | 7 | 10 | 10 | **28** |
 | Fixed, live | 0 | 4 | 5 | 4 | **13** |
-| Fixed on branch, not deployed | 0 | 0 | 0 | 1 | **1** |
+| Fixed on branch, not deployed | 0 | 0 | 1 | 1 | **2** |
 | Resolved by owner | 0 | 1 | 0 | 0 | **1** |
 | Will not fix | 0 | 0 | 0 | 1 | **1** |
-| Open | 1 | 2 | 5 | 4 | **12** |
-| Open, owner action needed | 1 | 2 | 4 | 3 | **10** |
+| Open | 1 | 2 | 4 | 4 | **11** |
+| Open, owner action needed | 1 | 2 | 3 | 3 | **9** |
 
 Two issues were added in the post-deploy pass: **SEC-01** (P0, exposed token)
 and **SAI-27** (P2, 15px form fields).
@@ -47,7 +47,7 @@ submission.
 |---|---|---|---|---|---|---|---|---|
 | SAI-01 | P1 | Analytics | The live GTM container `GTM-MSW79R28` is published with **zero tags**, so no GA4 page view, event or conversion is recorded in production. The site pushes the right events; nothing receives them. Already recorded as BLOCKED in `analytics-implementation.md`. | Sitewide | Open | Build the tags in `gtm-event-map.md`, Preview, DebugView, then publish | 0.5–1 day | **Yes** — GTM/GA4 access |
 | SAI-02 | P1 | Legal / trust / GEO | `/services/insurance/` says "we help you understand and **arrange** cover" and offers advice on commercial, health and motor insurance. No IRDAI licence or intermediary registration is shown anywhere. Arranging insurance in India is a licensed activity. `llms.txt` contradicts the page by listing "insurance advice" as **outside** the group's remit. | 1 service page, 10 insurance posts, `llms.txt` | Open | Owner states the licence position. Then either show the registration number and insurer tie-up, or reword the page to education plus referral. Make `llms.txt` match whichever is true | 1–2 h after the decision | **Yes** — legal |
-| SAI-03 | P2 | Accessibility | Brand blue `#329fd2` (`--primary`) fails WCAG AA both ways: white text on it is 2.98:1, and as text on white it is 2.98:1. It sits in the sitewide footer CTA, the default `Button` variant, outline buttons and `/about/` labels. | Sitewide (1 token) | Open | Darken the token used for text and filled buttons (e.g. `#1872a3`, 5.28:1 with white), or use navy text on the blue fill (the site already does this in places) | 2–4 h | **Yes** — brand colour |
+| SAI-03 | P2 | Accessibility | Brand blue `#329fd2` (`--primary`) fails WCAG AA both ways: white text on it is 2.98:1, and as text on white it is 2.98:1. It sits in the sitewide footer CTA, the default `Button` variant, outline buttons and `/about/` labels. | Sitewide (1 token) | **Fixed (branch)** | Client chose navy on the brand-blue fill (2026-12-05), which `/about/` already did. The fill keeps `--primary` and takes `--secondary` navy text (4.88:1); the brand blue as *text* darkens to a new `--primary-ink`, the shade `--accent-foreground` already used (5.67:1 on white). Inside a navy surface `--primary-ink` points back at the brand blue, because the darker shade falls to 2.58:1 there -- `Section tone="dark"` picks its surface at runtime, so no per-site class could decide this. The gradient's light end was deepened too: white on it was 2.99:1 on 11 CTAs | Done | **Yes** — brand colour |
 | SAI-04 | P1 | Performance | Mobile lab LCP is 3.8–3.9 s on `/`, the LLP page and `/ahmedabad/` (unthrottled observed 2.5 s). Render delay is 81–84% of it. On 3 of 4 pages the LCP element is the consent banner's paragraph, which mounts after hydration. | 3 of 4 tested templates | **Fixed, live** | Banner is server-rendered with `hidden=""` and unhidden by the inline script during parsing, so it paints with the page instead of mounting after hydration. Verified in production 2026-12-05: `id="consent-banner" hidden=""` is in the HTML of `/about/` | 0.5–1 day + browser QA | No (engineering) |
 | SAI-05 | P1 | Conversion | The enquiry form had no "Insurance" option, although master rule 23 lists it and `/services/insurance/` carries the form. Insurance enquirers had to file under "Other". | Form on ~85 pages + `/contact/` wizard | **Fixed, live** | Added "Insurance" to both forms (same CRM value). The insurance page now preselects it | Done | Rule 23 already requires it |
 | SAI-06 | P1 | Mobile / UX | The homepage scrolled sideways between 768 px and about 870 px. A `<figure>` with `aspect-[21/9]` and `min-h-[22.5rem]` had no definite width, which forced a minimum width of 840 px. | `/` at tablet widths | **Fixed, live** | `w-full` on the figure | Done | No |
