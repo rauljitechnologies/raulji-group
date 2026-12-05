@@ -62,13 +62,13 @@ submission.
 | SAI-16 | P2 | Local / GEO / AI visibility | Weak entity signals. In the web-search index tested, a search for `raulji.com` returned **no** raulji.com result, and neither did the brand or service queries (0 of 5). rauljitechnologies.com ranks instead and publishes the **same phone number**. `sameAs` lists no Google Business Profile, LinkedIn or directory listing, and GBP status is unknown. Schema types the group as `ProfessionalService` with no street address. | Entity-wide | Open | Verify Search Console and Bing Webmaster Tools. Claim or verify GBP. Add only real, owned profiles to `sameAs`. Decide whether the group publishes a street address. Give the brands distinct phone lines or state the shared line on both sites | Owner-led | **Yes** — accounts, address |
 | SAI-17 | P3 | Schema | `sameAs` declares raulji.com **is** rauljitechnologies.com. `sameAs` means "same entity", but Raulji Technologies is a separate brand and is already modelled under `brand`. | Sitewide JSON-LD | Open | Remove it from `sameAs` and keep the `brand` node. Documented as deliberate in `lib/schema.ts`, so it is the owner's call | 15 min | **Yes** |
 | SAI-18 | P2 | Content trust / GEO | The 8 business guides are bylined to "Raulji Group", not a named person, and no reviewer is shown for legal or tax statements. The insurance guides are bylined to the Chairman with no stated qualification. | 18 posts | Open | Named author(s) with a real role, plus a "reviewed by" line where a qualified reviewer exists. Do not invent credentials (rule 13) | Owner content | **Yes** |
-| SAI-19 | P3 | Technical | Legacy URLs requested **without** a trailing slash take two hops (308 then 301). All 7 tested do. | 7+ legacy URLs | Open | Also match the unslashed source in `redirects()` with an explicit destination, and test hop counts | 1 h | No |
+| SAI-19 | P3 | Technical | Legacy URLs requested **without** a trailing slash take two hops (308 then 301). All 7 tested do. | 7+ legacy URLs | Open — will not fix as specified | **The proposed fix cannot work.** Next normalises the trailing slash before `redirects()` is consulted, and it also appends a slash to every redirect `source`, so an unslashed source cannot be matched first. Middleware was tried and runs after the 308 as well. The only two routes left are a sitewide middleware or flipping `trailingSlash`, each of which risks the normalisation of all 103 URLs to save one hop on 11 dead ones. Verified 2026-12-05 | 1 h | No |
 | SAI-20 | P3 | Local / governance | Six city pages are not in rule 17's list: `/jhalod/`, `/botad/`, `/amreli/`, `/porbandar/`, `/dwarka/`, `/kalol/`. They have been there since the first commit. | 6 pages | Open | Owner confirms they stay (and the list is updated) or they get 301s to `/gujarat/` | 15 min after the decision | **Yes** |
-| SAI-21 | P2 | Performance | Heavy city templates: 374–427 KB HTML, about 150 KB of it inline RSC payload, 39–53 images and about 1,050 DOM nodes. Desktop TBT is 290 ms on `/ahmedabad/` (perf 88). Lighthouse flags 76 KiB of unused JS sitewide. | City pages, `/our-clients/` | Open | Move the location-drawer data off the initial payload (rule 27). Trim duplicate photo blocks. Audit client components | 1–2 days | No |
+| SAI-21 | P2 | Performance | Heavy city templates: 374–427 KB HTML, about 150 KB of it inline RSC payload, 39–53 images and about 1,050 DOM nodes. Desktop TBT is 290 ms on `/ahmedabad/` (perf 88). Lighthouse flags 76 KiB of unused JS sitewide. | City pages, `/our-clients/` | Open — partly fixed | `imageSizes` capped to the four widths that can actually be selected, which took 14 KB off each city page and 42 KB off `/our-clients/` (see 2026-12-05 below). Still open: the photo blocks and the client components. The drawer is **not** the cause — `CITY_INDEX` is about 3 KB | 1–2 days | No |
 | SAI-22 | P3 | On-page | `/services/it/` and `/services/digital/` are thin hand-off pages (153–159 words, 52% similar, one inbound link each) for services delivered on another domain. | 2 pages | Open | Consolidate into one page, or `noindex` and keep for visitors | 30 min | **Yes** |
 | SAI-23 | P3 | Technical | The 404 page emits two robots meta tags (`noindex` from Next, plus `noindex, follow`). Harmless; Google applies the most restrictive. | `/404` | Open | Optional | 15 min | No |
 | SAI-24 | P3 | Security / trust | No `/.well-known/security.txt`. | Sitewide | Open | Add one with a real contact | 15 min | **Yes** — contact |
-| SAI-25 | P1 | Repository / operations | In the local working copy, 625 of 950 files and 179 `.git/objects` directories are owned by root, apparently from a `sudo` run. `npm run build` fails with EACCES, and commits fail whenever an object hashes into a root-owned directory. `node_modules` was also stale (ESLint 6.4, no vitest) until `npm ci`. Not a production defect, but it blocks building and committing from this machine. | Local checkout | **Resolved by owner** | `sudo chown -R office:office "/media/office/Rtech240GB SSD/github/raulji-group"`, then `npm ci` | 5 min | **Yes** — needs sudo |
+| SAI-25 | P1 | Repository / operations | In the local working copy, 625 of 950 files and 179 `.git/objects` directories are owned by root, apparently from a `sudo` run. `npm run build` fails with EACCES, and commits fail whenever an object hashes into a root-owned directory. `node_modules` was also stale (ESLint 6.4, no vitest) until `npm ci`. Not a production defect, but it blocks building and committing from this machine. | Local checkout | **Recurred 2026-12-05** | Recurred on the macOS working copy at `~/Projects/raulji-group`: every file is `root:staff` and the user has no write access, so edits, `npm run build` and commits all fail with EACCES. `next build` compiles and then dies writing `tsconfig.json`. Fix: `sudo chown -R yuvrajsinhraulji:staff /Users/yuvrajsinhraulji/Projects/raulji-group`, then `npm ci`. Until then work has to happen in a clone | 5 min | **Yes** — needs sudo |
 | SAI-26 | P2 | Content accuracy / Local | Found on re-verification. The `/gujarat/` hero says "33 districts served", and the five region cards under it read as its breakdown, but they counted **city pages**: 10 / 6 / 10 / 2 / 5. Kutch, a single district, showed "2". The district list on the same page gives 27 of the 33 districts a city page. | `/gujarat/` | **Fixed, live** | Cards now count districts (9 / 7 / 11 / 1 / 5, totalling 33), with the city-page count the finder shows on click on a second line. The counting is in `regionSummary()` in `lib/gujarat-regions.ts` | Done | No |
 | SEC-01 | P0 | Security | A classic GitHub personal access token was pasted into the Claude Code session. On 23 Oct 2026 it still authenticated as the owner's account, with near-admin scopes and no expiry header. It is in 3 local Claude Code transcript files, and not in the repository, its history or the git config. | GitHub account `toyuvrajraulji` | Open | Revoke it on GitHub (steps below) | 2 min | **Yes** — only the account owner can revoke |
 | SAI-27 | P2 | Mobile / forms | Every enquiry-form field and the Gujarat city search render at 15px, and the blog search at 14px. iOS Safari zooms the page when a field under 16px takes focus. Measured at 375px; the zoom is documented iOS behaviour and was not observed on a device. | Form on ~85 pages, `/contact/`, `/gujarat/`, `/blog/` | **Fixed (branch)** | `text-base` (16px) below `sm`, unchanged from `sm` up | Done | No |
@@ -441,3 +441,87 @@ Branch `seo/open-issues-verification`:
 
 The `vitest.config.ts` change (`esbuild.jsx: "automatic"`) only affects tests;
 it lets component tests render.
+
+## Performance and redirect pass — 5 Dec 2026
+
+Two open issues were taken on, SAI-21 and SAI-19. One is partly fixed and
+measured; the other turned out not to be fixable the way it was written up, and
+is recorded here so the next person does not spend the hour again.
+
+Nothing was deployed and no external account was touched. The work was done in
+a clone, because the working copy is root-owned again (SAI-25 below).
+
+### SAI-21 — dead srcset candidates (partly fixed)
+
+The write-up blamed the location drawer. It is not the drawer: `CITY_INDEX` in
+`lib/city-index.ts` is 33 entries of slug, name and district, about 3 KB, and it
+is already separated from the ~100 KB editorial payload in `lib/cities.ts`.
+
+What the payload actually holds, measured on `/ahmedabad/` (390,101 bytes):
+
+| Part | Bytes | Share |
+| --- | --- | --- |
+| Inline RSC payload | 140,148 | 35.9% |
+| …of which `className` strings | 34,772 | 8.9% |
+| `srcSet` attributes in the HTML | 60,738 | 15.6% |
+| Inline `<svg>` (38 icons) | 12,968 | 3.3% |
+
+The `srcSet` share was the part that was pure waste. Next builds the srcset of
+an image whose `sizes` is a fixed pixel width from `imageSizes` followed by
+`deviceSizes`, and the default `imageSizes` starts at 16w. The narrowest image
+drawn anywhere on the site is 88 CSS pixels, so 16w, 32w, 48w and 64w could not
+be selected by any browser at any device pixel ratio — four dead URLs on 38 of
+the 54 images of a city page, written once into the HTML and again into the RSC
+payload.
+
+`imageSizes` is now `[96, 128, 256, 384]`. Measured before and after, same
+build, same server:
+
+| Page | Before | After | Saved |
+| --- | --- | --- | --- |
+| `/our-clients/` | 485,856 | 443,272 | 42,584 (8.8%) |
+| `/vadodara/` | 391,425 | 376,529 | 14,896 (3.8%) |
+| `/ahmedabad/` | 390,101 | 375,589 | 14,512 (3.7%) |
+| `/gujarat/` | 404,180 | 390,832 | 13,348 (3.3%) |
+| `/bhuj/` | 336,047 | 323,051 | 12,996 (3.9%) |
+| 8 pages sampled | 2,812,419 | 2,711,683 | 100,736 (3.6%) |
+
+The floor was checked against the whole site rather than one template: 356
+images across 15 templates, and the smallest fixed `sizes` width in any of them
+is 88px, from `coverWidth(photo.src, 88, 56)` in `app/[city]/page.tsx`. The 96w,
+128w, 256w and 384w files were each requested from the optimiser and return 200.
+
+`tests/image-srcset-ladder.test.ts` pins both ladders and fails if an image is
+ever drawn narrower than the smallest candidate.
+
+**Still open under SAI-21:** the `className` share, which is Tailwind utility
+strings serialised twice and would need utilities extracted into component
+classes; the six photographs each used twice on a city page, which is an
+editorial choice about which photograph a section gets, not a bug; and the
+client-component audit.
+
+### SAI-19 — two redirect hops (will not fix as specified)
+
+Reproduced first: all 11 legacy URLs requested without a trailing slash answer
+308 to the slashed form, then 301 to the destination.
+
+The fix as written — "also match the unslashed source in `redirects()`" —
+cannot work, for two reasons found by trying it:
+
+1. With `trailingSlash: true`, Next appends a trailing slash to every redirect
+   `source`. A source written `/services/legal` is matched as
+   `/services/legal/`, so the unslashed form cannot be given its own rule.
+2. Next's normalisation runs before `redirects()`. Setting
+   `skipTrailingSlashRedirect: true` to get in front of it removes the
+   normalisation for every other URL too, and a catch-all written to restore it
+   self-matched `/about/` and looped 50 times before curl gave up.
+
+Middleware was then tried, since it is documented as the stage that can handle
+trailing slashes. It also runs after the 308: with a matcher on all 11 paths,
+`/services/legal` still answered 308 first. Both attempts were reverted.
+
+What is left is a sitewide middleware that takes over normalisation for all 103
+URLs, or flipping `trailingSlash` and re-canonicalising the site. Either risks
+the normalisation of every URL on the site to save one hop on 11 URLs that no
+longer exist, one of which the audit records as having had 2 impressions. Not
+worth it at P3. Reopen only if these URLs ever carry real traffic.

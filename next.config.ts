@@ -18,6 +18,23 @@ const nextConfig: NextConfig = {
      */
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     /*
+     * The other half of the srcset ladder, and the same problem as the
+     * deviceSizes cap above. Next adds every imageSizes entry to the srcset of
+     * any image whose `sizes` is a fixed pixel width, and the default list
+     * starts at 16w. The narrowest image on this site is drawn at 88 CSS
+     * pixels -- the district and client thumbnails -- so the 16w, 32w, 48w and
+     * 64w candidates cannot be selected by any browser at any device pixel
+     * ratio: 88 CSS pixels needs 96w even at 1x. They were only ever four dead
+     * URLs in the markup of 38 of the 54 images on a city page, written once
+     * into the HTML and again into the inline RSC payload (audit SAI-21).
+     *
+     * Measured against the whole site, not just one template: 356 images
+     * across 15 templates, and the smallest fixed `sizes` width in any of them
+     * is 88px. Adding an image drawn narrower than 96 CSS pixels means putting
+     * the smaller entries back.
+     */
+    imageSizes: [96, 128, 256, 384],
+    /*
      * AVIF first, WebP as the fallback. The earlier note here was right that
      * at the *default* quality of 75 the optimiser encodes AVIF at an
      * effective quality of 47 and softens photographic detail. That is a
