@@ -57,7 +57,7 @@ export function BusinessJourney() {
             <span className="brand-gradient inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-primary-foreground">
               <stage.icon className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary-ink">
               <span className="sr-only">Step {index + 1}: </span>
               {stage.stage}
             </span>

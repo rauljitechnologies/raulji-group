@@ -45,7 +45,7 @@ export function ComparisonTable() {
                 >
                   <Link
                     href={service.path}
-                    className="link-target hover:text-primary hover:underline"
+                    className="link-target hover:text-primary-ink hover:underline"
                   >
                     {service.shortName}
                   </Link>
@@ -88,7 +88,7 @@ export function ComparisonTable() {
               <div className="border-b border-border bg-muted px-4 py-3.5">
                 <Link
                   href={service.path}
-                  className="link-target text-base font-bold text-secondary hover:text-primary hover:underline"
+                  className="link-target text-base font-bold text-secondary hover:text-primary-ink hover:underline"
                 >
                   {service.shortName}
                 </Link>

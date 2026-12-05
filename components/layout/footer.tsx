@@ -102,7 +102,7 @@ export function Footer() {
           */}
           <div>
             <p className="text-lg font-bold">{SITE.name}</p>
-            <p className="mt-1.5 text-sm font-semibold leading-snug text-primary">{SITE.tagline}</p>
+            <p className="mt-1.5 text-sm font-semibold leading-snug text-primary-ink">{SITE.tagline}</p>
             <p className="mt-4 text-sm leading-relaxed text-secondary-foreground/70">
               A consulting-focused business group working with entrepreneurs and business owners on
               structure, registration and the decisions that come before either.
@@ -123,21 +123,21 @@ export function Footer() {
               <a
                 href={telHref}
                 onClick={() => track("phone_click", { label: "footer" })}
-                className="flex min-h-[2rem] items-center gap-2.5 text-secondary-foreground/70 hover:text-primary"
+                className="flex min-h-[2rem] items-center gap-2.5 text-secondary-foreground/70 hover:text-primary-ink"
               >
-                <Phone className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <Phone className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
                 {SITE.phone.display}
               </a>
               <a
                 href={mailHref}
                 onClick={() => track("email_click", { label: "footer" })}
-                className="flex min-h-[2rem] items-center gap-2.5 text-secondary-foreground/70 hover:text-primary"
+                className="flex min-h-[2rem] items-center gap-2.5 text-secondary-foreground/70 hover:text-primary-ink"
               >
-                <Mail className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <Mail className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
                 {SITE.email}
               </a>
               <span className="flex min-h-[2rem] items-start gap-2.5 text-secondary-foreground/70">
-                <MapPin className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
                 {SITE.locality}, {SITE.region}, India
               </span>
             </address>
@@ -146,7 +146,7 @@ export function Footer() {
             <Link
               href="/contact/"
               onClick={() => track("primary_cta_click", { label: "footer" })}
-              className="mt-4 inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+              className="mt-4 inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-secondary hover:bg-primary/90"
             >
               Talk to Our Team
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -161,7 +161,7 @@ export function Footer() {
           </p>
           <LocationDrawerTrigger
             source="footer"
-            className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 rounded-xl border border-primary px-5 text-sm font-semibold text-primary hover:bg-primary hover:text-primary-foreground"
+            className="inline-flex min-h-[2.75rem] shrink-0 items-center gap-2 rounded-xl border border-primary px-5 text-sm font-semibold text-primary-ink hover:bg-primary hover:text-secondary"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
             Explore All Locations
@@ -175,7 +175,7 @@ export function Footer() {
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {LEGAL_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="link-target hover:text-primary hover:underline">
+                <Link href={link.href} className="link-target hover:text-primary-ink hover:underline">
                   {link.name}
                 </Link>
               </li>
@@ -215,7 +215,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
           {column.heading}
           <span
             aria-hidden="true"
-            className="text-lg leading-none text-primary transition-transform group-open:rotate-45 md:hidden"
+            className="text-lg leading-none text-primary-ink transition-transform group-open:rotate-45 md:hidden"
           >
             +
           </span>
@@ -236,7 +236,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
                       ? () => track("technology_click", { label: "footer" })
                       : undefined
                 }
-                className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-secondary-foreground/70 hover:text-primary hover:underline md:min-h-[1.875rem]"
+                className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-secondary-foreground/70 hover:text-primary-ink hover:underline md:min-h-[1.875rem]"
               >
                 {link.name}
                 {link.external ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : null}

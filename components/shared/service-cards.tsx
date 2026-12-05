@@ -65,7 +65,7 @@ export function ServiceCards({ city }: { city?: string }) {
                 one or two lines depending on the service name; without it each
                 card put its link at a different height from the card beside it.
               */}
-                <span className="mt-5 inline-flex min-h-[2.75rem] items-start gap-1.5 text-sm font-semibold text-primary">
+                <span className="mt-5 inline-flex min-h-[2.75rem] items-start gap-1.5 text-sm font-semibold text-primary-ink">
                   {service.cardCta}
                   <ArrowRight
                     className="mt-0.5 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"

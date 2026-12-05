@@ -164,7 +164,7 @@ export default function ComparePage() {
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                   {service.definition}
                 </p>
-                <span className="mt-4 text-sm font-semibold text-primary">{service.cardCta} &rarr;</span>
+                <span className="mt-4 text-sm font-semibold text-primary-ink">{service.cardCta} &rarr;</span>
               </Link>
             </li>
           ))}

@@ -35,7 +35,7 @@ export function CityGrid({
             onClick={() => track("city_page_click", { city: city.name })}
             className="flex min-h-[3.25rem] items-center gap-2.5 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-secondary transition-colors hover:border-primary hover:bg-accent"
           >
-            <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+            <MapPin className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
             <span className="flex flex-col">
               {city.name}
               {showDistrict && city.district !== city.name ? (

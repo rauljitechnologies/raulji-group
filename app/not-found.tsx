@@ -77,7 +77,7 @@ export default function NotFound() {
         <div className="container-wide">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary-ink">
                 Error 404
               </p>
               <h1 className={`mt-3 ${H1}`}>
@@ -98,7 +98,7 @@ export default function NotFound() {
                 </Link>
                 <Link
                   href="/contact/"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-primary px-7 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
                 >
                   Talk to an Expert
                 </Link>
@@ -129,13 +129,13 @@ export default function NotFound() {
                   className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent">
-                    <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <item.icon className="h-5 w-5 text-primary-ink" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-lg">{item.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {item.body}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
                     Learn more
                     <ArrowRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -184,7 +184,7 @@ export default function NotFound() {
                 href={whatsappHref("Hi, I landed on a page that could not be found on raulji.com.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-6 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-6 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 WhatsApp
@@ -193,11 +193,11 @@ export default function NotFound() {
           </div>
           <p className="mt-6 text-sm text-muted-foreground">
             Prefer email?{" "}
-            <a href={mailHref} className="font-semibold text-primary hover:underline">
+            <a href={mailHref} className="font-semibold text-primary-ink hover:underline">
               {SITE.email}
             </a>{" "}
             &middot; Or use the{" "}
-            <Link href="/contact/" className="font-semibold text-primary hover:underline">
+            <Link href="/contact/" className="font-semibold text-primary-ink hover:underline">
               contact form
             </Link>
             .

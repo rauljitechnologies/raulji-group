@@ -42,7 +42,7 @@ export function RichText({ text }: { text: string }) {
         <Link
           key={match.index}
           href={href}
-          className="font-medium text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary"
+          className="font-medium text-primary-ink underline decoration-primary/35 underline-offset-2 hover:decoration-primary"
         >
           {label}
         </Link>,
@@ -54,7 +54,7 @@ export function RichText({ text }: { text: string }) {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-primary underline decoration-primary/35 underline-offset-2 hover:decoration-primary"
+          className="font-medium text-primary-ink underline decoration-primary/35 underline-offset-2 hover:decoration-primary"
         >
           {label}
           <ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5 align-baseline" aria-hidden="true" />

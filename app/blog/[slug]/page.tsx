@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           ) : null}
 
           {post.content ? (
-            <div className="prose prose-slate mt-8 max-w-none prose-headings:text-secondary prose-a:text-primary">
+            <div className="prose prose-slate mt-8 max-w-none prose-headings:text-secondary prose-a:text-primary-ink">
               {post.content.split(/\n{2,}/).map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
@@ -131,7 +131,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           ) : null}
 
           <p className="mt-12 border-t border-border pt-8">
-            <Link href="/blog/" className="font-semibold text-primary hover:underline">
+            <Link href="/blog/" className="font-semibold text-primary-ink hover:underline">
               &larr; Back to all posts
             </Link>
           </p>

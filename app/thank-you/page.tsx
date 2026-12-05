@@ -104,7 +104,7 @@ export default function ThankYouPage() {
       <section className="border-b border-border bg-muted pb-12 pt-28 sm:pt-32 md:pb-16 md:pt-36">
         <div className="container-wide">
           <div className="max-w-3xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card px-4 py-1.5 text-sm font-semibold text-primary">
+            <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-card px-4 py-1.5 text-sm font-semibold text-primary-ink">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Enquiry received
             </p>
@@ -130,7 +130,7 @@ export default function ThankYouPage() {
                 event="whatsapp_click"
                 params={{ label: "thank_you_hero" }}
                 external
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 Continue on WhatsApp
@@ -138,7 +138,7 @@ export default function ThankYouPage() {
             </div>
 
             <p className="mt-6 flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
               <span>Our office hours are {SITE.hours.display}.</span>
             </p>
           </div>
@@ -163,7 +163,7 @@ export default function ThankYouPage() {
               >
                 <span
                   aria-hidden="true"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent font-bold text-primary"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent font-bold text-primary-ink"
                 >
                   {index + 1}
                 </span>
@@ -193,13 +193,13 @@ export default function ThankYouPage() {
                   className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent">
-                    <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <item.icon className="h-5 w-5 text-primary-ink" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-lg">{item.title}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                     {item.body}
                   </p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
                     Read more
                     <ArrowRight
                       className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
@@ -235,7 +235,7 @@ export default function ThankYouPage() {
               </TrackedLink>
               <Link
                 href="/contact/"
-                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-primary px-6 font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-primary px-6 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 Contact page
               </Link>

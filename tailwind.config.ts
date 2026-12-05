@@ -47,6 +47,9 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary) / <alpha-value>)",
           foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
+          // The brand blue as text. See --primary-ink in globals.css: the fill
+          // and the text need different shades to clear WCAG AA (audit SAI-03).
+          ink: "hsl(var(--primary-ink) / <alpha-value>)",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary) / <alpha-value>)",

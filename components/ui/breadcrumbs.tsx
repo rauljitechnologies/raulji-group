@@ -40,7 +40,7 @@ export function Breadcrumbs({
               ) : (
                 <Link
                   href={crumb.path}
-                  className="inline-flex min-h-[1.75rem] items-center py-1 hover:text-primary hover:underline"
+                  className="inline-flex min-h-[1.75rem] items-center py-1 hover:text-primary-ink hover:underline"
                 >
                   {crumb.name}
                 </Link>
