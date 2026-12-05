@@ -297,3 +297,76 @@ unit test rather than by a live outage: `tests/lead-emails.test.ts` and
 `tests/lead-route.test.ts` asserts the response does not depend on the email
 outcome. 220 tests pass. None of that is a substitute for one real submission,
 which is what the two keys above would unlock.
+
+## End-to-end test report — 6 Dec 2026
+
+The brief's section 10 asks for real tests, not unit tests. These ran against
+the production build over HTTP, first against stand-ins for the CRM and the
+mail provider, then once against the **live CRM**.
+
+The CRM owner supplied the live response contract on 6 Dec 2026, which is now
+what the stand-in mimics: `201` with `data.leadId` for a new lead, `200` with
+`data.duplicate: true` when the email is already on file, `400` for missing
+fields, `401` `AUTH_004` for a bad key, `429` `RATE_LIMIT` above 60 requests
+per minute per IP. `extractLeadId` and `isDuplicate` in
+`lib/crm/lead-client.ts` already read that shape, so nothing needed changing.
+
+### Against stand-ins, over HTTP
+
+| Brief test | Result |
+| --- | --- |
+| 1 — submit an enquiry | **PASS** `{success:true,duplicate:false}`, lead posted with `X-API-Key` |
+| 2 — submit another | **PASS** new lead id returned, distinct from the first |
+| 6 — duplicate enquiry | **PASS** `{success:true,duplicate:true}` — the visitor is told the enquiry was received, never that a second lead was made |
+| 6 — rate limiting | **PASS** the 6th valid submission in a minute is refused, per `MAX_SUBMISSIONS` |
+| 6 — invalid phone | **PASS** rejected before the CRM is called |
+| 7 — mail provider down (503) | **PASS** lead still `success:true`; the stand-in logged **4** send attempts for 2 messages, so the new retry fired over real HTTP |
+| Cross-site POST | **PASS** `Invalid request.` |
+
+Every CRM failure mode maps to its own message, and none of them returns
+success:
+
+| CRM answered | Visitor sees |
+| --- | --- |
+| 401 `AUTH_004` | "We could not submit the form. Please call …" |
+| 429 `RATE_LIMIT` | "Too many submissions. Please try again in a minute …" |
+| 400 missing fields | "We could not submit the form. Please call …" |
+| 500 | "Network problem while submitting …" |
+| **200 with `success:false`** | "Network problem while submitting …" — **not** treated as captured |
+
+That last row is the one that matters most and the easiest to get wrong.
+
+### Against the live CRM
+
+One real submission, with a live key held only in the process environment.
+
+- **PASS.** `crm.raulji.com` accepted it and returned
+  `leadId: cmnkbv4u20003x60gtsipijps`, `duplicate: true` — the email was
+  already on file, so the enquiry was recorded against the existing lead, which
+  is the documented behaviour. **No new lead was created**; there is an
+  activity on that lead named "TEST LEAD - Claude Code pipeline check - please
+  delete" to remove.
+- **Test 7 confirmed in production configuration too:** with no mail provider
+  configured, the route logged
+  `admin:"misconfigured"` and the lead was still captured. An unsendable
+  notification cannot cost a captured lead.
+
+Brief test 2 was not repeated live: it would have created a second real lead in
+the production CRM for no additional information, the duplicate path having
+already proved the round trip.
+
+### Still not proven
+
+| Brief test | Blocked on |
+| --- | --- |
+| 3 — the notification arrives in an inbox | `EMAIL_PROVIDER_API_KEY`, and SPF/DKIM for `raulji.com` published with the domain verified at the provider. Until then the provider rejects `admin@raulji.com` as a sender |
+| 4, 5 — status update and activity history | Inside the CRM portal |
+| 5 — follow-up reminder fires | Inside the CRM portal |
+
+### Key handling
+
+The live key was supplied in a chat message, which is how SEC-01 began. It was
+passed to the process environment only: it is not in the repository, its
+history, the index, or any log file. **It should be rotated now that the test
+has run**, and future keys given to a deployment's environment variables rather
+than pasted into a session.
