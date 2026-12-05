@@ -94,7 +94,8 @@ describe("customer email", () => {
 describe("admin email", () => {
   it("includes every field the brief lists", () => {
     const { subject, html, text } = adminEmail(BASE);
-    expect(subject).toBe(`New Website Enquiry — LLP Registration — ${SITE.name}`);
+    // Fixed by the lead brief: NEW WEBSITE LEAD — RAULJI GROUP — [Customer Name].
+    expect(subject).toBe(`NEW WEBSITE LEAD — ${SITE.name.toUpperCase()} — ${BASE.name}`);
     for (const value of [
       "Test Person",
       "9876543210",
@@ -218,7 +219,13 @@ describe("dispatchLeadEmails", () => {
   it("reports failure rather than success on a provider timeout", async () => {
     fetchMock.mockRejectedValue(Object.assign(new Error("t"), { name: "TimeoutError" }));
     const result = await dispatchLeadEmails(BASE);
-    expect(result.admin).toEqual({ status: "failed", detail: "provider timeout" });
+    expect(result.admin).toEqual({
+      status: "failed",
+      detail: "provider timeout",
+      // One attempt, not two: a timeout may have been queued by the provider,
+      // so retrying it could send the team a second notification.
+      attempts: 1,
+    });
   });
 
   it("never puts personal data in a failure detail", async () => {

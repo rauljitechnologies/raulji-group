@@ -379,6 +379,11 @@ export async function POST(request: Request) {
       customerDetail: "detail" in emails.customer ? emails.customer.detail : undefined,
       admin: emails.admin.status,
       adminDetail: "detail" in emails.admin ? emails.admin.detail : undefined,
+      // How many attempts the transport made. A 2 here is a transient provider
+      // failure that recovered, which is invisible otherwise and worth seeing
+      // if it becomes a pattern.
+      adminAttempts: "attempts" in emails.admin ? emails.admin.attempts : undefined,
+      customerAttempts: "attempts" in emails.customer ? emails.customer.attempts : undefined,
     });
     if (level === "error") console.error(line);
     else console.info(line);
