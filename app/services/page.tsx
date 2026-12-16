@@ -8,6 +8,7 @@ import {
   FileCheck,
   Megaphone,
   MonitorSmartphone,
+  ReceiptText,
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
@@ -31,6 +32,7 @@ import { PageFx } from "@/components/shared/page-fx";
 import { StagePicker, SupportingFilter, type Stage } from "@/components/shared/services-tools";
 import { SECONDARY_SERVICES } from "@/lib/secondary-services";
 import { SERVICES, type FAQ } from "@/lib/services";
+import { GST_FEE } from "@/lib/gst";
 import { HUB_PHOTOS, type HubPhoto } from "@/lib/services-hub-photos";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { SITE, whatsappHref } from "@/lib/site";
@@ -76,6 +78,7 @@ const crumbs: Crumb[] = [
 const AREAS: { name: string; tag: string; href: string; icon: LucideIcon }[] = [
   { name: "Business Consulting", tag: "Primary focus", href: "#core", icon: Compass },
   { name: "Business Registration", tag: "Four structures", href: "#structures", icon: FileCheck },
+  { name: "GST Registration", tag: "Tax registration", href: "#gst", icon: ReceiptText },
   { name: "Compliance", tag: "After registration", href: "#after", icon: CalendarCheck },
   { name: "Insurance Advisory", tag: "Cover and claims", href: "#after", icon: ShieldCheck },
   { name: "Technology", tag: "Raulji Technologies", href: "#tech", icon: MonitorSmartphone },
@@ -159,6 +162,7 @@ const STAGES: Stage[] = [
     services: [
       { name: "Business Consulting", why: "Settle the structure before anything is filed.", href: "/services/business-consulting/" },
       { name: "Business Registration", why: "Register the structure you chose, end to end.", href: "/services/business-registration/" },
+      { name: "GST Registration", why: "Required from the first sale if you send goods to another state.", href: "/services/gst-registration/" },
     ],
   },
   {
@@ -247,6 +251,7 @@ export default function ServicesPage() {
     itemListElement: [
       ...CORE.map((c) => ({ name: c.title, path: c.href })),
       ...SERVICES.map((s) => ({ name: s.name, path: s.path })),
+      { name: "GST Registration", path: "/services/gst-registration/" },
       ...supporting.map((s) => ({ name: s.name, path: s.path })),
     ].map((item, i) => ({
       "@type": "ListItem",
@@ -521,6 +526,58 @@ export default function ServicesPage() {
               Compare all four side by side <span aria-hidden="true">→</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/*
+       * Tax registration, added on the client's instruction of 2026-12-16
+       * (CLAUDE.md rules 15 and 17).
+       *
+       * A band of its own rather than a fifth structure card above or a
+       * supporting-services card below. It is not a structure, and it is not
+       * "what comes after registration" either: for a trader whose first order
+       * is from another state it comes before, or instead of, any of it. The
+       * copy says that, because it is the distinction readers most often get
+       * wrong.
+       */}
+      <section id="gst" aria-labelledby="gst-h" className={`scroll-mt-24 bg-[#f4f7fa] ${SECTION}`}>
+        <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
+          <div className="flex min-w-0 flex-col gap-4">
+            <SectionHead
+              eyebrow="Tax registration"
+              id="gst-h"
+              title="GST registration, and the certificate itself."
+            />
+            <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">
+              A GSTIN is a tax registration, not a business. It does not create a company or limit
+              anyone&rsquo;s liability, and plenty of businesses need it before they need anything
+              else: an inter-state consignment of goods requires registration from the first sale,
+              whatever the turnover. We register new businesses, amend registrations that no longer
+              match reality, and cancel ones that are finished with.
+            </p>
+            <p className="text-[0.9375rem] leading-[1.7] text-[#4a5668]">
+              Professional fee {GST_FEE.full}. There is no government fee for the application. We do
+              not file monthly returns, and we say which obligations start on the day you register.
+            </p>
+          </div>
+          <TrackedLink
+            href="/services/gst-registration/"
+            event="service_card_click"
+            params={{ label: "services_gst", service: "GST Registration" }}
+            className={`flex flex-col gap-3.5 px-[1.625rem] py-[1.875rem] ${CARD} ${CARD_LIFT}`}
+          >
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f5fb]">
+              <ReceiptText className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
+            </span>
+            <span className="text-[1.3125rem] font-extrabold text-[#122640]">GST Registration</span>
+            <span className="text-sm leading-[1.6]">
+              Who has to register, what the certificate in Form GST REG-06 proves, the documents, the
+              cost and what begins the day the GSTIN is granted.
+            </span>
+            <span className="text-sm font-bold text-[#1872a3]">
+              Explore GST Registration <span aria-hidden="true">→</span>
+            </span>
+          </TrackedLink>
         </div>
       </section>
 

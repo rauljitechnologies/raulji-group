@@ -76,6 +76,15 @@ export interface SecondaryService {
  * here, which takes them out of /services/, the sitemap and every internal
  * link at once, and next.config.ts redirects the three URLs.
  *
+ * GST, partly reversed on 2026-12-16. The client asked for GST registration as
+ * a service of its own, so /services/gst-registration/ now exists and
+ * /services/gst-din-mca/ redirects there instead of to the homepage (CLAUDE.md
+ * rules 15 and 17). It is deliberately NOT an entry in this file: these pages
+ * are compact by design and are kept out of the primary navigation, and GST is
+ * neither. It has a full page, a navigation entry and five city pages. See
+ * lib/gst.ts. DIN and MCA filing remain part of the registration pillar and are
+ * still not services in their own right.
+ *
  * Nothing else in this list was touched: insurance, IT, digital and the two
  * compliance pages stay live on the client's instruction.
  */

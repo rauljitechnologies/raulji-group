@@ -54,6 +54,11 @@ const DATA_FILES = [
   "lib/secondary-services.ts",
   "lib/cities.ts",
   "lib/city-services.ts",
+  // GST: the service page is static and discovered as a route, but these two
+  // are the content behind it and behind the five city GST pages, so their
+  // commit dates are what those URLs' lastmod should follow.
+  "lib/gst.ts",
+  "lib/city-gst.ts",
 ];
 
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : { routes: [], files: {}, articles: {} };

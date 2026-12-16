@@ -49,6 +49,9 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
         name: service.shortName === "Private Limited" ? "Private Limited Company" : service.name,
         href: service.path,
       })),
+      // A tax registration, not a fifth structure, so it follows the four
+      // rather than sitting among them (client instruction of 2026-12-16).
+      { name: "GST Registration", href: "/services/gst-registration/" },
       { name: "Compare Business Structures", href: "/compare/" },
       { name: "All Services", href: "/services/" },
     ],

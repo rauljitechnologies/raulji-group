@@ -4,9 +4,13 @@ import { GROUP_AUTHOR } from "../authors";
 /**
  * GST registration in Gujarat.
  *
- * Educational. Raulji Group does not offer GST as a standalone service
- * (master rule 15); GST registration is handled as part of setting up a
- * proprietorship, which is where the call to action points.
+ * Educational. It was written when Raulji Group did not offer GST as a
+ * standalone service and GST registration was handled only as part of setting
+ * up a proprietorship, which is where its call to action used to point. The
+ * client reversed that on 2026-12-16 (CLAUDE.md rules 15 and 17), so the "Where
+ * does Raulji Group fit?" section, the service links and the CTA now point at
+ * /services/gst-registration/. Everything factual in the article is unchanged;
+ * only the statements about what the firm offers were edited.
  *
  * Every threshold, rule number and timeline here was checked on 23 Oct 2026
  * against the GST portal, CBIC and the notifications named in the sources.
@@ -263,7 +267,7 @@ export const gstRegistrationGujarat: Article = {
     { kind: "h2", id: "help", text: "Where does Raulji Group fit?" },
     {
       kind: "p",
-      text: "Raulji Group handles GST registration where it applies as part of [setting up a proprietorship](/services/proprietorship-registration/), alongside Udyam and shops and establishment registration. For a partnership, LLP or company we advise on whether GST applies to the activity. Ongoing GST returns are a separate, recurring obligation; agree who will handle them before the first return falls due.",
+      text: "Raulji Group prepares and files GST registrations, and handles amendments and cancellations of an existing registration: see [GST registration](/services/gst-registration/) for the documents, the cost and the timeline. Where you are setting up at the same time, it is handled alongside [the proprietorship registrations](/services/proprietorship-registration/) or the incorporation. Ongoing GST returns are a separate, recurring obligation and we do not file them; agree who will before the first return falls due.",
     },
   ],
   faqs: [
@@ -308,6 +312,11 @@ export const gstRegistrationGujarat: Article = {
   ],
   services: [
     {
+      href: "/services/gst-registration/",
+      label: "GST registration",
+      blurb: "The application prepared and filed, plus amendments and cancellation of an existing registration, with the fee and the timeline set out.",
+    },
+    {
       href: "/services/proprietorship-registration/",
       label: "Proprietorship registration",
       blurb: "Udyam, GST where it applies, and shops and establishment registration, set up together.",
@@ -350,7 +359,7 @@ export const gstRegistrationGujarat: Article = {
   disclaimer:
     "This article explains the law and the GST portal process as checked on 23 October 2026. GST thresholds, exemptions and procedures change by notification. It is not tax advice for your business; confirm your position with a GST practitioner before relying on an exemption.",
   cta: {
-    title: "Setting up a proprietorship in Gujarat?",
-    body: "Tell us what you sell and to whom. We will set out which registrations apply, including GST if it does, and handle them as part of setting up.",
+    title: "Need a GST registration in Gujarat?",
+    body: "Tell us what you sell and to whom. We will say whether registration applies, which threshold you are tested against, and what the application needs, then file it.",
   },
 };

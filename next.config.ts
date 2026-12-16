@@ -104,8 +104,15 @@ const nextConfig: NextConfig = {
        * commonly treated as a soft 404 and passes little of the old page's
        * value.
        *
-       * /services/gst-din-mca/ still goes to the homepage: the audit does not
-       * list it, so the client's 2026-09-16 instruction stands for that one.
+       * /services/gst-din-mca/ pointed at the homepage for the same reason
+       * until 2026-12-16, when the client asked for a GST registration service
+       * of its own (CLAUDE.md rules 15 and 17). GST registration is now a page
+       * on this site, so the old bundled URL has a genuinely relevant
+       * destination for the first time and no longer needs the homepage
+       * exception: anyone arriving on it was looking for GST, DIN or MCA work,
+       * and GST is what the great majority of that traffic wants. DIN and MCA
+       * filing remain part of the registration pillar, which the new page links
+       * to in its first section.
        */
       {
         source: "/services/legal",
@@ -119,7 +126,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/services/gst-din-mca",
-        destination: "/",
+        destination: "/services/gst-registration/",
         statusCode: 301,
       },
       // Previous services overview, folded into /services/. The technical audit

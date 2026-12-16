@@ -243,10 +243,56 @@ supersedes the 2026-09-16 instruction to send them to the homepage:
 | `/services/finance/` | 301 homepage | 301 `/services/` |
 | `/services/land-investment/` | 301 `/services/` | **410 Gone** |
 
-`/services/gst-din-mca/` still 301s to the homepage: the audit does not list
-it, so the client's 2026-09-16 instruction stands for that one. `/rentals/`
-was already 410 and stays 410. The new destinations are what rules 15 and 37
-ask for, so the documented exception above no longer applies to these three.
+`/rentals/` was already 410 and stays 410. The new destinations are what rules
+15 and 37 ask for, so the documented exception above no longer applies to
+these three.
+
+**GST reversed 2026-12-16, by client instruction.** The 2026-09-16 decision
+above recorded that GST/DIN/MCA was not a Raulji Group service. The client
+asked on 2026-12-16 for a page covering GST registration and the GST
+certificate, so that businesses needing a GST certificate reach this site and
+contact the group. That instruction supersedes the GST half of the 2026-09-16
+decision. What changed, and what did not:
+
+- **GST registration is now a service**, at `/services/gst-registration/`, with
+  a navigation entry, a footer entry, a card on `/services/`, and an enquiry
+  option of its own. The content lives in `lib/gst.ts`.
+- **Scope, as the client set it:** one-time GST portal work only — new
+  registration, amendment of an existing registration, and cancellation.
+  Monthly and quarterly return filing (GSTR-1, GSTR-3B) is **not** offered, and
+  the page says so in its own section and again in an FAQ. Saying nothing would
+  have let a reader assume it (rule 8: do not invent services).
+- **Fee:** ₹3,999 plus GST, the client's figure, for a new registration. It is
+  held once in `GST_FEE` in `lib/gst.ts`. The government fee for a GST
+  application is nil, which is stated beside the fee everywhere it appears so
+  no reader can take ₹3,999 for a total that includes a statutory charge
+  (rule 12). Amendment and cancellation are quoted on enquiry; no figure for
+  them is published, because none is verified.
+- **`/services/gst-din-mca/` now 301s to `/services/gst-registration/`** rather
+  than to the homepage. The homepage destination only ever existed because
+  there was no relevant page to send it to, which is the exception rule 15
+  records. There is one now, so the exception is spent for this URL.
+- **DIN and MCA filing are still not services in their own right.** They remain
+  part of the registration pillar. Only GST was reversed.
+- **GST is deliberately not a business structure.** It is not an entry in
+  `lib/services.ts` and must not become one: that file drives the four-structure
+  comparison, `/compare/`, the structure diagrams and the registration
+  navigation, and a tax registration in that list would misdescribe the service
+  architecture of rule 9.
+- **Rule 23's enquiry options gained "GST Registration".** Rule 23 fixes that
+  list and does not name GST, so this is recorded rather than done quietly. The
+  alternative was filing every GST enquiry under "Other", which is the problem
+  the insurance option was added to fix on 2026-10-23.
+
+Every statutory statement on the new pages was verified on 2026-12-16 against
+the GST portal's own user manuals and CBIC, or carried over from
+`lib/blog/articles/gst-registration-gujarat.ts`, which was verified the same way
+on 2026-10-23. Three things were deliberately left out because no official
+source for them was read: the final return's deadline, the revocation window,
+and the penalty for supplying without registration. Secondary sites also
+describe a November 2026 replacement of Rule 20 allowing electronic
+cancellation without an officer; it could not be confirmed against CBIC and is
+absent. See the header of `lib/gst.ts` before adding any of them.
 
 
 Audit for Land Investment, Rentals, Finance, Legal & Compliance and other
@@ -303,7 +349,7 @@ addition to the twenty above:
 - Private Limited and LLP pages for eight tier-2 towns: Anand, Bharuch, Vapi,
   Jamnagar, Bhavnagar, Mehsana, Gandhidham, Ankleshwar. Sixteen URLs.
 - GST registration pages for the five priority cities, **only if** Raulji Group
-  offers GST registration. Five URLs.
+  offers GST registration. Five URLs. — **condition met 2026-12-16; built.**
 - Four `/gujarat/{structure}/` pages, which are state-level, not city-level.
 
 The conditions are not relaxed: each page still needs hand-written local
@@ -317,6 +363,22 @@ Still forbidden, from the same prompt's Appendix C: structure pages for the
 other twenty towns, compliance x city, industry x city, industry x structure,
 add-on service x city other than GST in the five cities, locality pages inside
 cities, "near me" pages, and per-city cost pages.
+
+**Built 2026-12-16: the five city GST pages.** `/ahmedabad/gst-registration/`,
+and the same for Vadodara, Surat, Rajkot and Gandhinagar. Five URLs, and the
+rest of this rule's conditions were applied rather than waived:
+
+- Each page is written for its own city. What differs is the question local
+  businesses actually arrive with — job-work income in Surat, vendor onboarding
+  in Vadodara and Rajkot, commission income in Ahmedabad's trading markets, a
+  GIFT City SEZ unit in Gandhinagar — because those are different GST answers,
+  not one answer in five places. Content is in `lib/city-gst.ts`.
+- The quality gate is enforced in code, not by memory: `localFieldScore()` in
+  that file counts eight local fields, and a page below six ships `noindex` and
+  is absent from the sitemap and from every automatic link module, because
+  `GST_CITY_LINKS` excludes it.
+- A sixth city fails the build. Extending the list still needs a further client
+  decision, and Appendix C's other prohibitions are untouched.
 
 The original concern stands and is not weakened: do not create thousands of thin
 location pages, and do not mass-generate by template.

@@ -2,7 +2,7 @@
   "routes": [
     {
       "path": "/",
-      "lastModified": "2026-10-23T19:54:10.000Z"
+      "lastModified": "2026-12-16T07:23:28.520Z"
     },
     {
       "path": "/about/",
@@ -30,7 +30,7 @@
     },
     {
       "path": "/gujarat/",
-      "lastModified": "2026-10-23T19:54:10.000Z"
+      "lastModified": "2026-12-16T07:23:28.520Z"
     },
     {
       "path": "/our-clients/",
@@ -42,7 +42,7 @@
     },
     {
       "path": "/services/",
-      "lastModified": "2026-10-23T19:54:10.000Z"
+      "lastModified": "2026-12-16T07:23:28.520Z"
     },
     {
       "path": "/services/business-consulting/",
@@ -50,7 +50,11 @@
     },
     {
       "path": "/services/business-registration/",
-      "lastModified": "2026-10-23T19:54:10.000Z"
+      "lastModified": "2026-12-16T07:23:28.520Z"
+    },
+    {
+      "path": "/services/gst-registration/",
+      "lastModified": "2026-12-16T07:09:25.000Z"
     },
     {
       "path": "/team/",
@@ -63,16 +67,18 @@
   ],
   "files": {
     "lib/services.ts": "2026-10-23T19:54:10.000Z",
-    "lib/secondary-services.ts": "2026-10-23T13:00:00.000Z",
+    "lib/secondary-services.ts": "2026-12-16T07:23:28.520Z",
     "lib/cities.ts": "2026-10-16T15:58:50.000Z",
-    "lib/city-services.ts": "2026-10-18T06:12:43.000Z"
+    "lib/city-services.ts": "2026-10-18T06:12:43.000Z",
+    "lib/gst.ts": "2026-12-16T07:09:25.000Z",
+    "lib/city-gst.ts": "2026-12-16T07:09:25.000Z"
   },
   "articles": {
     "after-company-incorporation-compliance-checklist": "2026-10-23T19:54:10.000Z",
     "how-to-choose-business-structure-india": "2026-10-18T06:12:43.000Z",
     "documents-required-company-registration-india": "2026-10-23T13:00:00.000Z",
     "fssai-registration-food-licence-india": "2026-10-23T17:18:23.000Z",
-    "gst-registration-gujarat-guide": "2026-10-23T17:18:23.000Z",
+    "gst-registration-gujarat-guide": "2026-12-16T07:09:25.000Z",
     "starting-business-gujarat-registration-guide": "2026-10-23T13:00:00.000Z",
     "gujarat-shops-establishments-registration": "2026-10-23T17:18:23.000Z",
     "health-insurance-godhra-gujarat": "2026-10-16T15:58:50.000Z",

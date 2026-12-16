@@ -36,9 +36,27 @@ export const SERVICE_OPTION_GROUPS: { label: string; options: string[] }[] = [
     label: "Business Registration",
     options: SERVICES.map((s) => s.shortName),
   },
+  /*
+   * GST Registration is listed because /services/gst-registration/ and the
+   * five city GST pages carry this form and preselect it (client instruction
+   * of 2026-12-16). Master rule 23 fixes the option list and does not name GST,
+   * which is why this is recorded in CLAUDE.md rather than added quietly: the
+   * alternative was filing every GST enquiry under "Other", which is the same
+   * problem the insurance option above was added to fix.
+   *
+   * It sits in "Something else" rather than under Business Registration. GST is
+   * a tax registration, and grouping it with the four structures would imply
+   * the group registers businesses through it.
+   */
   {
     label: "Something else",
-    options: ["Not sure yet, help me choose", "Insurance", "Technology or digital work", "Other"],
+    options: [
+      "Not sure yet, help me choose",
+      "GST Registration",
+      "Insurance",
+      "Technology or digital work",
+      "Other",
+    ],
   },
 ];
 

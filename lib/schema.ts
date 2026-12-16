@@ -422,6 +422,75 @@ export function pillarServiceSchema({
 }
 
 /**
+ * Service node for the GST pages: the service page and the five city pages.
+ *
+ * Separate from cityServiceSchema below, which takes a RegistrationService and
+ * therefore cannot describe GST: GST registration is a tax registration, not
+ * one of the four business structures, and it is deliberately not an entry in
+ * lib/services.ts (see lib/gst.ts).
+ *
+ * `city` switches areaServed between the state-and-country pair the service
+ * page claims and the single city a local page claims. No local address or
+ * branch is asserted in either case.
+ *
+ * The offer is emitted only when a price is passed, and the price must be
+ * Raulji Group's own professional fee. The government fee for a GST
+ * registration is nil, so a figure here can only ever be ours; `description`
+ * on the offer is what keeps it from reading as the total cost.
+ */
+export function gstServiceSchema({
+  name,
+  description,
+  path,
+  city,
+  price,
+  priceNote,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  city?: City;
+  /** Digits only, e.g. "3999". Omit where no fee is published. */
+  price?: string;
+  priceNote?: string;
+}) {
+  const node: Record<string, unknown> = {
+    "@type": "Service",
+    "@id": `${abs(path)}#service`,
+    name,
+    description,
+    url: abs(path),
+    serviceType: "GST registration",
+    provider: { "@id": ORG_ID },
+    areaServed: city
+      ? {
+          "@type": "City",
+          name: city.name,
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name: `${city.district} district, Gujarat`,
+          },
+        }
+      : [
+          { "@type": "AdministrativeArea", name: "Gujarat" },
+          { "@type": "Country", name: "India" },
+        ],
+  };
+
+  if (price) {
+    node.offers = {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price,
+      description: priceNote,
+      url: abs(path),
+    };
+  }
+
+  return node;
+}
+
+/**
  * Service node for a city + service page.
  *
  * Distinct from citySeoServiceSchema, which is used on a city page where the

@@ -428,6 +428,22 @@ export default function GujaratPage() {
               lender will ask for, and how much liability the business carries. That is what our city
               pages cover.
             </p>
+            {/*
+              GST is the other genuinely state-level registration, and the
+              "One state for GST" card beside this text is the page's most
+              asked-about fact, so the link belongs here (client instruction of
+              2026-12-16). The thresholds named are Gujarat's own, which is what
+              makes this a Gujarat page's business rather than a repeat of the
+              service page.
+            */}
+            <p className="text-base/[1.75] leading-[1.75]">
+              <Link href="/services/gst-registration/" className={INLINE_LINK}>
+                GST registration
+              </Link>{" "}
+              is state-level too, and Gujarat sets its own threshold: ₹40 lakh of turnover for a
+              business supplying only goods, ₹20 lakh once it supplies any services. Sending goods to
+              another state makes it compulsory from the first sale, whatever the turnover.
+            </p>
             <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-lg bg-[#e8f5fb]">
               <Image
                 src={CITY_PAGE_PHOTOS.remote.src}
