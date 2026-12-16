@@ -1016,6 +1016,28 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 );
               })}
             </ul>
+            {/*
+              GST, on all four structure pages (client instruction of
+              2026-12-16). One line rather than a card beside the three
+              structures above, because it is a tax registration and a card here
+              would read as a fourth alternative structure. It is worded to be
+              true of all four: a proprietorship is partly established by its
+              GST registration, and a company, LLP or firm applies for one
+              separately once it has its PAN.
+            */}
+            <p className="rounded-lg border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+              Whichever structure you register, the tax registration is a separate application.{" "}
+              <TrackedLink
+                href="/services/gst-registration/"
+                event="service_card_click"
+                params={{ label: "service_related", service: "GST Registration" }}
+                className="font-semibold text-[#1872a3] hover:underline"
+              >
+                GST registration
+              </TrackedLink>{" "}
+              is compulsory from the first sale for anyone supplying goods to another state, and
+              above the turnover threshold for everyone else.
+            </p>
           </div>
         </div>
       </section>

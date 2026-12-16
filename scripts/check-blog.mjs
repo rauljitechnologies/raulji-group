@@ -93,6 +93,34 @@ function knownPaths() {
   const cities = readFileSync(join(ROOT, "lib/cities.ts"), "utf8");
   for (const m of cities.matchAll(/slug:\s*"([a-z-]+)"/g)) paths.add(`/${m[1]}/`);
 
+  /*
+   * Routes under the [city] segment, which the app walk above cannot see
+   * because it skips dynamic directories. They are real URLs with
+   * generateStaticParams behind them, so an article linking one was being
+   * failed for a link that resolves (first hit: the GST pair, 16 Dec 2026).
+   *
+   * Both sets are expanded from the same data that generates the pages:
+   * the twenty city + structure pairings in lib/city-services.ts, and the
+   * five city GST pages in lib/city-gst.ts.
+   */
+  const citySegments = (file, re) => {
+    const src = readFileSync(join(ROOT, file), "utf8");
+    return [...src.matchAll(re)].map((m) => m[1]);
+  };
+  const serviceSegments = citySegments("lib/city-services.ts", /^\s*"[a-z-]+":\s*"([a-z-]+)",$/gm);
+  const cityServiceCities = citySegments("lib/city-services.ts", /\n\s*city:\s*"([a-z-]+)"/g);
+  for (const city of new Set(cityServiceCities)) {
+    for (const segment of serviceSegments) paths.add(`/${city}/${segment}/`);
+  }
+  const gstSegment = readFileSync(join(ROOT, "lib/city-gst.ts"), "utf8").match(
+    /GST_CITY_SEGMENT\s*=\s*"([a-z-]+)"/,
+  )?.[1];
+  if (gstSegment) {
+    for (const city of citySegments("lib/city-gst.ts", /\n\s*city:\s*"([a-z-]+)"/g)) {
+      paths.add(`/${city}/${gstSegment}/`);
+    }
+  }
+
   return paths;
 }
 
@@ -137,6 +165,9 @@ const WORD_TARGETS = {
   "trademark-registration-india-guide": [1800, 2800],
   "fssai-registration-food-licence-india": [1800, 2800],
   "import-export-code-iec-guide": [1800, 2800],
+  // The GST pair, 16 Dec 2026, same brief and same band as the guides above.
+  "gst-returns-after-registration-india": [1800, 2800],
+  "gst-ecommerce-marketplace-sellers-gujarat": [1800, 2800],
 };
 
 const paths = knownPaths();

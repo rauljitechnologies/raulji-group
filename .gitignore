@@ -52,3 +52,7 @@ next-env.d.ts
 
 # IndexNow submission state, written by scripts/indexnow-ping.mjs
 .indexnow-state.json
+
+# Python bytecode from the image generator scripts. Build output, never source.
+__pycache__/
+*.pyc

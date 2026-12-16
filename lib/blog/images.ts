@@ -28,6 +28,10 @@ import afterIncorporation from "@/public/blog/after-company-incorporation-checkl
 import trademark from "@/public/blog/trademark-registration-india.webp";
 import fssai from "@/public/blog/fssai-registration-food-licence.webp";
 import iec from "@/public/blog/import-export-code-iec.webp";
+// Fourth batch, 16 Dec 2026 (scripts/gen-blog-images-batch4.py), written
+// alongside the GST service page.
+import gstReturns from "@/public/blog/gst-returns-after-registration.webp";
+import gstEcommerce from "@/public/blog/gst-ecommerce-marketplace-sellers.webp";
 
 /**
  * Featured images for the 2026 Business Guide Series.
@@ -155,6 +159,14 @@ export const BLOG_IMAGES = {
   iec: {
     src: iec,
     alt: "Diagram: trade between India and the world, with IEC equal to PAN and the April to June update",
+  },
+  "gst-returns": {
+    src: gstReturns,
+    alt: "Diagram: a monthly filing line with one empty period still filed, and a quarterly line below it",
+  },
+  "gst-ecommerce": {
+    src: gstEcommerce,
+    alt: "Diagram: a seller and a platform, with one buyer inside Gujarat and one across the state line",
   },
 } as const satisfies Record<string, BlogImage>;
 

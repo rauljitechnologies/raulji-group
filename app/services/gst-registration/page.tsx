@@ -59,7 +59,13 @@ import {
   GST_WHO_ITS_FOR,
 } from "@/lib/gst";
 import type { ImageSlot } from "@/lib/images";
-import { AUTHORITY_DISCLAIMER, SITE, TIMELINE_DISCLAIMER, telHref } from "@/lib/site";
+import {
+  AUTHORITY_DISCLAIMER,
+  SITE,
+  TIMELINE_DISCLAIMER,
+  telHref,
+  whatsappHref,
+} from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, gstServiceSchema, type Crumb } from "@/lib/schema";
 
@@ -108,6 +114,9 @@ export default function GstRegistrationPage() {
     ["Covers", "One state per registration. Gujarat carries state code 24"],
   ];
   const trackParams = { service: "GST Registration" };
+  const whatsapp = whatsappHref(
+    "Hello Raulji Group, I would like help with GST registration for my business.",
+  );
 
   const photo = {
     intro: resolvePhoto("gst-registration", "intro"),
@@ -833,11 +842,26 @@ export default function GstRegistrationPage() {
             </p>
             <p className="text-[0.9375rem] leading-[1.7] text-[#c9d6e3]">
               Call{" "}
-              <a href={telHref} className="font-semibold text-white hover:underline">
+              <TrackedLink
+                href={telHref}
+                event="phone_click"
+                params={{ label: "gst_enquiry", ...trackParams }}
+                className="font-semibold text-white hover:underline"
+              >
                 {SITE.phone.display}
-              </a>{" "}
+              </TrackedLink>{" "}
               if it is urgent, which it often is when a first inter-state order has already been
-              placed.
+              placed, or{" "}
+              <TrackedLink
+                href={whatsapp}
+                external
+                event="whatsapp_click"
+                params={{ label: "gst_enquiry", ...trackParams }}
+                className="font-semibold text-white hover:underline"
+              >
+                message us on WhatsApp
+              </TrackedLink>
+              .
             </p>
             <LeadershipFigure className="mt-2" />
             <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
