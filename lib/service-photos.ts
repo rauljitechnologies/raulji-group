@@ -228,4 +228,52 @@ export const SERVICE_PHOTOS: Record<string, ServicePhotoSet> = {
       },
     },
   },
+
+  /*
+   * GST registration (client instruction of 2026-12-16).
+   *
+   * Its own scene names, like the consulting set, because the page is not a
+   * structure page and does not have an eligibility or benefits section to sit
+   * beside. None of these may show a certificate, a seal, a government mark or
+   * a readable document: the house style forbids it, and on this page of all
+   * pages an image of an official-looking certificate would imply an
+   * affiliation the site states twice that we do not have (master rule 13).
+   * Until the files exist the hero shows the drawn `documents` panel and every
+   * other section falls back to its text-only layout.
+   */
+  "gst-registration": {
+    fallback: "documents",
+    photos: {
+      hero: {
+        file: "gst-registration-business-owner-consultant.webp",
+        alt: "A business owner going through GST registration with a consultant",
+        prompt:
+          "An Indian business owner and a consultant side by side at a desk, laptop open and turned slightly away so nothing is readable, working through a tax registration application together. Practical and unhurried, a small office with daylight.",
+      },
+      intro: {
+        file: "gst-registration-trader-reviewing-sales.webp",
+        alt: "A trader checking sales records to work out whether GST applies",
+        prompt:
+          "An Indian trader in their forties at a counter or small office desk, going through a sales register and a calculator, working out where the year's turnover has reached. Thoughtful, everyday, not posed.",
+      },
+      certificate: {
+        file: "gst-registration-gstin-on-laptop.webp",
+        alt: "A shop owner checking their registration details on a laptop",
+        prompt:
+          "A small business owner at a laptop in their own shop or workshop, checking registration details on screen. The screen is angled so nothing is readable. No certificate, no printed document, no official seal of any kind.",
+      },
+      documents: {
+        file: "gst-registration-documents-prepared.webp",
+        alt: "Identity and premises documents organised on a desk before filing",
+        prompt:
+          "Overhead view of an organised desk: a slim stack of identity and address papers with nothing readable, a labelled folder, a phone and a pen. Tidy and methodical, documents being prepared for an online application.",
+      },
+      shop: {
+        file: "gst-registration-shop-owner-counter.webp",
+        alt: "A shop owner at the counter of their own business",
+        prompt:
+          "An Indian shop or small wholesale business owner standing at their counter during working hours, goods stacked behind them, natural and unposed. No name board text, no signage, no readable branding.",
+      },
+    },
+  },
 };

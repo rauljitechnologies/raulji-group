@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Loader2,
   Plus,
+  ReceiptText,
   User,
   Users,
   type LucideIcon,
@@ -64,6 +65,14 @@ export const NEEDS: { label: string; value: string; group: string; icon: LucideI
   // Master rule 23. Same value as the LeadForm option, so both forms label
   // an insurance lead identically in the CRM.
   { label: "Insurance", value: "Insurance", group: "Business and health cover", icon: ShieldCheck },
+  // Same value as the LeadForm option, for the same reason (client instruction
+  // of 2026-12-16; see the note in lead-form.tsx).
+  {
+    label: "GST Registration",
+    value: "GST Registration",
+    group: "Tax registration",
+    icon: ReceiptText,
+  },
   {
     label: "Technology or digital work",
     value: "Technology or digital work",

@@ -10,6 +10,7 @@ import { LeadForm } from "@/components/forms/lead-form";
 import { CITIES, getCity } from "@/lib/cities";
 import { CITY_INDEX } from "@/lib/city-index";
 import { CITY_SERVICE_SLUGS, CITIES_WITH_SERVICE_PAGES } from "@/lib/city-services";
+import { GST_CITY_LINKS } from "@/lib/city-gst";
 import { CITY_CARD_PHOTOS, CITY_PAGE_PHOTOS, CITY_PLACE_PHOTOS } from "@/lib/city-photos";
 import { coverScale, coverWidth, scaleSizes } from "@/lib/image-sizes";
 import { SERVICES } from "@/lib/services";
@@ -139,6 +140,12 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
    * with it (master rule 19).
    */
   const hasServicePages = CITIES_WITH_SERVICE_PAGES.includes(city.slug);
+  /**
+   * The city GST page, on the five cities that have one. Absent elsewhere, and
+   * absent for a page below rule 17's local-content gate, because GST_CITY_LINKS
+   * excludes it.
+   */
+  const gstHref = GST_CITY_LINKS.find((item) => item.slug === city.slug)?.path;
   const serviceHref = (slug: string) =>
     hasServicePages && slug in CITY_SERVICE_SLUGS
       ? `/${city.slug}/${CITY_SERVICE_SLUGS[slug as keyof typeof CITY_SERVICE_SLUGS]}/`
@@ -344,6 +351,28 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               );
             })}
           </ul>
+          {/*
+           * GST, where this city has a page for it (master rule 17, five
+           * priority cities only; client instruction of 2026-12-16). A single
+           * line rather than a fifth card, because a card among the four would
+           * read as a fifth business structure, which GST is not.
+           */}
+          {gstHref ? (
+            <p className="rounded-lg border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+              Registering a business is not the same as registering for GST. If you supply goods
+              outside Gujarat, sell through a marketplace, or have crossed the turnover threshold,
+              see{" "}
+              <TrackedLink
+                href={gstHref}
+                event="service_card_click"
+                params={{ label: "city_gst_link", service: "GST Registration", city: city.name }}
+                className="font-semibold text-[#1872a3] hover:underline"
+              >
+                GST registration in {city.name}
+              </TrackedLink>
+              .
+            </p>
+          ) : null}
         </div>
       </section>
 

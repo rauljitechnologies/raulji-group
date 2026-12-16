@@ -81,6 +81,18 @@ export const NAV: NavGroup[] = [
         href: s.path,
         description: s.cardBlurb,
       })),
+      /*
+       * GST registration, added on the client's instruction of 2026-12-16
+       * (CLAUDE.md rules 15 and 17). It sits after the four structures and
+       * before "All Services" because it is a tax registration rather than a
+       * fifth structure: a reader scanning this menu should not read it as
+       * another way to form a business.
+       */
+      {
+        name: "GST Registration",
+        href: "/services/gst-registration/",
+        description: "Register for GST, or amend or cancel an existing registration",
+      },
       { name: "All Services", href: "/services/", description: "Everything the group offers" },
     ],
     feature: {

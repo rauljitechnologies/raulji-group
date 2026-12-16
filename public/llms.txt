@@ -72,6 +72,29 @@ https://www.raulji.com/services/business-consulting/
 Registration pillar page:
 https://www.raulji.com/services/business-registration/
 
+## GST registration
+
+A tax registration, not a business structure, and offered as a service of its
+own since 16 December 2026. Raulji Group prepares and files new GST
+registrations in Form GST REG-01, amends existing registrations, and applies for
+cancellation in Form GST REG-16. Professional fee Rs 3,999 plus GST; there is no
+government fee for a GST application. The firm does NOT file monthly or
+quarterly GST returns (GSTR-1, GSTR-3B), does not advise on rates or on whether
+a particular supply is taxable, and does not represent businesses in GST
+assessments, audits or appeals.
+
+In Gujarat the turnover threshold is Rs 40 lakh of aggregate turnover for a
+business supplying exclusively goods and Rs 20 lakh for any business supplying
+services. Registration is compulsory regardless of turnover in the cases listed
+in section 24 of the CGST Act, most commonly inter-state supply of goods. The
+registration certificate is Form GST REG-06, downloaded from the GST portal; a
+GSTIN is a tax registration and does not create a company, LLP or firm.
+https://www.raulji.com/services/gst-registration/
+
+City GST pages exist for five priority cities only: ahmedabad, vadodara, surat,
+rajkot and gandhinagar, at https://www.raulji.com/{city}/gst-registration/
+No other city has a GST page.
+
 ## Choosing between them
 
 - Raising outside investment: Private Limited Company is the only one of the four
@@ -106,6 +129,7 @@ outside those five cities.
 - Services hub: https://www.raulji.com/services/
 - Business consulting: https://www.raulji.com/services/business-consulting/
 - Business registration: https://www.raulji.com/services/business-registration/
+- GST registration: https://www.raulji.com/services/gst-registration/
 - Compare structures: https://www.raulji.com/compare/
 - FAQs: https://www.raulji.com/faqs/
 - About: https://www.raulji.com/about/

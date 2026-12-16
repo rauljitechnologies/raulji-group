@@ -4,6 +4,7 @@ import { SERVICES } from "@/lib/services";
 import { SECONDARY_SERVICES } from "@/lib/secondary-services";
 import { CITIES } from "@/lib/cities";
 import { getCityServiceParams } from "@/lib/city-services";
+import { GST_CITY_LINKS } from "@/lib/city-gst";
 import { getPublishedPosts } from "@/lib/content";
 import { ARTICLES, ARTICLE_SLUGS } from "@/lib/blog";
 import manifest from "@/lib/generated/sitemap-manifest.json";
@@ -63,6 +64,7 @@ const ORDER = [
   "/",
   "/services/business-consulting/",
   "/services/business-registration/",
+  "/services/gst-registration/",
   "/gujarat/",
   "/services/",
   "/compare/",
@@ -169,6 +171,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   /*
+   * The five city GST pages (master rule 17, as extended on 2026-10-16 and
+   * acted on by the client's instruction of 2026-12-16).
+   *
+   * Listed here rather than discovered by the manifest because
+   * app/[city]/gst-registration/ contains a dynamic segment, so
+   * gen-sitemap-manifest.mjs leaves it to this file, the same as the city and
+   * city + service routes above.
+   *
+   * GST_CITY_LINKS, not CITY_GST: a page below rule 17's local-content gate is
+   * absent from that list, which is what keeps a noindex page out of the
+   * sitemap without a second check here that someone could forget to make.
+   * /services/gst-registration/ itself is a fully static route and arrives
+   * through the manifest with everything else.
+   */
+  const gstCities: Entry[] = GST_CITY_LINKS.map((city) => ({
+    url: url(city.path),
+    lastModified: latest(files["lib/city-gst.ts"], files["lib/gst.ts"], files["lib/cities.ts"]),
+  }));
+
+  /*
    * One list: the static pages in the order above, then services, locations
    * and the blog. Deduplicated by URL, so a page reachable from two of the
    * sources above is emitted once.
@@ -179,6 +201,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...secondary,
     ...cities,
     ...cityServices,
+    ...gstCities,
     ...guides,
     ...blog,
   ];

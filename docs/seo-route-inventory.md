@@ -3,6 +3,54 @@
 Generated from a crawl of the production build (`npm run build && npm start`)
 on 2026-10-17, not hand-maintained. Regenerate after adding routes.
 
+**Amended 2026-12-16: six GST routes added, not yet in the table below.**
+The client's instruction of 2026-12-16 added `/services/gst-registration/` and
+five city GST pages (CLAUDE.md rules 15 and 17). The main table is still the
+2026-10-17 crawl and has not been renumbered, so the new routes are recorded
+here rather than inserted into it; regenerate the whole table with the original
+crawler when it is next rebuilt.
+
+These figures were measured from the prerendered HTML of a production build on
+2026-12-16, not from a live crawl. The method was calibrated against three rows
+of the original table before being trusted: it returns 2,320 words for
+`/services/business-consulting/` against the table's 2,274, 2,481 for
+`/services/business-registration/` against 2,394, and 2,083 for
+`/ahmedabad/llp-registration/` against 2,003 -- within 4% on all three, and
+consistently a little high because it counts the header and footer the same way
+throughout. Treat the word counts below as that method's figures, not the
+crawler's.
+
+| # | URL | Type | Primary intent | Conversion action | Title (len) | Desc len | H1 | H2/H3 | Words | Imgs | Schema |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| G1 | `/services/gst-registration/` | Service page | Commercial SEO + lead gen | Get Business Guidance | GST Registration & GST Certificate \| Raulji Group (49) | 143 | GST Registration and GST Certificate | 17/47 | 5133 | 6 | ImageObject, Brand, PostalAddress, AdministrativeArea, Country, ContactPoint, OpeningHoursSpecification, WebSite, BreadcrumbList, ListItem, Service, Offer, FAQPage, Question, Answer |
+| G2 | `/ahmedabad/gst-registration/` | City x service | Local commercial SEO | Local enquiry | GST Registration in Ahmedabad \| Raulji Group (44) | 156 | GST Registration in Ahmedabad | 11/19 | 2465 | 1 | ImageObject, Brand, PostalAddress, AdministrativeArea, Country, ContactPoint, OpeningHoursSpecification, WebSite, BreadcrumbList, ListItem, Service, City, Offer, FAQPage, Question, Answer |
+| G3 | `/gandhinagar/gst-registration/` | City x service | Local commercial SEO | Local enquiry | GST Registration in Gandhinagar \| Raulji Group (46) | 151 | GST Registration in Gandhinagar | 11/19 | 2515 | 1 | ImageObject, Brand, PostalAddress, AdministrativeArea, Country, ContactPoint, OpeningHoursSpecification, WebSite, BreadcrumbList, ListItem, Service, City, Offer, FAQPage, Question, Answer |
+| G4 | `/rajkot/gst-registration/` | City x service | Local commercial SEO | Local enquiry | GST Registration in Rajkot \| Raulji Group (41) | 153 | GST Registration in Rajkot | 11/19 | 2440 | 1 | ImageObject, Brand, PostalAddress, AdministrativeArea, Country, ContactPoint, OpeningHoursSpecification, WebSite, BreadcrumbList, ListItem, Service, City, Offer, FAQPage, Question, Answer |
+| G5 | `/surat/gst-registration/` | City x service | Local commercial SEO | Local enquiry | GST Registration in Surat \| Raulji Group (40) | 155 | GST Registration in Surat | 11/19 | 2424 | 1 | ImageObject, Brand, PostalAddress, AdministrativeArea, Country, ContactPoint, OpeningHoursSpecification, WebSite, BreadcrumbList, ListItem, Service, City, Offer, FAQPage, Question, Answer |
+| G6 | `/vadodara/gst-registration/` | City x service | Local commercial SEO | Local enquiry | GST Registration in Vadodara \| Raulji Group (43) | 157 | GST Registration in Vadodara | 11/19 | 2460 | 1 | ImageObject, Brand, PostalAddress, AdministrativeArea, Country, ContactPoint, OpeningHoursSpecification, WebSite, BreadcrumbList, ListItem, Service, City, Offer, FAQPage, Question, Answer |
+
+Two notes on those rows.
+
+`/services/gst-registration/` is roughly twice the length of the other service
+pillars, and that is a decision rather than drift. It carries three jobs the
+client asked for on one URL -- new registration, the certificate itself, and
+amendment and cancellation of an existing registration -- because they are the
+same searcher at different moments and splitting them would put two of our own
+pages in front of one query. Every section answers a distinct question and none
+of it is written for word count (rule 21). If it is ever split, amendment and
+cancellation are the part that could carry a page of their own; the certificate
+content must stay with the registration content.
+
+The image count of 1 on each city page, and 6 on the service page, is the
+current state and not the finished state: `lib/service-photos.ts` defines five
+photographs for this page which do not exist yet, so those sections render their
+text-only fallback. The counts rise when the files are dropped into
+`public/photos/services/`. See [SERVICE-IMAGE-BRIEF.md](SERVICE-IMAGE-BRIEF.md).
+
+The build after these routes were added prerendered 112 pages and emitted 109
+sitemap URLs, all with unique titles and descriptions, exactly one `<h1>` and a
+self-referencing canonical, verified by `scripts/seo-validate.mjs`.
+
 **Amended 2026-10-22:** the `/gujarat/` row carries that day's changes --
 title (now 58 chars), `Desc len` (now 156), H1, `H2/H3` (now 12/18) and
 `Words`, all re-measured from the rendered page. The word count was the one
