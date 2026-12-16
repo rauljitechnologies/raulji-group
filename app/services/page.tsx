@@ -556,8 +556,8 @@ export default function ServicesPage() {
               match reality, and cancel ones that are finished with.
             </p>
             <p className="text-[0.9375rem] leading-[1.7] text-[#4a5668]">
-              Professional fee {GST_FEE.full}. There is no government fee for the application. We do
-              not file monthly returns, and we say which obligations start on the day you register.
+              Professional fee {GST_FEE.full}. We do not file monthly returns, and we say which
+              obligations start on the day you register.
             </p>
           </div>
           <TrackedLink

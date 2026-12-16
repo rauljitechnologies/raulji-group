@@ -10,7 +10,7 @@ import {
   isIndexable,
   localFieldScore,
 } from "@/lib/city-gst";
-import { GST_FEE, GST_FAQS, GST_PATH, GST_TITLE, GST_META_DESCRIPTION } from "@/lib/gst";
+import { GST_COSTS, GST_FEE, GST_FAQS, GST_PATH, GST_TITLE, GST_META_DESCRIPTION } from "@/lib/gst";
 import { SERVICES } from "@/lib/services";
 import { SECONDARY_SERVICES } from "@/lib/secondary-services";
 import { SERVICE_OPTION_GROUPS } from "@/components/forms/lead-form";
@@ -68,14 +68,24 @@ describe("the professional fee has one source and is never presented as a total"
     expect(hits).toEqual([]);
   });
 
-  it("states the nil government fee beside it wherever the fee is shown", () => {
+  it("keeps the nil government fee in the cost breakdown, which rule 12 requires", () => {
+    // The client asked on 2026-12-16 for the fee to be displayed on its own,
+    // so "government fee: nil" no longer sits beside the price. It must still
+    // be stated somewhere, and the cost table both pages render is where.
+    const row = GST_COSTS.find((line) => /government fee/i.test(line.item));
+    expect(row).toBeDefined();
+    expect(row!.detail).toMatch(/^Nil\./);
     for (const file of [
       "app/services/gst-registration/page.tsx",
       "app/[city]/gst-registration/page.tsx",
     ]) {
-      const src = readFileSync(file, "utf8");
-      expect(src).toContain("GST_GOVERNMENT_FEE");
+      expect(readFileSync(file, "utf8")).toContain("GST_COSTS");
     }
+  });
+
+  it("answers the government-fee question in the FAQ as well", () => {
+    const faq = GST_FAQS.find((f) => /government fee/i.test(f.q));
+    expect(faq?.a).toMatch(/^No\./);
   });
 });
 

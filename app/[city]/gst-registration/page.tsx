@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CircleCheck, MinusCircle } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -24,7 +25,6 @@ import {
   GST_COSTS,
   GST_DOCUMENTS,
   GST_FEE,
-  GST_GOVERNMENT_FEE,
   GST_NOT_OUR_REMIT,
   GST_PATH,
   GST_PROCESS,
@@ -35,6 +35,7 @@ import { AUTHORITY_DISCLAIMER, TIMELINE_DISCLAIMER, telHref, SITE } from "@/lib/
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, gstServiceSchema, type Crumb } from "@/lib/schema";
 import { H1 } from "@/lib/typography";
+import { CITY_CARD_PHOTOS, CITY_PLACE_PHOTOS, CITY_SERVICE_PHOTOS } from "@/lib/city-photos";
 
 /**
  * City GST pages: /ahmedabad/gst-registration/ and four more.
@@ -96,6 +97,17 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
   const trackParams = { service: "GST Registration", city: city.name };
   const otherCities = GST_CITY_LINKS.filter((item) => item.slug !== city.slug);
 
+  /*
+   * The city's own photograph behind the hero (client instruction of
+   * 2026-12-16), from the same sets the city and city + service pages already
+   * use, so these pages are illustrated with real approved photography of the
+   * place rather than anything generated (master rule 1). Four of the five
+   * cities have a full place set; Surat has only its card photograph, which is
+   * why the fallback exists rather than an empty hero. Decorative: the H1
+   * beside it already names the city, so alt is empty by design.
+   */
+  const place = CITY_PLACE_PHOTOS[city.slug]?.hero ?? CITY_CARD_PHOTOS[city.slug];
+
   return (
     <div className="bg-white text-[#3a4656]">
       <JsonLd
@@ -121,10 +133,28 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
         aria-labelledby="city-gst-h"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-56 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.26),rgba(50,159,210,0)_65%)]"
-        />
+        {place ? (
+          <>
+            <Image
+              src={place.src}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              placeholder="blur"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.9)_45%,rgba(12,26,45,.6)_100%)]"
+            />
+          </>
+        ) : (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-40 -top-56 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.26),rgba(50,159,210,0)_65%)]"
+          />
+        )}
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-20 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
@@ -155,10 +185,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
                   Call {SITE.phone.display}
                 </a>
               </div>
-              <p className="text-sm text-[#9fb3c8]">
-                Professional fee {GST_FEE.full}. Government fee for the application:{" "}
-                {GST_GOVERNMENT_FEE.toLowerCase()}.
-              </p>
+              <p className="text-sm text-[#9fb3c8]">Professional fee {GST_FEE.full}.</p>
             </div>
             <aside
               aria-labelledby="city-glance-h"
@@ -213,6 +240,16 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
             <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]">
               What the application needs
             </h3>
+            <figure className="relative mt-5 aspect-[16/9] overflow-hidden rounded-lg bg-[#e8f5fb]">
+              <Image
+                src={CITY_SERVICE_PHOTOS.documents.src}
+                alt={CITY_SERVICE_PHOTOS.documents.alt}
+                fill
+                sizes="(min-width: 1024px) 24rem, 100vw"
+                placeholder="blur"
+                className="object-cover"
+              />
+            </figure>
             <ul className="mt-5 flex flex-col gap-2.5">
               {GST_DOCUMENTS.map((item) => (
                 <li key={item} className="flex gap-3 text-[0.9375rem] leading-[1.65]">
@@ -234,6 +271,16 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
             title={`What to get right in ${city.name}`}
             lead="Four things that decide whether an application here goes through in seven working days or turns into a query."
           />
+          <figure className="relative aspect-[16/9] overflow-hidden rounded-lg bg-[#e8f5fb] md:aspect-[21/9]">
+            <Image
+              src={CITY_SERVICE_PHOTOS.market.src}
+              alt={CITY_SERVICE_PHOTOS.market.alt}
+              fill
+              sizes="(min-width: 1280px) 1176px, 100vw"
+              placeholder="blur"
+              className="object-cover"
+            />
+          </figure>
           <ul className="grid gap-5 md:grid-cols-2">
             {entry.localFactors.map((item) => (
               <li key={item.title} className={`${CARD} flex flex-col gap-2.5 border-t-4 border-t-[#329fd2] p-6`}>
