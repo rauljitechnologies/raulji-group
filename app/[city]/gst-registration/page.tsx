@@ -31,7 +31,14 @@ import {
   GST_TIMELINE,
   GST_WE_HANDLE,
 } from "@/lib/gst";
-import { AUTHORITY_DISCLAIMER, TIMELINE_DISCLAIMER, telHref, SITE } from "@/lib/site";
+import {
+  AUTHORITY_DISCLAIMER,
+  TIMELINE_DISCLAIMER,
+  telHref,
+  mailHref,
+  whatsappHref,
+  SITE,
+} from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, gstServiceSchema, type Crumb } from "@/lib/schema";
 import { H1 } from "@/lib/typography";
@@ -108,6 +115,10 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
    */
   const place = CITY_PLACE_PHOTOS[city.slug]?.hero ?? CITY_CARD_PHOTOS[city.slug];
 
+  const whatsapp = whatsappHref(
+    `Hello Raulji Group, I need GST registration help for my business in ${city.name}.`,
+  );
+
   return (
     <div className="bg-white text-[#3a4656]">
       <JsonLd
@@ -181,9 +192,14 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
                   Get Business Guidance
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </TrackedLink>
-                <a href={telHref} className={BTN_GHOST_DARK}>
+                <TrackedLink
+                  href={telHref}
+                  event="phone_click"
+                  params={{ label: "city_gst_hero", ...trackParams }}
+                  className={BTN_GHOST_DARK}
+                >
                   Call {SITE.phone.display}
-                </a>
+                </TrackedLink>
               </div>
               <p className="text-sm text-[#9fb3c8]">Professional fee {GST_FEE.full}.</p>
             </div>
@@ -494,6 +510,39 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
               for us to say whether registration applies, which threshold you are tested against, and
               what the application will need from you.
             </p>
+            <ul className="flex flex-col gap-2 text-[0.9375rem]">
+              <li>
+                <TrackedLink
+                  href={telHref}
+                  event="phone_click"
+                  params={{ label: "city_gst_enquiry", ...trackParams }}
+                  className="font-bold text-white hover:text-[#7cc8ec] hover:underline"
+                >
+                  Call {SITE.phone.display}
+                </TrackedLink>
+              </li>
+              <li>
+                <TrackedLink
+                  href={whatsapp}
+                  external
+                  event="whatsapp_click"
+                  params={{ label: "city_gst_enquiry", ...trackParams }}
+                  className="font-bold text-white hover:text-[#7cc8ec] hover:underline"
+                >
+                  WhatsApp us
+                </TrackedLink>
+              </li>
+              <li>
+                <TrackedLink
+                  href={mailHref}
+                  event="email_click"
+                  params={{ label: "city_gst_enquiry", ...trackParams }}
+                  className="font-bold text-white hover:text-[#7cc8ec] hover:underline"
+                >
+                  {SITE.email}
+                </TrackedLink>
+              </li>
+            </ul>
             <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
               {AUTHORITY_DISCLAIMER}
             </p>
