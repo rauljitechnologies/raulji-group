@@ -206,8 +206,8 @@ Raulji Group gives guidance on these but does not file them as a service:
 - Import Export Code (IEC): who needs it, the DGFT application and the annual
   April to June update. https://www.raulji.com/blog/import-export-code-iec-guide/
 
-Two GST guides published on 16 December 2026, alongside the GST registration
-service. Raulji Group files GST registrations, amendments and cancellations but
+Three GST guides, published on 16 and 17 December 2026 alongside the GST
+registration service. Raulji Group files GST registrations, amendments and cancellations but
 does NOT file GST returns, which both guides state:
 - GST returns after registration: what GSTR-1 and GSTR-3B each report, the
   20th of the month for monthly filers and the 22nd or 24th after the quarter
@@ -221,6 +221,14 @@ does NOT file GST returns, which both guides state:
   source by the operator under section 52, and why stock held in another state
   needs its own registration.
   https://www.raulji.com/blog/gst-ecommerce-marketplace-sellers-gujarat/
+- Types of GST and the return forms: the four components (CGST and SGST on an
+  intra-state supply, UTGST in a Union Territory, IGST on an inter-state
+  supply, plus compensation cess on specified goods), the kinds of registered
+  taxpayer, and a map of the GSTR forms. It records that the facility to file
+  GSTR-2 is suspended and that GSTR-3 is not in use, so a regular taxpayer
+  files GSTR-1 and GSTR-3B; GSTR-2A and GSTR-2B are auto-drafted statements
+  that are never filed.
+  https://www.raulji.com/blog/types-of-gst-and-return-forms-india/
 
 Regulatory statements in these guides cite the Ministry of Corporate Affairs
 (mca.gov.in), Startup India (startupindia.gov.in), the Ministry of Micro, Small

@@ -32,6 +32,7 @@ import iec from "@/public/blog/import-export-code-iec.webp";
 // alongside the GST service page.
 import gstReturns from "@/public/blog/gst-returns-after-registration.webp";
 import gstEcommerce from "@/public/blog/gst-ecommerce-marketplace-sellers.webp";
+import gstTypes from "@/public/blog/types-of-gst-and-return-forms.webp";
 
 /**
  * Featured images for the 2026 Business Guide Series.
@@ -167,6 +168,10 @@ export const BLOG_IMAGES = {
   "gst-ecommerce": {
     src: gstEcommerce,
     alt: "Diagram: a seller and a platform, with one buyer inside Gujarat and one across the state line",
+  },
+  "gst-types": {
+    src: gstTypes,
+    alt: "Diagram: a sale splitting into CGST and SGST inside the state, into IGST across it",
   },
 } as const satisfies Record<string, BlogImage>;
 
