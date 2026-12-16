@@ -669,6 +669,28 @@ export default function HomePage() {
               );
             })}
           </ul>
+          {/*
+            GST, as one line rather than a fifth card (client instruction of
+            2026-12-16). A card here would read as a fifth business structure,
+            which it is not, and the homepage introduces services rather than
+            detailing them (master rules 2 and 3). The sentence earns its place
+            by naming the confusion it resolves: registering a business and
+            registering for GST are different things, and plenty of businesses
+            need the second before, or without, the first.
+          */}
+          <p className="max-w-3xl text-base/[1.7] leading-[1.7]">
+            Registering a business is not the same as registering for GST.{" "}
+            <TrackedLink
+              href="/services/gst-registration/"
+              event="service_card_click"
+              params={{ label: "home_gst_registration" }}
+              className="font-semibold text-[#1872a3] hover:underline"
+            >
+              GST registration and the GST certificate
+            </TrackedLink>{" "}
+            is a tax registration, handled separately, and it is compulsory from the first sale for
+            anyone supplying goods to another state.
+          </p>
           <p className="max-w-3xl text-sm/[1.625] leading-relaxed text-[#5b6778]">
             Company and LLP incorporation is filed with the Registrar of Companies under the
             Ministry of Corporate Affairs. Current forms, fees and rules are published at{" "}

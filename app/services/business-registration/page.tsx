@@ -520,6 +520,25 @@ export default function BusinessRegistrationPage() {
               Registration involves a sequence of filings, each of which can be rejected for a
               formatting or documentation reason. This is the part we take on.
             </p>
+            {/*
+              The boundary of this list, named rather than left to be inferred
+              (client instruction of 2026-12-16). Incorporation does not include
+              the tax registration, and a reader who assumes the list above
+              covers GST finds out at the wrong moment. The 2026-09-16 version
+              of this page could not say this, because GST was not a service
+              then.
+            */}
+            <p className="text-base/[1.7] leading-[1.7] text-[#c9d6e3]">
+              Incorporation does not include your tax registration.{" "}
+              <Link
+                href="/services/gst-registration/"
+                className="font-semibold text-[#7cc8ec] hover:underline"
+              >
+                GST registration
+              </Link>{" "}
+              is a separate application to a different authority, and for most new businesses it
+              follows immediately once the PAN is issued.
+            </p>
             <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
               {AUTHORITY_DISCLAIMER}
             </p>
