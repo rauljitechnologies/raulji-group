@@ -91,7 +91,7 @@ export default function NotFound() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/"
-                  className="brand-gradient inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl px-7 font-semibold text-primary-foreground shadow-soft"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
                 >
                   Go to the homepage
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -302,6 +302,40 @@
     @apply pb-24 lg:pb-0;
   }
 
+  /* ---- Fixed header chrome (components/layout/header.tsx) ----------------
+     The contact band collapses and a shadow fades in as the page scrolls,
+     both driven by the scroll timeline rather than a scroll listener. A
+     listener would run on every frame of every scroll on all 95 pages and
+     land on the interaction budget; this costs no JavaScript at all (master
+     rule 27). Where the timeline is unsupported the band stays open and the
+     header stays flat, which is the header as it was, so nothing depends on
+     the animation running.
+
+     The band's height is declared here because `height` is the property the
+     keyframes interpolate, and an `auto` start value gives them nothing to
+     interpolate from. 2.5rem is what the row measured before: a 1.75rem
+     minimum tap target plus the 0.75rem of padding it used to carry. */
+  .header-band {
+    height: 2.5rem;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .header-band {
+      animation: header-band-collapse linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 5rem;
+    }
+
+    /* The elevation the removed backdrop blur was standing in for: it marks
+       the boundary only once the header is actually overlapping content.
+       Kept to the subtle end by rule 24. */
+    .header-chrome {
+      animation: header-chrome-raise linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 5rem;
+    }
+  }
+
   /* The page switch (app/template.tsx). A single short fade as the new route
      mounts, so navigation reads as a change of page rather than a redraw.
      No `both`: the fill would leave `opacity` applied for the life of the
@@ -334,6 +368,16 @@
     animation: none !important;
   }
 
+  /* The header chrome is opted out rather than left to the rule above. That
+     rule shortens `animation-duration`, and a finite duration on a scroll
+     timeline is read as a fraction of the scroll range -- 0.01ms would snap
+     the band shut on the first pixel of scroll, which is a harder jump than
+     not collapsing at all. Held open instead, as before. */
+  .header-band,
+  .header-chrome {
+    animation: none !important;
+  }
+
   /* The rule above shortens durations but leaves delays, and the panel's
      visibility and opacity are delayed. Open and close instantly instead. */
   .faq-panel,
@@ -358,6 +402,19 @@
 @keyframes faq-fade {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes header-band-collapse {
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes header-chrome-raise {
+  to {
+    box-shadow: 0 6px 24px rgba(25, 42, 66, 0.1);
   }
 }
 

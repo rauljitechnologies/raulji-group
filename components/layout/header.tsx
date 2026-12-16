@@ -47,10 +47,35 @@ export function Header() {
     !!href && (href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, "")));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-card/95 backdrop-blur-lg">
-      {/* Contact bar */}
-      <div className="bg-secondary text-secondary-foreground">
-        <div className="container-wide flex items-center justify-between gap-4 py-1.5 text-xs">
+    /*
+     * Opaque, not translucent-and-blurred.
+     *
+     * `bg-card/95 backdrop-blur-lg` meant the browser had to re-filter
+     * everything passing under a full-width fixed layer on every scroll
+     * frame, which is the one header cost that shows up as dropped frames on
+     * a mid-range Android -- and the same class of effect master rule 1 names
+     * ("excessive glassmorphism") and rule 24 asks us to avoid. A solid
+     * surface renders once. The elevation that the blur was standing in for
+     * is in `.header-chrome`, which fades a shadow in on scroll for free.
+     */
+    <header className="header-chrome fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-card">
+      {/*
+        Contact bar.
+
+        `header-band` collapses it over the first 5rem of scroll where the
+        browser supports a scroll timeline, handing 2.5rem of viewport back
+        once a visitor is reading rather than orienting. It is pure CSS: no
+        scroll listener, so nothing here runs on the interaction budget
+        (master rule 27), and where the timeline is unsupported the band just
+        stays, which is exactly what the header did before. The phone number
+        is never the only way to call on mobile -- the action bar carries it.
+
+        The 2.5rem height lives in `.header-band` rather than as a utility
+        here, because `height` is what the keyframes interpolate and `auto`
+        gives them nothing to start from. See app/globals.css.
+      */}
+      <div className="header-band overflow-hidden bg-secondary text-secondary-foreground">
+        <div className="container-wide flex h-full items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-4">
             <a
               href={telHref}
@@ -69,12 +94,38 @@ export function Header() {
               {SITE.email}
             </a>
           </div>
-          <span className="hidden md:block">Business registration support across Gujarat</span>
+          {/*
+            Was "Business registration support across Gujarat", which framed
+            the whole site as registration-only and Gujarat-only on all 95
+            pages -- the two things master rule 5 forbids in as many words,
+            against rule 17 (not Gujarat-only) and rule 39 (consulting is the
+            primary focus). The wording now matches `SITE.description`, which
+            is the sentence the Organization schema already publishes, so the
+            header and the structured data say the same thing.
+          */}
+          <span className="hidden whitespace-nowrap lg:block">
+            Business consulting and registration support across Gujarat and India
+          </span>
         </div>
       </div>
 
       <div className="container-wide flex items-center justify-between gap-4 py-3">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
+          {/*
+            `priority`, which also emits a <link rel=preload> for the mark.
+
+            Swapping it for `loading="eager"` was tried here and reverted, on
+            the theory that the preload competes with the hero photograph for
+            the high-priority queue. Measured on a clean production build of
+            Next 15.5.28: an eager image is preloaded too, so the attribute
+            changed and the preload did not. Only dropping both gets rid of
+            it, and that makes the logo `loading="lazy"` -- discovered after
+            layout, on every page, for a mark that is above the fold.
+
+            It would not have been worth it either way: the logo is 4.9 kB of
+            WebP at 256w. The hero photograph is the LCP element and carries
+            its own `priority` (app/page.tsx).
+          */}
           <Image
             src={logo}
             alt={`${SITE.name} logo`}
@@ -104,10 +155,10 @@ export function Header() {
               <Link
                 href="/contact/"
                 className={cn(
-                  "rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+                  "relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
                   isActive("/contact/")
-                    ? "bg-accent text-primary-ink"
-                    : "text-muted-foreground hover:bg-muted hover:text-secondary",
+                    ? "text-primary-ink after:bg-primary-ink"
+                    : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
                 )}
               >
                 Contact
@@ -116,26 +167,39 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
+        {/*
+          The CTA and the menu button are one group so they stay together at
+          the right edge. They used to be siblings of the logo under
+          `justify-between`, which was fine while only one of them was ever
+          visible, but not once both are.
+
+          The CTA appears from `md`, not `lg`. The nav collapses to the menu
+          button at 1024px because six items plus the logo and the button stop
+          fitting below that -- but the CTA on its own fits from 768px, and
+          leaving it hidden gave the tablet header a logo, a menu button and a
+          wide band of nothing in between, with the primary action of the site
+          (master rule 22) behind a tap. The nav keeps its own `lg` breakpoint.
+        */}
+        <div className="flex shrink-0 items-center gap-3">
           <Link
             href={PRIMARY_CTA.href}
             onClick={() => track("primary_cta_click", { label: "header" })}
-            className="brand-gradient inline-flex h-11 items-center rounded-lg px-5 text-sm font-semibold text-primary-foreground shadow-soft transition-shadow hover:shadow-elevated"
+            className="hidden h-11 items-center rounded-[4px] bg-secondary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d] md:inline-flex"
           >
             {PRIMARY_CTA.name}
           </Link>
-        </div>
 
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-secondary lg:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-secondary lg:hidden"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileOpen ? <MobileMenu onNavigate={() => setMobileOpen(false)} /> : null}
@@ -165,10 +229,10 @@ function MegaMenuItem({
         <Link
           href={group.href}
           className={cn(
-            "block rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+            "block relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
             active
-              ? "bg-accent text-primary-ink"
-              : "text-muted-foreground hover:bg-muted hover:text-secondary",
+              ? "text-primary-ink after:bg-primary-ink"
+              : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
           )}
         >
           {group.name}
@@ -176,6 +240,11 @@ function MegaMenuItem({
       </li>
     );
   }
+
+  // The disclosure pattern wants the trigger to name the region it controls,
+  // which `aria-expanded` alone does not do. Derived from the group name so
+  // the id is stable across renders without threading one through NAV.
+  const panelId = `nav-panel-${group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
     <li
@@ -189,12 +258,13 @@ function MegaMenuItem({
       <button
         type="button"
         aria-expanded={open}
+        aria-controls={panelId}
         onClick={() => (open ? onClose() : onOpen())}
         className={cn(
-          "flex items-center gap-1 rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+          "flex items-center gap-1 relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
           active || open
-            ? "bg-accent text-primary-ink"
-            : "text-muted-foreground hover:bg-muted hover:text-secondary",
+            ? "text-primary-ink after:bg-primary-ink"
+            : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
         )}
       >
         {group.name}
@@ -226,14 +296,19 @@ function MegaMenuItem({
         trigger itself; it is not a cosmetic class.
       */}
       <div
+        id={panelId}
         className={cn(
           "absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2",
           open ? "pointer-events-auto" : "pointer-events-none",
         )}
       >
+        {/* Named properties, not `transition-all`: the only things that change
+            are opacity, the translate and visibility, and `all` also puts the
+            panel's colours, shadow and layout on the animated set, which the
+            compositor has to check every frame of the open. */}
         <div
           className={cn(
-            "transition-all duration-150",
+            "transition-[opacity,transform,visibility] duration-150",
             open ? "visible opacity-100" : "invisible -translate-y-1 opacity-0",
           )}
         >
@@ -287,7 +362,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
         <Link
           href={PRIMARY_CTA.href}
           onClick={() => track("primary_cta_click", { label: "mobile_menu" })}
-          className="brand-gradient mb-4 flex min-h-[3rem] items-center justify-center rounded-xl px-5 font-semibold text-primary-foreground"
+          className="mb-4 flex min-h-[3rem] items-center justify-center rounded-[4px] bg-secondary px-5 font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
         >
           {PRIMARY_CTA.name}
         </Link>

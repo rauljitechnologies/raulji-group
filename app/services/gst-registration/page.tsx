@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, CircleCheck, MinusCircle } from "lucide-react";
+import { BrandImage } from "@/components/ui/brand-image";
 import { JsonLd } from "@/components/ui/json-ld";
 import {
   PhotoFigure,
   ServiceHeroImage,
   resolvePhoto,
+  type ResolvedPhoto,
 } from "@/components/ui/service-hero-image";
 import { LeadershipFigure, ProcessVisual } from "@/components/pages/service-visuals";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -39,7 +41,6 @@ import {
   GST_DOCUMENTS,
   GST_FAQS,
   GST_FEE,
-  GST_GOVERNMENT_FEE,
   GST_GUIDES,
   GST_H1,
   GST_LAW,
@@ -57,6 +58,7 @@ import {
   GST_WE_HANDLE,
   GST_WHO_ITS_FOR,
 } from "@/lib/gst";
+import type { ImageSlot } from "@/lib/images";
 import { AUTHORITY_DISCLAIMER, SITE, TIMELINE_DISCLAIMER, telHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, gstServiceSchema, type Crumb } from "@/lib/schema";
@@ -100,7 +102,6 @@ const crumbs: Crumb[] = [
 export default function GstRegistrationPage() {
   const glance: [string, string][] = [
     ["Our professional fee", `${GST_FEE.full}, for a new registration`],
-    ["Government fee", `${GST_GOVERNMENT_FEE}. Applying in Form GST REG-01 is free`],
     ["Governed by", GST_LAW],
     ["Granted by", GST_AUTHORITY],
     ["Certificate", "Form GST REG-06, downloaded from the GST portal"],
@@ -115,6 +116,23 @@ export default function GstRegistrationPage() {
     shop: resolvePhoto("gst-registration", "shop"),
   };
   const split = "(min-width: 1024px) 30rem, 100vw";
+
+  /*
+   * Every illustrated section shows something now (client instruction of
+   * 2026-12-16). The photographs in lib/service-photos.ts do not exist yet, so
+   * each slot falls back to one of the group's own drawn panels from
+   * lib/images.ts rather than to nothing, which is what left these sections
+   * bare. The panels are existing approved brand assets, already used elsewhere
+   * on the site: no stock photography and no generated people (master rule 1).
+   * When a photograph is dropped into public/photos/services/ it wins
+   * automatically and the panel stops being drawn.
+   */
+  const illustration = (slot: ResolvedPhoto | null, fallback: ImageSlot, aspect?: string) =>
+    slot ? (
+      <PhotoFigure photo={slot} sizes={split} aspect={aspect} />
+    ) : (
+      <BrandImage slot={fallback} sizes={split} aspect={aspect ?? "aspect-[4/3]"} />
+    );
 
   return (
     <div className="bg-white text-[#3a4656]">
@@ -154,7 +172,7 @@ export default function GstRegistrationPage() {
           </>
         }
         media={<ServiceHeroImage slug="gst-registration" />}
-        footnote={`Professional fee ${GST_FEE.full}. No government fee applies to a GST registration.`}
+        footnote={`Professional fee ${GST_FEE.full}.`}
       />
 
       {/* Quick answer and the facts at a glance. */}
@@ -179,7 +197,7 @@ export default function GstRegistrationPage() {
             </ul>
           </div>
           <div className="flex min-w-0 flex-col gap-6">
-            {photo.intro ? <PhotoFigure photo={photo.intro} sizes={split} /> : null}
+            {illustration(photo.intro, "consulting")}
             <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
               <h3
                 id="glance-h"
@@ -294,9 +312,7 @@ export default function GstRegistrationPage() {
                 {GST_CERTIFICATE.what}
               </p>
               <p className="leading-[1.7]">{GST_CERTIFICATE.display}</p>
-              {photo.certificate ? (
-                <PhotoFigure photo={photo.certificate} sizes={split} className="mt-1" />
-              ) : null}
+              <div className="mt-1">{illustration(photo.certificate, "office")}</div>
             </div>
             <div className="flex min-w-0 flex-col gap-6">
               <div className={`${CARD} flex flex-col gap-3 border-t-4 border-t-[#329fd2] p-6`}>
@@ -422,9 +438,7 @@ export default function GstRegistrationPage() {
                   </tbody>
                 </table>
               </div>
-              {photo.documents ? (
-                <PhotoFigure photo={photo.documents} sizes={split} className="mt-1" />
-              ) : null}
+              <div className="mt-1">{illustration(photo.documents, "documents")}</div>
             </div>
           </div>
         </div>
@@ -514,7 +528,7 @@ export default function GstRegistrationPage() {
             eyebrow="Cost"
             id="cost-h"
             title="What GST registration costs, and who charges what"
-            lead="There is no government fee for a GST registration, which makes this one of the few registrations where the whole cost is professional work. We would rather you knew that."
+            lead="One figure for a new registration, and the table sets out every component of the cost and who sets each one, so nothing on this page can be read as a charge we do not make."
           />
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
             <div className={`${CARD} flex h-fit flex-col gap-3 border-t-4 border-t-[#329fd2] p-7`}>
@@ -525,8 +539,7 @@ export default function GstRegistrationPage() {
                 {GST_FEE.amount}
               </p>
               <p className="text-[0.9375rem] leading-[1.6]">
-                Raulji Group professional fee, {GST_FEE.plusGst}. Government fee for the application:{" "}
-                {GST_GOVERNMENT_FEE.toLowerCase()}.
+                Raulji Group professional fee, {GST_FEE.plusGst}, for a new registration.
               </p>
               <TrackedLink
                 href="#enquiry"
@@ -634,7 +647,7 @@ export default function GstRegistrationPage() {
                   </li>
                 ))}
               </ul>
-              {photo.shop ? <PhotoFigure photo={photo.shop} sizes={split} className="mt-1" /> : null}
+              <div className="mt-1">{illustration(photo.shop, "meeting")}</div>
             </div>
           </div>
         </div>
@@ -667,6 +680,12 @@ export default function GstRegistrationPage() {
             id="after-h"
             title="What begins on the date your GSTIN is granted"
             lead="Registration is the start of an obligation, not the end of a task. These apply from the date on the certificate, whether or not you have started trading."
+          />
+          {/* The filing-dates panel, which is what this section is about. */}
+          <BrandImage
+            slot="compliance"
+            sizes="(min-width: 1280px) 1176px, 100vw"
+            aspect="aspect-[16/9] md:aspect-[21/9]"
           />
           <ol className="grid gap-px overflow-hidden rounded-lg border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-4">
             {GST_AFTER.map((item, i) => (

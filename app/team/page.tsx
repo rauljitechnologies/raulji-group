@@ -6,20 +6,68 @@ import { PageHeader } from "@/components/ui/page-header";
 import { JsonLd } from "@/components/ui/json-ld";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { getTeamMembers } from "@/lib/content";
-import { SITE, LEADERSHIP, mailHref, telHref } from "@/lib/site";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
+import type { FAQ } from "@/lib/services";
+import { AUTHORITY_DISCLAIMER, SITE, LEADERSHIP, mailHref, telHref } from "@/lib/site";
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
 import { pageMeta } from "@/lib/seo";
-import { breadcrumbSchema, graph, personSchema, type Crumb } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, graph, personSchema, type Crumb } from "@/lib/schema";
 
 export const revalidate = 3600;
 
+/*
+ * The title, the description and the H1 all named registration and compliance
+ * and left out consulting, which master rules 8 and 39 make the group's
+ * primary focus -- the same framing the header and footer straplines carried
+ * until they were corrected. The H1 now names the group rather than one of its
+ * services, which is also what an answer engine is looking for on a page about
+ * who the people are.
+ */
 export const metadata = pageMeta({
-  title: "Our Team: Registration & Compliance Experts | Raulji Group",
+  title: "Our Team: Consulting & Registration | Raulji Group",
   description:
-    "Meet the Raulji Group team in Vadodara who handle your business registration, annual compliance and advisory work, led by Chairman Dharmendrasinh Raulji.",
+    "Meet the Raulji Group team in Vadodara, Gujarat, who handle business consulting, registration and compliance work, led by Chairman Dharmendrasinh Raulji.",
   path: "/team/",
-  ogHeadline: "The team behind your registration",
+  ogHeadline: "The people behind Raulji Group",
 });
+
+/*
+ * Entity questions, answered from verified facts only: LEADERSHIP and SITE in
+ * lib/site.ts, and copy already on this page. No headcount appears anywhere
+ * here -- "small" is what the client confirmed and a number would be invented
+ * (master rule 13).
+ *
+ * These are also what gave the page a sub-heading level. It had five H2s and
+ * no H3 at all, the thinnest non-legal page on the site at 567 words, which is
+ * a poor showing for the page an answer engine reads to work out who runs
+ * Raulji Group and where it is.
+ */
+const FAQS: FAQ[] = [
+  {
+    q: "Who leads Raulji Group?",
+    a: `${LEADERSHIP.chairman.name} is ${LEADERSHIP.chairman.jobTitle}. The same person leads both brands, which is why a structure decision, the registration that follows from it and the technology a business needs afterwards can be handled as one conversation rather than three.`,
+  },
+  {
+    q: "Where is Raulji Group based?",
+    a: `Raulji Group works from ${SITE.locality}, ${SITE.region}, and works with entrepreneurs and businesses across Gujarat and India.`,
+  },
+  {
+    q: "How large is the team?",
+    a: "Deliberately small. You deal with the same people throughout rather than being passed between desks, which is the main practical reason the team is kept that way. An enquiry reaches someone who does the work rather than a call centre.",
+  },
+  {
+    q: "When can I reach the team?",
+    a: `${SITE.hours.display}. Call ${SITE.phone.display} or email ${SITE.email}.`,
+  },
+  {
+    q: "Is Raulji Technologies a separate company?",
+    a: "Raulji Technologies is the group's technology brand and runs on its own website with its own team. Software, AI and digital work is delivered there; raulji.com covers business consulting and registration.",
+  },
+  {
+    q: "Is Raulji Group a government department?",
+    a: AUTHORITY_DISCLAIMER,
+  },
+];
 
 const crumbs: Crumb[] = [
   { name: "Home", path: "/" },
@@ -31,13 +79,13 @@ export default async function TeamPage() {
 
   return (
     <>
-      <JsonLd data={graph(breadcrumbSchema(crumbs), personSchema())} />
+      <JsonLd data={graph(breadcrumbSchema(crumbs), personSchema(), faqSchema(FAQS))} />
       {/* The leadership sentence is confirmed by the client on 2026-09-16 and
           recorded in LEADERSHIP in lib/site.ts. "Founder" is deliberately not
           used: the confirmation covered Chairman only (master rule 13). */}
       <PageHeader
         crumbs={crumbs}
-        title="The team behind your registration"
+        title="The people behind Raulji Group"
         lead={`Raulji Group works from ${SITE.locality}, ${SITE.region}. When you work with us you deal with the same people throughout rather than being passed between desks, which is the main practical reason we keep the team small.`}
       />
 
@@ -78,6 +126,28 @@ export default async function TeamPage() {
               </Link>
             </p>
           </div>
+        </div>
+      </Section>
+
+      {/*
+        Questions, immediately after the one profile the page can verify.
+
+        Placement is deliberate: the leadership block is short and the sections
+        below it are contact routes, which left a long run of empty ground in
+        the middle of the page. The answer to a page that looks sparse is
+        content a reader wants, not decoration (master rule 21), and these are
+        the questions this page exists to answer.
+
+        `headed` puts each question in an <h3>, which is the sub-heading level
+        the page did not have.
+      */}
+      <Section tone="muted">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-2xl md:text-3xl">Raulji Group, answered.</h2>
+          <p className="mt-3 leading-relaxed text-muted-foreground">
+            Who runs the group, where it works from and how to reach it.
+          </p>
+          <FaqAccordion faqs={FAQS} idPrefix="team-faq" headed className="mt-8" />
         </div>
       </Section>
 
@@ -142,11 +212,11 @@ export default async function TeamPage() {
         <Section tone="muted">
           <div className="grid gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
             <div>
-              <h2 className="text-xl">Speak to the person who would handle your registration</h2>
+              <h2 className="text-xl">Speak to the person who would handle your work</h2>
               <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
                 Raulji Group keeps a small team, so an enquiry reaches someone who does the work
                 rather than a call centre. Call or email and you will be speaking to the person who
-                would prepare and file your application.
+                would advise on the structure or prepare and file the application.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:w-[15rem] md:flex-col">
@@ -170,8 +240,14 @@ export default async function TeamPage() {
       )}
 
       {/* Careers. A short note, not a centred display heading over two lines of
-          text: there is no vacancy list to justify the weight. */}
-      <Section>
+          text: there is no vacancy list to justify the weight.
+
+          `pt-0` because this block draws its own rule and pads below it. With
+          the section's own top padding as well, the rule sat under roughly
+          140px of empty ground, which was the largest of the dead bands on
+          this page. The rule does the separating; the padding was doing
+          nothing but making the page look unfinished. */}
+      <Section className="pt-0">
         <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
           <div className="max-w-2xl">
             <h2 className="text-2xl">Work with us</h2>

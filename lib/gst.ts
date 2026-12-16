@@ -53,6 +53,17 @@
  *
  * Nothing here may acquire a client count, a success rate, an approval
  * guarantee or a claim of affiliation with the GST department (master rule 13).
+ *
+ * WHERE THE NIL GOVERNMENT FEE IS STATED. On the client's instruction of
+ * 2026-12-16 the fee is displayed on its own: "Professional fee Rs 3,999 plus
+ * GST", with no "government fee: nil" beside it. That line used to appear in
+ * four places on the service page and again on each city page, which read as a
+ * disclaimer attached to the price. It is not deleted from the site, because
+ * master rule 12 requires the professional fee to be visibly distinguished from
+ * government and third-party charges: it is stated once in GST_COSTS below,
+ * which both the service page and the city pages render as a table, and once in
+ * the FAQ. Do not remove it from either; a page showing a figure with no
+ * breakdown anywhere would be the thing rule 12 forbids.
  */
 
 import type { FAQ, Step, CostLine } from "./services";
@@ -64,8 +75,8 @@ import type { FAQ, Step, CostLine } from "./services";
  * One constant because the figure appears in the meta description, the cost
  * table, the at-a-glance panel, an FAQ answer and all five city pages. The
  * `plusGst` suffix is part of it: the fee must never be presented as a final
- * all-inclusive amount (master rule 12), and the government fee below is nil
- * precisely so a reader can see which part of the total is ours.
+ * all-inclusive amount (master rule 12). The nil government fee that makes the
+ * split legible is in GST_COSTS; see the note at the top of this file.
  */
 export const GST_FEE = {
   amount: "₹3,999",
@@ -73,9 +84,6 @@ export const GST_FEE = {
   plusGst: "plus GST",
   full: "₹3,999 plus GST",
 } as const;
-
-/** There is no government fee for a GST registration. Verified; not rounded. */
-export const GST_GOVERNMENT_FEE = "Nil";
 
 export const GST_PATH = "/services/gst-registration/";
 

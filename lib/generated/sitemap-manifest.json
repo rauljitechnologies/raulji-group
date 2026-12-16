@@ -2,7 +2,7 @@
   "routes": [
     {
       "path": "/",
-      "lastModified": "2026-12-16T07:23:28.520Z"
+      "lastModified": "2026-12-16T07:24:38.000Z"
     },
     {
       "path": "/about/",
@@ -30,7 +30,7 @@
     },
     {
       "path": "/gujarat/",
-      "lastModified": "2026-12-16T07:23:28.520Z"
+      "lastModified": "2026-12-16T07:24:38.000Z"
     },
     {
       "path": "/our-clients/",
@@ -42,7 +42,7 @@
     },
     {
       "path": "/services/",
-      "lastModified": "2026-12-16T07:23:28.520Z"
+      "lastModified": "2026-12-16T10:10:08.784Z"
     },
     {
       "path": "/services/business-consulting/",
@@ -50,11 +50,11 @@
     },
     {
       "path": "/services/business-registration/",
-      "lastModified": "2026-12-16T07:23:28.520Z"
+      "lastModified": "2026-12-16T07:24:38.000Z"
     },
     {
       "path": "/services/gst-registration/",
-      "lastModified": "2026-12-16T07:09:25.000Z"
+      "lastModified": "2026-12-16T10:10:08.784Z"
     },
     {
       "path": "/team/",
@@ -67,10 +67,10 @@
   ],
   "files": {
     "lib/services.ts": "2026-10-23T19:54:10.000Z",
-    "lib/secondary-services.ts": "2026-12-16T07:23:28.520Z",
+    "lib/secondary-services.ts": "2026-12-16T10:10:08.784Z",
     "lib/cities.ts": "2026-10-16T15:58:50.000Z",
     "lib/city-services.ts": "2026-10-18T06:12:43.000Z",
-    "lib/gst.ts": "2026-12-16T07:09:25.000Z",
+    "lib/gst.ts": "2026-12-16T10:10:08.784Z",
     "lib/city-gst.ts": "2026-12-16T07:09:25.000Z"
   },
   "articles": {
