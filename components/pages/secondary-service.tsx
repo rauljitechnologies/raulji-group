@@ -12,6 +12,7 @@ import {
   Dash,
   EYEBROW,
   EYEBROW_DARK,
+  FaqList,
   GuideCards,
   H2,
   H2_DARK,
@@ -24,7 +25,7 @@ import type { SecondaryService } from "@/lib/secondary-services";
 import { SERVICES } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { AUTHORITY_DISCLAIMER, SITE, telHref } from "@/lib/site";
-import { breadcrumbSchema, graph, pillarServiceSchema, type Crumb } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, graph, pillarServiceSchema, type Crumb } from "@/lib/schema";
 
 /**
  * Compact template for the supporting services: insurance advisory, the two
@@ -52,17 +53,30 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
   const isTechnology = service.group === "Technology";
   const trackParams = { service: service.name };
 
-  const schema = isTechnology
-    ? graph(breadcrumbSchema(crumbs))
-    : graph(
-        breadcrumbSchema(crumbs),
-        pillarServiceSchema({
-          name: service.name,
-          description: service.intro,
-          path: service.path,
-          serviceType: service.name,
-        }),
-      );
+  const faqs = service.faqs?.items ?? [];
+
+  /*
+   * FAQPage is added only when there are questions to render, because the
+   * section below is conditional on the same array. Master rule 20 allows
+   * FAQPage "only if visible and valid", so the markup and the page cannot
+   * drift apart: one array drives both.
+   */
+  const nodes = [
+    breadcrumbSchema(crumbs),
+    ...(isTechnology
+      ? []
+      : [
+          pillarServiceSchema({
+            name: service.name,
+            description: service.intro,
+            path: service.path,
+            serviceType: service.name,
+          }),
+        ]),
+    ...(faqs.length ? [faqSchema(faqs)] : []),
+  ];
+
+  const schema = graph(...nodes);
 
   return (
     <div className="bg-white text-[#3a4656]">
@@ -207,6 +221,38 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
           </ul>
         </div>
       </section>
+
+      {/*
+        Questions, where the page has them. Placed after the structure cards
+        and before the close so the page runs white -> grey -> dark, and so
+        the questions are the last thing read before the enquiry.
+
+        The same array feeds the FAQPage schema above. Each <summary> carries
+        an <h3>, which is what gives these pages the sub-heading level they
+        previously had none of.
+      */}
+      {faqs.length ? (
+        <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+          <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
+            <div className="flex min-w-0 flex-col gap-[1.125rem]">
+              <p className={EYEBROW}>
+                <Dash />
+                FAQs
+              </p>
+              <h2 id="faq-h" className={H2}>
+                {service.faqs?.heading}
+              </h2>
+              <Link
+                href="/faqs/"
+                className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline"
+              >
+                All FAQs <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+            <FaqList faqs={faqs} />
+          </div>
+        </section>
+      ) : null}
 
       {/* Close: an enquiry for our own services, a gateway for technology. */}
       {isTechnology ? (

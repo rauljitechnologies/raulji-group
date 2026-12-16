@@ -30,12 +30,23 @@ export function FaqAccordion({
   faqs,
   idPrefix = "faq",
   className,
+  headed = false,
 }: {
   faqs: FAQ[];
   idPrefix?: string;
   /** For placements that are already inside a column, e.g. `max-w-none`. */
   className?: string;
+  /**
+   * Render each question as an <h3> rather than a <span>.
+   *
+   * Off by default so existing placements keep the outline they were built
+   * with. Worth turning on where the accordion is the only structure on a
+   * page: without it the questions sit outside the heading outline entirely,
+   * which is what left /team/ with five H2s and no H3 at all.
+   */
+  headed?: boolean;
 }) {
+  const Question = headed ? "h3" : "span";
   return (
     <div
       className={cn(
@@ -63,7 +74,7 @@ export function FaqAccordion({
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
             )}
           >
-            <span className="leading-snug">{faq.q}</span>
+            <Question className="leading-snug">{faq.q}</Question>
             <span
               aria-hidden="true"
               className={cn(

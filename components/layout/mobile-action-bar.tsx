@@ -34,7 +34,13 @@ export function MobileActionBar() {
   const params = { registration_type: service?.shortName, city: city?.name, label: "mobile_bar" };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-lg lg:hidden">
+    /*
+     * Opaque for the same reason as the header (components/layout/header.tsx):
+     * a translucent blurred layer fixed across the full width has to be
+     * re-filtered on every scroll frame, and this one is mobile-only, which is
+     * where that cost is felt. The border already marks the boundary.
+     */
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="grid grid-cols-3">
         <a
           href={telHref}
@@ -58,7 +64,7 @@ export function MobileActionBar() {
         <Link
           href="/contact/"
           onClick={() => track("primary_cta_click", params)}
-          className="brand-gradient flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 text-xs font-semibold text-primary-foreground"
+          className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 bg-secondary text-xs font-semibold text-secondary-foreground"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           Start Business

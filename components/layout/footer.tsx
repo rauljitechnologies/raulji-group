@@ -159,8 +159,14 @@ export function Footer() {
 
         {/* Locations, without the city list (spec sections 43, 44) */}
         <div className="mt-8 flex flex-col gap-3 border-t border-secondary-foreground/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          {/*
+            Was "Business registration support for entrepreneurs across
+            Gujarat." -- registration-only and Gujarat-only, on every page, the
+            two things master rule 5 forbids in as many words (and rules 17 and
+            39). The header carried the same line and was corrected with it.
+          */}
           <p className="text-sm text-secondary-foreground/70">
-            Business registration support for entrepreneurs across Gujarat.
+            Business consulting and registration support across Gujarat and India.
           </p>
           <LocationDrawerTrigger
             source="footer"

@@ -20,7 +20,9 @@ import { TrackedLink } from "@/components/ui/tracked-link";
 import { SITE, LEADERSHIP, AUTHORITY_DISCLAIMER, telHref } from "@/lib/site";
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
 import { pageMeta } from "@/lib/seo";
-import { breadcrumbSchema, graph, personSchema, type Crumb } from "@/lib/schema";
+import { FaqList } from "@/components/pages/service-kit";
+import type { FAQ } from "@/lib/services";
+import { breadcrumbSchema, faqSchema, graph, personSchema, type Crumb } from "@/lib/schema";
 import { H1, H2 } from "@/lib/typography";
 
 /**
@@ -144,6 +146,43 @@ const VALUES = [
   { title: "Innovation", body: "Practical, future-focused solutions.", icon: Lightbulb },
 ];
 
+/*
+ * What an answer engine asks of an About page: what the organisation is, where
+ * it works, what it will and will not promise, and how it charges. Every
+ * answer below restates something this page already says in PRINCIPLES, or a
+ * verified constant from lib/site.ts -- no figure, timeline or guarantee is
+ * introduced (master rule 13).
+ *
+ * The page carried no FAQPage at all despite being, with /team/, the pair of
+ * pages a model reads to decide what Raulji Group is.
+ */
+const FAQS: FAQ[] = [
+  {
+    q: "What does Raulji Group do?",
+    a: SITE.description,
+  },
+  {
+    q: "Is Raulji Group only in Gujarat?",
+    a: `No. The group works from ${SITE.locality}, ${SITE.region}, and works with entrepreneurs and businesses across Gujarat and India. Gujarat is where most of the local work sits; it is not the limit of it.`,
+  },
+  {
+    q: "Does Raulji Group guarantee that a registration will be approved?",
+    a: "No. We do not promise government approval or a guaranteed timeline, and we do not publish client counts, ratings or awards we cannot evidence. Processing times depend on the Registrar, not on us.",
+  },
+  {
+    q: "How does Raulji Group charge?",
+    a: "Our professional fee and the expected government charges are confirmed before work begins, so charges do not appear after the process has started. Government and statutory fees are separate from the professional fee, and nothing is described as all inclusive unless it is.",
+  },
+  {
+    q: "Why does Raulji Group lead with consulting rather than registration?",
+    a: "Most registration problems start with the wrong structure, not the wrong form, so the decision comes before the paperwork. A registration is one piece of work; the businesses the group is most useful to are the ones it keeps talking to after the certificate arrives.",
+  },
+  {
+    q: "What will Raulji Group not take on?",
+    a: "Work beyond what we are qualified to do. Where a matter needs an advocate, a chartered accountant or a company secretary, we say so and coordinate rather than working outside our remit.",
+  },
+];
+
 const PRINCIPLES = [
   {
     title: "The decision comes before the paperwork",
@@ -207,7 +246,7 @@ const WHATSAPP_HREF = `https://wa.me/${SITE.phone.whatsapp}?text=${encodeURIComp
 export default function AboutPage() {
   return (
     <div className="bg-white text-[#3a4656]">
-      <JsonLd data={graph(breadcrumbSchema(crumbs), personSchema())} />
+      <JsonLd data={graph(breadcrumbSchema(crumbs), personSchema(), faqSchema(FAQS))} />
 
       {/* Hero. */}
       <section
@@ -773,6 +812,30 @@ export default function AboutPage() {
       </section>
 
       {/* Closing CTA. */}
+      {/* Questions, last before the close. Same array as the FAQPage above,
+          so the markup can never describe questions the page does not show
+          (master rule 20). */}
+      <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+        <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
+          <div className="flex min-w-0 flex-col gap-[1.125rem]">
+            <p className={EYEBROW}>
+              <Dash />
+              FAQs
+            </p>
+            <h2 id="faq-h" className={H2}>
+              About the group, answered.
+            </h2>
+            <Link
+              href="/faqs/"
+              className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline"
+            >
+              All FAQs <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+          <FaqList faqs={FAQS} />
+        </div>
+      </section>
+
       <section aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-md bg-[#122640] text-white">
           <div className="relative min-h-[16.25rem] flex-[1_1_100%] bg-[#0c1a2d] sm:flex-[0_1_17.5rem]">

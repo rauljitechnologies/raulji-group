@@ -15,7 +15,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-soft",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary-ink underline-offset-4 hover:underline",
-        hero: "brand-gradient text-primary-foreground shadow-elevated hover:shadow-soft hover:scale-105 transform",
+        // Solid navy, like every other primary button on the site. It was a
+        // gradient with a glow and a scale-up on hover -- the look master
+        // rules 1 and 24 ask us to stay away from. Currently unused, and left
+        // defined so that reaching for it lands on the right thing.
+        hero: "bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]",
         heroOutline: "border-2 border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground/10 backdrop-blur-sm",
       },
       size: {
