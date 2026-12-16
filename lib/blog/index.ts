@@ -27,6 +27,8 @@ import { afterIncorporationChecklist } from "./articles/after-incorporation-chec
 import { trademarkRegistration } from "./articles/trademark-registration";
 import { fssaiRegistrationLicence } from "./articles/fssai-registration-licence";
 import { importExportCode } from "./articles/import-export-code";
+import { gstReturnsAfterRegistration } from "./articles/gst-returns-after-registration";
+import { gstEcommerceSellers } from "./articles/gst-ecommerce-sellers";
 
 export type { Article, Block, Category, Source, ArticleAuthor } from "./types";
 export { CATEGORIES } from "./types";
@@ -85,6 +87,12 @@ export const ARTICLES: Article[] = [
   trademarkRegistration,
   fssaiRegistrationLicence,
   importExportCode,
+  // The GST pair, 16 Dec 2026, written with the GST service page. The
+  // registration guide above is the topic pillar; these two cover the
+  // obligation that follows registration and the one group whose answer the
+  // turnover threshold usually does not decide.
+  gstReturnsAfterRegistration,
+  gstEcommerceSellers,
 ];
 
 const BY_SLUG = new Map(ARTICLES.map((article) => [article.slug, article]));
