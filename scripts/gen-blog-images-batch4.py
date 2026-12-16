@@ -13,6 +13,9 @@ apart. Each image draws the thing its article is actually about:
   gst-ecommerce  a seller, a platform and two buyers: one inside Gujarat, one
                  across the state line, with only the crossing one carrying
                  "from the first sale"
+  gst-types      one sale splitting into CGST and SGST inside the state, the
+                 same sale becoming IGST across it, and the three forms people
+                 ask about with two of them struck out
 
 Neither image states a rate, a fee or a percentage. The articles deliberately
 publish none, because none could be read from an official source on
@@ -122,6 +125,67 @@ def gst_ecommerce():
     )
 
 
+def gst_types():
+    """The split above, and the forms question answered below.
+
+    The intra-state row is drawn as a fork into a CGST + SGST pair rather than
+    a chain. An earlier version ran the connector straight through the CGST
+    box, which read as a strikethrough and said the opposite of the article.
+    No connector may cross a box in this image: the only struck boxes are the
+    two forms that genuinely are not filed.
+    """
+    im = base()
+    d = ImageDraw.Draw(im)
+
+    bw, bh = 130, 44
+    sx = int(W * 0.12)
+
+    def box(x, y, text, alpha=210, filled=False, strike=False):
+        fill = blend(BLUE, 70) if filled else None
+        d.rounded_rectangle([x, y, x + bw, y + bh], radius=8, fill=fill, outline=blend(BLUE, alpha), width=3)
+        small(d, (x + bw // 2, y + bh // 2), text, fill=WHITE if not strike else blend(WHITE, 130), anchor="mm")
+        if strike:
+            d.line([(x + 14, y + bh // 2), (x + bw - 14, y + bh // 2)], fill=blend(WHITE, 150), width=3)
+
+    # Intra-state: one sale forking into two heads charged together.
+    sy = int(H * 0.13)
+    small(d, (sx, sy - 34), "Sale within Gujarat", fill=WHITE)
+    box(sx, sy, "One sale")
+    fork_x = sx + bw + 46
+    d.line([(sx + bw, sy + bh // 2), (fork_x, sy + bh // 2)], fill=blend(BLUE, 180), width=3)
+    d.line([(fork_x, sy - 16), (fork_x, sy + bh + 16)], fill=blend(BLUE, 180), width=3)
+    for i, head in enumerate(("CGST", "SGST")):
+        by = sy - 38 + i * 76
+        d.line([(fork_x, by + bh // 2), (fork_x + 40, by + bh // 2)], fill=blend(BLUE, 180), width=3)
+        box(fork_x + 40, by, head, filled=True)
+    small(d, (fork_x + 40 + bw + 24, sy + bh // 2), "charged together", fill=SUB, anchor="lm")
+
+    # Inter-state: the same sale, a single head instead.
+    iy = int(H * 0.39)
+    small(d, (sx, iy - 34), "Sale to another state", fill=WHITE)
+    box(sx, iy, "One sale")
+    d.line([(sx + bw, iy + bh // 2), (sx + bw + 86, iy + bh // 2)], fill=WHITE, width=3)
+    box(sx + bw + 86, iy, "IGST", alpha=255, filled=True)
+    small(d, (sx + 2 * bw + 110, iy + bh // 2), "instead, not as well", fill=SUB, anchor="lm")
+
+    # The forms question, answered by striking the two that are not filed.
+    fy = int(H * 0.56)
+    small(d, (sx, fy - 32), "The forms people ask about", fill=LABEL)
+    names = (("GSTR-1", True), ("GSTR-2", False), ("GSTR-3", False), ("GSTR-3B", True))
+    for i, (name, live) in enumerate(names):
+        bx = sx + i * (bw + 26)
+        box(bx, fy, name, alpha=210 if live else 90, strike=not live)
+    mid = sx + (bw + 26) + bw + 13
+    small(d, (mid, fy + bh + 10), "not filed", fill=SUB, anchor="ma")
+
+    return label(
+        im,
+        "Four components, two forms",
+        "Types of GST, and which return forms are actually filed",
+    )
+
+
 if __name__ == "__main__":
     save(gst_returns(), "gst-returns-after-registration")
     save(gst_ecommerce(), "gst-ecommerce-marketplace-sellers")
+    save(gst_types(), "types-of-gst-and-return-forms")

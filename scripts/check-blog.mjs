@@ -168,6 +168,7 @@ const WORD_TARGETS = {
   // The GST pair, 16 Dec 2026, same brief and same band as the guides above.
   "gst-returns-after-registration-india": [1800, 2800],
   "gst-ecommerce-marketplace-sellers-gujarat": [1800, 2800],
+  "types-of-gst-and-return-forms-india": [1800, 2800],
 };
 
 const paths = knownPaths();

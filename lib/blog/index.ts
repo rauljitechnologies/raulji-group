@@ -29,6 +29,7 @@ import { fssaiRegistrationLicence } from "./articles/fssai-registration-licence"
 import { importExportCode } from "./articles/import-export-code";
 import { gstReturnsAfterRegistration } from "./articles/gst-returns-after-registration";
 import { gstEcommerceSellers } from "./articles/gst-ecommerce-sellers";
+import { gstTypesAndForms } from "./articles/gst-types-and-forms";
 
 export type { Article, Block, Category, Source, ArticleAuthor } from "./types";
 export { CATEGORIES } from "./types";
@@ -93,6 +94,7 @@ export const ARTICLES: Article[] = [
   // turnover threshold usually does not decide.
   gstReturnsAfterRegistration,
   gstEcommerceSellers,
+  gstTypesAndForms,
 ];
 
 const BY_SLUG = new Map(ARTICLES.map((article) => [article.slug, article]));
