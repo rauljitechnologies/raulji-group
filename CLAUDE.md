@@ -201,6 +201,32 @@ Every price must be verified before publishing. Clearly distinguish Raulji Group
 professional/service fee vs government/statutory fees vs third-party charges. Never
 say "all inclusive" unless it is. **Never invent prices.**
 
+**Homepage exception, 2026-12-19, by client instruction.** The client asked for a
+structure comparison table on the homepage with timelines and starting fees, which
+rules 3 and 12 keep off it. They were shown that conflict and chose a compact
+version, so it is recorded here rather than left to contradict the code:
+
+- `components/shared/structure-fee-table.tsx`, one row per structure: Best For,
+  Typical Timeline, Approx. Starting Fee, Compliance Level. No packages, no
+  inclusions list. Every row links to its service page, and the table links to
+  `/compare/`.
+- Nothing is typed twice. Fees come from `PROFESSIONAL_FEE`, the rest from
+  `STRUCTURE_META`. Partnership and Proprietorship show "Quoted on enquiry"
+  because no fee for them is verified. The client's brief asked for "₹X,XXX"
+  placeholders; a placeholder price on a live page was declined.
+- One Person Company was in the brief and is **not** in the table, because the
+  group does not offer it (rule 8).
+- The footnote says the figure is Raulji Group's professional fee and that
+  government fees, DSC and stamp duty are at actuals.
+
+The exception covers this table only. Full pricing tables and package detail
+still stay off the homepage.
+
+**Free 15-minute structure consultation, confirmed 2026-12-19.** The client
+confirmed this as a real offer, so the table's WhatsApp CTA names it. That
+confirmation covers only this offer. "Free first consultation" in general and any
+response-time promise are still unverified (rule 23).
+
 ## 13. No fake claims — NON-NEGOTIABLE
 
 Never invent: client numbers · years in business · awards · testimonials · reviews ·
@@ -210,6 +236,13 @@ affiliations · certifications · partnerships · case studies · customer logos
 
 Audit existing content for these. If unverifiable, REMOVE — do not replace with
 other invented numbers.
+
+**Testimonials, 2026-12-19.** The client asked for a homepage testimonials section
+with placeholders to replace later. It is built so that no placeholder can ever
+ship: `lib/testimonials.ts` starts empty and the section renders nothing until it
+holds real entries. Add one only when the client named has approved both the
+wording and the use of their name in writing. No Review schema is emitted for
+these.
 
 ## 14. Technology brand
 

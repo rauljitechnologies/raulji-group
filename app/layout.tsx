@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
+import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
 import { Analytics } from "@/components/layout/analytics";
 import { Ga4Direct } from "@/components/layout/ga4-direct";
 import { AttributionCapture } from "@/components/layout/attribution-capture";
@@ -182,6 +183,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
           <MobileActionBar />
+          <WhatsAppFloat />
         </LocationDrawerProvider>
         {/*
           Consent banner, last in the body on purpose. It is visually fixed to

@@ -35,6 +35,8 @@ import editorialPhoto from "@/public/photos/home-editorial.webp";
 import ctaPhoto from "@/public/photos/home-cta.webp";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { LeadForm } from "@/components/forms/lead-form";
+import { StructureFeeTable } from "@/components/shared/structure-fee-table";
+import { Testimonials } from "@/components/shared/testimonials";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import { getArticle } from "@/lib/blog";
@@ -96,6 +98,9 @@ export const metadata = pageMeta({
  *   ones come from SITE.
  * - "Response within one working day", "Free first consultation" and the
  *   language list are unverified promises (master rule 23), so they are gone.
+ *   On 2026-12-19 the client confirmed one specific offer, a free 15-minute
+ *   structure consultation, which the structure table's CTA now names. The
+ *   other two remain unverified and absent.
  * - GST, legal and documentation services were removed from the group's
  *   offering on 2026-09-16 (master rule 15), so the journey band and the
  *   consulting list describe what the group actually does.
@@ -712,6 +717,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/*
+        6b. Structures at a glance: timeline and starting fee. Added 2026-12-19
+        by client instruction as a recorded exception to master rules 3 and 12
+        (CLAUDE.md rule 12). Compact by design; the detail stays on each
+        service page and on /compare/.
+      */}
+      <section id="structure-fees" aria-labelledby="fees-h" className={`border-t border-[#e3e9ef] ${SECTION}`}>
+        <div className={`${CONTAINER} flex flex-col gap-10`}>
+          <div className="flex max-w-[40rem] flex-col gap-3.5">
+            <p className={EYEBROW}>Structures at a Glance</p>
+            <h2 id="fees-h" className={H2}>
+              Timelines and Starting Fees
+            </h2>
+            <p className="text-pretty text-base/[1.7] leading-[1.7]">
+              A quick view of who each structure suits, how long it usually takes and where our
+              professional fee starts.
+            </p>
+          </div>
+          <StructureFeeTable />
+        </div>
+      </section>
+
       {/* 7. How we work. */}
       <section id="process" aria-labelledby="pr-h" className={`bg-[#f4f7fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-14`}>
@@ -840,6 +867,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 9b. Client testimonials. Renders nothing until lib/testimonials.ts holds
+          real, client-approved reviews (master rule 13). */}
+      <Testimonials sectionClass={SECTION} containerClass={CONTAINER} eyebrowClass={EYEBROW} />
 
       {/* 10. Philosophy band. */}
       <section aria-label="Our philosophy" className="px-5 pb-16 sm:px-8 md:pb-24 lg:pb-28">
