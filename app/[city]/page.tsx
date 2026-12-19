@@ -1,11 +1,10 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Plus } from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
-import { HighlightComparison } from "@/components/shared/registration-tools";
 import { LeadForm } from "@/components/forms/lead-form";
 import { CITIES, getCity } from "@/lib/cities";
 import { CITY_INDEX } from "@/lib/city-index";
@@ -313,22 +312,18 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                         {service.name} in {city.name}
                       </Link>
                     </h3>
-                    <p className="text-sm/[1.65]">{service.definition}</p>
-                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.08em] text-[#5b6778]">
-                      Suitable for
+                    {/*
+                     * One line per structure, not the definition and the
+                     * "suitable for" list. Those were identical on all 33
+                     * city pages and made up most of each page's shared text
+                     * (programmatic SEO audit, 2026-12-19). The full detail is
+                     * one click away on the service page.
+                     */}
+                    <p className="flex-1 text-sm/[1.65]">{STRUCTURE_META[service.slug]?.body}</p>
+                    <p className="text-[0.8125rem] text-[#5b6778]">
+                      Owners: {STRUCTURE_META[service.slug]?.owners} · Liability:{" "}
+                      {STRUCTURE_META[service.slug]?.liability}
                     </p>
-                    <ul className="flex flex-1 flex-col gap-2">
-                      {service.suitableFor.slice(0, 3).map((item) => (
-                        <li key={item} className="flex gap-2.5 text-sm/[1.5] text-[#122640]">
-                          <Check
-                            className="mt-[3px] h-4 w-4 flex-none text-[#329fd2]"
-                            strokeWidth={2.6}
-                            aria-hidden="true"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
                     <div className="flex flex-wrap items-center gap-x-[1.125rem] gap-y-2 border-t border-[#eef2f6] pt-3.5">
                       <Link
                         href={local ?? service.path}
@@ -564,22 +559,27 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         </div>
       </section>
 
-      {/* Comparison. */}
+      {/*
+       * Comparison, as a pointer rather than the full table. The table was the
+       * same on every city page ("the same comparison applies wherever you are
+       * in Gujarat") and was the largest block of text the 33 pages shared, so
+       * it now lives once, on /compare/ (programmatic SEO audit, 2026-12-19).
+       */}
       <section id="compare" aria-labelledby="cmp-h" className={`bg-[#f4f7fa] ${SECTION}`}>
-        <div className={`${CONTAINER} flex flex-col gap-8`}>
+        <div className={`${CONTAINER} flex flex-col items-start gap-6`}>
           <SectionHead
             eyebrow="Side by side"
             id="cmp-h"
             title="Compare the four structures."
-            lead="The same comparison applies wherever you are in Gujarat. These are the differences that matter most."
+            lead="Liability, ownership, compliance and tax work the same way across Gujarat, so the full side-by-side comparison is kept on one page."
           />
-          <HighlightComparison
-            structures={SERVICES.map((service) => ({
-              slug: service.slug,
-              name: service.shortName,
-              href: service.path,
-            }))}
-          />
+          <Link
+            href="/compare/"
+            className="inline-flex min-h-[3rem] items-center gap-2 rounded-[4px] bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
+          >
+            Open the full comparison
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

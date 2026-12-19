@@ -5,7 +5,7 @@ import { PROFESSIONAL_FEE, type FAQ } from "./services";
  *
  * These are the questions that are not specific to one registration structure.
  * `/faqs/` renders all of them as its "General" section; the homepage takes the
- * three in `HOME_ANSWERS` below and leaves the rest here.
+ * six in `HOME_ANSWERS` below and leaves the rest here.
  *
  * The first two are the entity questions from the brief's AEO section. They are
  * written literally and short because an answer engine wants one unambiguous
@@ -40,7 +40,21 @@ export const GENERAL_FAQS: FAQ[] = [
   },
   {
     q: "Do I need to visit your office to register a business?",
-    a: "No. Company and LLP incorporation is filed online with the Registrar of Companies, and digital signatures are issued through video and Aadhaar-based verification, so the process can be completed remotely from anywhere in Gujarat. Documents are exchanged digitally. You are welcome to visit us in Vadodara if you prefer to discuss things in person.",
+    a: "No. Company and LLP incorporation is filed online with the Registrar of Companies, and digital signatures are issued through video and Aadhaar-based verification, so the process can be completed remotely from anywhere in Gujarat or any other Indian state. Documents are exchanged digitally. Partnership firm registration is handled by each state's Registrar of Firms, and we confirm what that involves for your state before starting. You are welcome to visit us in Vadodara if you prefer to discuss things in person.",
+  },
+  {
+    /*
+     * Added 2026-12-19 for the homepage FAQ the client asked for (Gujarat and
+     * India founders' top questions). Every figure is the one already
+     * published: fees from PROFESSIONAL_FEE, timelines from the structure
+     * pages, audit thresholds from lib/comparison.ts.
+     */
+    q: "Private Limited Company or LLP: which costs more and takes longer?",
+    a: `Our professional fee is ${PROFESSIONAL_FEE.pvt} for a Private Limited Company and ${PROFESSIONAL_FEE.llp} for an LLP, with government fees and stamp duty payable in addition, depending on the capital and the state. With complete documents, a company commonly takes around 7 to 12 working days and an LLP around 7 to 10; both are estimates. The bigger difference comes after registration: a company needs a statutory audit from its first year and annual ROC filings, while an LLP files Form 8 and Form 11 and needs an audit only if turnover exceeds ₹40 lakh or contribution exceeds ₹25 lakh.`,
+  },
+  {
+    q: "What documents do I need to register a company or LLP?",
+    a: "For each director or partner: PAN, Aadhaar, an identity proof such as a voter ID, passport or driving licence, an address proof in their own name such as a recent bank statement or utility bill, and a passport-size photograph. For the registered office: a recent electricity bill or property tax receipt, plus the rent agreement and a no-objection certificate from the owner where the premises are rented. A foreign national director or partner also needs a passport and notarised or apostilled documents. We confirm the exact list for your case before anything is prepared.",
   },
   {
     q: "Can I change my business structure later?",
@@ -49,7 +63,7 @@ export const GENERAL_FAQS: FAQ[] = [
 ];
 
 /**
- * The three answers the homepage carries.
+ * The answers the homepage carries.
  *
  * The homepage used to render all eight of the above in an accordion, which the
  * design brief rules out: it lists a large FAQ among the things that belong on
@@ -63,4 +77,23 @@ export const GENERAL_FAQS: FAQ[] = [
  * the homepage's FAQPage schema is built from exactly this array, so the markup
  * still matches what is visible on it.
  */
-export const HOME_ANSWERS: FAQ[] = [GENERAL_FAQS[0]!, GENERAL_FAQS[1]!, GENERAL_FAQS[2]!];
+export const HOME_ANSWERS: FAQ[] = [
+  GENERAL_FAQS[0]!,
+  GENERAL_FAQS[1]!,
+  GENERAL_FAQS[2]!,
+  /*
+   * Added 2026-12-19 at the client's request: the three questions founders in
+   * Gujarat and elsewhere in India ask first (cost and timeline, documents,
+   * whether they must come to Vadodara). Looked up by question rather than
+   * index, so reordering GENERAL_FAQS cannot swap in the wrong answer.
+   */
+  ...[
+    "Private Limited Company or LLP: which costs more and takes longer?",
+    "What documents do I need to register a company or LLP?",
+    "Do I need to visit your office to register a business?",
+  ].map((q) => {
+    const faq = GENERAL_FAQS.find((f) => f.q === q);
+    if (!faq) throw new Error(`HOME_ANSWERS: no general FAQ "${q}"`);
+    return faq;
+  }),
+];

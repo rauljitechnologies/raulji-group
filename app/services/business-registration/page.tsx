@@ -28,6 +28,7 @@ import {
   type Crumb,
 } from "@/lib/schema";
 import { H1, H2, H2_DARK } from "@/lib/typography";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 
 /**
  * Business Registration pillar (master rule 13).
@@ -638,6 +639,7 @@ export default function BusinessRegistrationPage() {
               </details>
             ))}
           </div>
+          <StructureCallCta source="registration_pillar" className="lg:col-span-full" />
         </div>
       </section>
 

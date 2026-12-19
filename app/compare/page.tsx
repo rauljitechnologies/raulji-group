@@ -11,6 +11,7 @@ import { LeadForm } from "@/components/forms/lead-form";
 import { SERVICES, type FAQ } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, type Crumb } from "@/lib/schema";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 
 export const metadata = pageMeta({
   title: "Compare Pvt Ltd, LLP, Partnership & Proprietorship | Raulji",
@@ -190,6 +191,7 @@ export default function ComparePage() {
       <Section>
         <SectionHeading eyebrow="FAQs" title="Comparing business structures" />
         <FaqAccordion faqs={COMPARE_FAQS} idPrefix="compare-faq" />
+        <StructureCallCta source="compare" className="mt-8" />
       </Section>
 
       <GuideLinks

@@ -279,6 +279,95 @@ if (existsSync(sitemapBody)) {
 
 if (sitemapUrls < 90) fail(`sitemap lists ${sitemapUrls} URLs; expected 90+`);
 
+/* -------------------------------------------------- programmatic uniqueness */
+
+/*
+ * Thin-content gate for the location pages (programmatic SEO audit of
+ * 2026-12-19, master rules 17 and 35).
+ *
+ * The city hubs, the city x structure pages and the city GST pages are each
+ * built from one template. Each group is measured on its own. A page's
+ * "unique share" is the fraction of its five-word phrases, taken from <main>
+ * only, that appear on no other indexable page in its group. Header, footer
+ * and navigation sit outside <main>, so they are not counted. Template text
+ * inside <main> is, deliberately.
+ *
+ * Below FAIL_AT an indexable page fails the build: that is where a location
+ * page reads as a doorway page with the town name swapped. Below WARN_AT it is
+ * reported, not failed. The fix for a failure is local content in the data
+ * file or less shared text in the template, not a lower threshold. noindex
+ * pages are skipped, because master rule 17's quality gate already keeps them
+ * out of the index.
+ *
+ * The measure is strict: a legal fact stated in the same words on two pages
+ * counts as shared, even where stating it identically is correct. That is why
+ * the thresholds sit at 30% and 40% rather than higher.
+ */
+const FAIL_AT = 30;
+const WARN_AT = 40;
+
+const citySlugs = new Set(
+  [...readFileSync(join(ROOT, "lib/cities.ts"), "utf8").matchAll(/^\s+slug: "([a-z-]+)",/gm)].map(
+    (m) => m[1],
+  ),
+);
+if (citySlugs.size < 20) fail(`uniqueness: read only ${citySlugs.size} city slugs from lib/cities.ts`);
+
+function mainWords(html) {
+  const main = html.match(/<main\b[^>]*>([\s\S]*)<\/main>/);
+  if (!main) return [];
+  const text = decode(
+    main[1]
+      .replace(/<(script|style|noscript)\b[\s\S]*?<\/\1>/g, " ")
+      .replace(/<[^>]+>/g, " "),
+  ).toLowerCase();
+  return text.match(/[a-z0-9₹']+/g) ?? [];
+}
+
+function shingles(words, n = 5) {
+  const out = new Set();
+  for (let i = 0; i + n <= words.length; i += 1) out.add(words.slice(i, i + n).join(" "));
+  return out;
+}
+
+const groups = { "city hub": [], "city service": [], "city GST": [] };
+for (const p of pages) {
+  if ((p.robots ?? "").includes("noindex")) continue;
+  const parts = p.path.split("/").filter(Boolean);
+  if (!citySlugs.has(parts[0])) continue;
+  const group =
+    parts.length === 1
+      ? "city hub"
+      : parts.length === 2 && parts[1] === "gst-registration"
+        ? "city GST"
+        : parts.length === 2
+          ? "city service"
+          : null;
+  if (group) groups[group].push({ path: p.path, set: shingles(mainWords(p.html)) });
+}
+
+const uniquenessSummary = [];
+for (const [name, members] of Object.entries(groups)) {
+  if (members.length < 2) continue;
+  const seen = new Map();
+  for (const m of members) for (const s of m.set) seen.set(s, (seen.get(s) ?? 0) + 1);
+  let lowest = 100;
+  for (const m of members) {
+    if (m.set.size === 0) {
+      fail(`uniqueness: ${m.path} has no text inside <main>`);
+      continue;
+    }
+    let unique = 0;
+    for (const s of m.set) if (seen.get(s) === 1) unique += 1;
+    const pct = (unique / m.set.size) * 100;
+    lowest = Math.min(lowest, pct);
+    const label = `${m.path}: ${pct.toFixed(1)}% unique among ${members.length} ${name} pages`;
+    if (pct < FAIL_AT) fail(`uniqueness: ${label}, under the ${FAIL_AT}% floor`);
+    else if (pct < WARN_AT) warn(`uniqueness: ${label}`);
+  }
+  uniquenessSummary.push(`${name} ${members.length} (lowest ${lowest.toFixed(1)}%)`);
+}
+
 /* ----------------------------------------------------------------- assets */
 
 function* assetFiles(dir) {
@@ -304,6 +393,7 @@ console.log(
   `seo-validate: ${pages.length} prerendered pages, ${sitemapUrls} sitemap URLs, ` +
     `${titles.size} unique titles, ${descriptions.size} unique descriptions`,
 );
+console.log(`uniqueness: ${uniquenessSummary.join(", ")}`);
 for (const w of warnings) console.warn(`  warn  ${w}`);
 if (errors.length) {
   const off = process.env.SEO_VALIDATE === "off";

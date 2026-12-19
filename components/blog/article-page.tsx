@@ -23,6 +23,7 @@ import { ogImageUrl } from "@/lib/seo";
 import { LEADERSHIP, SITE, whatsappHref } from "@/lib/site";
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
 import ctaPhoto from "@/public/photos/faqs/cta.webp";
+import { StructureCallCta, STRUCTURE_GUIDE_SLUGS } from "@/components/shared/structure-call-cta";
 
 /**
  * An article, laid out to the "Raulji Blog Detail" design (claude.ai/design).
@@ -344,6 +345,9 @@ export function ArticlePage({ article }: { article: Article }) {
                 </details>
               ))}
             </div>
+            {STRUCTURE_GUIDE_SLUGS.has(article.slug) ? (
+              <StructureCallCta source={`guide_${article.slug}`} />
+            ) : null}
           </div>
         </section>
       ) : null}

@@ -86,6 +86,15 @@ export interface RegistrationService {
    * schema reuse it.
    */
   quickAnswer: string;
+  /**
+   * Self-contained answers to the three questions the page's sections are
+   * named after: who qualifies, how long it takes, what it costs. Each is one
+   * paragraph of roughly 140-160 words that makes sense read on its own, so a
+   * search result or an AI answer can quote it whole (GEO audit, 2026-12-19).
+   * Every fact in them is already stated elsewhere in this entry; they add no
+   * new claim, they gather the existing ones into one answer.
+   */
+  answers: { qualify: string; timeline: string; total: string };
   /** The statute, for the at-a-glance panel. */
   law: string;
   /** Who actually registers it. Never Raulji Group. */
@@ -123,9 +132,17 @@ export const SERVICES: RegistrationService[] = [
     definition:
       "A Private Limited Company is a company incorporated under the Companies Act, 2013. It is a separate legal entity from its shareholders, who are liable only up to the amount unpaid on the shares they hold.",
     heroSub:
-      "Understand the process, the information required and the obligations that follow before you incorporate. We prepare the documents and handle the MCA filings.",
+      "Understand the process, the information required and the obligations that follow before you incorporate. We prepare the documents and file online with the MCA, for founders in Gujarat and anywhere else in India.",
     quickAnswer:
       "A Private Limited Company is a company incorporated under the Companies Act, 2013. It is a separate legal entity, so the company owns its assets and owes its debts, and shareholders are liable only for any amount unpaid on their shares. Registering one means reserving a name and filing the SPICe+ incorporation form with the Registrar of Companies on the MCA portal, which issues a Certificate of Incorporation on approval.",
+    answers: {
+      qualify:
+        `To register a Private Limited Company you need at least two directors and two shareholders, and the same two people can hold both roles. At least one director must be resident in India, meaning a stay of 182 days or more in the previous calendar year, and every director must be an individual holding a valid DIN. The company can have up to 200 shareholders, not counting present and former employees who hold shares, and companies and LLPs can be shareholders too. There is no minimum paid-up capital under the Companies Act, 2013: you choose an authorised capital figure, which affects the government fees and stamp duty rather than any money you must deposit. You also need a registered office address in India with valid proof, plus a no-objection certificate where the premises are not owned, and a proposed name that is not identical or deceptively similar to an existing company, LLP or registered trade mark.`,
+      timeline:
+        `Where documents are complete and the proposed name is approved on the first attempt, a Private Limited Company is commonly incorporated in about 7 to 12 working days. The clock starts when every document is in. Raulji Group's part is the Digital Signature Certificates, name screening, drafting the MOA and AOA, and filing SPICe+ on the MCA portal, and incomplete documents are the most common cause of delay at this stage. The Registrar of Companies then processes name approval and incorporation and issues the Certificate of Incorporation, with PAN and TAN issued alongside it. A query from the Registrar, a name rejection or a resubmission request adds a round trip that nobody outside the Registrar can shorten, and MCA processing volumes vary, so the figure is an estimate rather than a commitment. Form INC-20A, the declaration that business has commenced, then follows within 180 days of incorporation.`,
+      total:
+        `The cost of registering a Private Limited Company has three parts, and only the first is set by Raulji Group. Our professional fee is ${PROFESSIONAL_FEE.pvt}, one time. It covers Digital Signature Certificates and DINs for two directors, name approval through SPICe+, drafting the MOA and AOA, the Certificate of Incorporation, PAN and TAN, and EPFO and ESIC registration through SPICe+. Government filing fees are paid to the Ministry of Corporate Affairs at filing and depend on the authorised share capital. Stamp duty on the MOA and AOA is charged at the rate of the state where the registered office is, and also varies with capital. Any tax that applies to the professional fee is shown in the written quote. Because the government charges depend on your capital and your state, we confirm the full expected amount, split this way, in writing before any filing begins. Nothing on this page is an all-inclusive price.`,
+    },
     law: "Companies Act, 2013",
     authority: "Registrar of Companies, Ministry of Corporate Affairs",
     takeaways: [
@@ -378,9 +395,17 @@ export const SERVICES: RegistrationService[] = [
     definition:
       "A Limited Liability Partnership is a body corporate registered under the Limited Liability Partnership Act, 2008. It combines the internal flexibility of a partnership with limited liability for its partners.",
     heroSub:
-      "Understand how an LLP is formed, what the partners need to agree and provide, and what the annual filings involve. We prepare the documents and handle the MCA filings.",
+      "Understand how an LLP is formed, what the partners need to agree and provide, and what the annual filings involve. We prepare the documents and file online with the MCA, for founders in Gujarat and anywhere else in India.",
     quickAnswer:
       "A Limited Liability Partnership (LLP) is a body corporate registered under the Limited Liability Partnership Act, 2008. It has a legal identity of its own, and each partner's liability is limited to the contribution they agreed to bring in. Registering one means reserving a name, filing the FiLLiP incorporation form with the Registrar of Companies, and then filing the LLP Agreement within 30 days of incorporation.",
+    answers: {
+      qualify:
+        `An LLP needs at least two partners, and there is no upper limit on how many it can have. At least two of them must be designated partners, both individuals, and at least one designated partner must be resident in India. Each designated partner needs a DPIN or DIN and a valid Class 3 Digital Signature Certificate. Every partner agrees a capital contribution, which is also the limit of that partner's liability, but the law sets no minimum contribution. You need a registered office address in India with valid proof, and a no-objection certificate where the premises are not owned. The proposed name must not be identical or deceptively similar to an existing company, LLP or registered trade mark. Incorporation is not the end of it: the partners then sign an LLP Agreement setting out their rights and duties, and it has to be filed with the Registrar within 30 days of incorporation.`,
+      timeline:
+        `Where documents are complete and the proposed name is approved first time, an LLP is commonly incorporated in about 7 to 10 working days from receipt of complete documents. Raulji Group's part is the Digital Signature Certificates, name screening, the FiLLiP incorporation filing and drafting the LLP Agreement, and it starts once every document is in. The Registrar of Companies then processes name reservation and incorporation. A query or a name rejection adds a round trip that nobody outside the Registrar can shorten, so the figure is an estimate rather than a commitment. Incorporation is not the last filing. The LLP Agreement must be filed with the Registrar in Form 3 within 30 days of incorporation, and the PAN and TAN applications follow. Planning for that second deadline from the start keeps the LLP compliant from its first month, rather than catching up on a late filing.`,
+      total:
+        `Registering an LLP involves three kinds of cost, and only one is set by Raulji Group. Our professional fee is ${PROFESSIONAL_FEE.llp}, one time. It covers Digital Signature Certificates and DPINs for two designated partners, name approval through RUN-LLP, the FiLLiP incorporation filing, drafting the LLP Agreement and filing it in Form 3, and the PAN and TAN application. Government filing fees are paid to the Ministry of Corporate Affairs at filing and depend on the total capital contribution. Stamp duty on the LLP Agreement is charged at the rate of the state where the LLP is registered. Any tax that applies to the professional fee is shown in the written quote. Because the government charges depend on the contribution and the state, we confirm the full expected amount, split this way, in writing before any filing begins. Nothing on this page is an all-inclusive price.`,
+    },
     law: "Limited Liability Partnership Act, 2008",
     authority: "Registrar of Companies, Ministry of Corporate Affairs",
     takeaways: [
@@ -635,6 +660,14 @@ export const SERVICES: RegistrationService[] = [
       "Understand what the partnership deed must cover, how registration with the Registrar of Firms works, and what partners take on. We draft the deed and handle the registration.",
     quickAnswer:
       "A partnership firm is a business carried on by two or more people who have agreed to share its profits, under the Indian Partnership Act, 1932. It is not a separate legal entity, and the partners are personally liable for the firm's debts without limit. The firm is formed by a partnership deed. Registering it with the state's Registrar of Firms is optional in law but advisable, because an unregistered firm cannot sue to enforce its contracts.",
+    answers: {
+      qualify:
+        `A partnership firm needs at least two partners, each competent to contract under Indian law, and no more than 50, the limit prescribed under the Companies Act rules. The partners record their terms in a written partnership deed, which carries stamp duty at the rate prescribed by the state where it is executed. The firm needs a place of business, with address proof and a no-objection certificate where the premises are rented. Its name must not suggest government patronage and must not infringe an existing trade mark. Registering the firm with the state's Registrar of Firms is optional under the Indian Partnership Act, 1932, but section 69 bars an unregistered firm and its partners from suing to enforce a contractual right against the firm or a third party, which is why most firms register. A partnership is not a separate legal entity, so the partners remain personally liable for its debts without limit.`,
+      timeline:
+        `There is no single national timeline for a partnership firm, because registration is handled by each state's Registrar of Firms rather than by the Ministry of Corporate Affairs. The deed itself can usually be drafted and executed within a few working days once the partners have settled their terms, and in practice agreeing the terms usually takes longer than writing them down. Raulji Group's part is drafting the deed, then the firm's PAN application and the application to the Registrar of Firms. The Registrar's processing time varies from state to state, and nobody outside that office can shorten it, so any figure is an estimate rather than a commitment. Registration is optional in law, but an unregistered firm cannot sue to enforce its contracts under section 69 of the Indian Partnership Act, 1932, so most firms complete it. Registrations the business needs in order to operate, such as GST where it applies, run on their own timelines.`,
+      total:
+        `Raulji Group's professional fee for a partnership firm is quoted rather than published, because the work depends on what the deed involves and which registrations your activity needs. The other costs are set by the state. Stamp duty on the partnership deed is charged at the rate of the state where the deed is executed. The Registrar of Firms fee is also set by the state, and is payable only if the firm is registered. The registrations the business needs in order to operate are separate again: GST registration has no government fee, and shop and establishment fees are set locally. There is no MCA filing fee, because a partnership firm is registered with the state rather than with the Ministry of Corporate Affairs. Once we understand your business, we confirm the full expected amount in writing before any application is filed, with our fee shown apart from the state charges, so nothing arrives as a surprise.`,
+    },
     law: "Indian Partnership Act, 1932",
     authority: "Registrar of Firms of the state where the firm does business",
     takeaways: [
@@ -875,6 +908,14 @@ export const SERVICES: RegistrationService[] = [
       "Understand which registrations a sole proprietorship actually needs, what the owner is responsible for, and when another structure makes more sense. We set up the registrations your activity requires.",
     quickAnswer:
       "A sole proprietorship is a business owned and run by one individual. It is not incorporated and has no legal identity separate from its owner, who is personally liable for all of its debts. There is no single proprietorship certificate in India: the business is established through the registrations it holds, most commonly Udyam, GST where it applies, and a shop and establishment registration.",
+    answers: {
+      qualify:
+        `A proprietorship has one owner, an individual, and cannot have co-owners. The proprietor needs a PAN and Aadhaar in their own name. The business does not receive a separate PAN, because in law the proprietor and the business are the same person. It needs a place of business with valid address proof, and a name that does not infringe an existing registered trade mark. There is no incorporation and no central proprietorship certificate in India: a proprietorship is recognised through the registrations it holds. The usual ones are Udyam registration with the Ministry of MSME, GST registration where turnover crosses the applicable threshold or the nature of the supply makes it compulsory, and a shop and establishment registration with the state or local authority. Because the proprietor is personally liable for every business debt, their personal assets are exposed to the business in a way they are not in an LLP or a company.`,
+      timeline:
+        `A proprietorship has no incorporation step, so its timeline is the timeline of the registrations it needs. Udyam registration is usually issued online the same day. GST registration, where it applies, is generally granted within 7 working days of a complete application, or up to 30 days where the premises are physically verified, under Rule 9 of the CGST Rules. Shop and establishment registration is handled by the state or local authority, and its timing varies with that authority. Raulji Group's part comes first: working out which registrations your activity actually needs, then preparing each application. A business that needs only Udyam can often be set up within a day, while one that also needs GST should allow for the GST officer's review and any physical verification. Each authority sets its own pace, so every figure here is an estimate rather than a commitment.`,
+      total:
+        `Most of the government registrations a proprietorship needs carry no government fee. Udyam registration with the Ministry of MSME has no fee, and neither does GST registration on the GST portal. The shop and establishment registration is the exception: its fee is set by the state or municipality, and varies from place to place. Raulji Group's professional fee is quoted rather than published, because it depends on which registrations your activity needs, and a proprietorship that needs only Udyam involves far less work than one that also needs GST and a shop and establishment registration. There is no MCA fee, because a proprietorship is not incorporated and is not registered with the Ministry of Corporate Affairs. Once we know what you are starting, we confirm our fee and any local charges in writing, shown separately, before any application is filed.`,
+    },
     law: "No dedicated statute. Recognised through the registrations it holds",
     authority: "No single authority: the MSME Udyam portal, the GST portal and the state or local authority",
     takeaways: [

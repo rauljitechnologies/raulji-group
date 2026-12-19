@@ -34,10 +34,12 @@ import {
   SectionHead,
 } from "@/components/pages/service-kit";
 import { PageFx } from "@/components/shared/page-fx";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { DocChecklist, ProcessTabs } from "@/components/shared/registration-interactive";
 import type { ComparisonRow } from "@/lib/comparison";
 import { CITY_SERVICES, CITY_SERVICE_SLUGS } from "@/lib/city-services";
 import { getCity } from "@/lib/cities";
+import manifest from "@/lib/generated/sitemap-manifest.json";
 import type { ImageSlot } from "@/lib/images";
 import { SERVICES, STEP_ACTOR, getService, type RegistrationService } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
@@ -49,7 +51,7 @@ import {
   telHref,
   whatsappHref,
 } from "@/lib/site";
-import { breadcrumbSchema, faqSchema, graph, serviceSchema, type Crumb } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema, graph, serviceSchema, webPageSchema, type Crumb } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import benefitsPhoto from "@/public/photos/registration/benefits.webp";
 import enquiryPhoto from "@/public/photos/registration/enquiry.webp";
@@ -226,6 +228,20 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
   ];
 
   const noun = NOUN[service.slug] ?? service.shortName;
+  /*
+   * The date this page's content last changed: the last commit to
+   * lib/services.ts, the same date the sitemap gives this URL (app/sitemap.ts).
+   * Not the build date, which would claim a review that did not happen.
+   */
+  const updatedIso = (manifest.files as Record<string, string>)["lib/services.ts"];
+  const updatedLabel = updatedIso
+    ? new Date(updatedIso).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Kolkata",
+      })
+    : null;
   const meta = STRUCTURE_META[service.slug];
   const view = STRUCTURE_VIEW[service.slug];
   const compliance = COMPLIANCE_PAGE[service.slug];
@@ -269,7 +285,12 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
   return (
     <div id={rootId} className="bg-white text-[#3a4656]">
       <JsonLd
-        data={graph(serviceSchema(service), breadcrumbSchema(crumbs), faqSchema(service.faqs))}
+        data={graph(
+          webPageSchema({ path: service.path, name: service.title, dateModified: updatedIso }),
+          serviceSchema(service),
+          breadcrumbSchema(crumbs),
+          faqSchema(service.faqs),
+        )}
       />
       <PageFx rootId={rootId} />
       <div
@@ -354,6 +375,11 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 <strong className="text-white">Typical timeline:</strong> {service.timelineEstimate.charAt(0).toLowerCase()}
                 {service.timelineEstimate.slice(1)}. {TIMELINE_DISCLAIMER}
               </p>
+              {updatedLabel ? (
+                <p className="text-[0.8125rem] text-[#9fb3c8]">
+                  Last updated <time dateTime={updatedIso}>{updatedLabel}</time>
+                </p>
+              ) : null}
             </div>
 
             <aside
@@ -522,7 +548,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <SectionHead
             eyebrow="Is it right for you?"
             id="fit-h"
-            title={`Who should choose ${service.shortName}, and where it may not fit.`}
+            title={`Who should choose ${noun}, and where does it not fit?`}
             lead="Worth weighing before you commit, because changing structure later is not free."
           />
           <div className="grid gap-5 lg:grid-cols-2">
@@ -571,7 +597,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       {/* 5. Benefits, with a photograph tile. */}
       <section aria-labelledby="bn-h" className={`bg-[#f4f7fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
-          <SectionHead eyebrow="Benefits" id="bn-h" title={`Why founders choose ${service.shortName}.`} />
+          <SectionHead eyebrow="Benefits" id="bn-h" title={`Why do founders choose ${noun}?`} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.benefits.map((benefit, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
@@ -611,8 +637,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               Eligibility
             </p>
             <h2 id="el-h" className={H2_DARK}>
-              What you need to qualify.
+              Who can register {noun}?
             </h2>
+            <p className="text-base leading-[1.75] text-[#d5e0ea]">{service.answers.qualify}</p>
             <ol className="flex flex-col">
               {service.eligibility.map((item, k) => (
                 <li key={item} className="flex gap-4 border-t border-white/[0.12] py-4 text-[0.9375rem] leading-[1.65] text-[#d5e0ea]">
@@ -638,7 +665,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <SectionHead
             eyebrow="The process"
             id="pr-h"
-            title={`${service.shortName} registration, step by step.`}
+            title={`How do you register ${noun}, step by step?`}
             lead={`${service.process.length} stages, what happens at each, and who acts. Select a step to see the detail.`}
           />
           <ProcessTabs
@@ -674,6 +701,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               How long does registration take?
             </h2>
             <p className="text-lg font-semibold leading-[1.5] text-[#122640]">{service.timelineEstimate}.</p>
+            <p className="leading-[1.75]">{service.answers.timeline}</p>
             <p className="text-sm leading-[1.7]">An estimate, not a commitment. {TIMELINE_DISCLAIMER}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
@@ -700,7 +728,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               What we handle
             </p>
             <h2 id="hd-h" className={H2}>
-              Every filing, from signature to certificate.
+              What does Raulji Group handle?
             </h2>
             <ul className="grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {service.whatWeHandle.map((item) => (
@@ -741,9 +769,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <SectionHead
             eyebrow="Pricing"
             id="cost-h"
-            title="What makes up the total."
-            lead="Two kinds of money are involved: our professional fee, and the government and state charges we do not set. Nothing on this page is an all-inclusive price."
+            title={`How much does it cost to register ${noun}?`}
           />
+          <p className="max-w-3xl text-base leading-[1.75]">{service.answers.total}</p>
           <div className={`${CARD} overflow-hidden`}>
             <dl className="divide-y divide-[#eef2f6]">
               {service.costs.map((line) => (
@@ -799,7 +827,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <SectionHead
             eyebrow="Important considerations"
             id="mist-h"
-            title="Common mistakes to avoid."
+            title={`What mistakes should you avoid with ${noun}?`}
             lead={`The problems we see most often with ${noun}, and how to avoid each one.`}
           />
           <ul className="grid gap-5 md:grid-cols-2">
@@ -918,6 +946,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             </Link>
           </div>
           <FaqList faqs={service.faqs} />
+          <StructureCallCta source={`service_${service.slug}`} />
         </div>
       </section>
 
@@ -932,7 +961,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   By location
                 </p>
                 <h2 id="ct-h" className="text-balance text-2xl font-bold leading-[1.2] text-[#122640] sm:text-[2rem]">
-                  {service.shortName} registration in your city.
+                  {service.shortName} registration in Gujarat, city by city.
                 </h2>
                 <p className="leading-[1.7]">
                   Not listed?{" "}
