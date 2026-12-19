@@ -2,11 +2,11 @@
   "routes": [
     {
       "path": "/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/about/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/blog/",
@@ -14,7 +14,7 @@
     },
     {
       "path": "/compare/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/contact/",
@@ -26,11 +26,11 @@
     },
     {
       "path": "/faqs/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/gujarat/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/our-clients/",
@@ -42,15 +42,15 @@
     },
     {
       "path": "/services/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/services/business-consulting/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/services/business-registration/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/services/gst-registration/",
@@ -58,7 +58,7 @@
     },
     {
       "path": "/team/",
-      "lastModified": "2026-12-19T18:23:52.926Z"
+      "lastModified": "2026-12-19T18:24:44.000Z"
     },
     {
       "path": "/terms/",
@@ -66,7 +66,7 @@
     }
   ],
   "files": {
-    "lib/services.ts": "2026-12-19T18:23:52.926Z",
+    "lib/services.ts": "2026-12-19T18:24:44.000Z",
     "lib/secondary-services.ts": "2026-12-16T10:17:02.000Z",
     "lib/cities.ts": "2026-10-16T15:58:50.000Z",
     "lib/city-services.ts": "2026-10-18T06:12:43.000Z",
