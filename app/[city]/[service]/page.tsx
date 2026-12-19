@@ -32,6 +32,7 @@ import {
   type Crumb,
 } from "@/lib/schema";
 import { H1, H2, H2_DARK } from "@/lib/typography";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 
 /**
  * City + service pages: /vadodara/private-limited-company-registration/ and
@@ -626,6 +627,7 @@ export default async function CityServicePage({
               </details>
             ))}
           </div>
+          <StructureCallCta source={`city_${city.slug}_${service.slug}`} className="lg:col-span-full" />
         </div>
       </section>
 

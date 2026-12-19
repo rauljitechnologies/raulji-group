@@ -18,6 +18,7 @@ import { breadcrumbSchema, faqSchema, graph, type Crumb } from "@/lib/schema";
 import type { FAQ } from "@/lib/services";
 import { H1, H2 } from "@/lib/typography";
 import { CITY_CARD_PHOTOS, CITY_PAGE_PHOTOS, CITY_PLACE_PHOTOS } from "@/lib/city-photos";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 
 export const metadata = pageMeta({
   /*
@@ -32,9 +33,19 @@ export const metadata = pageMeta({
    * is about. Proprietorship drops out of the title at 60 characters and stays
    * in the description.
    */
-  title: "Company, LLP & Firm Registration in Gujarat | Raulji Group",
+   /*
+   * Retitled again 2026-12-19, by client instruction: the Gujarat-first title
+   * and description the client wrote for the homepage go here instead, because
+   * master rules 4, 5 and 17 keep the homepage India-wide, and the search
+   * results for these terms are led by dedicated state pages, not homepages.
+   * The client's wording was 69 and 189 characters; "Services" is dropped from
+   * the title (60) and the description is cut to 154, both inside the limits
+   * scripts/seo-validate.mjs enforces. "Partnership" stays in the description
+   * so the 2026-10-22 structure + state queries still match.
+   */
+  title: "Business Registration & Consulting in Gujarat | Raulji Group",
   description:
-    "Register a Pvt Ltd company, LLP, partnership firm or proprietorship in Gujarat. What is filed centrally, what is state-level, and how to choose a structure.",
+    "Pvt Ltd, LLP, partnership or GST registration in Vadodara, Ahmedabad, Surat or anywhere in Gujarat. Honest structure advice, clear fees and online filing.",
   path: "/gujarat/",
   ogHeadline: "Business Registration Services Across Gujarat",
 });
@@ -766,6 +777,7 @@ export default function GujaratPage() {
               </details>
             ))}
           </div>
+          <StructureCallCta source="gujarat" className="lg:col-span-full" />
         </div>
       </section>
 

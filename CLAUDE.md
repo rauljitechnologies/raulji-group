@@ -413,6 +413,26 @@ rest of this rule's conditions were applied rather than waived:
 - A sixth city fails the build. Extending the list still needs a further client
   decision, and Appendix C's other prohibitions are untouched.
 
+**Gujarat-first wording, 2026-12-19, by client instruction.** The client asked
+for a Gujarat-first homepage title, description and H1. They were shown that
+rules 4, 5 and this rule keep the homepage India-wide, and that the search results
+for those terms are led by dedicated state pages, and chose to put the wording on
+`/gujarat/` instead:
+
+- `/gujarat/` title: "Business Registration & Consulting in Gujarat | Raulji Group"
+  (the client's 69 characters cut to 60). The description was cut from 189 to 154
+  characters and keeps "partnership", so the structure + state queries behind the
+  2026-10-22 retitle still match.
+- The homepage title and H1 are unchanged. One line under the hero copy names the
+  Gujarat hubs, and the coverage section's chips are Vadodara (HQ), Ahmedabad,
+  Surat, Rajkot, Anand, Godhra and Gandhinagar.
+- "100% online incorporation" was not used (rule 13). The site says company and LLP
+  incorporation is filed online for founders in any state, which is verified;
+  partnership and shop registrations are state processes and are not claimed as
+  online everywhere.
+- "GST compliance" was not used as a keyword: GST return filing is not offered
+  (rule 15).
+
 The original concern stands and is not weakened: do not create thousands of thin
 location pages, and do not mass-generate by template.
 

@@ -286,6 +286,33 @@ export function articleSchema(post: {
 }
 
 /** Wrap nodes into a single @graph document. */
+/**
+ * The page itself, carrying its last-modified date (GEO audit, 2026-12-19).
+ *
+ * `dateModified` must be the date the page's content last changed, never the
+ * build time: pass the same commit-derived date the sitemap uses, from
+ * lib/generated/sitemap-manifest.json, so the two can never disagree.
+ */
+export function webPageSchema({
+  path,
+  name,
+  dateModified,
+}: {
+  path: string;
+  name: string;
+  dateModified?: string;
+}) {
+  return {
+    "@type": "WebPage",
+    "@id": abs(path),
+    url: abs(path),
+    name,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    ...(dateModified ? { dateModified } : {}),
+  };
+}
+
 export function graph(...nodes: object[]) {
   return {
     "@context": "https://schema.org",

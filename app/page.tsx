@@ -36,12 +36,13 @@ import ctaPhoto from "@/public/photos/home-cta.webp";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { LeadForm } from "@/components/forms/lead-form";
 import { StructureFeeTable } from "@/components/shared/structure-fee-table";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { Testimonials } from "@/components/shared/testimonials";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import { getArticle } from "@/lib/blog";
 import { HOME_ANSWERS } from "@/lib/home-faqs";
-import { POPULAR_CITIES } from "@/lib/city-index";
+import { findCityBySlug } from "@/lib/city-index";
 import { SERVICES } from "@/lib/services";
 import { SITE, LEADERSHIP, telHref, mailHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -269,10 +270,20 @@ const WHY_US = [
   },
 ];
 
+/**
+ * The Gujarat hubs the homepage names (client instruction, 2026-12-19),
+ * Vadodara first as the headquarters. Drawn from CITY_INDEX so every chip
+ * links to a page that exists. POPULAR_CITIES is left alone: it also feeds
+ * the location drawer.
+ */
+const HOME_HUBS = ["vadodara", "ahmedabad", "surat", "rajkot", "anand", "godhra", "gandhinagar"]
+  .map((slug) => findCityBySlug(slug))
+  .filter((city): city is NonNullable<typeof city> => Boolean(city));
+
 const PRESENCE = [
   { label: `Headquartered in ${SITE.locality}, ${SITE.region}`, icon: MapPin },
   { label: "Working with businesses across India", icon: Compass },
-  { label: "Incorporation filed online, wherever you are", icon: FileText },
+  { label: "Company and LLP incorporation filed online, in every Indian state", icon: FileText },
   { label: "Support for startups and growing businesses", icon: Users },
 ];
 
@@ -340,6 +351,18 @@ export default function HomePage() {
             Raulji Group is a consulting-focused business group. We help entrepreneurs and business
             owners make informed decisions, set up the right structure, and move forward with
             clarity.
+          </p>
+          {/*
+           * Gujarat-first, India-wide (client instruction, 2026-12-19). The H1
+           * stays India-wide under master rules 4, 5 and 17; this line names
+           * the home market. "Filed online" is limited to company and LLP
+           * incorporation on purpose: partnership and shop registrations are
+           * state processes, and not every state's is verified as online.
+           */}
+          <p className="-mt-3 max-w-[32.5rem] text-pretty text-[0.9375rem] leading-[1.7] text-[#5b6778]">
+            Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
+            and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
+            can register without visiting us.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <TrackedLink
@@ -594,7 +617,8 @@ export default function HomePage() {
               Stronger Business Direction.
             </h2>
             <p className="max-w-[33.75rem] text-pretty text-base/[1.7] leading-[1.7]">
-              Consulting is the primary focus of Raulji Group. Before anything is filed, it is worth
+              Consulting is the primary focus of Raulji Group, for startups and established
+              businesses alike, from our base in Vadodara. Before anything is filed, it is worth
               being certain the structure and the plan match what you are actually building.
             </p>
             <ul className="mt-3 grid gap-px overflow-hidden rounded-md border border-[#e3e9ef] bg-[#e3e9ef] sm:grid-cols-2">
@@ -921,9 +945,9 @@ export default function HomePage() {
               Across Gujarat &amp; India.
             </h2>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-[#c9d6e3]">
-              Incorporation is filed online, so where you are does not change the process. Gujarat
-              is the market we know best, and we work with businesses across India from our base in{" "}
-              {SITE.locality}.
+              Company and LLP incorporation is filed online, so founders in any Indian state can
+              register without visiting us. Gujarat is the market we know best, and we work with
+              businesses across India from our base in {SITE.locality}.
             </p>
             <ul className="mt-3 flex flex-col border-t border-white/[0.12]">
               {PRESENCE.map(({ label, icon: Icon }) => (
@@ -938,10 +962,10 @@ export default function HomePage() {
             </ul>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#c9d6e3]">
-                Popular locations
+                Key Gujarat hubs
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
-                {POPULAR_CITIES.map((city) => (
+                {HOME_HUBS.map((city) => (
                   <li key={city.slug}>
                     <TrackedLink
                       href={`/${city.slug}/`}
@@ -950,6 +974,9 @@ export default function HomePage() {
                       className="inline-flex min-h-[2.5rem] items-center rounded-[4px] border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-[#329fd2] hover:text-[#7cc8ec]"
                     >
                       {city.name}
+                      {city.slug === "vadodara" ? (
+                        <span className="ml-1.5 text-xs font-semibold text-[#7cc8ec]">HQ</span>
+                      ) : null}
                     </TrackedLink>
                   </li>
                 ))}
@@ -1057,6 +1084,7 @@ export default function HomePage() {
             </Link>
             .
           </p>
+          <StructureCallCta source="home_faq" />
         </div>
       </section>
 

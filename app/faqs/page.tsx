@@ -14,6 +14,7 @@ import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, type Crumb } from "@/lib/schema";
 import cta from "@/public/photos/faqs/cta.webp";
 import { H1 } from "@/lib/typography";
+import { StructureCallCta } from "@/components/shared/structure-call-cta";
 
 /**
  * The FAQ library.
@@ -121,6 +122,10 @@ export default function FaqsPage() {
           </dl>
         }
       />
+
+      <div className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 md:pb-24">
+        <StructureCallCta source="faqs" />
+      </div>
 
       {/* Where to go next: overview → comparison → guides. */}
       <section aria-labelledby="res-h" className="border-t border-[#e3e9ef] bg-[#f4f7fa] py-16 md:py-24">
