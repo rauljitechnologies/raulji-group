@@ -2,7 +2,7 @@
   "routes": [
     {
       "path": "/",
-      "lastModified": "2026-12-24T18:29:07.000Z"
+      "lastModified": "2026-12-24T18:46:57.679Z"
     },
     {
       "path": "/about/",
@@ -72,7 +72,9 @@
     "lib/city-services.ts": "2026-10-18T06:12:43.000Z",
     "lib/gst.ts": "2026-12-16T10:11:15.000Z",
     "lib/city-gst.ts": "2026-12-16T07:09:25.000Z",
-    "lib/i18n/content/group.ts": "2026-12-24T18:29:07.000Z",
+    "lib/i18n/content/cities.ts": "2026-12-24T18:46:57.679Z",
+    "lib/i18n/content/company.ts": "2026-12-24T18:46:57.679Z",
+    "lib/i18n/content/group.ts": "2026-12-24T18:46:57.679Z",
     "lib/i18n/content/services.ts": "2026-12-24T18:29:07.000Z",
     "lib/i18n/content/structures.ts": "2026-12-24T18:29:07.000Z"
   },

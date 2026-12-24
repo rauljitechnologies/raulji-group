@@ -645,16 +645,18 @@ Gujarati.
 
 - English is the default and its URLs did not change. Hindi is under `/hi/`,
   Gujarati under `/gu/`, with the same path after the prefix.
-- Translated: homepage, services hub, consulting, the registration pillar, the
-  four structures, GST, both compliance pages, insurance, `/compare/`,
-  `/gujarat/`, `/about/`, `/faqs/`, `/contact/`, plus navigation, footer, enquiry
-  form, consent banner and confirmation page. The list is `LOCALISED_PATHS` in
-  `lib/i18n/config.ts`.
-- Not translated: the blog, city and city + service pages, team, clients, the two
-  technology pages, and the legal pages. Links to them from a translated page say
-  they are in English, and they carry no hreflang. Legal pages need a reviewed
-  translation. City pages come under rule 17: a translated template with a swapped
-  city name must not ship.
+- Translated: every page except the ones named below, plus navigation, footer,
+  enquiry form, consent banner and confirmation page. The list is
+  `LOCALISED_PATHS` in `lib/i18n/config.ts`. Extended 2026-12-25, by client
+  instruction, to the 33 city pages, team, clients, the two technology pages and
+  the legal pages.
+- Not translated: the blog, the 25 city + service pages and `/image-credits/`.
+  They carry no hreflang.
+- City pages: each city has its own text in `lib/i18n/content/cities.ts`, and a
+  test fails if two cities share any (rule 17).
+- Legal pages say that the English text prevails. They need a reviewer who can
+  read legal Hindi and Gujarati.
+- The header carries a language dropdown, and the footer the three links.
 - Never publish machine-translated text without a fluent reader's review. A
   translated page may be shorter than the English one; it may not state a figure
   or claim the English page does not (rules 11 to 13). When a fee, form or
@@ -664,11 +666,12 @@ Gujarati.
 - `scripts/seo-validate.mjs` fails the build if hreflang is not reciprocal or
   `<html lang>` is wrong. The sitemap stays `<loc>` and `<lastmod>` only.
 
-**Design changes made with it.** The homepage hero shows GIFT City, Gandhinagar,
-captioned, in place of stock towers, and the closing section shows the Laxmi Vilas
-Palace, Vadodara, in place of a Toronto skyline (rule 1). The glow, dot-grid, tilt
-and cursor-spotlight effects and the About page's word marquee were removed
-(rules 1, 24 and 27).
+**Design changes made with it.** The homepage hero was redesigned on 2026-12-24
+and put back on 2026-12-25 at the client's request: the light layout with the
+office towers is the approved one. Do not redesign it without being asked. The
+closing section shows the Laxmi Vilas Palace, Vadodara, in place of a Toronto
+skyline. The glow, dot-grid, tilt and cursor-spotlight effects and the About
+page's word marquee were removed (rules 1, 24 and 27).
 
 ## 40. Final rule
 

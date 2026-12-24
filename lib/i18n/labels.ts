@@ -17,7 +17,8 @@ export const LABELS: Record<
     faq: string;
     cities: string;
     citiesLead: string;
-    heroCaption: string;
+    points: string[];
+    nearby: string;
     breadcrumb: string;
     timeline: string;
     leadership: string;
@@ -38,8 +39,9 @@ export const LABELS: Record<
     learn: "विस्तार से जानें",
     faq: "आम सवाल",
     cities: "शहर के अनुसार जानकारी",
-    citiesLead: "हर शहर का अलग पेज है। ये पेज अभी अंग्रेज़ी में हैं।",
-    heroCaption: "GIFT City, गांधीनगर",
+    citiesLead: "अपना शहर चुनें। हर पेज पर वहाँ के कारोबार के हिसाब से सलाह है।",
+    points: ["बिज़नेस कंसल्टिंग", "बिज़नेस रजिस्ट्रेशन", "बीमा सलाह", "टेक्नोलॉजी और डिजिटल"],
+    nearby: "आसपास के शहर",
     breadcrumb: "आप यहाँ हैं",
     timeline:
       "समय अनुमानित है। यह दस्तावेज़ों, सरकारी प्रक्रिया और हमारे नियंत्रण से बाहर की बातों पर निर्भर करता है।",
@@ -60,8 +62,9 @@ export const LABELS: Record<
     learn: "વિગતે જાણો",
     faq: "સામાન્ય પ્રશ્નો",
     cities: "શહેર પ્રમાણે માહિતી",
-    citiesLead: "દરેક શહેરનું અલગ પેજ છે. આ પેજ હાલ અંગ્રેજીમાં છે.",
-    heroCaption: "GIFT City, ગાંધીનગર",
+    citiesLead: "તમારું શહેર પસંદ કરો. દરેક પેજ પર ત્યાંના વેપાર પ્રમાણે સલાહ છે.",
+    points: ["બિઝનેસ કન્સલ્ટિંગ", "બિઝનેસ રજિસ્ટ્રેશન", "વીમા સલાહ", "ટેક્નોલોજી અને ડિજિટલ"],
+    nearby: "આસપાસનાં શહેરો",
     breadcrumb: "તમે અહીં છો",
     timeline:
       "સમય અંદાજિત છે. તે દસ્તાવેજો, સરકારી પ્રક્રિયા અને અમારા નિયંત્રણ બહારની બાબતો પર આધાર રાખે છે.",

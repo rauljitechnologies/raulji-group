@@ -41,15 +41,16 @@ export interface PageContent {
   crumb: string;
   eyebrow: string;
   lead: string;
-  image: PageImage;
-  alt: string;
+  /** Absent on the legal pages, which open on their text. */
+  image?: PageImage;
+  alt?: string;
   /** Enquiry form option to preselect, in the English the CRM reads. */
   need?: string;
   glance?: [string, string][];
   blocks: Block[];
   faqs?: [string, string][];
-  /** Closing call to action. */
-  cta: string;
+  /** Heading over the enquiry form. Absent on the legal pages, which have none. */
+  cta?: string;
 }
 
 export type PageSet = Record<TranslatedLocale, PageContent>;

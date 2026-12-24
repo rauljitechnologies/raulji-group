@@ -1,15 +1,18 @@
-import { LOCALISED_PATHS, type TranslatedLocale } from "./config";
+import { findCityBySlug } from "@/lib/city-index";
+import { cityPage } from "./city-page";
+import { LOCALISED_PATHS, type STATIC_PATHS, type TranslatedLocale } from "./config";
+import { CLIENTS_PAGE, DIGITAL, DISCLAIMER, IT, PRIVACY, TEAM, TERMS } from "./content/company";
 import { ABOUT, COMPARE, CONTACT, FAQS, GUJARAT, HOME, REGISTRATION, SERVICES_HUB } from "./content/group";
 import { CONSULTING, GST, INSURANCE, LLP_COMPLIANCE, PVT_COMPLIANCE } from "./content/services";
 import { LLP, PARTNERSHIP, PROPRIETORSHIP, PVT } from "./content/structures";
 import type { PageContent, PageSet } from "./types";
 
 /**
- * English path to its translations. Typed against LOCALISED_PATHS, so a path
+ * English path to its translations. Typed against STATIC_PATHS, so a path
  * offered in the language selector and hreflang without content here is a type
  * error, and so is content for a path that is not offered.
  */
-const PAGES: Record<(typeof LOCALISED_PATHS)[number], PageSet> = {
+const PAGES: Record<(typeof STATIC_PATHS)[number], PageSet> = {
   "/": HOME,
   "/services/": SERVICES_HUB,
   "/services/business-consulting/": CONSULTING,
@@ -27,9 +30,18 @@ const PAGES: Record<(typeof LOCALISED_PATHS)[number], PageSet> = {
   "/about/": ABOUT,
   "/faqs/": FAQS,
   "/contact/": CONTACT,
+  "/team/": TEAM,
+  "/our-clients/": CLIENTS_PAGE,
+  "/services/it/": IT,
+  "/services/digital/": DIGITAL,
+  "/privacy/": PRIVACY,
+  "/terms/": TERMS,
+  "/disclaimer/": DISCLAIMER,
 };
 
 export function getPage(locale: TranslatedLocale, path: string): PageContent {
+  const city = findCityBySlug(path.replace(/\//g, ""));
+  if (city) return cityPage(locale, city.slug);
   const set = PAGES[path as keyof typeof PAGES];
   if (!set) throw new Error(`No ${locale} content for ${path}`);
   return set[locale];

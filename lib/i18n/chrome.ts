@@ -54,6 +54,7 @@ export interface Chrome {
     heading: string;
     body: string;
     privacy: string;
+    privacyHref: string;
     after: string;
     decline: string;
     analytics: string;
@@ -148,6 +149,7 @@ const en: Chrome = {
     heading: "Cookies and measurement",
     body: "We would like to measure how people find and use this site, so we can tell which pages genuinely help. Nothing is measured until you choose. We never send your name, phone number, email or enquiry message to any analytics service. Read our",
     privacy: "privacy policy",
+    privacyHref: "/privacy/",
     after: ". Pressing Escape declines.",
     decline: "Decline",
     analytics: "Analytics only",
@@ -218,7 +220,7 @@ interface Words {
   start: string;
   message: string;
   waLabel: string;
-  consent: Chrome["consent"];
+  consent: Omit<Chrome["consent"], "privacyHref">;
 }
 
 const WORDS: Record<TranslatedLocale, Words> = {
@@ -289,7 +291,7 @@ const WORDS: Record<TranslatedLocale, Words> = {
     consent: {
       heading: "कुकीज़ और मापन",
       body: "हम मापना चाहते हैं कि लोग इस साइट तक कैसे पहुँचते हैं और इसका उपयोग कैसे करते हैं, ताकि पता चले कि कौन-से पेज सच में काम के हैं। आपके चुनने से पहले कुछ भी मापा नहीं जाता। आपका नाम, फ़ोन, ईमेल या संदेश किसी एनालिटिक्स सेवा को नहीं भेजा जाता। पढ़ें हमारी",
-      privacy: "गोपनीयता नीति (अंग्रेज़ी में)",
+      privacy: "गोपनीयता नीति",
       after: "। Escape दबाने पर अस्वीकार माना जाएगा।",
       decline: "अस्वीकार",
       analytics: "सिर्फ़ एनालिटिक्स",
@@ -363,7 +365,7 @@ const WORDS: Record<TranslatedLocale, Words> = {
     consent: {
       heading: "કૂકીઝ અને માપન",
       body: "લોકો આ સાઇટ સુધી કેવી રીતે પહોંચે છે અને તેનો ઉપયોગ કેવી રીતે કરે છે તે અમે માપવા માગીએ છીએ, જેથી કયાં પેજ ખરેખર ઉપયોગી છે તે જાણી શકાય. તમે પસંદ ન કરો ત્યાં સુધી કંઈ માપવામાં આવતું નથી. તમારું નામ, ફોન, ઇમેઇલ કે સંદેશ કોઈ એનાલિટિક્સ સેવાને મોકલાતો નથી. વાંચો અમારી",
-      privacy: "ગોપનીયતા નીતિ (અંગ્રેજીમાં)",
+      privacy: "ગોપનીયતા નીતિ",
       after: ". Escape દબાવવાથી અસ્વીકાર ગણાશે.",
       decline: "અસ્વીકાર",
       analytics: "માત્ર એનાલિટિક્સ",
@@ -399,6 +401,8 @@ function translated(locale: TranslatedLocale): Chrome {
         href: to("/about/"),
         links: [
           { name: w.about, href: to("/about/"), description: w.aboutD },
+          { name: w.team, href: to("/team/") },
+          { name: w.clients, href: to("/our-clients/") },
           { ...technologies, description: w.techD },
         ],
       },
@@ -457,8 +461,8 @@ function translated(locale: TranslatedLocale): Chrome {
           heading: w.group,
           links: [
             { name: w.about, href: to("/about/") },
-            { name: english(w.team), href: "/team/" },
-            { name: english(w.clients), href: "/our-clients/" },
+            { name: w.team, href: to("/team/") },
+            { name: w.clients, href: to("/our-clients/") },
             { name: w.gujarat, href: to("/gujarat/") },
             technologies,
             { name: w.contact, href: to("/contact/") },
@@ -474,9 +478,9 @@ function translated(locale: TranslatedLocale): Chrome {
         },
       ],
       legal: [
-        { name: english(w.privacy), href: "/privacy/" },
-        { name: english(w.terms), href: "/terms/" },
-        { name: english(w.disclaimerLink), href: "/disclaimer/" },
+        { name: w.privacy, href: to("/privacy/") },
+        { name: w.terms, href: to("/terms/") },
+        { name: w.disclaimerLink, href: to("/disclaimer/") },
         { name: english(w.credits), href: "/image-credits/" },
       ],
       contact: w.contact,
@@ -489,7 +493,7 @@ function translated(locale: TranslatedLocale): Chrome {
     },
     bar: { call: w.call, start: w.start, message: w.message },
     whatsapp: { label: w.waLabel, message: w.message },
-    consent: w.consent,
+    consent: { ...w.consent, privacyHref: to("/privacy/") },
   };
 }
 
