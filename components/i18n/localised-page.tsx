@@ -17,6 +17,7 @@ import { LeadForm } from "@/components/forms/lead-form";
 import { HomeHero } from "@/components/shared/home-hero";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
+import { getArticle, getRelated, type Article } from "@/lib/blog";
 import { CITIES } from "@/lib/cities";
 import { CITY_INDEX, findCityBySlug } from "@/lib/city-index";
 import { cityHeroPhoto } from "@/lib/i18n/city-photo";
@@ -26,9 +27,9 @@ import { LOCALE_META, localePath, type TranslatedLocale } from "@/lib/i18n/confi
 import { CITY_NAMES, LABELS } from "@/lib/i18n/labels";
 import { getPage } from "@/lib/i18n/pages";
 import type { Block, Item, PageContent, PageImage } from "@/lib/i18n/types";
-import { ORG_ID, abs, breadcrumbSchema, faqSchema, graph, webPageSchema, type Crumb } from "@/lib/schema";
+import { ORG_ID, abs, articleSchema, breadcrumbSchema, faqSchema, graph, personSchema, webPageSchema, type Crumb } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
-import { LEADERSHIP, SITE, mailHref, telHref, whatsappHref } from "@/lib/site";
+import { LEADERSHIP, SITE, mailHref, whatsappHref } from "@/lib/site";
 import { H2 } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
@@ -96,13 +97,18 @@ const BTN_GHOST = `${BTN} border-[1.5px] border-white/40 text-white hover:border
 export function localisedMetadata(locale: TranslatedLocale, path: string) {
   const page = getPage(locale, path);
   const city = cityFor(path);
+  const article = articleFor(path);
   return pageMeta({
     title: page.title,
     description: page.description,
     path: localePath(path, locale),
-    ogHeadline: city ? `Business Registration in ${city.name}` : OG_HEADLINE[path],
+    type: article ? "article" : "website",
+    ogHeadline: article ? article.title : city ? `Business Registration in ${city.name}` : OG_HEADLINE[path],
   });
 }
+
+/** The English article behind a guide: its dates, author and sources. */
+const articleFor = (path: string) => getArticle(path.match(/^\/blog\/([^/]+)\/$/)?.[1] ?? "");
 
 /** The city a path belongs to, or undefined. */
 const cityFor = (path: string) => findCityBySlug(path.replace(/\//g, ""));
@@ -115,6 +121,9 @@ function crumbsFor(locale: TranslatedLocale, path: string, page: PageContent): C
   }
   if (cityFor(path)) {
     crumbs.push({ name: getPage(locale, "/gujarat/").crumb, path: localePath("/gujarat/", locale) });
+  }
+  if (articleFor(path)) {
+    crumbs.push({ name: getPage(locale, "/blog/").crumb, path: localePath("/blog/", locale) });
   }
   crumbs.push({ name: page.crumb, path: localePath(path, locale) });
   return crumbs;
@@ -129,6 +138,9 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
   const isContact = path === "/contact/";
   const city = cityFor(path);
   const isLegal = !page.cta;
+  const article = articleFor(path);
+  // The insurance guides are answered by the Chairman on a separate number.
+  const phone = article?.author.phone ?? SITE.phone;
   const photo = city ? cityHeroPhoto(city.slug) : page.image ? PHOTOS[page.image] : undefined;
   const crumbs = crumbsFor(locale, path, page);
 
@@ -155,6 +167,22 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
       ],
     });
   }
+  if (article) {
+    nodes.push({
+      ...articleSchema({
+        title: page.h1,
+        description: page.description,
+        slug: article.slug,
+        published: article.published,
+        updated: article.updated,
+        author: article.category === "Insurance Awareness" ? "chairman" : "organization",
+      }),
+      url: abs(url),
+      mainEntityOfPage: { "@type": "WebPage", "@id": abs(url) },
+      inLanguage: LOCALE_META[locale].htmlLang,
+    });
+    if (article.category === "Insurance Awareness") nodes.push(personSchema());
+  }
   if (page.faqs?.length) nodes.push(faqSchema(page.faqs.map(([q, a]) => ({ q, a }))));
 
   const actions = (
@@ -163,9 +191,14 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         {chrome.cta}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
-      <TrackedLink href={telHref} event="phone_click" params={{ label: `${locale}_hero` }} className={BTN_GHOST}>
+      <TrackedLink
+        href={`tel:${phone.e164}`}
+        event="phone_click"
+        params={{ label: `${locale}_hero` }}
+        className={BTN_GHOST}
+      >
         <Phone className="h-4 w-4" aria-hidden="true" />
-        {SITE.phone.display}
+        {phone.display}
       </TrackedLink>
     </div>
   );
@@ -261,7 +294,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         </section>
       ) : null}
 
-      {isContact ? <Enquiry locale={locale} page={page} path={path} /> : null}
+      {isContact ? <Enquiry locale={locale} page={page} path={path} phone={phone} /> : null}
 
       {page.blocks.map((block, i) => (
         <BlockSection key={block.h} block={block} index={i} locale={locale} learn={t.learn} />
@@ -296,11 +329,13 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         </section>
       ) : null}
 
-      {isContact || isLegal ? null : <Enquiry locale={locale} page={page} path={path} />}
+      {article ? <ArticleFoot article={article} locale={locale} /> : null}
+
+      {isContact || isLegal ? null : <Enquiry locale={locale} page={page} path={path} phone={phone} />}
 
       <div className={`${CONTAINER} py-8 text-[0.9375rem] leading-[1.7] text-[#5b6778]`}>
         <p>
-          {isLegal ? null : <>{t.timeline} </>}
+          {isLegal ? null : <>{article || path === "/blog/" ? t.articleNote : t.timeline} </>}
           <a href={path} hrefLang="en-IN" className="font-semibold text-[#1872a3] underline-offset-4 hover:underline">
             {t.english}
           </a>
@@ -643,7 +678,63 @@ function ClientGrid({ heading }: { heading: string }) {
   );
 }
 
-function Enquiry({ locale, page, path }: { locale: TranslatedLocale; page: PageContent; path: string }) {
+/** Related guides and the official sources, both from the English article. */
+function ArticleFoot({ article, locale }: { article: Article; locale: TranslatedLocale }) {
+  const t = LABELS[locale];
+  const related = getRelated(article);
+  return (
+    <section className="border-t border-[#e3e9ef] py-12 md:py-16">
+      <div className={`${CONTAINER} grid gap-10 md:grid-cols-2 md:gap-16`}>
+        <div>
+          <h2 className="text-xl font-bold text-[#122640]">{t.related}</h2>
+          <ul className="mt-4 border-t border-[#d5dee7]">
+            {related.map((item) => (
+              <li key={item.slug} className="border-b border-[#d5dee7]">
+                <Link
+                  href={localePath(`/blog/${item.slug}/`, locale)}
+                  className="flex min-h-[3.25rem] items-center justify-between gap-4 py-2 font-semibold text-[#122640] hover:text-[#1872a3]"
+                >
+                  {getPage(locale, `/blog/${item.slug}/`).h1}
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#1872a3]" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className="text-xl font-bold text-[#122640]">{t.sources}</h2>
+          <ul className="mt-4 flex flex-col gap-3">
+            {article.sources.map((source) => (
+              <li key={source.url}>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  lang="en"
+                  className="font-medium text-[#1872a3] underline-offset-4 hover:underline"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Enquiry({
+  locale,
+  page,
+  path,
+  phone,
+}: {
+  locale: TranslatedLocale;
+  page: PageContent;
+  path: string;
+  phone: { display: string; e164: string };
+}) {
   const chrome = getChrome(locale);
   const label = `${locale}_enquiry`;
   const row = "flex min-h-[3.25rem] items-center gap-4 border-t border-[#d5dee7] py-3 font-semibold text-[#122640]";
@@ -657,14 +748,19 @@ function Enquiry({ locale, page, path }: { locale: TranslatedLocale; page: PageC
           </h2>
           <ul className="mt-8 border-b border-[#d5dee7]">
             <li>
-              <TrackedLink href={telHref} event="phone_click" params={{ label }} className={`${row} hover:text-[#1872a3]`}>
+              <TrackedLink
+                href={`tel:${phone.e164}`}
+                event="phone_click"
+                params={{ label }}
+                className={`${row} hover:text-[#1872a3]`}
+              >
                 <Phone className="h-5 w-5 text-[#1872a3]" aria-hidden="true" />
-                {SITE.phone.display}
+                {phone.display}
               </TrackedLink>
             </li>
             <li>
               <TrackedLink
-                href={whatsappHref(chrome.whatsapp.message)}
+                href={whatsappHref(chrome.whatsapp.message).replace(SITE.phone.whatsapp, phone.e164.slice(1))}
                 external
                 event="whatsapp_click"
                 params={{ label }}

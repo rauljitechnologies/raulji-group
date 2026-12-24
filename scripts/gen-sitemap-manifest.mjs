@@ -60,6 +60,9 @@ const DATA_FILES = [
   "lib/gst.ts",
   "lib/city-gst.ts",
   // The Hindi and Gujarati pages.
+  "lib/i18n/content/blog/insurance.ts",
+  "lib/i18n/content/blog/registrations.ts",
+  "lib/i18n/content/blog/structure.ts",
   "lib/i18n/content/cities.ts",
   "lib/i18n/content/company.ts",
   "lib/i18n/content/group.ts",

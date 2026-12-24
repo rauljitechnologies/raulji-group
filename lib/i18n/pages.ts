@@ -1,4 +1,5 @@
 import { findCityBySlug } from "@/lib/city-index";
+import { articlePage, BLOG_INDEX } from "./article-page";
 import { cityPage } from "./city-page";
 import { LOCALISED_PATHS, type STATIC_PATHS, type TranslatedLocale } from "./config";
 import { CLIENTS_PAGE, DIGITAL, DISCLAIMER, IT, PRIVACY, TEAM, TERMS } from "./content/company";
@@ -37,11 +38,14 @@ const PAGES: Record<(typeof STATIC_PATHS)[number], PageSet> = {
   "/privacy/": PRIVACY,
   "/terms/": TERMS,
   "/disclaimer/": DISCLAIMER,
+  "/blog/": BLOG_INDEX,
 };
 
 export function getPage(locale: TranslatedLocale, path: string): PageContent {
   const city = findCityBySlug(path.replace(/\//g, ""));
   if (city) return cityPage(locale, city.slug);
+  const slug = path.match(/^\/blog\/([^/]+)\/$/)?.[1];
+  if (slug) return articlePage(locale, slug);
   const set = PAGES[path as keyof typeof PAGES];
   if (!set) throw new Error(`No ${locale} content for ${path}`);
   return set[locale];

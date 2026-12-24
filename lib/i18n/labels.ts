@@ -24,6 +24,9 @@ export const LABELS: Record<
     leadership: string;
     chairman: string;
     english: string;
+    sources: string;
+    related: string;
+    articleNote: string;
   }
 > = {
   hi: {
@@ -48,6 +51,9 @@ export const LABELS: Record<
     leadership: "नेतृत्व",
     chairman: "चेयरमैन, राउलजी ग्रुप",
     english: "यह पेज अंग्रेज़ी में देखें",
+    sources: "आधिकारिक स्रोत",
+    related: "यह भी पढ़ें",
+    articleNote: "यह लेख सामान्य जानकारी के लिए है और अंग्रेज़ी लेख का छोटा रूप है। नियम और फ़ीस बदलते रहते हैं; फ़ैसला लेने से पहले संबंधित विभाग या योग्य पेशेवर से मौजूदा स्थिति जाँच लें।",
   },
   gu: {
     home: "હોમ",
@@ -71,6 +77,9 @@ export const LABELS: Record<
     leadership: "નેતૃત્વ",
     chairman: "ચેરમેન, રાઉલજી ગ્રુપ",
     english: "આ પેજ અંગ્રેજીમાં જુઓ",
+    sources: "સત્તાવાર સ્રોત",
+    related: "આ પણ વાંચો",
+    articleNote: "આ લેખ સામાન્ય માહિતી માટે છે અને અંગ્રેજી લેખનું ટૂંકું રૂપ છે. નિયમો અને ફી બદલાતાં રહે છે; નિર્ણય લેતા પહેલાં સંબંધિત વિભાગ કે લાયક વ્યાવસાયિક પાસે હાલની સ્થિતિ તપાસી લો.",
   },
 };
 

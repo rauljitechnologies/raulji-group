@@ -3,6 +3,8 @@ import { LOCALISED_PATHS, languageAlternates, localePath, splitLocale } from "@/
 import { getChrome, getFormCopy } from "@/lib/i18n/chrome";
 import { CITY_TEXT } from "@/lib/i18n/content/cities";
 import { CITY_INDEX } from "@/lib/city-index";
+import { LOCALISED_ARTICLES } from "@/lib/i18n/blog-slugs";
+import { ARTICLES, ARTICLE_SLUGS } from "@/lib/blog";
 import { getPage } from "@/lib/i18n/pages";
 import { FORM_EN } from "@/lib/i18n/form-copy";
 import { SERVICE_OPTION_GROUPS } from "@/components/forms/lead-form";
@@ -60,6 +62,8 @@ describe("every translated page", () => {
     const allowed = new Set([PROFESSIONAL_FEE.pvt, PROFESSIONAL_FEE.llp, GST_FEE.amount, "₹40", "₹20", "₹25"]);
     for (const locale of LANGS) {
       for (const path of LOCALISED_PATHS) {
+        // The guides quote statutory limits; they are checked below instead.
+        if (path.startsWith("/blog/")) continue;
         for (const [amount] of JSON.stringify(getPage(locale, path)).matchAll(/₹[\d,]+\d/g)) {
           expect(allowed, `${locale} ${path}`).toContain(amount);
         }
@@ -89,6 +93,25 @@ describe("city pages", () => {
   });
 });
 
+describe("guides", () => {
+  it("translates every article, and lists each one", () => {
+    expect([...LOCALISED_ARTICLES].sort()).toEqual([...ARTICLE_SLUGS].sort());
+  });
+
+  // A figure the English article does not state is either a typo or invented.
+  it("states no rupee amount the English article does not", () => {
+    for (const article of ARTICLES) {
+      const english = JSON.stringify(article).replace(/Rs\.? /g, "₹");
+      for (const locale of LANGS) {
+        const text = JSON.stringify(getPage(locale, `/blog/${article.slug}/`));
+        for (const [amount] of text.matchAll(/₹\d[\d,.]*\d|₹\d/g)) {
+          expect(english, `${locale} ${article.slug}: ${amount}`).toContain(amount);
+        }
+      }
+    }
+  });
+});
+
 describe("language URLs", () => {
   it("round-trips a path through its prefix", () => {
     for (const path of LOCALISED_PATHS) {
@@ -99,8 +122,8 @@ describe("language URLs", () => {
   });
 
   it("leaves a page with no translation at its English URL and out of hreflang", () => {
-    expect(localePath("/blog/", "hi")).toBe("/blog/");
-    expect(languageAlternates("/blog/", "https://www.raulji.com")).toBeUndefined();
+    expect(localePath("/surat/llp-registration/", "hi")).toBe("/surat/llp-registration/");
+    expect(languageAlternates("/surat/llp-registration/", "https://www.raulji.com")).toBeUndefined();
   });
 
   it("gives all three versions and x-default for a translated page", () => {
