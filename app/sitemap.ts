@@ -200,6 +200,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     LOCALISED_PATHS.map((path) => ({
       url: url(localePath(path, locale)),
       lastModified: latest(
+        files["lib/i18n/content/blog/insurance.ts"],
+        files["lib/i18n/content/blog/registrations.ts"],
+        files["lib/i18n/content/blog/structure.ts"],
         files["lib/i18n/content/cities.ts"],
         files["lib/i18n/content/company.ts"],
         files["lib/i18n/content/group.ts"],

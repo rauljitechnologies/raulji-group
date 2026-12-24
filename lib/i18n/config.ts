@@ -1,4 +1,5 @@
 import { CITY_INDEX } from "@/lib/city-index";
+import { LOCALISED_ARTICLES } from "./blog-slugs";
 
 /**
  * Languages (client instruction, 2026-12-24).
@@ -52,12 +53,14 @@ export const STATIC_PATHS = [
   "/privacy/",
   "/terms/",
   "/disclaimer/",
+  "/blog/",
 ] as const;
 
-/** Every translated path: the pages above and the 33 city pages. */
+/** Every translated path: the pages above, the 33 city pages and the guides. */
 export const LOCALISED_PATHS: readonly string[] = [
   ...STATIC_PATHS,
   ...CITY_INDEX.map((city) => `/${city.slug}/`),
+  ...LOCALISED_ARTICLES.map((slug) => `/blog/${slug}/`),
 ];
 
 const LOCALISED = new Set<string>(LOCALISED_PATHS);

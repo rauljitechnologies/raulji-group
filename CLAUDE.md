@@ -650,8 +650,13 @@ Gujarati.
   `LOCALISED_PATHS` in `lib/i18n/config.ts`. Extended 2026-12-25, by client
   instruction, to the 33 city pages, team, clients, the two technology pages and
   the legal pages.
-- Not translated: the blog, the 25 city + service pages and `/image-credits/`.
-  They carry no hreflang.
+- The 29 guides are translated as shorter versions, in `lib/i18n/content/blog/`.
+  Dates, author, phone number and official sources are read from the English
+  article. A test fails if a translation states a rupee amount its English
+  article does not, so a change to a figure has to be made in all three. A new
+  guide needs its slug in `lib/i18n/blog-slugs.ts` and both translations.
+- Not translated: the 25 city + service pages and `/image-credits/`. They carry
+  no hreflang.
 - City pages: each city has its own text in `lib/i18n/content/cities.ts`, and a
   test fails if two cities share any (rule 17).
 - Legal pages say that the English text prevails. They need a reviewer who can
