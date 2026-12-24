@@ -8,7 +8,7 @@ import { Menu, X, ChevronDown, Phone, Mail, ExternalLink } from "lucide-react";
 import type { NavGroup, NavLink } from "@/lib/nav";
 import type { Chrome } from "@/lib/i18n/chrome";
 import type { Locale } from "@/lib/i18n/config";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { LanguageDropdown } from "@/components/layout/language-switcher";
 import { useLocationDrawer } from "@/components/shared/location-drawer";
 import { SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
@@ -100,12 +100,9 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           {/* The strap matches `SITE.description`, so the header and the
               structured data describe the same business (master rules 5, 17
               and 39: consulting first, India-wide). */}
-          <div className="flex items-center gap-6">
-            <span className="hidden whitespace-nowrap text-secondary-foreground/75 lg:block">
-              {chrome.strap}
-            </span>
-            <LanguageSwitcher locale={locale} label={chrome.language} />
-          </div>
+          <span className="hidden whitespace-nowrap text-secondary-foreground/75 lg:block">
+            {chrome.strap}
+          </span>
         </div>
       </div>
 
@@ -138,7 +135,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         {/* Desktop mega menu */}
         <nav aria-label="Main" className="hidden lg:block" ref={navRef}>
           <ul
-            className="flex items-center gap-1"
+            className="flex items-center xl:gap-1"
             onMouseLeave={() => setOpenGroup(null)}
           >
             {chrome.nav.map((group) => (
@@ -155,7 +152,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
               <Link
                 href={chrome.contactHref}
                 className={cn(
-                  "relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
+                  "relative block whitespace-nowrap px-2 py-2 text-sm xl:px-3 font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
                   isActive(chrome.contactHref)
                     ? "text-primary-ink after:bg-primary-ink"
                     : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
@@ -180,11 +177,12 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           wide band of nothing in between, with the primary action of the site
           (master rule 22) behind a tap. The nav keeps its own `lg` breakpoint.
         */}
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <LanguageDropdown locale={locale} label={chrome.language} />
           <Link
             href={chrome.ctaHref}
             onClick={() => track("primary_cta_click", { label: "header" })}
-            className="hidden h-11 items-center rounded-[4px] bg-secondary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d] md:inline-flex"
+            className="hidden h-11 items-center rounded-[4px] bg-secondary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d] md:inline-flex lg:px-4 xl:px-5"
           >
             {chrome.cta}
           </Link>
@@ -234,7 +232,7 @@ function MegaMenuItem({
         <Link
           href={group.href}
           className={cn(
-            "block relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
+            "block relative whitespace-nowrap px-2 py-2 text-sm xl:px-3 font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
             active
               ? "text-primary-ink after:bg-primary-ink"
               : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
@@ -261,7 +259,7 @@ function MegaMenuItem({
         aria-controls={panelId}
         onClick={() => (open ? onClose() : onOpen())}
         className={cn(
-          "flex items-center gap-1 relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
+          "flex items-center gap-1 relative whitespace-nowrap px-2 py-2 text-sm xl:px-3 font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
           active || open
             ? "text-primary-ink after:bg-primary-ink"
             : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",

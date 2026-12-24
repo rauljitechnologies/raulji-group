@@ -237,8 +237,8 @@ Development Authority of India (irdai.gov.in). Each guide lists its sources.
 
 ## Languages
 
-The main pages are also published in Hindi and Gujarati, at the same path under
-a language prefix. The guides and city pages are in English only.
+The site is also published in Hindi and Gujarati, at the same path under a
+language prefix. The guides and the city + service pages are in English only.
 
 - Hindi: https://www.raulji.com/hi/
 - Gujarati: https://www.raulji.com/gu/

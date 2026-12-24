@@ -98,7 +98,7 @@ export function ConsentBanner({ chrome }: { chrome: { consent: Chrome["consent"]
             </p>
             <p id="consent-body" className="max-w-[58rem] text-[0.8125rem]/[1.6] leading-[1.6] text-[#c9d6e3]">
               {t.body}{" "}
-              <Link href="/privacy/" className="font-semibold text-white underline underline-offset-2">
+              <Link href={t.privacyHref} className="font-semibold text-white underline underline-offset-2">
                 {t.privacy}
               </Link>
               {t.after}

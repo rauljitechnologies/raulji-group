@@ -1,3 +1,5 @@
+import { CITY_INDEX } from "@/lib/city-index";
+
 /**
  * Languages (client instruction, 2026-12-24).
  *
@@ -17,15 +19,15 @@ export type TranslatedLocale = Exclude<Locale, "en">;
 
 export const LOCALE_META: Record<
   Locale,
-  { htmlLang: string; ogLocale: string; name: string; label: string }
+  { htmlLang: string; ogLocale: string; name: string; label: string; /** For a tight header. */ short: string }
 > = {
-  en: { htmlLang: "en-IN", ogLocale: "en_IN", name: "English", label: "English" },
-  hi: { htmlLang: "hi-IN", ogLocale: "hi_IN", name: "Hindi", label: "हिन्दी" },
-  gu: { htmlLang: "gu-IN", ogLocale: "gu_IN", name: "Gujarati", label: "ગુજરાતી" },
+  en: { htmlLang: "en-IN", ogLocale: "en_IN", name: "English", label: "English", short: "EN" },
+  hi: { htmlLang: "hi-IN", ogLocale: "hi_IN", name: "Hindi", label: "हिन्दी", short: "हि" },
+  gu: { htmlLang: "gu-IN", ogLocale: "gu_IN", name: "Gujarati", label: "ગુજરાતી", short: "ગુ" },
 };
 
-/** English paths that also exist under /hi/ and /gu/. */
-export const LOCALISED_PATHS = [
+/** English paths, other than the city pages, that also exist under /hi/ and /gu/. */
+export const STATIC_PATHS = [
   "/",
   "/services/business-consulting/",
   "/services/business-registration/",
@@ -43,7 +45,20 @@ export const LOCALISED_PATHS = [
   "/about/",
   "/faqs/",
   "/contact/",
+  "/team/",
+  "/our-clients/",
+  "/services/it/",
+  "/services/digital/",
+  "/privacy/",
+  "/terms/",
+  "/disclaimer/",
 ] as const;
+
+/** Every translated path: the pages above and the 33 city pages. */
+export const LOCALISED_PATHS: readonly string[] = [
+  ...STATIC_PATHS,
+  ...CITY_INDEX.map((city) => `/${city.slug}/`),
+];
 
 const LOCALISED = new Set<string>(LOCALISED_PATHS);
 

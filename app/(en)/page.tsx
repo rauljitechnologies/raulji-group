@@ -105,9 +105,9 @@ export const metadata = pageMeta({
  * - GST, legal and documentation services were removed from the group's
  *   offering on 2026-09-16 (master rule 15), so the journey band and the
  *   consulting list describe what the group actually does.
- * - Photographs are self-hosted WebP. The hero and the closing section show
- *   Gujarat (GIFT City, and the Laxmi Vilas Palace in Vadodara) since
- *   2026-12-24, replacing stock towers and a Toronto skyline. Alt text
+ * - Photographs are self-hosted WebP. The closing section shows the Laxmi
+ *   Vilas Palace in Vadodara since 2026-12-24, replacing a Toronto skyline.
+ *   Alt text
  *   describes what is in each photograph and does not present it as a Raulji
  *   Group office or team. The leadership portrait is the client-supplied
  *   photograph from lib/site.ts.
@@ -313,28 +313,47 @@ export default function HomePage() {
       */}
       <HomeHero
         eyebrow="Raulji Group"
-        heading="Business Consulting & Registration Services for Entrepreneurs in India"
+        heading={
+          <>
+            Business Consulting & Registration Services{" "}
+            <span className="text-[#1872a3]">for Entrepreneurs in India</span>
+          </>
+        }
         brandLine={
           <>
             {SITE.taglineParts[0]}{" "}
-            <span className="text-[#7cc8ec]">{SITE.taglineParts[1]}</span>
+            <span className="text-[#1872a3]">{SITE.taglineParts[1]}</span>
           </>
         }
-        photoAlt="GIFT City in Gandhinagar, Gujarat: office towers beside wide roads"
-        photoCaption="GIFT City, Gandhinagar"
+        points={["Business Consulting", "Business Registration", "Insurance Services", "Technology & Digital"]}
+        photoAlt="Glass corporate office towers seen from street level against the sky"
+        statement="Leadership Built on Relationships. Trust Built for the Long Term."
         factsLabel="Key facts"
         facts={KEY_FACTS}
       >
-        <p className="text-pretty text-lg/[1.65] leading-[1.65] text-white">
+        <p className="max-w-[32.5rem] text-pretty text-base/[1.7] leading-[1.7] sm:text-lg/[1.7]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
-          owners make informed decisions, set up the right structure, and move forward with clarity.
+          owners make informed decisions, set up the right structure, and move forward with
+          clarity.
+        </p>
+        {/*
+          Gujarat-first, India-wide (client instruction, 2026-12-19). The H1
+          stays India-wide under master rules 4, 5 and 17; this line names the
+          home market. "Filed online" is limited to company and LLP
+          incorporation on purpose: partnership and shop registrations are
+          state processes, and not every state's is verified as online.
+        */}
+        <p className="-mt-3 max-w-[32.5rem] text-pretty text-[0.9375rem] leading-[1.7] text-[#5b6778]">
+          Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
+          and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
+          can register without visiting us.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <TrackedLink
             href="/contact/"
             event="primary_cta_click"
             params={{ label: "home_hero" }}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition-colors hover:bg-[#e8f5fb]"
+            className={BTN_DARK}
           >
             Talk to an Expert
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -343,22 +362,11 @@ export default function HomePage() {
             href="/services/"
             event="service_card_click"
             params={{ label: "home_hero_services" }}
-            className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-white/40 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-[#122640] px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-white"
           >
             Explore Our Services
           </TrackedLink>
         </div>
-        {/*
-          Gujarat-first, India-wide (client instruction, 2026-12-19). "Filed
-          online" is limited to company and LLP incorporation on purpose:
-          partnership and shop registrations are state processes, and not
-          every state's is verified as online.
-        */}
-        <p className="text-pretty text-[0.9375rem] leading-[1.7]">
-          Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
-          and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
-          can register without visiting us.
-        </p>
       </HomeHero>
 
       {/* 3. One group, end to end. */}

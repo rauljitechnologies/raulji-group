@@ -17,7 +17,10 @@ import { LeadForm } from "@/components/forms/lead-form";
 import { HomeHero } from "@/components/shared/home-hero";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
-import { CITY_INDEX } from "@/lib/city-index";
+import { CITIES } from "@/lib/cities";
+import { CITY_INDEX, findCityBySlug } from "@/lib/city-index";
+import { cityHeroPhoto } from "@/lib/i18n/city-photo";
+import { CLIENTS } from "@/lib/clients";
 import { getChrome, getFormCopy } from "@/lib/i18n/chrome";
 import { LOCALE_META, localePath, type TranslatedLocale } from "@/lib/i18n/config";
 import { CITY_NAMES, LABELS } from "@/lib/i18n/labels";
@@ -75,6 +78,13 @@ const OG_HEADLINE: Record<string, string> = {
   "/about/": "About Raulji Group",
   "/faqs/": "Business Registration FAQs",
   "/contact/": "Contact Raulji Group",
+  "/team/": "The people behind Raulji Group",
+  "/our-clients/": "The businesses we work with",
+  "/services/it/": "IT and Digital Solutions",
+  "/services/digital/": "Digital Marketing Services",
+  "/privacy/": "Privacy Policy",
+  "/terms/": "Terms of Service",
+  "/disclaimer/": "Disclaimer",
 };
 
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
@@ -85,19 +95,26 @@ const BTN_GHOST = `${BTN} border-[1.5px] border-white/40 text-white hover:border
 
 export function localisedMetadata(locale: TranslatedLocale, path: string) {
   const page = getPage(locale, path);
+  const city = cityFor(path);
   return pageMeta({
     title: page.title,
     description: page.description,
     path: localePath(path, locale),
-    ogHeadline: OG_HEADLINE[path],
+    ogHeadline: city ? `Business Registration in ${city.name}` : OG_HEADLINE[path],
   });
 }
+
+/** The city a path belongs to, or undefined. */
+const cityFor = (path: string) => findCityBySlug(path.replace(/\//g, ""));
 
 function crumbsFor(locale: TranslatedLocale, path: string, page: PageContent): Crumb[] {
   const t = LABELS[locale];
   const crumbs: Crumb[] = [{ name: t.home, path: localePath("/", locale) }];
   if (path.startsWith("/services/") && path !== "/services/") {
     crumbs.push({ name: t.services, path: localePath("/services/", locale) });
+  }
+  if (cityFor(path)) {
+    crumbs.push({ name: getPage(locale, "/gujarat/").crumb, path: localePath("/gujarat/", locale) });
   }
   crumbs.push({ name: page.crumb, path: localePath(path, locale) });
   return crumbs;
@@ -110,6 +127,9 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
   const url = localePath(path, locale);
   const isHome = path === "/";
   const isContact = path === "/contact/";
+  const city = cityFor(path);
+  const isLegal = !page.cta;
+  const photo = city ? cityHeroPhoto(city.slug) : page.image ? PHOTOS[page.image] : undefined;
   const crumbs = crumbsFor(locale, path, page);
 
   const nodes: object[] = [
@@ -120,7 +140,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
     },
   ];
   if (!isHome) nodes.push(breadcrumbSchema(crumbs));
-  if (path.startsWith("/services/") && path !== "/services/") {
+  if (city || (path.startsWith("/services/") && path !== "/services/")) {
     nodes.push({
       "@type": "Service",
       "@id": `${abs(url)}#service`,
@@ -129,6 +149,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
       url: abs(url),
       provider: { "@id": ORG_ID },
       areaServed: [
+        ...(city ? [{ "@type": "City", name: city.name }] : []),
         { "@type": "AdministrativeArea", name: "Gujarat" },
         { "@type": "Country", name: "India" },
       ],
@@ -142,16 +163,10 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         {chrome.cta}
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
-      {isHome ? (
-        <Link href={localePath("/services/", locale)} className={BTN_GHOST}>
-          {t.explore}
-        </Link>
-      ) : (
-        <TrackedLink href={telHref} event="phone_click" params={{ label: `${locale}_hero` }} className={BTN_GHOST}>
-          <Phone className="h-4 w-4" aria-hidden="true" />
-          {SITE.phone.display}
-        </TrackedLink>
-      )}
+      <TrackedLink href={telHref} event="phone_click" params={{ label: `${locale}_hero` }} className={BTN_GHOST}>
+        <Phone className="h-4 w-4" aria-hidden="true" />
+        {SITE.phone.display}
+      </TrackedLink>
     </div>
   );
 
@@ -165,11 +180,12 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
           heading={page.h1}
           brandLine={
             <>
-              {t.brand[0]} <span className="text-[#7cc8ec]">{t.brand[1]}</span>
+              {t.brand[0]} <span className="text-[#1872a3]">{t.brand[1]}</span>
             </>
           }
-          photoAlt={page.alt}
-          photoCaption={t.heroCaption}
+          points={t.points}
+          photoAlt={page.alt ?? ""}
+          statement={chrome.footer.statement}
           factsLabel={t.glance}
           facts={(page.glance ?? []).map(([label, value], i) => ({
             label,
@@ -177,14 +193,30 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             icon: [MapPin, Route, Compass, Layers][i] ?? Layers,
           }))}
         >
-          <p className="text-pretty text-lg leading-[1.75]">{page.lead}</p>
-          {actions}
+          <p className="max-w-[34rem] text-pretty text-lg leading-[1.75]">{page.lead}</p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href="#enquiry" className={`${BTN} bg-[#122640] text-white hover:bg-[#0c1a2d]`}>
+              {chrome.cta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <Link
+              href={localePath("/services/", locale)}
+              className={`${BTN} border-[1.5px] border-[#122640] text-[#122640] hover:bg-white`}
+            >
+              {t.explore}
+            </Link>
+          </div>
         </HomeHero>
       ) : (
         <section aria-labelledby="page-h1" className="bg-[#0c1a2d] pt-[6.75rem] text-white sm:pt-28">
           <div className={CONTAINER}>
             <Trail crumbs={crumbs} label={t.breadcrumb} />
-            <div className="grid items-center gap-10 pb-12 pt-6 sm:pb-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-20">
+            <div
+              className={cn(
+                "grid items-center gap-10 pb-12 pt-6 sm:pb-16",
+                photo && "lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-20",
+              )}
+            >
               <div className="flex min-w-0 flex-col gap-5">
                 <p className="text-base font-semibold text-[#7cc8ec]">{page.eyebrow}</p>
                 <h1
@@ -194,19 +226,21 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
                   {page.h1}
                 </h1>
                 <p className="max-w-[38rem] text-pretty text-lg leading-[1.75] text-[#c9d6e3]">{page.lead}</p>
-                <div className="mt-2">{actions}</div>
+                {isLegal ? null : <div className="mt-2">{actions}</div>}
               </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#122640]">
-                <Image
-                  src={PHOTOS[page.image]}
-                  alt={page.alt}
-                  fill
-                  priority
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 34rem, 100vw"
-                  className="object-cover"
-                />
-              </div>
+              {photo ? (
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#122640]">
+                  <Image
+                    src={photo}
+                    alt={page.alt ?? ""}
+                    fill
+                    priority
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 34rem, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -233,7 +267,9 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         <BlockSection key={block.h} block={block} index={i} locale={locale} learn={t.learn} />
       ))}
 
-      {path === "/about/" ? <Leadership locale={locale} /> : null}
+      {path === "/about/" || path === "/team/" ? <Leadership locale={locale} /> : null}
+      {path === "/our-clients/" ? <ClientGrid heading={page.crumb} /> : null}
+      {city ? <Nearby slug={city.slug} locale={locale} /> : null}
       {path === "/gujarat/" ? <Cities locale={locale} /> : null}
 
       {page.faqs?.length ? (
@@ -260,11 +296,11 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         </section>
       ) : null}
 
-      {isContact ? null : <Enquiry locale={locale} page={page} path={path} />}
+      {isContact || isLegal ? null : <Enquiry locale={locale} page={page} path={path} />}
 
       <div className={`${CONTAINER} py-8 text-[0.9375rem] leading-[1.7] text-[#5b6778]`}>
         <p>
-          {t.timeline}{" "}
+          {isLegal ? null : <>{t.timeline} </>}
           <a href={path} hrefLang="en-IN" className="font-semibold text-[#1872a3] underline-offset-4 hover:underline">
             {t.english}
           </a>
@@ -547,7 +583,7 @@ function Cities({ locale }: { locale: TranslatedLocale }) {
           {CITY_INDEX.map((city) => (
             <li key={city.slug} className="border-t border-[#e3e9ef]">
               <TrackedLink
-                href={`/${city.slug}/`}
+                href={localePath(`/${city.slug}/`, locale)}
                 event="city_page_click"
                 params={{ city: city.name, label: `${locale}_gujarat` }}
                 className="flex min-h-[3.25rem] items-center justify-between gap-2 font-semibold text-[#122640] hover:text-[#1872a3]"
@@ -559,6 +595,50 @@ function Cities({ locale }: { locale: TranslatedLocale }) {
           ))}
         </ul>
       </div>
+    </section>
+  );
+}
+
+function Nearby({ slug, locale }: { slug: string; locale: TranslatedLocale }) {
+  const nearby = CITIES.find((city) => city.slug === slug)?.nearby ?? [];
+  if (!nearby.length) return null;
+  return (
+    <section aria-labelledby="nearby-h" className="border-t border-[#e3e9ef] py-10 md:py-12">
+      <div className={`${CONTAINER} flex flex-col gap-5 md:flex-row md:items-center md:gap-10`}>
+        <h2 id="nearby-h" className="text-xl font-bold text-[#122640]">
+          {LABELS[locale].nearby}
+        </h2>
+        <ul className="flex flex-wrap gap-2.5">
+          {nearby.map((near) => (
+            <li key={near}>
+              <Link
+                href={localePath(`/${near}/`, locale)}
+                className="inline-flex min-h-[2.75rem] items-center rounded-[4px] border border-[#cfd9e3] px-4 font-semibold text-[#122640] hover:border-[#1872a3] hover:text-[#1872a3]"
+              >
+                {CITY_NAMES[near]?.[locale] ?? near}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** The same 37 logos as the English page (lib/clients.ts), as a still grid. */
+function ClientGrid({ heading }: { heading: string }) {
+  return (
+    <section aria-label={heading} className="border-t border-[#e3e9ef] py-14 md:py-20">
+      <ul className={`${CONTAINER} grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5`}>
+        {CLIENTS.map((client) => (
+          <li key={client.slug} className="flex flex-col items-center gap-2 rounded-md border border-[#e3e9ef] p-4 text-center">
+            <Image src={client.logo} alt="" sizes="180px" className="h-auto w-full max-w-[10rem]" />
+            <span lang="en" className="text-[0.9375rem] font-semibold leading-snug text-[#122640]">
+              {client.name}
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

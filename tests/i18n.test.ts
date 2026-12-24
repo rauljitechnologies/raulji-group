@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { LOCALISED_PATHS, languageAlternates, localePath, splitLocale } from "@/lib/i18n/config";
 import { getChrome, getFormCopy } from "@/lib/i18n/chrome";
+import { CITY_TEXT } from "@/lib/i18n/content/cities";
+import { CITY_INDEX } from "@/lib/city-index";
 import { getPage } from "@/lib/i18n/pages";
 import { FORM_EN } from "@/lib/i18n/form-copy";
 import { SERVICE_OPTION_GROUPS } from "@/components/forms/lead-form";
@@ -28,7 +30,7 @@ describe("every translated page", () => {
         expect(page.description.length, page.description).toBeGreaterThanOrEqual(120);
         expect(page.description.length, page.description).toBeLessThanOrEqual(160);
         expect(page.h1.length).toBeLessThanOrEqual(70);
-        expect(page.alt.length).toBeLessThanOrEqual(100);
+        expect((page.alt ?? "").length).toBeLessThanOrEqual(100);
         const text = JSON.stringify(page);
         expect(text).toMatch(SCRIPT[locale]);
         expect(text).not.toMatch(OTHER[locale]);
@@ -38,7 +40,7 @@ describe("every translated page", () => {
         for (const block of getPage(locale, path).blocks) {
           if (block.t !== "cards" && block.t !== "steps") continue;
           for (const [, , href] of block.items) {
-            if (href?.startsWith("/")) expect(LOCALISED_PATHS as readonly string[]).toContain(href);
+            if (href?.startsWith("/")) expect(LOCALISED_PATHS).toContain(href);
           }
         }
       });
@@ -62,6 +64,27 @@ describe("every translated page", () => {
           expect(allowed, `${locale} ${path}`).toContain(amount);
         }
       }
+    }
+  });
+});
+
+describe("city pages", () => {
+  // Master rule 17: a page that differs only by the city's name must not ship.
+  it("gives every city its own text", () => {
+    expect(Object.keys(CITY_TEXT).sort()).toEqual(CITY_INDEX.map((c) => c.slug).sort());
+    for (const locale of LANGS) {
+      for (const field of ["trades", "lead", "economy", "advice"] as const) {
+        const values = Object.values(CITY_TEXT).map((c) => c[locale][field]);
+        expect(new Set(values).size, `${locale} ${field}`).toBe(values.length);
+      }
+    }
+  });
+
+  it("claims no office outside Vadodara", () => {
+    for (const { slug } of CITY_INDEX) {
+      if (slug === "vadodara") continue;
+      expect(getPage("hi", `/${slug}/`).faqs?.[0]?.[1]).toMatch(/^नहीं/);
+      expect(getPage("gu", `/${slug}/`).faqs?.[0]?.[1]).toMatch(/^ના/);
     }
   });
 });
