@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
@@ -14,23 +13,24 @@ import { RouteProgress } from "@/components/layout/route-progress";
 import { LocationDrawerProvider } from "@/components/shared/location-drawer";
 import { JsonLd } from "@/components/ui/json-ld";
 import { graph, organizationSchema, websiteSchema } from "@/lib/schema";
+import { baseFontClass } from "@/lib/fonts/base";
+import { getChrome } from "@/lib/i18n/chrome";
+import { LOCALE_META, type Locale } from "@/lib/i18n/config";
 import { SITE } from "@/lib/site";
 import { consentBootstrapScript } from "@/lib/consent";
 import { gtmContainerId } from "@/lib/tags";
 
-/*
- * Plus Jakarta Sans, the typeface of the Raulji design files (claude.ai/design).
- * Self-hosted by next/font, so there is no request to Google at runtime and no
- * layout shift while it loads. Only the weights the design uses.
+/**
+ * The document every page is rendered into, in any language.
+ *
+ * There are three root layouts, app/(en), app/(hi) and app/(gu), and one 404
+ * document. Next allows one <html> per root layout, and the `lang` on it has
+ * to be right in the HTML the server sends, because that is what a screen
+ * reader and a search engine read. The layouts only choose the language; what
+ * a page is made of stays here, once.
  */
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-sans",
-  weight: ["400", "500", "600", "700", "800"],
-});
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: "Raulji Group | Business Consulting & Solutions",
@@ -61,14 +61,25 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#192A42",
   colorScheme: "light",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export function SiteShell({
+  locale = "en",
+  fontClass = "",
+  children,
+}: {
+  locale?: Locale;
+  /** The Hindi or Gujarati face, passed by that language's layout only. */
+  fontClass?: string;
+  children: React.ReactNode;
+}) {
+  const chrome = getChrome(locale);
+
   /*
    * Google Tag Manager, installed the way Google's own instructions specify:
    * the container bootstrap in <head>, and the noscript iframe immediately
@@ -115,7 +126,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gtmId = gtmContainerId();
 
   return (
-    <html lang="en-IN" className={jakarta.variable}>
+    <html lang={LOCALE_META[locale].htmlLang} className={`${baseFontClass} ${fontClass}`.trim()}>
       {gtmId ? (
         <head>
           <script id="consent-default" dangerouslySetInnerHTML={{ __html: consentBootstrapScript() }} />
@@ -169,7 +180,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PageViewEvents />
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
         <a href="#main" className="skip-link">
-          Skip to main content
+          {chrome.skip}
         </a>
         {/* Feedback for the page switch, above the header and the in-page
             scroll progress bars. Renders nothing until a navigation actually
@@ -177,13 +188,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RouteProgress />
         {/* One location drawer for the whole site (spec section 44). */}
         <LocationDrawerProvider>
-          <Header />
+          <Header locale={locale} chrome={chrome} />
           <main id="main" className="mobile-bar-gutter">
             {children}
           </main>
-          <Footer />
-          <MobileActionBar />
-          <WhatsAppFloat />
+          <Footer locale={locale} chrome={chrome} />
+          <MobileActionBar chrome={chrome} />
+          <WhatsAppFloat chrome={chrome} />
         </LocationDrawerProvider>
         {/*
           Consent banner, last in the body on purpose. It is visually fixed to
@@ -196,7 +207,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Gated on the same variable as the container and the consent defaults:
           no container, nothing measured, so nothing to ask permission for.
         */}
-        {gtmId ? <ConsentBanner /> : null}
+        {gtmId ? <ConsentBanner chrome={chrome} /> : null}
       </body>
     </html>
   );

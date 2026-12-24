@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import type { Chrome } from "@/lib/i18n/chrome";
 import {
   CONSENT_BANNER_ID,
   consentBannerRevealScript,
@@ -50,7 +51,8 @@ import {
  *    Stacked, they made the banner 55% of a 375x667 screen and 68% of a
  *    320x568 one, covering the whole hero heading. The wording is unchanged.
  */
-export function ConsentBanner() {
+export function ConsentBanner({ chrome }: { chrome: { consent: Chrome["consent"] } }) {
+  const t = chrome.consent;
   const [visible, setVisible] = useState(false);
   const headingRef = useRef<HTMLParagraphElement>(null);
 
@@ -92,17 +94,14 @@ export function ConsentBanner() {
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-4 sm:gap-5 sm:px-8 sm:py-5 lg:flex-row lg:items-center lg:gap-10 lg:py-6">
           <div className="flex min-w-0 flex-col gap-1.5">
             <p id="consent-heading" ref={headingRef} className="text-[0.9375rem] font-bold">
-              Cookies and measurement
+              {t.heading}
             </p>
             <p id="consent-body" className="max-w-[58rem] text-[0.8125rem]/[1.6] leading-[1.6] text-[#c9d6e3]">
-              We would like to measure how people find and use this site, so we can
-              tell which pages genuinely help. Nothing is measured until you
-              choose. We never send your name, phone number, email or enquiry
-              message to any analytics service. Read our{" "}
+              {t.body}{" "}
               <Link href="/privacy/" className="font-semibold text-white underline underline-offset-2">
-                privacy policy
+                {t.privacy}
               </Link>
-              . Pressing Escape declines.
+              {t.after}
             </p>
           </div>
           <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-row sm:gap-2.5 lg:flex-none">
@@ -111,21 +110,21 @@ export function ConsentBanner() {
               onClick={() => decide("denied")}
               className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#5b6f88] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:border-white hover:bg-white/10"
             >
-              Decline
+              {t.decline}
             </button>
             <button
               type="button"
               onClick={() => decide("analytics_only")}
               className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
             >
-              Analytics only
+              {t.analytics}
             </button>
             <button
               type="button"
               onClick={() => decide("granted")}
               className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[4px] bg-white px-2 text-center text-[0.8125rem] leading-tight font-bold text-[#122640] sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#e8f5fb]"
             >
-              Accept all
+              {t.accept}
             </button>
           </div>
         </div>

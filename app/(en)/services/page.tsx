@@ -280,27 +280,12 @@ export default function ServicesPage() {
         aria-labelledby="service-h1"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
       >
-        <div
-          data-orb="1"
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-56 h-[38.75rem] w-[38.75rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.32),rgba(50,159,210,0)_65%)]"
-        />
-        <div
-          data-orb="2"
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-52 -left-44 h-[26.25rem] w-[26.25rem] rounded-full bg-[radial-gradient(circle,rgba(26,124,176,0.28),rgba(26,124,176,0)_65%)]"
-        />
-        <div
-          data-dots
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(50,159,210,0.22)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(90deg,transparent_30%,#000_100%)]"
-        />
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-            <div data-hero-copy className="flex min-w-0 flex-col gap-5">
+            <div className="flex min-w-0 flex-col gap-5">
               <p className={EYEBROW_DARK}>
                 <Dash />
                 Our Services
@@ -334,7 +319,7 @@ export default function ServicesPage() {
                 </TrackedLink>
               </div>
             </div>
-            <nav data-hero-index aria-label="Service areas" className="flex min-w-0 flex-col gap-2.5">
+            <nav aria-label="Service areas" className="flex min-w-0 flex-col gap-2.5">
               <p className="text-[0.6875rem] font-bold tracking-[0.14em] text-[#7cc8ec]">ON THIS PAGE</p>
               {AREAS.map((area, k) => (
                 <a
@@ -372,7 +357,7 @@ export default function ServicesPage() {
             {CORE.map((c) => (
               <article
                 key={c.title}
-                data-spot={c.dark ? "dark" : "light"}
+               
                 className={`group flex flex-col overflow-hidden rounded-lg border transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(18,38,64,0.5)] ${
                   c.dark ? "border-[#122640] bg-[#122640] text-[#d5e0ea]" : "border-[#e3e9ef] bg-white text-[#3a4656]"
                 }`}
@@ -651,7 +636,6 @@ export default function ServicesPage() {
             </p>
             <figure className="group relative m-0 mb-3.5 mr-3.5 mt-3.5">
               <span
-                data-parallax
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-md border-[1.5px] border-[#329fd2]"
               />
@@ -669,7 +653,7 @@ export default function ServicesPage() {
       {/* Technology gateway: an introduction and a link out (master rule 14). */}
       <section id="tech" aria-labelledby="tech-h" className="scroll-mt-24 px-5 pt-16 sm:px-8 md:pt-24">
         <div
-          data-spot="dark"
+         
           className="relative mx-auto flex max-w-[1176px] flex-wrap items-center justify-between gap-x-14 gap-y-7 overflow-hidden rounded-lg bg-[#0c1a2d] p-8 text-white sm:p-14"
         >
           <Image
@@ -680,10 +664,6 @@ export default function ServicesPage() {
             className="object-cover opacity-[0.45]"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0c1a2d_40%,rgba(12,26,45,0.6))]" />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(50,159,210,0.2)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(90deg,transparent_40%,#000_100%)]"
-          />
           <div className="relative flex min-w-0 flex-[1_1_28rem] flex-col gap-3.5">
             <p className={EYEBROW_DARK}>
               <Dash />
@@ -732,7 +712,7 @@ export default function ServicesPage() {
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
-          data-spot="dark"
+         
           className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-lg bg-[#122640] text-white"
         >
           <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#1b3350]">

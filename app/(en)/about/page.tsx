@@ -237,8 +237,6 @@ const STRUCTURES = [
   },
 ];
 
-const MARQUEE = ["Leadership", "Trust", "Innovation", "Integrity", "Relationships"];
-
 const WHATSAPP_HREF = `https://wa.me/${SITE.phone.whatsapp}?text=${encodeURIComponent(
   "Hello Raulji Group, I would like to talk to your team.",
 )}`;
@@ -253,18 +251,6 @@ export default function AboutPage() {
         aria-labelledby="about-h"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-56 h-[38.75rem] w-[38.75rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.32),rgba(50,159,210,0)_65%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-52 -left-44 h-[26.25rem] w-[26.25rem] rounded-full bg-[radial-gradient(circle,rgba(26,124,176,0.28),rgba(26,124,176,0)_65%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(rgba(50,159,210,0.22)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:linear-gradient(90deg,transparent_30%,#000_100%)]"
-        />
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-[6.5rem] md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
@@ -392,41 +378,6 @@ export default function AboutPage() {
             ))}
           </dl>
         </div>
-      </section>
-
-      {/* Values marquee. Decorative, so hidden from assistive tech; it stops
-          for anyone who asks the system for reduced motion. */}
-      <section
-        aria-label="Our values"
-        className="overflow-hidden border-b border-[#e3e9ef] bg-white py-7 md:py-11"
-      >
-        <div
-          aria-hidden="true"
-          className="flex w-max animate-[about-marquee_36s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
-        >
-          {[0, 1].map((copy) => (
-            <div
-              key={copy}
-              className="flex items-center gap-6 whitespace-nowrap pr-6 text-[2.5rem] font-extrabold leading-[1.1] tracking-[-0.03em] md:gap-11 md:pr-11 md:text-[5.25rem]"
-            >
-              {MARQUEE.map((word, i) => (
-                <span key={word} className="flex items-center gap-6 md:gap-11">
-                  <span
-                    className={
-                      i % 2 === 1
-                        ? "text-transparent [-webkit-text-stroke:1.5px_#122640]"
-                        : "text-[#122640]"
-                    }
-                  >
-                    {word}
-                  </span>
-                  <span className="h-3.5 w-3.5 flex-none rotate-45 bg-[#329fd2]" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-        <style>{`@keyframes about-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}`}</style>
       </section>
 
       {/* Who we are. */}
@@ -757,7 +708,7 @@ export default function AboutPage() {
                 key={item.title}
                 className="flex flex-col gap-3.5 bg-white px-7 py-8 transition-colors duration-300 hover:bg-[#f4fafd]"
               >
-                <span className="text-[0.8125rem] font-extrabold tracking-[0.06em] text-[#329fd2]">
+                <span className="text-[0.8125rem] font-extrabold tracking-[0.06em] text-[#1872a3]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-lg/[1.35] font-bold leading-[1.35] text-[#122640]">{item.title}</h3>

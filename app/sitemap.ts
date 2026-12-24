@@ -7,6 +7,7 @@ import { getCityServiceParams } from "@/lib/city-services";
 import { GST_CITY_LINKS } from "@/lib/city-gst";
 import { getPublishedPosts } from "@/lib/content";
 import { ARTICLES, ARTICLE_SLUGS } from "@/lib/blog";
+import { LOCALISED_PATHS, localePath } from "@/lib/i18n/config";
 import manifest from "@/lib/generated/sitemap-manifest.json";
 
 export const revalidate = 3600;
@@ -191,6 +192,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   /*
+   * Hindi and Gujarati. hreflang is in each page's <head>, not here: the
+   * client asked for `<loc>` and `<lastmod>` only (2026-10-24), and Google
+   * accepts either place.
+   */
+  const translations: Entry[] = (["hi", "gu"] as const).flatMap((locale) =>
+    LOCALISED_PATHS.map((path) => ({
+      url: url(localePath(path, locale)),
+      lastModified: latest(
+        files["lib/i18n/content/group.ts"],
+        files["lib/i18n/content/services.ts"],
+        files["lib/i18n/content/structures.ts"],
+      ),
+    })),
+  );
+
+  /*
    * One list: the static pages in the order above, then services, locations
    * and the blog. Deduplicated by URL, so a page reachable from two of the
    * sources above is emitted once.
@@ -202,6 +219,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cities,
     ...cityServices,
     ...gstCities,
+    ...translations,
     ...guides,
     ...blog,
   ];

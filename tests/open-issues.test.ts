@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CONSENT_BANNER_ID, CONSENT_KEY, consentBannerRevealScript, readConsent } from "@/lib/consent";
 import { ConsentBanner } from "@/components/layout/consent-banner";
+import { getChrome } from "@/lib/i18n/chrome";
 
 /**
  * Regression tests for the open-issues pass of 23 Oct 2026
@@ -64,7 +65,7 @@ describe("SAI-04: the consent banner is revealed before first paint", () => {
   });
 
   it("is in the server HTML, hidden, with the reveal script after it", () => {
-    const html = renderToStaticMarkup(createElement(ConsentBanner));
+    const html = renderToStaticMarkup(createElement(ConsentBanner, { chrome: getChrome("en") }));
     const banner = html.indexOf(`id="${CONSENT_BANNER_ID}"`);
     const script = html.indexOf("<script>");
     expect(banner).toBeGreaterThan(-1);
@@ -75,7 +76,7 @@ describe("SAI-04: the consent banner is revealed before first paint", () => {
 
 describe("SAI-15: the banner's buttons share one row on a phone", () => {
   it("uses a three-column grid below sm and the original row from sm up", () => {
-    const html = renderToStaticMarkup(createElement(ConsentBanner));
+    const html = renderToStaticMarkup(createElement(ConsentBanner, { chrome: getChrome("en") }));
     expect(html).toContain("grid grid-cols-3 gap-2 sm:flex sm:flex-row");
     // Same three choices, same order, wording unchanged.
     expect([...html.matchAll(/<button[^>]*>([^<]+)<\/button>/g)].map((m) => m[1])).toEqual([

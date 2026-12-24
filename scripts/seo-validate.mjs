@@ -187,7 +187,8 @@ for (const p of pages) {
       fail(`${p.path}: invalid JSON-LD`);
     }
   }
-  if (p.path !== "/" && !noindex) {
+  // A homepage, in any language, has no position to describe.
+  if (!["/", "/hi/", "/gu/"].includes(p.path) && !noindex) {
     const types = p.jsonLd.flatMap((b) => {
       try {
         const parsed = JSON.parse(b);
@@ -202,6 +203,45 @@ for (const p of pages) {
     }
   }
 }
+
+/* --------------------------------------------------------------- hreflang */
+
+/*
+ * Every alternate must be a page that was built, must point back, and the
+ * page's own <html lang> must match the prefix it is served under. A one-way
+ * hreflang pair is ignored by Google, silently.
+ */
+const alternates = new Map(
+  pages.map((p) => [
+    p.path,
+    new Map(
+      [...p.html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)].map((m) => [
+        m[1],
+        m[2].replace(SITE, ""),
+      ]),
+    ),
+  ]),
+);
+let translated = 0;
+for (const p of pages) {
+  const lang = p.html.match(/<html lang="([^"]+)"/)?.[1];
+  const want = p.path.startsWith("/hi/") ? "hi-IN" : p.path.startsWith("/gu/") ? "gu-IN" : "en-IN";
+  if (lang !== want) fail(`${p.path}: <html lang="${lang}">, expected ${want}`);
+
+  const own = alternates.get(p.path);
+  if (!own.size) {
+    if (want !== "en-IN" && !(p.robots ?? "").includes("noindex")) fail(`${p.path}: no hreflang`);
+    continue;
+  }
+  translated += 1;
+  if (own.get(want) !== p.path) fail(`${p.path}: hreflang ${want} is not the page itself`);
+  if (own.get("x-default") !== own.get("en-IN")) fail(`${p.path}: x-default is not the English page`);
+  for (const [code, path] of own) {
+    if (!alternates.has(path)) fail(`${p.path}: hreflang ${code} points at ${path}, which was not built`);
+    else if (alternates.get(path).get(want) !== p.path) fail(`${p.path}: ${path} does not link back`);
+  }
+}
+console.log(`hreflang: ${translated} pages in reciprocal sets`);
 
 /* ---------------------------------------------------------------- sitemap */
 

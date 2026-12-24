@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE } from "./site";
 import { abs } from "./schema";
+import { LOCALE_META, languageAlternates, splitLocale } from "./i18n/config";
 
 interface PageMetaInput {
   title: string;
@@ -34,6 +35,9 @@ export function pageMeta({
   noindex = false,
 }: PageMetaInput): Metadata {
   const url = abs(path);
+  const { locale, path: englishPath } = splitLocale(path);
+  // Only on pages with real translations; undefined leaves the tags out.
+  const languages = noindex ? undefined : languageAlternates(englishPath, SITE.url);
   // The client's metadata sheet of 15 Oct 2026 shortens several titles to
   // "| Raulji" or "| Raulji Technologies" to stay inside 60 characters, so the
   // brand suffix is matched in all three forms rather than only the long one.
@@ -46,7 +50,7 @@ export function pageMeta({
     // rather than have the brand appended a second time.
     title: { absolute: title },
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     robots: noindex
       ? { index: false, follow: false }
       : {
@@ -66,7 +70,12 @@ export function pageMeta({
       url,
       siteName: SITE.name,
       type,
-      locale: "en_IN",
+      locale: LOCALE_META[locale].ogLocale,
+      alternateLocale: languages
+        ? Object.values(LOCALE_META)
+            .map((meta) => meta.ogLocale)
+            .filter((ogLocale) => ogLocale !== LOCALE_META[locale].ogLocale)
+        : undefined,
       images: [{ url: image, width: 1200, height: 630, alt: title }],
     },
     twitter: {

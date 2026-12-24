@@ -304,27 +304,12 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         aria-labelledby="service-h1"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
       >
-        <div
-          data-orb="1"
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-56 h-[38.75rem] w-[38.75rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.32),rgba(50,159,210,0)_65%)]"
-        />
-        <div
-          data-orb="2"
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-52 -left-44 h-[26.25rem] w-[26.25rem] rounded-full bg-[radial-gradient(circle,rgba(26,124,176,0.28),rgba(26,124,176,0)_65%)]"
-        />
-        <div
-          data-dots
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(50,159,210,0.22)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(90deg,transparent_30%,#000_100%)]"
-        />
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
           <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-            <div data-hero-copy className="flex min-w-0 flex-col gap-5">
+            <div className="flex min-w-0 flex-col gap-5">
               <p className={EYEBROW_DARK}>
                 <Dash />
                 {service.eyebrow}
@@ -383,7 +368,6 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             </div>
 
             <aside
-              data-hero-index
               aria-labelledby="pk-h"
               className="min-w-0 overflow-hidden rounded-lg bg-white text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]"
             >
@@ -552,7 +536,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             lead="Worth weighing before you commit, because changing structure later is not free."
           />
           <div className="grid gap-5 lg:grid-cols-2">
-            <article data-spot="light" className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
+            <article className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
               <p className="flex items-center gap-3 text-lg font-bold text-[#122640]">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e8f5fb]">
                   <CircleCheck className="h-[1.125rem] w-[1.125rem] text-[#1872a3]" aria-hidden="true" />
@@ -568,7 +552,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 ))}
               </ul>
             </article>
-            <article data-spot="light" className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
+            <article className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
               <p className="flex items-center gap-3 text-lg font-bold text-[#122640]">
                 <span
                   aria-hidden="true"
@@ -602,7 +586,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             {service.benefits.map((benefit, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
-                <li key={benefit.title} data-spot="light" className={`${CARD} ${CARD_LIFT} flex flex-col gap-3.5 p-7`}>
+                <li key={benefit.title} className={`${CARD} ${CARD_LIFT} flex flex-col gap-3.5 p-7`}>
                   <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-[#122640]">
                     <Icon className="h-6 w-6 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
@@ -705,11 +689,11 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             <p className="text-sm leading-[1.7]">An estimate, not a commitment. {TIMELINE_DISCLAIMER}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
-            <div data-spot="light" className={`${CARD} p-6`}>
+            <div className={`${CARD} p-6`}>
               <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#1872a3]">Our part</h3>
               <p className="mt-3 leading-[1.7]">{service.timeline.ours}</p>
             </div>
-            <div data-spot="light" className={`${CARD} p-6`}>
+            <div className={`${CARD} p-6`}>
               <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#5b6778]">
                 The authority&rsquo;s part
               </h3>
@@ -802,7 +786,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           />
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {service.afterRegistration.map((step, i) => (
-              <li key={step.title} data-spot="light" className={`${CARD} ${CARD_LIFT} flex flex-col gap-3 p-6`}>
+              <li key={step.title} className={`${CARD} ${CARD_LIFT} flex flex-col gap-3 p-6`}>
                 <span className="text-xs font-bold tracking-[0.08em] text-[#1872a3]">STEP {i + 1}</span>
                 <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-[#122640]">{step.title}</h3>
                 <p className="text-sm leading-[1.7]">{step.body}</p>
@@ -832,7 +816,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           />
           <ul className="grid gap-5 md:grid-cols-2">
             {service.considerations.map((item) => (
-              <li key={item.title} data-spot="light" className={`${CARD} flex gap-4 p-6`}>
+              <li key={item.title} className={`${CARD} flex gap-4 p-6`}>
                 <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-[#fdf3e7]">
                   <TriangleAlert className="h-5 w-5 text-[#b36b12]" strokeWidth={1.8} aria-hidden="true" />
                 </span>
@@ -1087,7 +1071,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       {/* 18. Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
-          data-spot="dark"
+         
           className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-lg bg-[#122640] text-white"
         >
           <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#1b3350]">

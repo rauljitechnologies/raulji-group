@@ -9,8 +9,9 @@ import { CITY_INDEX } from "@/lib/city-index";
 import { SITE, telHref } from "@/lib/site";
 import { errorCategory, track } from "@/lib/analytics";
 import { recordLeadSuccess } from "@/lib/lead-success";
-import { CONFIRMATION_BODY, CONFIRMATION_HEADING, THANK_YOU_PATH } from "@/lib/thank-you";
+import { THANK_YOU_PATH } from "@/lib/thank-you";
 import { currentAttribution } from "@/lib/attribution";
+import { FORM_EN, type FormCopy } from "@/lib/i18n/form-copy";
 import { cn } from "@/lib/utils";
 
 /**
@@ -73,6 +74,10 @@ interface LeadFormProps {
    */
   headingLevel?: "h2" | "h3";
   lead?: string;
+  /** Wording for the Hindi and Gujarati pages. Option values sent to the CRM stay English. */
+  copy?: FormCopy;
+  /** That language's confirmation page. */
+  thankYouPath?: string;
   className?: string;
 }
 
@@ -104,23 +109,25 @@ const FORM_NAME = "Enquiry form";
 type FieldErrors = Partial<Record<"name" | "phone" | "email", string>>;
 
 /** The same checks the /api/lead/ route applies, run first so errors show beside the field. */
-function validate(data: FormData): FieldErrors {
+function validate(data: FormData, messages: FormCopy["errors"]): FieldErrors {
   const errors: FieldErrors = {};
   const name = String(data.get("name") ?? "").trim();
   const phone = String(data.get("phone") ?? "").replace(/[\s()-]/g, "");
   const email = String(data.get("email") ?? "").trim();
-  if (name.length < 2) errors.name = "Please enter your name.";
-  if (!/^(\+?91|0)?[6-9]\d{9}$/.test(phone)) errors.phone = "Enter a valid 10-digit mobile number.";
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) errors.email = "Enter a valid email address.";
+  if (name.length < 2) errors.name = messages.name;
+  if (!/^(\+?91|0)?[6-9]\d{9}$/.test(phone)) errors.phone = messages.phone;
+  if (email && !/^\S+@\S+\.\S+$/.test(email)) errors.email = messages.email;
   return errors;
 }
 
 export function LeadForm({
   defaultRegistrationType,
   defaultCity,
-  heading = "Start your business",
+  copy = FORM_EN,
+  heading = copy.heading,
   headingLevel: HeadingTag = "h2",
-  lead = "Tell us what you need and a member of the Raulji Group team will get back to you.",
+  lead = copy.lead,
+  thankYouPath = THANK_YOU_PATH,
   className,
 }: LeadFormProps) {
   const pathname = usePathname();
@@ -180,7 +187,7 @@ export function LeadForm({
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const invalid = validate(formData);
+    const invalid = validate(formData, copy.errors);
     setFieldErrors(invalid);
     if (Object.keys(invalid).length) {
       const first = Object.keys(invalid)[0];
@@ -273,11 +280,12 @@ export function LeadForm({
          * resubmit.
          */
         setStatus("success");
-        router.push(THANK_YOU_PATH);
+        router.push(thankYouPath);
       } else {
         inFlightRef.current = false;
         setStatus("error");
-        setError(result.error ?? "Something went wrong. Please try again.");
+        // The API answers in English, so another language shows its own sentence.
+        setError((copy === FORM_EN && result.error) || copy.errors.server);
         track("form_error", { registration_type: payload.registrationType });
         // A bounded category, never the server's sentence: those are written
         // for the visitor and can quote the payload back.
@@ -291,7 +299,7 @@ export function LeadForm({
     } catch {
       inFlightRef.current = false;
       setStatus("error");
-      setError(`Network problem while submitting. Please try again or call ${SITE.phone.display}.`);
+      setError(copy.errors.network);
       track("form_error", { registration_type: payload.registrationType });
       track("form_submission_error", {
         form_id: FORM_ID,
@@ -319,20 +327,20 @@ export function LeadForm({
           <CheckCircle2 className="h-8 w-8 text-[#1872a3]" aria-hidden="true" />
         </span>
         <h2 className="text-xl font-extrabold tracking-[-0.01em] text-[#122640] sm:text-2xl">
-          {CONFIRMATION_HEADING}
+          {copy.confirmHeading}
         </h2>
         <p className="max-w-[28rem] text-[0.9375rem] leading-[1.7] text-[#3a4656]">
-          {CONFIRMATION_BODY} If your matter is urgent, call{" "}
+          {copy.confirmBody} {copy.urgent}{" "}
           <a href={telHref} className="font-semibold text-[#1872a3] hover:underline">
             {SITE.phone.display}
           </a>
           .
         </p>
         <Link
-          href={THANK_YOU_PATH}
+          href={thankYouPath}
           className="inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#1872a3] hover:underline"
         >
-          See what happens next
+          {copy.next}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
@@ -355,7 +363,7 @@ export function LeadForm({
         className="mt-7 flex flex-col gap-[1.125rem]"
         noValidate
       >
-        <Field id={`${id}-type`} label="What do you need help with?">
+        <Field id={`${id}-type`} label={copy.need}>
           <div className="relative">
             <select
               id={`${id}-type`}
@@ -372,12 +380,12 @@ export function LeadForm({
               }}
               className={cn(fieldClass, "appearance-none border-[#cfd9e3] pr-11")}
             >
-              <option value="">Select what you need help with</option>
+              <option value="">{copy.needPlaceholder}</option>
               {SERVICE_OPTION_GROUPS.map((group) => (
-                <optgroup key={group.label} label={group.label}>
+                <optgroup key={group.label} label={copy.groups[group.label] ?? group.label}>
                   {group.options.map((option) => (
                     <option key={option} value={option}>
-                      {option}
+                      {copy.options[option] ?? option}
                     </option>
                   ))}
                 </optgroup>
@@ -391,7 +399,7 @@ export function LeadForm({
         </Field>
 
         <div className="grid gap-[1.125rem] sm:grid-cols-2">
-          <Field id={`${id}-name`} label="Your name" required error={fieldErrors.name}>
+          <Field id={`${id}-name`} label={copy.name} required error={fieldErrors.name}>
             <input
               id={`${id}-name`}
               name="name"
@@ -400,13 +408,13 @@ export function LeadForm({
               autoComplete="name"
               minLength={2}
               maxLength={100}
-              placeholder="Full name"
+              placeholder={copy.namePlaceholder}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby={fieldErrors.name ? `${id}-name-err` : undefined}
               className={cn(fieldClass, border("name"))}
             />
           </Field>
-          <Field id={`${id}-phone`} label="Phone / WhatsApp" required error={fieldErrors.phone}>
+          <Field id={`${id}-phone`} label={copy.phone} required error={fieldErrors.phone}>
             <input
               id={`${id}-phone`}
               name="phone"
@@ -414,13 +422,13 @@ export function LeadForm({
               required
               inputMode="tel"
               autoComplete="tel"
-              placeholder="10-digit mobile number"
+              placeholder={copy.phonePlaceholder}
               aria-invalid={Boolean(fieldErrors.phone)}
               aria-describedby={fieldErrors.phone ? `${id}-phone-err` : undefined}
               className={cn(fieldClass, border("phone"))}
             />
           </Field>
-          <Field id={`${id}-email`} label="Email" error={fieldErrors.email}>
+          <Field id={`${id}-email`} label={copy.email} error={fieldErrors.email}>
             <input
               id={`${id}-email`}
               name="email"
@@ -433,18 +441,18 @@ export function LeadForm({
               className={cn(fieldClass, border("email"))}
             />
           </Field>
-          <Field id={`${id}-business`} label="Business / company name">
+          <Field id={`${id}-business`} label={copy.business}>
             <input
               id={`${id}-business`}
               name="businessName"
               type="text"
               autoComplete="organization"
               maxLength={120}
-              placeholder="Registered or proposed name"
+              placeholder={copy.businessPlaceholder}
               className={cn(fieldClass, "border-[#cfd9e3]")}
             />
           </Field>
-          <Field id={`${id}-city`} label="City" className="sm:col-span-2">
+          <Field id={`${id}-city`} label={copy.city} className="sm:col-span-2">
             <input
               id={`${id}-city`}
               name="city"
@@ -453,7 +461,7 @@ export function LeadForm({
               list={`${id}-cities`}
               autoComplete="address-level2"
               maxLength={80}
-              placeholder="e.g. Vadodara"
+              placeholder={copy.cityPlaceholder}
               className={cn(fieldClass, "border-[#cfd9e3]")}
             />
             <datalist id={`${id}-cities`}>
@@ -464,13 +472,13 @@ export function LeadForm({
           </Field>
         </div>
 
-        <Field id={`${id}-message`} label="Anything else we should know?">
+        <Field id={`${id}-message`} label={copy.message}>
           <textarea
             id={`${id}-message`}
             name="message"
             rows={4}
             maxLength={2000}
-            placeholder="Number of partners, business activity, any deadline..."
+            placeholder={copy.messagePlaceholder}
             className={cn(fieldClass, "h-auto resize-y border-[#cfd9e3] py-3.5 leading-[1.6]")}
           />
         </Field>
@@ -500,20 +508,20 @@ export function LeadForm({
           {status === "submitting" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              Sending
+              {copy.sending}
             </>
           ) : (
             <>
-              Get Business Guidance
+              {copy.submit}
               <Send className="h-4 w-4" aria-hidden="true" />
             </>
           )}
         </button>
 
         <p className="text-center text-xs leading-[1.6] text-[#5b6778]">
-          We use your details only to respond to this enquiry. Prefer to talk?{" "}
+          {copy.privacy}{" "}
           <a href={telHref} className="font-semibold text-[#1872a3] hover:underline">
-            Call {SITE.phone.display}
+            {copy.call} {SITE.phone.display}
           </a>
         </p>
       </form>

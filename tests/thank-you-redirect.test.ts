@@ -25,9 +25,12 @@ import manifest from "@/lib/generated/sitemap-manifest.json";
  * docs/form-inventory.md. These tests hold the contract underneath it.
  */
 
+// The enquiry form takes the path as a prop, defaulting to THANK_YOU_PATH, so
+// the Hindi and Gujarati pages can confirm in their own language.
+const REDIRECT = /router\.push\((THANK_YOU_PATH|thankYouPath)\)/;
 const LEAD_FORM = readFileSync("components/forms/lead-form.tsx", "utf8");
 const WIZARD = readFileSync("components/forms/contact-wizard.tsx", "utf8");
-const THANK_YOU_PAGE = readFileSync("app/thank-you/page.tsx", "utf8");
+const THANK_YOU_PAGE = readFileSync("app/(en)/thank-you/page.tsx", "utf8");
 
 function installBrowser(href = "https://www.raulji.com/contact/") {
   const store = new Map<string, string>();
@@ -131,7 +134,7 @@ describe("recordLeadSuccess: one confirmed enquiry, one conversion", () => {
     for (const [name, src] of [
       ["lead-form.tsx", LEAD_FORM],
       ["contact-wizard.tsx", WIZARD],
-      ["app/thank-you/page.tsx", THANK_YOU_PAGE],
+      ["app/(en)/thank-you/page.tsx", THANK_YOU_PAGE],
     ] as const) {
       expect(src, name).not.toContain('track("generate_lead"');
     }
@@ -139,6 +142,10 @@ describe("recordLeadSuccess: one confirmed enquiry, one conversion", () => {
 });
 
 describe("both forms redirect to the one thank-you page", () => {
+  it("defaults the enquiry form to the shared constant", () => {
+    expect(LEAD_FORM).toContain("thankYouPath = THANK_YOU_PATH");
+  });
+
   it("agree on the path, from the shared constant", () => {
     expect(THANK_YOU_PATH).toBe("/thank-you/");
     for (const [name, src] of [
@@ -146,7 +153,7 @@ describe("both forms redirect to the one thank-you page", () => {
       ["contact-wizard.tsx", WIZARD],
     ] as const) {
       expect(src, name).toContain('from "@/lib/thank-you"');
-      expect(src, name).toContain("router.push(THANK_YOU_PATH)");
+      expect(src, name).toMatch(REDIRECT);
       // The literal must not be retyped anywhere: a typo in one copy is a
       // dead redirect nothing else would catch.
       expect(src, name).not.toContain('"/thank-you/"');
@@ -160,7 +167,7 @@ describe("both forms redirect to the one thank-you page", () => {
     ] as const) {
       const confirmedBranch = src.indexOf("if (result.success) {");
       const record = src.indexOf("recordLeadSuccess({");
-      const push = src.indexOf("router.push(THANK_YOU_PATH)");
+      const push = src.search(REDIRECT);
       expect(confirmedBranch, name).toBeGreaterThan(-1);
       expect(record, name).toBeGreaterThan(confirmedBranch);
       expect(push, name).toBeGreaterThan(record);
@@ -199,13 +206,13 @@ describe("/thank-you/ cannot be mistaken for a conversion", () => {
   });
 
   it("claims its own canonical and declines indexing", async () => {
-    const { metadata } = await import("@/app/thank-you/page");
+    const { metadata } = await import("@/app/(en)/thank-you/page");
     expect(metadata.alternates?.canonical).toBe("https://www.raulji.com/thank-you/");
     expect(metadata.robots).toEqual({ index: false, follow: false });
   });
 
   it("has a title and description inside the limits seo-validate enforces", async () => {
-    const { metadata } = await import("@/app/thank-you/page");
+    const { metadata } = await import("@/app/(en)/thank-you/page");
     const title = (metadata.title as { absolute: string }).absolute;
     expect(title.length).toBeGreaterThanOrEqual(30);
     expect(title.length).toBeLessThanOrEqual(60);
@@ -215,7 +222,7 @@ describe("/thank-you/ cannot be mistaken for a conversion", () => {
 
   it("renders one h1, the master-rule-23 confirmation, and no lead event", async () => {
     installBrowser("https://www.raulji.com/thank-you/");
-    const Page = (await import("@/app/thank-you/page")).default;
+    const Page = (await import("@/app/(en)/thank-you/page")).default;
     const html = renderToStaticMarkup(createElement(Page));
 
     expect(html.match(/<h1\b/g)).toHaveLength(1);

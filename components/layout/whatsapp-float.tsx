@@ -2,6 +2,7 @@
 
 import { whatsappHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
+import type { Chrome } from "@/lib/i18n/chrome";
 
 /**
  * Floating WhatsApp button, bottom right, on every page and every screen size
@@ -15,20 +16,17 @@ import { track } from "@/lib/analytics";
  * is what visitors recognise as WhatsApp; the rest of the site stays in the
  * brand palette.
  */
-const MESSAGE =
-  "Hi Raulji Group, mujhe naya business register karwana hai. Please free consultation share karein.";
-
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ chrome }: { chrome: Chrome }) {
   return (
     <a
-      href={whatsappHref(MESSAGE)}
+      href={whatsappHref(chrome.whatsapp.message)}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => {
         track("whatsapp_click", { label: "floating_button" });
         track("click_external_link", { label: "floating_button", link_domain: "wa.me" });
       }}
-      aria-label="Chat with Raulji Group on WhatsApp"
+      aria-label={chrome.whatsapp.label}
       className="fixed right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_28px_-10px_rgba(12,26,45,0.55)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#122640] bottom-[calc(3.5rem+env(safe-area-inset-bottom)+1rem)] lg:bottom-6 lg:right-6"
     >
       <svg viewBox="0 0 32 32" className="h-7 w-7" fill="currentColor" aria-hidden="true">

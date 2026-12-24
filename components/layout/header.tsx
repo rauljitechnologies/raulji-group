@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, ChevronDown, Phone, Mail, ExternalLink } from "lucide-react";
-import { NAV, PRIMARY_CTA, type NavGroup, type NavLink } from "@/lib/nav";
+import type { NavGroup, NavLink } from "@/lib/nav";
+import type { Chrome } from "@/lib/i18n/chrome";
+import type { Locale } from "@/lib/i18n/config";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { useLocationDrawer } from "@/components/shared/location-drawer";
 import { SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import logo from "@/public/raulji-group-logo.png";
 
-export function Header() {
+export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -44,7 +47,7 @@ export function Header() {
   }, [mobileOpen]);
 
   const isActive = (href?: string) =>
-    !!href && (href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, "")));
+    !!href && (href === "/" || href === "/hi/" || href === "/gu/" ? pathname === href : pathname.startsWith(href.replace(/\/$/, "")));
 
   return (
     /*
@@ -94,23 +97,20 @@ export function Header() {
               {SITE.email}
             </a>
           </div>
-          {/*
-            Was "Business registration support across Gujarat", which framed
-            the whole site as registration-only and Gujarat-only on all 95
-            pages -- the two things master rule 5 forbids in as many words,
-            against rule 17 (not Gujarat-only) and rule 39 (consulting is the
-            primary focus). The wording now matches `SITE.description`, which
-            is the sentence the Organization schema already publishes, so the
-            header and the structured data say the same thing.
-          */}
-          <span className="hidden whitespace-nowrap lg:block">
-            Business consulting and registration support across Gujarat and India
-          </span>
+          {/* The strap matches `SITE.description`, so the header and the
+              structured data describe the same business (master rules 5, 17
+              and 39: consulting first, India-wide). */}
+          <div className="flex items-center gap-6">
+            <span className="hidden whitespace-nowrap text-secondary-foreground/75 lg:block">
+              {chrome.strap}
+            </span>
+            <LanguageSwitcher locale={locale} label={chrome.language} />
+          </div>
         </div>
       </div>
 
       <div className="container-wide flex items-center justify-between gap-4 py-3">
-        <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
+        <Link href={chrome.homeHref} className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
           {/*
             `priority`, which also emits a <link rel=preload> for the mark.
 
@@ -141,7 +141,7 @@ export function Header() {
             className="flex items-center gap-1"
             onMouseLeave={() => setOpenGroup(null)}
           >
-            {NAV.map((group) => (
+            {chrome.nav.map((group) => (
               <MegaMenuItem
                 key={group.name}
                 group={group}
@@ -153,15 +153,15 @@ export function Header() {
             ))}
             <li>
               <Link
-                href="/contact/"
+                href={chrome.contactHref}
                 className={cn(
                   "relative px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:transition-colors",
-                  isActive("/contact/")
+                  isActive(chrome.contactHref)
                     ? "text-primary-ink after:bg-primary-ink"
                     : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
                 )}
               >
-                Contact
+                {chrome.contact}
               </Link>
             </li>
           </ul>
@@ -182,27 +182,27 @@ export function Header() {
         */}
         <div className="flex shrink-0 items-center gap-3">
           <Link
-            href={PRIMARY_CTA.href}
+            href={chrome.ctaHref}
             onClick={() => track("primary_cta_click", { label: "header" })}
             className="hidden h-11 items-center rounded-[4px] bg-secondary px-5 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d] md:inline-flex"
           >
-            {PRIMARY_CTA.name}
+            {chrome.cta}
           </Link>
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border text-secondary lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-border text-secondary lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
           >
-            <span className="sr-only">{mobileOpen ? "Close menu" : "Open menu"}</span>
+            <span className="sr-only">{mobileOpen ? chrome.closeMenu : chrome.openMenu}</span>
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {mobileOpen ? <MobileMenu onNavigate={() => setMobileOpen(false)} /> : null}
+      {mobileOpen ? <MobileMenu chrome={chrome} onNavigate={() => setMobileOpen(false)} /> : null}
     </header>
   );
 }
@@ -220,6 +220,11 @@ function MegaMenuItem({
   onOpen: () => void;
   onClose: () => void;
 }) {
+  // The disclosure pattern wants the trigger to name the region it controls,
+  // which `aria-expanded` alone does not do. useId rather than the group's
+  // name, which is not Latin on the Hindi and Gujarati pages.
+  const panelId = `nav-panel-${useId().replace(/:/g, "")}`;
+
   // A group with no children is a plain top-level link. Rendering it as a
   // disclosure button with an empty panel would be a dead control, and an
   // aria-expanded button that reveals nothing is worse than no button.
@@ -240,11 +245,6 @@ function MegaMenuItem({
       </li>
     );
   }
-
-  // The disclosure pattern wants the trigger to name the region it controls,
-  // which `aria-expanded` alone does not do. Derived from the group name so
-  // the id is stable across renders without threading one through NAV.
-  const panelId = `nav-panel-${group.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
     <li
@@ -314,7 +314,7 @@ function MegaMenuItem({
         >
         <div
           className={cn(
-            "max-w-[calc(100vw-2rem)] rounded-2xl border border-border bg-card p-3 shadow-elevated",
+            "max-w-[calc(100vw-2rem)] rounded-md border border-border bg-card p-3 shadow-elevated",
             group.feature ? "grid w-[42rem] grid-cols-[1fr_16rem] gap-3" : "w-[22rem]",
           )}
         >
@@ -330,10 +330,10 @@ function MegaMenuItem({
               `justify-between` used to push the link to the bottom edge and
               leave a large empty band in the middle of the panel. */}
           {group.feature ? (
-            <div className="flex flex-col rounded-xl bg-accent p-4">
+            <div className="flex flex-col rounded-[4px] bg-muted p-5">
               <div>
-                <p className="text-sm font-semibold text-accent-foreground">{group.feature.title}</p>
-                <p className="mt-1.5 text-xs leading-relaxed text-accent-foreground/80">
+                <p className="text-sm font-semibold text-secondary">{group.feature.title}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-secondary/80">
                   {group.feature.body}
                 </p>
               </div>
@@ -352,7 +352,7 @@ function MegaMenuItem({
   );
 }
 
-function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
+function MobileMenu({ chrome, onNavigate }: { chrome: Chrome; onNavigate: () => void }) {
   return (
     <div
       id="mobile-menu"
@@ -360,15 +360,15 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
     >
       <nav aria-label="Mobile" className="container-wide py-4">
         <Link
-          href={PRIMARY_CTA.href}
+          href={chrome.ctaHref}
           onClick={() => track("primary_cta_click", { label: "mobile_menu" })}
           className="mb-4 flex min-h-[3rem] items-center justify-center rounded-[4px] bg-secondary px-5 font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
         >
-          {PRIMARY_CTA.name}
+          {chrome.cta}
         </Link>
 
         <ul className="divide-y divide-border">
-          {NAV.map((group) =>
+          {chrome.nav.map((group) =>
             // Same reasoning as the desktop menu: no children means a plain link.
             !group.links.length && group.href ? (
               <li key={group.name}>
@@ -403,11 +403,11 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
           )}
           <li>
             <Link
-              href="/contact/"
+              href={chrome.contactHref}
               onClick={onNavigate}
               className="flex min-h-[3.25rem] items-center font-semibold text-secondary"
             >
-              Contact
+              {chrome.contact}
             </Link>
           </li>
         </ul>
@@ -434,7 +434,7 @@ function MobileMenu({ onNavigate }: { onNavigate: () => void }) {
  */
 function MegaMenuLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
   const { open } = useLocationDrawer();
-  const className = "block w-full rounded-xl px-3 py-2.5 text-left hover:bg-muted";
+  const className = "block w-full rounded-[4px] px-3 py-2.5 text-left hover:bg-muted";
 
   const body = (
     <>
