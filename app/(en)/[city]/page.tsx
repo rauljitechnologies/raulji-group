@@ -183,12 +183,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.88)_45%,rgba(12,26,45,.45)_100%)]"
             />
           </>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-56 h-[38.75rem] w-[38.75rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.32),rgba(50,159,210,0)_65%)]"
-          />
-        )}
+        ) : null}
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7d90a8]">
             <Breadcrumbs crumbs={crumbs} inline />

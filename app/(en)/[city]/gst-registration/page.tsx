@@ -160,12 +160,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
               className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.9)_45%,rgba(12,26,45,.6)_100%)]"
             />
           </>
-        ) : (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-40 -top-56 h-[36rem] w-[36rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.26),rgba(50,159,210,0)_65%)]"
-          />
-        )}
+        ) : null}
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-20 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />

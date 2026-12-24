@@ -12,6 +12,7 @@
  */
 
 import { CITY_INDEX } from "./city-index";
+import { splitLocale } from "./i18n/config";
 
 type EventName =
   | "phone_click"
@@ -120,7 +121,8 @@ const REGISTRATION_SLUGS = new Set([
 ]);
 
 export function pageTypeFor(pathname: string): PageType {
-  const parts = pathname.split("/").filter(Boolean);
+  // /hi/contact/ and /gu/contact/ are the contact page in another language.
+  const parts = splitLocale(pathname).path.split("/").filter(Boolean);
   if (parts.length === 0) return "home";
 
   const [first, second] = parts;

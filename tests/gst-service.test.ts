@@ -60,8 +60,8 @@ describe("the professional fee has one source and is never presented as a total"
     // header, and matching that would be the test reading the reason for
     // itself as a violation of itself.
     const hits = grep("all[- ]inclusive", [
-      "app/services/gst-registration",
-      "app/[city]/gst-registration",
+      "app/(en)/services/gst-registration",
+      "app/(en)/[city]/gst-registration",
       "lib/gst.ts",
       "lib/city-gst.ts",
     ]).filter((line) => !/:\s*(\*|\/\/|\/\*)/.test(line));
@@ -76,8 +76,8 @@ describe("the professional fee has one source and is never presented as a total"
     expect(row).toBeDefined();
     expect(row!.detail).toMatch(/^Nil\./);
     for (const file of [
-      "app/services/gst-registration/page.tsx",
-      "app/[city]/gst-registration/page.tsx",
+      "app/(en)/services/gst-registration/page.tsx",
+      "app/(en)/[city]/gst-registration/page.tsx",
     ]) {
       expect(readFileSync(file, "utf8")).toContain("GST_COSTS");
     }
@@ -120,8 +120,8 @@ describe("the enquiry forms can receive a GST lead", () => {
   it("the lead form offers the option the GST pages preselect", () => {
     expect(leadOptions).toContain("GST Registration");
     for (const file of [
-      "app/services/gst-registration/page.tsx",
-      "app/[city]/gst-registration/page.tsx",
+      "app/(en)/services/gst-registration/page.tsx",
+      "app/(en)/[city]/gst-registration/page.tsx",
     ]) {
       expect(readFileSync(file, "utf8")).toContain('defaultRegistrationType="GST Registration"');
     }
@@ -240,14 +240,14 @@ describe("the page is honest about what the service is not", () => {
   });
 
   it("claims no affiliation with the GST department", () => {
-    const src = readFileSync("app/services/gst-registration/page.tsx", "utf8");
+    const src = readFileSync("app/(en)/services/gst-registration/page.tsx", "utf8");
     expect(src).toContain("AUTHORITY_DISCLAIMER");
   });
 
   it("promises no approval date, since approval is not ours to give", () => {
     const hits = grep(
       "guaranteed approval|approval guaranteed|100% approval|same[- ]day GSTIN",
-      ["app/services/gst-registration", "app/[city]/gst-registration", "lib/gst.ts", "lib/city-gst.ts"],
+      ["app/(en)/services/gst-registration", "app/(en)/[city]/gst-registration", "lib/gst.ts", "lib/city-gst.ts"],
     );
     expect(hits).toEqual([]);
   });

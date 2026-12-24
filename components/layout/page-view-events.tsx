@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { pageTypeFor, track } from "@/lib/analytics";
+import { splitLocale } from "@/lib/i18n/config";
 import { CITY_INDEX } from "@/lib/city-index";
 
 /**
@@ -28,7 +29,7 @@ export function PageViewEvents() {
     lastFired.current = pathname;
 
     const pageType = pageTypeFor(pathname);
-    const parts = pathname.split("/").filter(Boolean);
+    const parts = splitLocale(pathname).path.split("/").filter(Boolean);
 
     switch (pageType) {
       case "city":

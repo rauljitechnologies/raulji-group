@@ -27,12 +27,12 @@ import {
   User,
   Users,
 } from "lucide-react";
-import heroPhoto from "@/public/photos/home-hero.webp";
 import companyConsultingPhoto from "@/public/photos/home-companyConsulting.webp";
 import companyTechPhoto from "@/public/photos/home-companyTech.webp";
 import consultingPhoto from "@/public/photos/home-consulting.webp";
-import editorialPhoto from "@/public/photos/home-editorial.webp";
-import ctaPhoto from "@/public/photos/home-cta.webp";
+import ctaPhoto from "@/public/photos/cities/vadodara/palace-domes.webp";
+import { HomeHero } from "@/components/shared/home-hero";
+import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { LeadForm } from "@/components/forms/lead-form";
 import { StructureFeeTable } from "@/components/shared/structure-fee-table";
@@ -47,7 +47,7 @@ import { SERVICES } from "@/lib/services";
 import { SITE, LEADERSHIP, telHref, mailHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, graph, homeServiceListSchema } from "@/lib/schema";
-import { H1_LONG, H2 } from "@/lib/typography";
+import { H2 } from "@/lib/typography";
 
 export const metadata = pageMeta({
   /*
@@ -105,8 +105,9 @@ export const metadata = pageMeta({
  * - GST, legal and documentation services were removed from the group's
  *   offering on 2026-09-16 (master rule 15), so the journey band and the
  *   consulting list describe what the group actually does.
- * - Photographs are the ones the design specifies, self-hosted as WebP in
- *   /public/photos/home-*.webp at the client's request (2026-09-24). Alt text
+ * - Photographs are self-hosted WebP. The hero and the closing section show
+ *   Gujarat (GIFT City, and the Laxmi Vilas Palace in Vadodara) since
+ *   2026-12-24, replacing stock towers and a Toronto skyline. Alt text
  *   describes what is in each photograph and does not present it as a Raulji
  *   Group office or team. The leadership portrait is the client-supplied
  *   photograph from lib/site.ts.
@@ -119,17 +120,8 @@ export const metadata = pageMeta({
 const EYEBROW = "text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
 const BTN_DARK =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]";
-const BTN_OUTLINE =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-[#122640] px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-white";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
-const SECTION = "py-16 md:py-24 lg:py-28";
-
-const HERO_POINTS = [
-  { label: "Business Consulting", icon: Compass },
-  { label: "Business Registration", icon: Building2 },
-  { label: "Insurance Services", icon: ShieldCheck },
-  { label: "Technology & Digital", icon: Code2 },
-];
+const SECTION = "py-14 md:py-20 lg:py-24";
 
 /** Verified facts only, in the design's key-figures band. */
 const KEY_FACTS = [
@@ -311,145 +303,66 @@ export default function HomePage() {
     <div className="bg-white text-[#3a4656]">
       <JsonLd data={graph(homeServiceListSchema(), faqSchema(HOME_ANSWERS))} />
 
-      {/* 1. Hero. Text left on light grey, image right, full bleed. */}
-      <section
-        aria-labelledby="hero-h"
-        className="grid overflow-hidden bg-[#f4f7fa] pt-[5.5rem] sm:pt-24 lg:grid-cols-2"
+      {/*
+        1 and 2. Hero and key facts (components/shared/home-hero.tsx, shared
+        with the Hindi and Gujarati homepages).
+
+        The H1 carries the keywords and the tagline sits under it as the brand
+        statement, by client instruction of 2026-10-18 (CLAUDE.md rule 4).
+        SITE.taglineParts is the tagline's single source.
+      */}
+      <HomeHero
+        eyebrow="Raulji Group"
+        heading="Business Consulting & Registration Services for Entrepreneurs in India"
+        brandLine={
+          <>
+            {SITE.taglineParts[0]}{" "}
+            <span className="text-[#7cc8ec]">{SITE.taglineParts[1]}</span>
+          </>
+        }
+        photoAlt="GIFT City in Gandhinagar, Gujarat: office towers beside wide roads"
+        photoCaption="GIFT City, Gandhinagar"
+        factsLabel="Key facts"
+        facts={KEY_FACTS}
       >
-        <div className="flex flex-col justify-center gap-7 px-5 py-12 sm:px-8 md:py-20 lg:py-24 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14">
-          <p className={EYEBROW}>Raulji Group</p>
-          {/*
-           * The H1 describes the service; the tagline sits directly under it
-           * as the brand statement. Changed 2026-10-18 on the client's
-           * explicit instruction, overriding master rule 4, which fixed the
-           * H1 as the tagline. Both the client's brief and this change keep
-           * the tagline prominent -- it is the line under the H1, not a line
-           * that was removed.
-           *
-           * H1_LONG rather than H1: at 70 characters this headline would wrap
-           * to four or five lines at the 4rem hero size, which is exactly what
-           * H1_LONG exists for.
-           *
-           * The two are grouped in their own flex column so the brand line
-           * reads as part of the headline block rather than as another
-           * sibling at the hero's gap-7 rhythm.
-           */}
-          <div className="flex flex-col gap-3.5">
-            <h1
-              id="hero-h"
-              className={`${H1_LONG} text-[#122640]`}
-            >
-              Business Consulting & Registration Services{" "}
-              <span className="text-[#1872a3]">for Entrepreneurs in India</span>
-            </h1>
-            <p className="text-pretty text-lg font-bold leading-[1.35] tracking-[-0.01em] text-[#122640] sm:text-xl">
-              {SITE.taglineParts[0]}{" "}
-              <span className="text-[#1872a3]">{SITE.taglineParts[1]}</span>
-            </p>
-          </div>
-          <p className="max-w-[32.5rem] text-pretty text-base/[1.7] leading-[1.7] sm:text-lg/[1.7]">
-            Raulji Group is a consulting-focused business group. We help entrepreneurs and business
-            owners make informed decisions, set up the right structure, and move forward with
-            clarity.
-          </p>
-          {/*
-           * Gujarat-first, India-wide (client instruction, 2026-12-19). The H1
-           * stays India-wide under master rules 4, 5 and 17; this line names
-           * the home market. "Filed online" is limited to company and LLP
-           * incorporation on purpose: partnership and shop registrations are
-           * state processes, and not every state's is verified as online.
-           */}
-          <p className="-mt-3 max-w-[32.5rem] text-pretty text-[0.9375rem] leading-[1.7] text-[#5b6778]">
-            Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
-            and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
-            can register without visiting us.
-          </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <TrackedLink
-              href="/contact/"
-              event="primary_cta_click"
-              params={{ label: "home_hero" }}
-              className={BTN_DARK}
-            >
-              Talk to an Expert
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </TrackedLink>
-            <TrackedLink
-              href="/services/"
-              event="service_card_click"
-              params={{ label: "home_hero_services" }}
-              className={BTN_OUTLINE}
-            >
-              Explore Our Services
-            </TrackedLink>
-          </div>
-          <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#dde4ec] pt-6">
-            {HERO_POINTS.map(({ label, icon: Icon }) => (
-              <li
-                key={label}
-                className="flex items-center gap-2 text-[0.8125rem] font-medium text-[#122640]"
-              >
-                <Icon className="h-[1.125rem] w-[1.125rem] text-[#329fd2]" aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
+        <p className="text-pretty text-lg/[1.65] leading-[1.65] text-white">
+          Raulji Group is a consulting-focused business group. We help entrepreneurs and business
+          owners make informed decisions, set up the right structure, and move forward with clarity.
+        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <TrackedLink
+            href="/contact/"
+            event="primary_cta_click"
+            params={{ label: "home_hero" }}
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition-colors hover:bg-[#e8f5fb]"
+          >
+            Talk to an Expert
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </TrackedLink>
+          <TrackedLink
+            href="/services/"
+            event="service_card_click"
+            params={{ label: "home_hero_services" }}
+            className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-white/40 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
+          >
+            Explore Our Services
+          </TrackedLink>
         </div>
-
-        <div className="relative min-h-[20rem] bg-[#122640] sm:min-h-[28rem] lg:min-h-[40rem]">
-          <Image
-            src={heroPhoto}
-            alt="Glass corporate office towers seen from street level against the sky"
-            fill
-            priority
-            placeholder="blur"
-            // The column is half the page but stretches to the copy beside it,
-            // so the photograph is drawn wider than the column. Measured.
-            sizes="(min-width: 1024px) 1180px, (min-width: 640px) 100vw, 480px"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,38,64,0)_55%,rgba(18,38,64,0.45))]"
-          />
-          <div className="absolute bottom-0 right-0 flex max-w-[18rem] flex-col gap-4 bg-[#122640] px-7 py-6 text-white sm:px-8 sm:py-7">
-            <p className="text-base/[1.5] font-medium leading-normal sm:text-[1.0625rem]">
-              Leadership Built on Relationships. Trust Built for the Long Term.
-            </p>
-            <span className="h-0.5 w-8 bg-[#329fd2]" aria-hidden="true" />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Key facts. The design's figures band, holding verified facts only. */}
-      <section aria-label="Key facts" className="bg-[#122640] text-white">
-        <dl className={`${CONTAINER} grid gap-6 py-8 sm:grid-cols-2 md:py-10 lg:grid-cols-4`}>
-          {/*
-           * Each group is a <div> holding exactly one <dt> and one <dd>, the
-           * only shape a <dl> allows. The icon used to sit beside a second,
-           * inner <div>, which made the list invalid (Lighthouse
-           * "definition-list" and "dlitem", audit of 23 Oct 2026). It now
-           * lives inside the <dd>, positioned against the group, so the
-           * layout is unchanged: icon on the left, value above label.
-           */}
-          {KEY_FACTS.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="relative flex min-h-8 flex-col-reverse justify-center pl-12">
-              <dt className="mt-0.5 text-sm text-[#c9d6e3]">{label}</dt>
-              <dd className="text-xl font-bold tracking-[-0.01em] sm:text-[1.375rem]">
-                <Icon
-                  className="absolute left-0 top-1/2 h-8 w-8 -translate-y-1/2 text-[#329fd2]"
-                  strokeWidth={1.4}
-                  aria-hidden="true"
-                />
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+        {/*
+          Gujarat-first, India-wide (client instruction, 2026-12-19). "Filed
+          online" is limited to company and LLP incorporation on purpose:
+          partnership and shop registrations are state processes, and not
+          every state's is verified as online.
+        */}
+        <p className="text-pretty text-[0.9375rem] leading-[1.7]">
+          Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
+          and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
+          can register without visiting us.
+        </p>
+      </HomeHero>
 
       {/* 3. One group, end to end. */}
-      <section aria-labelledby="e2e-h" className="pt-16 md:pt-24 lg:pt-28">
+      <section aria-labelledby="e2e-h" className="pt-14 md:pt-20 lg:pt-24">
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -841,7 +754,7 @@ export default function HomePage() {
         The paragraph is the group's statement, not a quotation: no words are
         put in a named person's mouth (master rule 13).
       */}
-      <section aria-labelledby="lead-h" className="px-5 pb-16 sm:px-8 md:pb-24 lg:pb-28">
+      <section aria-labelledby="lead-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 border-t border-[#e3e9ef] pt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-20">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[25rem] pb-[18px] pr-[18px]">
             <span
@@ -895,39 +808,6 @@ export default function HomePage() {
       {/* 9b. Client testimonials. Renders nothing until lib/testimonials.ts holds
           real, client-approved reviews (master rule 13). */}
       <Testimonials sectionClass={SECTION} containerClass={CONTAINER} eyebrowClass={EYEBROW} />
-
-      {/* 10. Philosophy band. */}
-      <section aria-label="Our philosophy" className="px-5 pb-16 sm:px-8 md:pb-24 lg:pb-28">
-        {/*
-         * w-full: without a definite width, aspect-[21/9] turns the 22.5rem
-         * min-height into an 840px minimum width, and between 768px and about
-         * 870px the page scrolled sideways (audit of 23 Oct 2026).
-         */}
-        <figure className="relative mx-auto flex min-h-[22.5rem] w-full max-w-[1240px] items-center overflow-hidden rounded-md bg-[#122640] md:aspect-[21/9]">
-          <Image
-            src={editorialPhoto}
-            alt="An open-plan office with a long meeting table and floor-to-ceiling windows"
-            fill
-            placeholder="blur"
-            sizes="(min-width: 1240px) 1240px, (min-width: 640px) 100vw, 540px"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,0.88)_0%,rgba(12,26,45,0.55)_45%,rgba(12,26,45,0)_80%)]"
-          />
-          <figcaption className="relative flex flex-col gap-5 p-7 sm:p-12 lg:p-[4.5rem]">
-            <span className="h-0.5 w-10 bg-[#329fd2]" aria-hidden="true" />
-            <p className="text-[1.625rem] font-bold leading-[1.18] tracking-[-0.02em] text-white sm:text-[2.25rem] lg:text-[2.75rem]">
-              Ideas for Business.
-              <br />
-              People for Growth.
-              <br />
-              <span className="text-[#7cc8ec]">A Better Tomorrow.</span>
-            </p>
-          </figcaption>
-        </figure>
-      </section>
 
       {/* 11. Presence. Gujarat as the home market, India-wide positioning. */}
       <section aria-labelledby="pres-h" className={`overflow-hidden bg-[#0c1a2d] text-white ${SECTION}`}>
@@ -1067,15 +947,14 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
-          <div className="grid gap-8 border-t border-[#e3e9ef] pt-10 md:grid-cols-3">
-            {HOME_ANSWERS.map((answer) => (
-              <div key={answer.q}>
-                <h3 className="text-base/[1.375] font-bold leading-snug text-[#122640]">{answer.q}</h3>
-                <p className="mt-2 border-l-2 border-[#329fd2] pl-4 text-sm/[1.625] leading-relaxed">
-                  {answer.a}
-                </p>
-              </div>
-            ))}
+          {/* Collapsed, so six full answers no longer add several phone
+              screens. The text stays in the HTML, which the FAQPage schema
+              requires. */}
+          <div className="grid gap-6 border-t border-[#e3e9ef] pt-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+            <h3 className="text-2xl font-bold tracking-[-0.015em] text-[#122640]">
+              Asked before anything is filed
+            </h3>
+            <FaqAccordion faqs={HOME_ANSWERS} idPrefix="home-faq" className="mx-0 max-w-none" />
           </div>
           <p className="text-sm">
             More questions are answered in the{" "}
@@ -1089,7 +968,7 @@ export default function HomePage() {
       </section>
 
       {/* 13. Final CTA with the consultation form (master rule 23). */}
-      <section id="enquiry" aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24 lg:pb-28">
+      <section id="enquiry" aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
         <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-md bg-[#122640] text-white">
           <Image
             src={ctaPhoto}

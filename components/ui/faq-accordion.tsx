@@ -52,7 +52,7 @@ export function FaqAccordion({
       className={cn(
         // overflow-hidden so an open or hovered first/last row keeps the card's
         // corner radius instead of painting a square one over it.
-        "mx-auto max-w-3xl divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card",
+        "mx-auto max-w-3xl divide-y divide-border overflow-hidden rounded-md border border-border bg-card",
         className,
       )}
     >
@@ -78,7 +78,7 @@ export function FaqAccordion({
             <span
               aria-hidden="true"
               className={cn(
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-border",
+                "flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-border",
                 "bg-background text-primary-ink transition-all duration-200",
                 "group-hover:border-primary/40",
                 "group-open:rotate-45 group-open:border-primary group-open:bg-primary",

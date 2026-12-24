@@ -59,6 +59,10 @@ const DATA_FILES = [
   // commit dates are what those URLs' lastmod should follow.
   "lib/gst.ts",
   "lib/city-gst.ts",
+  // The Hindi and Gujarati pages.
+  "lib/i18n/content/group.ts",
+  "lib/i18n/content/services.ts",
+  "lib/i18n/content/structures.ts",
 ];
 
 const previous = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : { routes: [], files: {}, articles: {} };
@@ -94,7 +98,18 @@ const boundary = new Set(
 function lastModified(files, fallback) {
   if (!hasGit) return fallback ?? now;
   if (git("status", "--porcelain", "--", ...files)) return now;
-  const line = git("log", "-1", "--format=%H %cI", "--", ...files);
+  // Exact renames (R100) are skipped: moving a page into app/(en) changed its
+  // path in the repository and nothing a reader sees, so it must not restamp
+  // the page's lastmod. A move with edits does. --follow takes one file at a
+  // time.
+  const line = files
+    .map((file) => {
+      const log = git("log", "--follow", "-M", "--name-status", "--format=@%H %cI", "--", file) ?? "";
+      const change = log.split("@").find((entry) => entry && !/^R100\t/m.test(entry));
+      return change?.split("\n")[0];
+    })
+    .filter(Boolean)
+    .sort((a, b) => new Date(b.split(" ")[1]) - new Date(a.split(" ")[1]))[0];
   if (!line) return fallback ?? now;
   const [hash, date] = line.split(" ");
   if (boundary.has(hash)) return fallback ?? date;

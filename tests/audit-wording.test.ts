@@ -60,7 +60,7 @@ describe("WA-05: the Gujarat page keeps service coverage and city-page coverage 
   });
 
   it("the page computes the city-page district count rather than restating 33", () => {
-    const src = readFileSync("app/gujarat/page.tsx", "utf8");
+    const src = readFileSync("app/(en)/gujarat/page.tsx", "utf8");
     expect(src).toContain("DISTRICTS_WITH_CITY_PAGE");
     expect(src).not.toMatch(/dedicated pages for \{CITY_SLUGS\.length\} of the/);
   });

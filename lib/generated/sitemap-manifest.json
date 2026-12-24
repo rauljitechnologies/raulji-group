@@ -2,67 +2,67 @@
   "routes": [
     {
       "path": "/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/about/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/blog/",
-      "lastModified": "2026-12-16T18:37:46.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/compare/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/contact/",
-      "lastModified": "2026-10-23T08:28:57.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/disclaimer/",
-      "lastModified": "2026-09-23T17:55:46.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/faqs/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/gujarat/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/our-clients/",
-      "lastModified": "2026-10-23T08:28:57.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/privacy/",
-      "lastModified": "2026-10-16T15:58:50.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/services/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/services/business-consulting/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/services/business-registration/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/services/gst-registration/",
-      "lastModified": "2026-12-16T17:58:39.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/team/",
-      "lastModified": "2026-12-19T18:24:44.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     },
     {
       "path": "/terms/",
-      "lastModified": "2026-10-16T15:58:50.000Z"
+      "lastModified": "2026-12-24T18:27:04.822Z"
     }
   ],
   "files": {
@@ -71,7 +71,10 @@
     "lib/cities.ts": "2026-10-16T15:58:50.000Z",
     "lib/city-services.ts": "2026-10-18T06:12:43.000Z",
     "lib/gst.ts": "2026-12-16T10:11:15.000Z",
-    "lib/city-gst.ts": "2026-12-16T07:09:25.000Z"
+    "lib/city-gst.ts": "2026-12-16T07:09:25.000Z",
+    "lib/i18n/content/group.ts": "2026-12-24T18:27:04.822Z",
+    "lib/i18n/content/services.ts": "2026-12-24T18:27:04.822Z",
+    "lib/i18n/content/structures.ts": "2026-12-24T18:27:04.822Z"
   },
   "articles": {
     "after-company-incorporation-compliance-checklist": "2026-10-23T19:54:10.000Z",

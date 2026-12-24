@@ -6,6 +6,8 @@
 @layer base {
 
   :root {
+    --font-sans: var(--font-latin), var(--font-latin-ext), var(--font-indic, sans-serif);
+
     /* Brand Colors */
     --background: 210 20% 98%;
     --foreground: 216 48% 18%;
@@ -185,6 +187,25 @@
   .container-wide {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Hindi and Gujarati
+
+   Devanagari and Gujarati hang from a headline with marks above and below it,
+   so they need more leading than Latin, and any tracking breaks the joined
+   headline. Uppercase does nothing in either script. Set once here, unlayered,
+   so it wins over the tracking and leading utilities the shared components
+   carry for English.
+   --------------------------------------------------------------------------- */
+html:lang(hi) *,
+html:lang(gu) * {
+  letter-spacing: 0 !important;
+}
+
+html:lang(hi) :is(h1, h2, h3),
+html:lang(gu) :is(h1, h2, h3) {
+  line-height: 1.32 !important;
 }
 
 /* ---------------------------------------------------------------------------

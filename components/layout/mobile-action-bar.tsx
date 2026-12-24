@@ -7,12 +7,13 @@ import { SITE, telHref, whatsappHref } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
 import { findCityBySlug } from "@/lib/city-index";
 import { track } from "@/lib/analytics";
+import type { Chrome } from "@/lib/i18n/chrome";
 
 /**
  * Fixed mobile action bar (spec section 25). Rendered once, in the root layout.
  * Pages carry `.mobile-bar-gutter` so it never covers content.
  */
-export function MobileActionBar() {
+export function MobileActionBar({ chrome }: { chrome: Chrome }) {
   const pathname = usePathname() ?? "/";
   const segments = pathname.split("/").filter(Boolean);
 
@@ -28,7 +29,7 @@ export function MobileActionBar() {
   const wa = whatsappHref(
     context
       ? `Hello Raulji Group, I would like to know more about ${context}.`
-      : "Hello Raulji Group, I would like help choosing and registering a business structure.",
+      : chrome.bar.message,
   );
 
   const params = { registration_type: service?.shortName, city: city?.name, label: "mobile_bar" };
@@ -48,8 +49,8 @@ export function MobileActionBar() {
           className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 border-r border-border text-xs font-semibold text-secondary"
         >
           <Phone className="h-4 w-4 text-primary-ink" aria-hidden="true" />
-          Call
-          <span className="sr-only">Raulji Group on {SITE.phone.display}</span>
+          {chrome.bar.call}
+          <span className="sr-only">Raulji Group {SITE.phone.display}</span>
         </a>
         <a
           href={wa}
@@ -62,12 +63,12 @@ export function MobileActionBar() {
           WhatsApp
         </a>
         <Link
-          href="/contact/"
+          href={chrome.contactHref}
           onClick={() => track("primary_cta_click", params)}
           className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 bg-secondary text-xs font-semibold text-secondary-foreground"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          Start Business
+          {chrome.bar.start}
         </Link>
       </div>
     </div>

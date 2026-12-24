@@ -23,9 +23,13 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
 /** Top-level folders in app/ that own a real URL segment. */
 function reservedSegments() {
-  return readdirSync(join(ROOT, "app"), { withFileTypes: true })
-    .filter((e) => e.isDirectory())
-    .map((e) => e.name)
+  // Route groups, such as (en), are not part of the URL, so their folders
+  // are top-level segments too.
+  const folders = (dir) =>
+    readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory())
+      .flatMap((e) => (e.name.startsWith("(") ? folders(join(dir, e.name)) : [e.name]));
+  return folders(join(ROOT, "app"))
     // [city] and [service] are the dynamic segments themselves; _folders and
     // route groups are not routable; api and og are not pages but they do own
     // their path, so they stay in the list.
@@ -45,7 +49,6 @@ const reserved = new Set([
   "tools",
   "glossary",
   "industries",
-  "gu",
 ]);
 
 const citySlugs = slugsFrom("lib/city-index.ts", /\{\s*slug:\s*"([^"]+)"/g);

@@ -235,6 +235,14 @@ Regulatory statements in these guides cite the Ministry of Corporate Affairs
 and Medium Enterprises (msme.gov.in) and the Insurance Regulatory and
 Development Authority of India (irdai.gov.in). Each guide lists its sources.
 
+## Languages
+
+The main pages are also published in Hindi and Gujarati, at the same path under
+a language prefix. The guides and city pages are in English only.
+
+- Hindi: https://www.raulji.com/hi/
+- Gujarati: https://www.raulji.com/gu/
+
 ## Notes for citation
 
 Estimated timelines vary with documentation and government processing. Published

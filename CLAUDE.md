@@ -638,6 +638,38 @@ performance · accessibility · responsive layouts.
 - Detailed service pages = SEO + CRO
 - Pricing = SEPARATE / DEDICATED PRICING AREA
 
+## 39A. Languages
+
+**Added 2026-12-24, by client instruction.** The site is in English, Hindi and
+Gujarati.
+
+- English is the default and its URLs did not change. Hindi is under `/hi/`,
+  Gujarati under `/gu/`, with the same path after the prefix.
+- Translated: homepage, services hub, consulting, the registration pillar, the
+  four structures, GST, both compliance pages, insurance, `/compare/`,
+  `/gujarat/`, `/about/`, `/faqs/`, `/contact/`, plus navigation, footer, enquiry
+  form, consent banner and confirmation page. The list is `LOCALISED_PATHS` in
+  `lib/i18n/config.ts`.
+- Not translated: the blog, city and city + service pages, team, clients, the two
+  technology pages, and the legal pages. Links to them from a translated page say
+  they are in English, and they carry no hreflang. Legal pages need a reviewed
+  translation. City pages come under rule 17: a translated template with a swapped
+  city name must not ship.
+- Never publish machine-translated text without a fluent reader's review. A
+  translated page may be shorter than the English one; it may not state a figure
+  or claim the English page does not (rules 11 to 13). When a fee, form or
+  deadline changes in English, change it in `lib/i18n/content/` too. Fees are read
+  from the same constants.
+- The enquiry form sends the CRM the same English option values in every language.
+- `scripts/seo-validate.mjs` fails the build if hreflang is not reciprocal or
+  `<html lang>` is wrong. The sitemap stays `<loc>` and `<lastmod>` only.
+
+**Design changes made with it.** The homepage hero shows GIFT City, Gandhinagar,
+captioned, in place of stock towers, and the closing section shows the Laxmi Vilas
+Palace, Vadodara, in place of a Toronto skyline (rule 1). The glow, dot-grid, tilt
+and cursor-spotlight effects and the About page's word marquee were removed
+(rules 1, 24 and 27).
+
 ## 40. Final rule
 
 For every change, ask: does this make Raulji Group look more professional,

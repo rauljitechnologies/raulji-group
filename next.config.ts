@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
+  // One root layout per language, so the 404 needs its own document:
+  // app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     /*
      * The crawl of 15 Oct 2026 found every image being fetched at w=3840

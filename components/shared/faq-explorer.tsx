@@ -163,14 +163,6 @@ export function FaqExplorer({
   return (
     <>
       <section aria-labelledby="faq-h1" className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-48 -top-64 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(50,159,210,0.18),rgba(50,159,210,0)_65%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(50,159,210,0.16)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(90deg,transparent_35%,#000_100%)]"
-        />
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-7 px-5 pb-10 pt-6 sm:px-8 md:gap-10 md:pb-14 md:pt-8">
           {breadcrumbs}
           <div className="flex max-w-[51.25rem] flex-col gap-5">{heroCopy}</div>
