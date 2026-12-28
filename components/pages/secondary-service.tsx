@@ -9,7 +9,6 @@ import {
   BTN_LIGHT,
   CARD,
   CONTAINER,
-  Dash,
   EYEBROW,
   EYEBROW_DARK,
   FaqList,
@@ -26,6 +25,7 @@ import { SERVICES } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { AUTHORITY_DISCLAIMER, SITE, telHref } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, graph, pillarServiceSchema, type Crumb } from "@/lib/schema";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Compact template for the supporting services: insurance advisory, the two
@@ -137,7 +137,6 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>
-              <Dash />
               Scope
             </p>
             {/* Page-specific, from the service data. A shared string here was
@@ -149,7 +148,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               {service.coversHeading}
             </h2>
             {service.note ? (
-              <p className="mt-2 flex gap-3 rounded-lg border border-[#e3e9ef] bg-[#f4f7fa] p-5 text-[0.9375rem] leading-[1.7]">
+              <p className="mt-2 flex gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] p-5 text-[0.9375rem] leading-[1.7]">
                 <Info className="mt-0.5 h-5 w-5 flex-none text-[#1872a3]" aria-hidden="true" />
                 <span>{service.note}</span>
               </p>
@@ -236,7 +235,6 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>
-                <Dash />
                 FAQs
               </p>
               <h2 id="faq-h" className={H2}>
@@ -257,11 +255,9 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
       {/* Close: an enquiry for our own services, a gateway for technology. */}
       {isTechnology ? (
         <section aria-labelledby="tech-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-lg bg-[#122640] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
-              <h2 id="tech-h" className="text-2xl font-bold leading-[1.2] text-white sm:text-[1.75rem]">
-                Technology is a separate brand
-              </h2>
+              <h2 id="tech-h" className="text-2xl font-bold leading-[1.2] text-white sm:text-[1.75rem]"><TwoTone text="Technology is a separate brand" dark /></h2>
               <p className="mt-3 leading-[1.7] text-[#c9d6e3]">
                 Software, AI and digital work is delivered through Raulji Technologies, on its own
                 website with its own team. Raulji.com covers business consulting and registration.
@@ -288,17 +284,14 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
           <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
             <div className="flex min-w-0 flex-col gap-5">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 Enquiry
               </p>
-              <h2 id="enq-h" className={H2_DARK}>
-                Tell us what you need
-              </h2>
+              <h2 id="enq-h" className={H2_DARK}><TwoTone text="Tell us what you need" dark /></h2>
               <p className="text-lg leading-[1.7] text-[#c9d6e3]">
                 A few lines about the business is enough. We will come back to you on the details
                 you provide.
               </p>
-              <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+              <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
                 {AUTHORITY_DISCLAIMER}
               </p>
             </div>
@@ -307,7 +300,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
                 heading={`${service.name} enquiry`}
                 defaultRegistrationType={service.formOption}
                 lead="Tell us what you need and we will come back to you."
-                className="rounded-lg border-0"
+                className="rounded-[1.125rem] border-0"
               />
             </div>
           </div>

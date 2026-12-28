@@ -90,7 +90,7 @@ const OG_HEADLINE: Record<string, string> = {
 
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const BTN =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] px-6 text-base font-semibold transition-colors";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-6 text-base font-semibold transition-colors";
 const BTN_LIGHT = `${BTN} bg-white text-[#122640] hover:bg-[#e8f5fb]`;
 const BTN_GHOST = `${BTN} border-[1.5px] border-white/40 text-white hover:border-white hover:bg-white/5`;
 
@@ -262,7 +262,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
                 {isLegal ? null : <div className="mt-2">{actions}</div>}
               </div>
               {photo ? (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-[#122640]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#122640]">
                   <Image
                     src={photo}
                     alt={page.alt ?? ""}
@@ -453,7 +453,7 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
       return (
         <ul
           className={cn(
-            "grid gap-px overflow-hidden rounded-md border border-[#dbe3eb] bg-[#dbe3eb] sm:grid-cols-2",
+            "grid gap-px overflow-hidden rounded-[1.125rem] border border-[#dbe3eb] bg-[#dbe3eb] sm:grid-cols-2",
             block.items.length % 3 === 0 && "lg:grid-cols-3",
             block.items.length === 4 && "lg:grid-cols-4",
           )}
@@ -470,7 +470,7 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
       return (
         <div className="grid gap-6 md:grid-cols-2">
           {[block.good, block.bad].map(([title, items], i) => (
-            <div key={title} className="rounded-md border border-[#dbe3eb] bg-white p-6 sm:p-8">
+            <div key={title} className="rounded-[1.125rem] border border-[#dbe3eb] bg-white p-6 sm:p-8">
               <h3 className="text-xl font-bold text-[#122640]">{title}</h3>
               <ul className="mt-4 flex flex-col gap-3">
                 {items.map((item) => (
@@ -493,7 +493,7 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
       return (
         <div>
           {/* md and up: a table. Below: one block per row, so nothing scrolls sideways. */}
-          <div className="hidden overflow-hidden rounded-md border border-[#dbe3eb] bg-white md:block">
+          <div className="hidden overflow-hidden rounded-[1.125rem] border border-[#dbe3eb] bg-white md:block">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">{block.h}</caption>
               <thead className="bg-[#122640] text-white">
@@ -581,7 +581,7 @@ function Leadership({ locale }: { locale: TranslatedLocale }) {
   return (
     <section aria-labelledby="lead-h" className="bg-[#0c1a2d] py-14 text-white md:py-20">
       <div className={`${CONTAINER} grid items-center gap-10 md:grid-cols-[18rem_1fr] md:gap-16`}>
-        <div className="relative aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-[4px]">
+        <div className="relative aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-[1.125rem]">
           <Image
             src={chairman.photo}
             alt={`${chairman.name}, ${t.chairman}`}
@@ -648,7 +648,7 @@ function Nearby({ slug, locale }: { slug: string; locale: TranslatedLocale }) {
             <li key={near}>
               <Link
                 href={localePath(`/${near}/`, locale)}
-                className="inline-flex min-h-[2.75rem] items-center rounded-[4px] border border-[#cfd9e3] px-4 font-semibold text-[#122640] hover:border-[#1872a3] hover:text-[#1872a3]"
+                className="inline-flex min-h-[2.75rem] items-center btn-pill border border-[#cfd9e3] px-4 font-semibold text-[#122640] hover:border-[#1872a3] hover:text-[#1872a3]"
               >
                 {CITY_NAMES[near]?.[locale] ?? near}
               </Link>
@@ -666,7 +666,7 @@ function ClientGrid({ heading }: { heading: string }) {
     <section aria-label={heading} className="border-t border-[#e3e9ef] py-14 md:py-20">
       <ul className={`${CONTAINER} grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5`}>
         {CLIENTS.map((client) => (
-          <li key={client.slug} className="flex flex-col items-center gap-2 rounded-md border border-[#e3e9ef] p-4 text-center">
+          <li key={client.slug} className="flex flex-col items-center gap-2 rounded-xl border border-[#e3e9ef] p-4 text-center">
             <Image src={client.logo} alt="" sizes="180px" className="h-auto w-full max-w-[10rem]" />
             <span lang="en" className="text-[0.9375rem] font-semibold leading-snug text-[#122640]">
               {client.name}

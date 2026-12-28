@@ -1,15 +1,14 @@
 import Image from "next/image";
 import { Building2, Code2, Compass, ShieldCheck, type LucideIcon } from "lucide-react";
 import heroPhoto from "@/public/photos/home-hero.webp";
-import { H1_LONG } from "@/lib/typography";
 
 /**
- * Homepage hero and key-facts band, in all three languages: copy left on light
- * grey, photograph right, full bleed.
+ * Homepage hero and key-facts band, in all three languages: the office
+ * towers across the full width, washed to a light ground behind the copy.
  *
- * This is the client's approved hero. A navy version with a different
- * photograph was tried on 2026-12-24 and the client asked for this one back
- * the next day, so do not redesign it without being asked.
+ * The client chose this on 2026-12-28, light over navy, when the site took on
+ * the layout language of Raulji Technologies. A navy version had been tried on
+ * 2026-12-24 and turned down too, so do not redesign it without being asked.
  */
 const POINT_ICONS = [Compass, Building2, ShieldCheck, Code2];
 
@@ -23,6 +22,7 @@ export function HomeHero({
   statement,
   factsLabel,
   facts,
+  aside,
 }: {
   eyebrow: string;
   heading: React.ReactNode;
@@ -35,59 +35,66 @@ export function HomeHero({
   statement: string;
   factsLabel: string;
   facts: { label: string; value: string; icon: LucideIcon }[];
+  /** Optional card over the photograph, in place of the brand statement. */
+  aside?: React.ReactNode;
 }) {
   return (
     <>
       <section
         aria-labelledby="hero-h"
-        className="grid overflow-hidden bg-[#f4f7fa] pt-[5.5rem] sm:pt-24 lg:grid-cols-2"
+        className="relative isolate overflow-hidden bg-[#f0f6fa] pt-[6.5rem] sm:pt-28"
       >
-        <div className="flex flex-col justify-center gap-7 px-5 py-12 sm:px-8 md:py-20 lg:py-24 lg:pl-[max(2rem,calc((100vw-1240px)/2+2rem))] lg:pr-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]">{eyebrow}</p>
-          <div className="flex flex-col gap-3.5">
-            <h1 id="hero-h" className={`${H1_LONG} text-[#122640]`}>
-              {heading}
-            </h1>
-            <p className="text-pretty text-lg font-bold leading-[1.35] tracking-[-0.01em] text-[#122640] sm:text-xl">
-              {brandLine}
-            </p>
+        {/* Below lg the photograph sits under the copy; from lg it runs the full
+            width behind it, and the wash keeps the copy on a plain ground. */}
+        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-10 pt-8 sm:px-8 lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-14 lg:pb-14 lg:pt-8">
+          <div className="flex flex-col gap-6 self-center">
+            <p className="text-[1.0625rem] font-semibold text-[#1872a3]">{eyebrow}</p>
+            <div className="flex flex-col gap-4">
+              <h1
+                id="hero-h"
+                className="text-balance text-[2.125rem] font-bold leading-[1.1] tracking-[-0.03em] text-[#122640] sm:text-5xl/[1.08] xl:text-[3.5rem]"
+              >
+                {heading}
+              </h1>
+              <p className="text-pretty text-lg font-bold leading-[1.35] tracking-[-0.01em] text-[#122640] sm:text-xl">
+                {brandLine}
+              </p>
+            </div>
+            {children}
+            <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-3">
+              {points.map((label, i) => {
+                const Icon = POINT_ICONS[i] ?? Compass;
+                return (
+                  <li key={label} className="flex items-center gap-2 text-sm font-medium text-[#122640]">
+                    <Icon className="h-[1.125rem] w-[1.125rem] text-[#1872a3]" aria-hidden="true" />
+                    {label}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          {children}
-          <ul className="mt-3 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#dde4ec] pt-6">
-            {points.map((label, i) => {
-              const Icon = POINT_ICONS[i] ?? Compass;
-              return (
-                <li
-                  key={label}
-                  className="flex items-center gap-2 text-[0.8125rem] font-medium text-[#122640]"
-                >
-                  <Icon className="h-[1.125rem] w-[1.125rem] text-[#329fd2]" aria-hidden="true" />
-                  {label}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
 
-        <div className="relative min-h-[20rem] bg-[#122640] sm:min-h-[28rem] lg:min-h-[40rem]">
-          <Image
-            src={heroPhoto}
-            alt={photoAlt}
-            fill
-            priority
-            placeholder="blur"
-            // The column is half the page but stretches to the copy beside it,
-            // so the photograph is drawn wider than the column. Measured.
-            sizes="(min-width: 1024px) 1180px, (min-width: 640px) 100vw, 480px"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,38,64,0)_55%,rgba(18,38,64,0.45))]"
-          />
-          <div className="absolute bottom-0 right-0 flex max-w-[18rem] flex-col gap-4 bg-[#122640] px-7 py-6 text-white sm:px-8 sm:py-7">
-            <p className="text-base/[1.5] font-medium leading-normal sm:text-[1.0625rem]">{statement}</p>
-            <span className="h-0.5 w-8 bg-[#329fd2]" aria-hidden="true" />
+          <div className="relative -mx-5 flex min-h-[20rem] items-end px-5 pb-5 sm:-mx-8 sm:min-h-[26rem] sm:px-8 sm:pb-8 lg:static lg:mx-0 lg:min-h-0 lg:justify-end lg:p-0">
+            <div className="absolute inset-0 -z-10">
+              <Image
+                src={heroPhoto}
+                alt={photoAlt}
+                fill
+                priority
+                placeholder="blur"
+                sizes="100vw"
+                className="object-cover lg:object-[70%_50%]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 hidden bg-[linear-gradient(90deg,#f0f6fa_38%,rgba(240,246,250,0.86)_54%,rgba(240,246,250,0)_80%)] lg:block"
+              />
+            </div>
+            {aside ?? (
+              <p className="max-w-[20rem] rounded-[1.125rem] bg-[#122640] p-6 text-base/[1.5] font-medium text-white">
+                {statement}
+              </p>
+            )}
           </div>
         </div>
       </section>
@@ -95,16 +102,20 @@ export function HomeHero({
       {/* Verified facts only (master rule 13). One <dt> and one <dd> per group,
           the only shape a <dl> allows; the icon lives inside the <dd>. */}
       <section aria-label={factsLabel} className="bg-[#122640] text-white">
-        <dl className="mx-auto grid max-w-[1240px] gap-6 px-5 py-8 sm:grid-cols-2 sm:px-8 md:py-10 lg:grid-cols-4">
+        <dl className="mx-auto grid max-w-[1240px] px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           {facts.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="relative flex min-h-8 flex-col-reverse justify-center pl-12">
+            <div
+              key={label}
+              className="relative flex min-h-[5.5rem] flex-col-reverse justify-center border-t border-white/[0.14] pl-16 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 lg:min-h-[7.5rem] lg:border-l lg:border-t-0 lg:pl-[5.75rem] lg:first:border-l-0 lg:first:pl-16"
+            >
               <dt className="mt-0.5 text-sm text-[#c9d6e3]">{label}</dt>
-              <dd className="text-xl font-bold tracking-[-0.01em] sm:text-[1.375rem]">
-                <Icon
-                  className="absolute left-0 top-1/2 h-8 w-8 -translate-y-1/2 text-[#329fd2]"
-                  strokeWidth={1.4}
+              <dd className="text-lg font-bold tracking-[-0.01em]">
+                <span
                   aria-hidden="true"
-                />
+                  className="absolute left-0 top-1/2 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-[#7cc8ec] lg:left-7 lg:[div:first-child>dd>&]:left-0"
+                >
+                  <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} />
+                </span>
                 {value}
               </dd>
             </div>

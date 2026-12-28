@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -33,6 +33,8 @@ import {
 } from "@/lib/schema";
 import { H1, H2, H2_DARK } from "@/lib/typography";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
+import { FaqList } from "@/components/pages/service-kit";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * City + service pages: /vadodara/private-limited-company-registration/ and
@@ -83,15 +85,15 @@ export async function generateMetadata({
 
 /* The design language, shared with app/[city]/page.tsx. */
 const EYEBROW =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+  "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]";
+  "text-base font-semibold text-[#7cc8ec]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const BTN_LIGHT =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]";
 const BTN_OUTLINE =
-  "inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
+  "inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
 const PHOTO = "object-cover";
 
 /**
@@ -127,10 +129,6 @@ const STRUCTURE_PHRASES: Record<
   },
 };
 
-/** The short rule the design sets above every eyebrow. */
-function Dash() {
-  return <span className="h-0.5 w-7 bg-[#329fd2]" aria-hidden="true" />;
-}
 
 /** Eyebrow and heading on the left, the standfirst right-aligned beside it. */
 function SectionHead({
@@ -150,12 +148,9 @@ function SectionHead({
     <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
       <div className="flex flex-col gap-3.5">
         <p className={dark ? EYEBROW_DARK : EYEBROW}>
-          <Dash />
           {eyebrow}
         </p>
-        <h2 id={id} className={dark ? H2_DARK : H2}>
-          {title}
-        </h2>
+        <h2 id={id} className={dark ? H2_DARK : H2}><TwoTone text={title} dark={dark} /></h2>
       </div>
       {lead ? (
         <p
@@ -299,7 +294,6 @@ export default async function CityServicePage({
           <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-[1.375rem]">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 {city.name}, {city.district} district
                 {isHome ? " · Our home city" : ""}
               </p>
@@ -321,8 +315,8 @@ export default async function CityServicePage({
               </div>
             </div>
 
-            <dl className="flex min-w-0 flex-col rounded-lg border border-white/[0.16] bg-[rgba(12,26,45,0.78)] px-[1.625rem] py-6">
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[#7cc8ec]">
+            <dl className="flex min-w-0 flex-col rounded-[1.125rem] border border-white/[0.16] bg-[rgba(12,26,45,0.78)] px-[1.625rem] py-6">
+              <p className="mb-2 text-sm font-semibold text-[#7cc8ec]">
                 At a glance
               </p>
               {glance.map(([term, desc]) => (
@@ -346,19 +340,16 @@ export default async function CityServicePage({
         >
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               The {city.name} market
             </p>
-            <h2 id="mkt-h" className={H2}>
-              Why businesses {phrases.market} in {city.name}.
-            </h2>
+            <h2 id="mkt-h" className={H2}><TwoTone text={`Why businesses ${phrases.market} in ${city.name}.`} /></h2>
             {entry.localContext.slice(1).map((para) => (
               <p key={para.slice(0, 40)} className="text-pretty text-[1.0625rem]/[1.8]">
                 {para}
               </p>
             ))}
           </div>
-          <div className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-lg bg-[#1b3350]">
+          <div className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
             <Image
               src={photos.market.src}
               alt={photos.market.alt}
@@ -381,12 +372,9 @@ export default async function CityServicePage({
         >
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Who it suits here
             </p>
-            <h2 id="who-h" className={H2}>
-              {service.shortName} in {city.name}: who it tends to be right for.
-            </h2>
+            <h2 id="who-h" className={H2}><TwoTone text={`${service.shortName} in ${city.name}: who it tends to be right for.`} /></h2>
             <ul className="mt-2 flex flex-col border-t border-[#dde4ec]">
               {entry.whoLocally.map((item) => (
                 <li
@@ -406,7 +394,7 @@ export default async function CityServicePage({
           </div>
 
           <div className="flex min-w-0 flex-col gap-5">
-            <div className="relative aspect-[16/11] overflow-hidden rounded-lg bg-[#1b3350]">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
               <Image
                 src={photos.suits.src}
                 alt={photos.suits.alt}
@@ -420,19 +408,19 @@ export default async function CityServicePage({
               />
             </div>
             {/* The same facts the structure diagram draws, stated in words. */}
-            <div className="flex flex-col gap-3.5 rounded-lg bg-[#122640] p-[1.625rem] text-white">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7cc8ec]">
+            <div className="flex flex-col gap-3.5 rounded-[1.125rem] bg-[#122640] p-[1.625rem] text-white">
+              <p className="text-sm font-semibold text-[#7cc8ec]">
                 How the structure works
               </p>
               <ul className="grid grid-cols-2 gap-2.5">
                 {facts.roles.map((role) => (
-                  <li key={role.label} className="rounded-md border border-white/[0.18] p-3.5">
+                  <li key={role.label} className="rounded-xl border border-white/[0.18] p-3.5">
                     <p className="text-xs text-[#9fb3c8]">{role.label}</p>
                     <p className="mt-1 text-[0.9375rem] font-bold">{role.does}</p>
                   </li>
                 ))}
               </ul>
-              <p className="rounded-md bg-[#329fd2] p-4 text-[#0c1a2d]">
+              <p className="rounded-xl bg-[#329fd2] p-4 text-[#0c1a2d]">
                 <strong className="block text-base font-extrabold">{facts.entity.label}</strong>
                 <span className="mt-1 block text-sm font-semibold">
                   {facts.entity.sub}.{facts.shield ? ` ${facts.shield}.` : ""}
@@ -461,7 +449,7 @@ export default async function CityServicePage({
               return (
                 <li
                   key={factor.title}
-                  className="flex flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white"
+                  className="flex flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white"
                 >
                   <div className="relative aspect-[16/9] bg-[#1b3350]">
                     <Image
@@ -500,18 +488,15 @@ export default async function CityServicePage({
         >
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Documents
             </p>
-            <h2 id="doc-h" className={H2}>
-              Documents required for {phrases.lowerName}.
-            </h2>
+            <h2 id="doc-h" className={H2}><TwoTone text={`Documents required for ${phrases.lowerName}.`} /></h2>
             <p className="text-[1.0625rem]/[1.8]">
               These are needed for everyone named in the application, plus the registered office in{" "}
               {city.name}. Address papers that do not match are the most common reason a filing gets
               queried.
             </p>
-            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-lg bg-[#1b3350]">
+            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
               <Image
                 src={photos.documents.src}
                 alt={photos.documents.alt}
@@ -525,7 +510,7 @@ export default async function CityServicePage({
               />
             </div>
           </div>
-          <ol className="flex min-w-0 flex-col rounded-lg border border-[#e3e9ef] bg-white">
+          <ol className="flex min-w-0 flex-col rounded-[1.125rem] border border-[#e3e9ef] bg-white">
             {service.documents.map((doc, i) => (
               <li
                 key={doc}
@@ -571,7 +556,7 @@ export default async function CityServicePage({
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#7cc8ec]">
+                  <span className="text-sm font-semibold text-[#7cc8ec]">
                     Step {i + 1}
                   </span>
                 </div>
@@ -592,12 +577,9 @@ export default async function CityServicePage({
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              {service.shortName} in {city.name}: common questions.
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text={`${service.shortName} in ${city.name}: common questions.`} /></h2>
             <p className="text-sm/[1.6]">
               More general questions are answered in the{" "}
               <Link
@@ -609,23 +591,8 @@ export default async function CityServicePage({
               .
             </p>
           </div>
-          <div className="flex min-w-0 flex-col border-t border-[#dde4ec]">
-            {faqs.map((item) => (
-              <details key={item.q} className="group border-b border-[#dde4ec]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[4px] py-[1.375rem] transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-[#f4f7fa] hover:px-3.5 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-[#122640]">
-                    {item.q}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[#cfd9e3] bg-white text-[#1872a3] transition-transform duration-200 group-open:rotate-45"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </summary>
-                <p className="pb-6 pr-12 text-[0.9375rem] leading-[1.75]">{item.a}</p>
-              </details>
-            ))}
+          <div className="min-w-0">
+            <FaqList faqs={faqs} />
           </div>
           <StructureCallCta source={`city_${city.slug}_${service.slug}`} className="lg:col-span-full" />
         </div>
@@ -648,7 +615,7 @@ export default async function CityServicePage({
                 <li key={sibling.path} className="flex">
                   <Link
                     href={sibling.path}
-                    className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2]"
+                    className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2]"
                   >
                     <div className="relative aspect-[16/10] bg-[#1b3350]">
                       {photo ? (
@@ -710,17 +677,14 @@ export default async function CityServicePage({
         >
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Talk to our team
             </p>
-            <h2 id="enq-h" className={H2}>
-              Registering in {city.name}?
-            </h2>
+            <h2 id="enq-h" className={H2}><TwoTone text={`Registering in ${city.name}?`} /></h2>
             <p className="text-[1.0625rem]/[1.8]">
               Tell us what the business does and who is involved. If another structure fits better,
               we will say so rather than process what you asked for.
             </p>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#1b3350]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
               <Image
                 src={photos.enquiry.src}
                 alt={photos.enquiry.alt}
@@ -734,7 +698,7 @@ export default async function CityServicePage({
               />
             </div>
 
-            <figure className="m-0 flex items-center gap-[1.125rem] rounded-lg border border-[#e3e9ef] bg-white p-5">
+            <figure className="m-0 flex items-center gap-[1.125rem] rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
               <Image
                 src={LEADERSHIP.chairman.photo}
                 alt=""
@@ -795,7 +759,7 @@ export default async function CityServicePage({
             defaultCity={city.name}
             heading={`${service.shortName} enquiry, ${city.name}`}
             lead="Your city and the structure are already filled in. Add your details and anything else we should know."
-            className="rounded-lg border-0 shadow-[0_30px_70px_-40px_rgba(12,26,45,0.45),0_0_0_1px_rgba(18,38,64,0.08)]"
+            className="rounded-[1.125rem] border-0 shadow-[0_30px_70px_-40px_rgba(12,26,45,0.45),0_0_0_1px_rgba(18,38,64,0.08)]"
           />
         </div>
       </section>
@@ -814,9 +778,7 @@ export default async function CityServicePage({
             <h2
               id="cta-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[2.5rem]"
-            >
-              Registering {phrases.registering} in {city.name}?
-            </h2>
+            ><TwoTone text={`Registering ${phrases.registering} in ${city.name}?`} dark /></h2>
             <p className="text-[1.0625rem]/[1.7] text-[#d5e0ea]">
               Tell us what you are setting up and we will confirm whether this is the right
               structure before anything is filed.

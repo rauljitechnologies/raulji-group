@@ -108,21 +108,21 @@ export function ConsentBanner({ chrome }: { chrome: { consent: Chrome["consent"]
             <button
               type="button"
               onClick={() => decide("denied")}
-              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#5b6f88] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:border-white hover:bg-white/10"
+              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill border-[1.5px] border-[#5b6f88] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:border-white hover:bg-white/10"
             >
               {t.decline}
             </button>
             <button
               type="button"
               onClick={() => decide("analytics_only")}
-              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
             >
               {t.analytics}
             </button>
             <button
               type="button"
               onClick={() => decide("granted")}
-              className="inline-flex min-h-[2.75rem] items-center justify-center rounded-[4px] bg-white px-2 text-center text-[0.8125rem] leading-tight font-bold text-[#122640] sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#e8f5fb]"
+              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill bg-white px-2 text-center text-[0.8125rem] leading-tight font-bold text-[#122640] sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#e8f5fb]"
             >
               {t.accept}
             </button>

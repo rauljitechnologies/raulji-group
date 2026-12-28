@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Plus, ShieldCheck } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ShieldCheck } from "lucide-react";
 
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
@@ -18,6 +18,8 @@ import {
   type Crumb,
 } from "@/lib/schema";
 import { H1, H2 } from "@/lib/typography";
+import { FaqList } from "@/components/pages/service-kit";
+import { TwoTone } from "@/components/ui/two-tone";
 
 export const revalidate = 3600;
 
@@ -133,15 +135,12 @@ const FAQS = [
 
 
 const EYEBROW =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+  "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]";
+  "text-base font-semibold text-[#7cc8ec]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 
-function Dash() {
-  return <span className="h-0.5 w-7 bg-[#329fd2]" aria-hidden="true" />;
-}
 
 const WHATSAPP_HREF = `https://wa.me/${SITE.phone.whatsapp}?text=${encodeURIComponent(
   "Hello Raulji Group, I would like to talk to your team.",
@@ -181,7 +180,6 @@ export default function OurClientsPage() {
           <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-[5.5rem]">
             <div className="flex min-w-0 flex-col gap-[1.375rem]">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 Our Clients
               </p>
               <h1
@@ -198,7 +196,7 @@ export default function OurClientsPage() {
               <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href="#all"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
                 >
                   See Every Client
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
@@ -207,13 +205,13 @@ export default function OurClientsPage() {
                   href="/contact/"
                   event="primary_cta_click"
                   params={{ label: "our-clients-hero" }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-white/40 px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-white/40 px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:bg-[#329fd2] hover:text-[#0c1a2d]"
                 >
                   Talk to an Expert
                 </TrackedLink>
               </div>
             </div>
-            <dl className="flex min-w-0 flex-col gap-px overflow-hidden rounded-md border border-white/[0.12] bg-white/[0.12]">
+            <dl className="flex min-w-0 flex-col gap-px overflow-hidden rounded-[1.125rem] border border-white/[0.12] bg-white/[0.12]">
               <div className="flex flex-col-reverse gap-1.5 bg-[#122640] px-[1.875rem] py-7">
                 <dt className="text-sm text-[#c9d6e3]">Businesses named publicly as clients of the group</dt>
                 <dd className="text-[4rem] font-extrabold leading-[0.9] tracking-[-0.04em] tabular-nums text-white sm:text-[6.5rem]">
@@ -260,12 +258,9 @@ export default function OurClientsPage() {
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Who we work with
             </p>
-            <h2 id="who-h" className={H2}>
-              Founders and owners across India, on both sides of the group.
-            </h2>
+            <h2 id="who-h" className={H2}><TwoTone text="Founders and owners across India, on both sides of the group." /></h2>
             <p className="text-pretty text-base/[1.8] leading-[1.8]">
               <strong className="text-[#122640]">Raulji Group</strong> is a consulting-focused
               business group based in {SITE.locality}, {SITE.region}, made up of two companies:{" "}
@@ -281,7 +276,7 @@ export default function OurClientsPage() {
               is filed online through the MCA portal and technology work is delivered remotely.
             </p>
           </div>
-          <aside className="flex min-w-0 flex-col gap-4 rounded-md bg-[#122640] p-7 text-white transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(18,38,64,0.6)] sm:p-10">
+          <aside className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] bg-[#122640] p-7 text-white transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(18,38,64,0.6)] sm:p-10">
             <ShieldCheck className="h-[2.125rem] w-[2.125rem] text-[#7cc8ec]" strokeWidth={1.4} aria-hidden="true" />
             <h3 className="text-xl font-bold text-white">About this wall</h3>
             <p className="text-[0.9375rem] leading-[1.7] text-[#c9d6e3]">
@@ -308,12 +303,9 @@ export default function OurClientsPage() {
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>
-                <Dash />
                 Under Raulji Group
               </p>
-              <h2 id="do-h" className={H2}>
-                What the group does for them.
-              </h2>
+              <h2 id="do-h" className={H2}><TwoTone text="What the group does for them." /></h2>
             </div>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end">
               Two companies, one group. Most clients start on one side and end up using the other,
@@ -323,13 +315,13 @@ export default function OurClientsPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {GROUP_SERVICES.map((brand) => {
               const ctaClass =
-                "mt-1.5 inline-flex min-h-[3.25rem] items-center gap-2 self-start rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]";
+                "mt-1.5 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]";
               return (
                 <article
                   key={brand.name}
-                  className="flex flex-col gap-[1.125rem] rounded-md border border-[#e3e9ef] bg-white p-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)] sm:p-11"
+                  className="flex flex-col gap-[1.125rem] rounded-[1.125rem] border border-[#e3e9ef] bg-white p-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)] sm:p-11"
                 >
-                  <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1872a3]">
+                  <p className="text-sm font-semibold text-[#1872a3]">
                     {brand.role}
                   </p>
                   <h3 className="text-[1.625rem] font-extrabold tracking-[-0.01em] text-[#122640]">
@@ -390,12 +382,9 @@ export default function OurClientsPage() {
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>
-                <Dash />
                 In full
               </p>
-              <h2 id="all-h" className={H2}>
-                Every client, alphabetically.
-              </h2>
+              <h2 id="all-h" className={H2}><TwoTone text="Every client, alphabetically." /></h2>
             </div>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end">
               The same businesses as above, written out so the list can be read and searched rather
@@ -411,15 +400,12 @@ export default function OurClientsPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Questions
             </p>
             <h2
               id="faq-h"
               className="text-[1.75rem] font-bold leading-[1.14] tracking-[-0.02em] text-white sm:text-[2.5rem]"
-            >
-              Working with Raulji Group.
-            </h2>
+            ><TwoTone text="Working with Raulji Group." dark /></h2>
             <p className="text-[0.9375rem] leading-[1.7] text-[#c9d6e3]">
               What people ask before they get in touch.
             </p>
@@ -438,21 +424,8 @@ export default function OurClientsPage() {
               </p>
             </div>
           </div>
-          <div className="flex min-w-0 flex-col border-t border-white/[0.14]">
-            {FAQS.map((item) => (
-              <details key={item.q} className="group border-b border-white/[0.14]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[4px] py-[1.375rem] transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-[#329fd2]/[0.08] hover:px-3.5 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-white">{item.q}</h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/30 text-[#7cc8ec] transition-transform duration-200 group-open:rotate-45"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </summary>
-                <p className="pb-6 pr-12 text-[0.9375rem] leading-[1.7] text-[#d5e0ea]">{item.a}</p>
-              </details>
-            ))}
+          <div className="min-w-0">
+            <FaqList faqs={FAQS} dark />
             {/* Internal linking (master rule 19). */}
             <p className="mt-8 text-sm/[1.625] leading-relaxed text-[#c9d6e3]">
               More about the group on{" "}
@@ -487,14 +460,12 @@ export default function OurClientsPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 py-14 sm:px-8 md:py-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-16 gap-y-7 rounded-md bg-[#122640] p-8 text-white sm:p-12 lg:p-16">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-16 gap-y-7 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-12 lg:p-16">
           <div className="flex flex-[1_1_27.5rem] flex-col gap-3.5">
             <h2
               id="cta-h"
               className="text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.75rem]"
-            >
-              Want your business on this wall?
-            </h2>
+            ><TwoTone text="Want your business on this wall?" dark /></h2>
             <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
               Tell us what you are building. Whether it starts as a structure decision, a
               registration or a piece of software, the conversation begins the same way.
@@ -505,7 +476,7 @@ export default function OurClientsPage() {
               href="/contact/"
               event="primary_cta_click"
               params={{ label: "our-clients-footer-cta" }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
             >
               Start Your Business
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -515,7 +486,7 @@ export default function OurClientsPage() {
               external
               event="whatsapp_click"
               params={{ label: "our-clients-footer-cta" }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
             >
               WhatsApp Us
             </TrackedLink>

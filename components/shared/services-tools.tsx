@@ -74,7 +74,7 @@ export function StagePicker({ stages }: { stages: Stage[] }) {
   const stage = stages[current];
 
   return (
-    <div className="flex min-w-0 flex-col gap-6 rounded-lg bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
+    <div className="flex min-w-0 flex-col gap-6 rounded-[1.125rem] bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
       <div role="group" aria-label="Business stage" className="grid gap-2.5 sm:grid-cols-2">
         {stages.map((s, k) => {
           const on = current === k;
@@ -85,7 +85,7 @@ export function StagePicker({ stages }: { stages: Stage[] }) {
               aria-pressed={on}
               onClick={() => setCurrent(k)}
               className={cn(
-                "flex flex-col gap-1 rounded-md border-[1.5px] px-[1.125rem] py-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2]",
+                "flex flex-col gap-1 rounded-xl border-[1.5px] px-[1.125rem] py-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2]",
                 on ? PILL_ON : "border-[#e3e9ef] bg-white text-[#122640]",
               )}
             >
@@ -98,9 +98,9 @@ export function StagePicker({ stages }: { stages: Stage[] }) {
 
       <div
         aria-live="polite"
-        className="flex flex-col gap-3.5 rounded-md border-[1.5px] border-[#329fd2] bg-[#f4fafd] px-6 py-[1.375rem]"
+        className="flex flex-col gap-3.5 rounded-[1.125rem] border-[1.5px] border-[#329fd2] bg-[#f4fafd] px-6 py-[1.375rem]"
       >
-        <p className="text-xs font-bold tracking-[0.1em] text-[#1872a3]">USUALLY RELEVANT</p>
+        <p className="text-sm font-semibold text-[#1872a3]">Usually relevant</p>
         <ol className="flex flex-col">
           {stage.services.map((service, n) => (
             <li key={service.name} className="border-t border-[#dcebf3]">
@@ -130,7 +130,7 @@ export function StagePicker({ stages }: { stages: Stage[] }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("whatsapp_click", { label: `services_stage_${stage.label.toLowerCase().replace(/\s+/g, "_")}` })}
-          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
         >
           Confirm with an Expert
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -63,13 +63,13 @@ const rows = ORDER.flatMap((slug) => {
   ];
 });
 
-const TH = "px-5 py-4 text-left text-xs font-semibold uppercase tracking-[0.1em] text-white";
+const TH = "px-5 py-4 text-left text-sm font-semibold text-white";
 
 export function StructureFeeTable() {
   return (
     <div className="flex flex-col gap-6">
       {/* Desktop and tablet: a real table (master rule 25). */}
-      <div className="hidden overflow-hidden rounded-md border border-[#e3e9ef] md:block">
+      <div className="hidden overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] md:block">
         <table className="w-full border-collapse bg-white text-[0.9375rem]">
           <caption className="sr-only">
             Business structures compared by who they suit, typical timeline, Raulji Group&apos;s
@@ -107,7 +107,7 @@ export function StructureFeeTable() {
       {/* Mobile: one card per structure, same data, no horizontal scroll. */}
       <ul className="flex flex-col gap-4 md:hidden">
         {rows.map((row) => (
-          <li key={row.slug} className="rounded-md border border-[#e3e9ef] bg-white p-5">
+          <li key={row.slug} className="rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
             <h3 className="text-lg font-bold text-[#122640]">
               <Link href={row.path} className="hover:text-[#1872a3] hover:underline">
                 {row.name}
@@ -136,7 +136,7 @@ export function StructureFeeTable() {
         .
       </p>
 
-      <div className="flex flex-col items-start gap-4 rounded-md border border-[#e3e9ef] bg-[#f4f7fa] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div className="flex flex-col items-start gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <p className="text-lg font-bold leading-snug text-[#122640]">
           Confused which structure is right for you?
         </p>
@@ -145,7 +145,7 @@ export function StructureFeeTable() {
           external
           event="whatsapp_click"
           params={{ label: "home_structure_consultation" }}
-          className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
+          className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           Book a Free 15-Minute Structure Consultation

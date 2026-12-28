@@ -83,7 +83,7 @@ interface LeadFormProps {
 
 /**
  * Field styling shared with the contact page's form (contact-wizard.tsx), so
- * every enquiry form on the site looks and behaves the same: square 4px
+ * every enquiry form on the site looks and behaves the same: 10px corner
  * fields, a blue focus ring, and a placeholder in every field showing what a
  * good answer looks like. Labels stay visible above each field; a placeholder
  * is an example, never a replacement for the label.
@@ -94,7 +94,7 @@ interface LeadFormProps {
  * (mobile check of 23 Oct 2026). 15px from `sm` up, as designed.
  */
 const fieldClass =
-  "h-[3.25rem] w-full rounded-[4px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#122640] transition placeholder:text-[#8795a6] hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none";
+  "h-[3.25rem] w-full rounded-[10px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#122640] transition placeholder:text-[#8795a6] hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none";
 const labelClass = "text-[0.8125rem] font-semibold text-[#122640]";
 
 /**
@@ -319,7 +319,7 @@ export function LeadForm({
   if (status === "success") {
     return (
       <div
-        className={cn("flex flex-col items-center gap-4 rounded-lg bg-white p-8 text-center sm:p-10", className)}
+        className={cn("flex flex-col items-center gap-4 rounded-[1.125rem] bg-white p-8 text-center sm:p-10", className)}
         role="status"
         aria-live="polite"
       >
@@ -350,7 +350,7 @@ export function LeadForm({
   const border = (field: keyof FieldErrors) => (fieldErrors[field] ? "border-[#c0392b]" : "border-[#cfd9e3]");
 
   return (
-    <div className={cn("rounded-lg border border-[#e3e9ef] bg-white p-6 sm:p-9", className)}>
+    <div className={cn("rounded-[1.125rem] border border-[#e3e9ef] bg-white p-6 sm:p-9", className)}>
       <HeadingTag className="text-[1.375rem] font-extrabold tracking-[-0.01em] text-[#122640] sm:text-[1.625rem]">
         {heading}
       </HeadingTag>
@@ -503,7 +503,7 @@ export function LeadForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-1 inline-flex h-[3.375rem] w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#122640] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:translate-y-0 disabled:opacity-60"
+          className="mt-1 inline-flex h-[3.375rem] w-full items-center justify-center gap-2.5 btn-pill bg-[#122640] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:translate-y-0 disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>

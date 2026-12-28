@@ -12,6 +12,7 @@ import { SERVICES, type FAQ } from "@/lib/services";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, type Crumb } from "@/lib/schema";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
+import { TwoTone } from "@/components/ui/two-tone";
 
 export const metadata = pageMeta({
   title: "Compare Pvt Ltd, LLP, Partnership & Proprietorship | Raulji",
@@ -175,7 +176,7 @@ export default function ComparePage() {
       <Section tone="muted">
         <div className="grid items-start gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <h2 className="text-3xl">Still not sure?</h2>
+            <h2 className="text-3xl"><TwoTone text="Still not sure?" /></h2>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Tell us what you are building, who is involved and whether investment is likely. That is
               usually enough for us to narrow it to one option and explain why.

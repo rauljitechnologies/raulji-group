@@ -20,7 +20,6 @@ import {
   BTN_LIGHT,
   CARD,
   CONTAINER,
-  Dash,
   EYEBROW_DARK,
   FaqList,
   H2,
@@ -40,6 +39,7 @@ import { pageMeta } from "@/lib/seo";
 import { abs, breadcrumbSchema, faqSchema, graph, ORG_ID, type Crumb } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { H1 } from "@/lib/typography";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Services hub (service-page brief, section 48).
@@ -96,7 +96,7 @@ const CORE: {
   dark: boolean;
 }[] = [
   {
-    label: "PRIMARY FOCUS",
+    label: "Primary focus",
     title: "Business Consulting",
     body: "Advisory work on the decisions that come before paperwork: which structure fits, what has to be in place before you start, what changes if the business grows, and whether the existing setup still matches how the business actually operates.",
     items: [
@@ -112,7 +112,7 @@ const CORE: {
     dark: true,
   },
   {
-    label: "MAIN SERVICE",
+    label: "Main service",
     title: "Business Registration",
     body: "Registration and filing support for the four Indian business structures. We handle digital signatures, name approval, drafting and the statutory filings, including any Registrar query along the way.",
     items: ["Private Limited Company", "Limited Liability Partnership", "Partnership Firm", "Proprietorship"],
@@ -287,7 +287,6 @@ export default function ServicesPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-5">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 Our Services
               </p>
               <h1
@@ -320,14 +319,14 @@ export default function ServicesPage() {
               </div>
             </div>
             <nav aria-label="Service areas" className="flex min-w-0 flex-col gap-2.5">
-              <p className="text-[0.6875rem] font-bold tracking-[0.14em] text-[#7cc8ec]">ON THIS PAGE</p>
+              <p className="text-sm font-semibold text-[#7cc8ec]">On this page</p>
               {AREAS.map((area, k) => (
                 <a
                   key={area.name}
                   href={area.href}
-                  className="group flex items-center gap-4 rounded-md border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#122640]"
+                  className="group flex items-center gap-4 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#122640]"
                 >
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#329fd2]/20">
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#329fd2]/20">
                     <area.icon className="h-5 w-5 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -358,7 +357,7 @@ export default function ServicesPage() {
               <article
                 key={c.title}
                
-                className={`group flex flex-col overflow-hidden rounded-lg border transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(18,38,64,0.5)] ${
+                className={`group flex flex-col overflow-hidden rounded-[1.125rem] border transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(18,38,64,0.5)] ${
                   c.dark ? "border-[#122640] bg-[#122640] text-[#d5e0ea]" : "border-[#e3e9ef] bg-white text-[#3a4656]"
                 }`}
               >
@@ -389,7 +388,7 @@ export default function ServicesPage() {
                       />
                     </span>
                     <span
-                      className={`rounded-[3px] border px-2.5 py-1.5 text-xs font-bold tracking-[0.08em] ${
+                      className={`rounded-full border px-2.5 py-1.5 text-xs font-semibold ${
                         c.dark ? "border-[#7cc8ec] text-[#7cc8ec]" : "border-[#1872a3] text-[#1872a3]"
                       }`}
                     >
@@ -433,7 +432,7 @@ export default function ServicesPage() {
                     href={c.href}
                     event="service_card_click"
                     params={{ label: "services_core", service: c.title }}
-                    className={`mt-1.5 inline-flex min-h-[3.25rem] items-center gap-2 self-start rounded-[4px] px-[1.375rem] text-[0.9375rem] font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.45)] ${
+                    className={`mt-1.5 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill px-[1.375rem] text-[0.9375rem] font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.45)] ${
                       c.dark ? "bg-white text-[#122640]" : "bg-[#122640] text-white"
                     }`}
                   >
@@ -456,7 +455,7 @@ export default function ServicesPage() {
             title="The four structures."
             lead="Each page covers who the structure suits, eligibility, documents, the filing process and cost."
           />
-          <figure className="group relative m-0 overflow-hidden rounded-lg">
+          <figure className="group relative m-0 overflow-hidden rounded-[1.125rem]">
             <Photo
               photo="structures"
               sizes="(min-width: 1280px) 1176px, (min-width: 660px) 100vw, 660px"
@@ -479,7 +478,7 @@ export default function ServicesPage() {
                     className={`flex flex-1 flex-col gap-3.5 px-[1.625rem] py-[1.875rem] ${CARD} ${CARD_LIFT}`}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f5fb]">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
                         {Icon ? (
                           <Icon className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
                         ) : null}
@@ -551,7 +550,7 @@ export default function ServicesPage() {
             params={{ label: "services_gst", service: "GST Registration" }}
             className={`flex flex-col gap-3.5 px-[1.625rem] py-[1.875rem] ${CARD} ${CARD_LIFT}`}
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f5fb]">
+            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
               <ReceiptText className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
             </span>
             <span className="text-[1.3125rem] font-extrabold text-[#122640]">GST Registration</span>
@@ -598,10 +597,10 @@ export default function ServicesPage() {
                     />
                     <span className="relative -mt-6 flex flex-1 flex-col gap-3 px-[1.625rem] pb-7">
                       <span className="flex items-end justify-between">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-white bg-[#122640]">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl border-[3px] border-white bg-[#122640]">
                           <Icon className="h-[1.375rem] w-[1.375rem] text-white" strokeWidth={1.6} aria-hidden="true" />
                         </span>
-                        <span className="rounded-[3px] bg-[#e8f5fb] px-2 py-1 text-xs font-bold uppercase tracking-[0.04em] text-[#1872a3]">
+                        <span className="rounded-full bg-[#e8f5fb] px-2 py-1 text-sm font-semibold text-[#1872a3]">
                           {service.group}
                         </span>
                       </span>
@@ -624,25 +623,18 @@ export default function ServicesPage() {
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Where are you now?
             </p>
-            <h2 id="stg-h" className={H2_DARK}>
-              Not sure which service applies to you?
-            </h2>
+            <h2 id="stg-h" className={H2_DARK}><TwoTone text="Not sure which service applies to you?" dark /></h2>
             <p className="text-base leading-[1.7] text-[#c9d6e3]">
               Pick the stage closest to yours. We will show what is usually relevant, and an
               advisor will tell you what actually is.
             </p>
             <figure className="group relative m-0 mb-3.5 mr-3.5 mt-3.5">
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 translate-x-3.5 translate-y-3.5 rounded-md border-[1.5px] border-[#329fd2]"
-              />
               <Photo
                 photo="stage"
                 sizes="(min-width: 1024px) 28rem, 100vw"
-                className="aspect-[4/3] rounded-md bg-[#1b3350]"
+                className="aspect-[4/3] rounded-[1.125rem] bg-[#1b3350]"
               />
             </figure>
           </div>
@@ -654,7 +646,7 @@ export default function ServicesPage() {
       <section id="tech" aria-labelledby="tech-h" className="scroll-mt-24 px-5 pt-16 sm:px-8 md:pt-24">
         <div
          
-          className="relative mx-auto flex max-w-[1176px] flex-wrap items-center justify-between gap-x-14 gap-y-7 overflow-hidden rounded-lg bg-[#0c1a2d] p-8 text-white sm:p-14"
+          className="relative mx-auto flex max-w-[1176px] flex-wrap items-center justify-between gap-x-14 gap-y-7 overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] p-8 text-white sm:p-14"
         >
           <Image
             src={HUB_PHOTOS.technology.src}
@@ -666,12 +658,9 @@ export default function ServicesPage() {
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0c1a2d_40%,rgba(12,26,45,0.6))]" />
           <div className="relative flex min-w-0 flex-[1_1_28rem] flex-col gap-3.5">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Separate brand
             </p>
-            <h2 id="tech-h" className={H2_DARK}>
-              Technology, software and AI.
-            </h2>
+            <h2 id="tech-h" className={H2_DARK}><TwoTone text="Technology, software and AI." dark /></h2>
             <p className="max-w-[36rem] text-base leading-[1.7] text-[#c9d6e3]">
               Technology and digital work is delivered by Raulji Technologies, the group&rsquo;s
               technology brand. Its full service catalogue lives on its own website.
@@ -694,13 +683,10 @@ export default function ServicesPage() {
       <section aria-labelledby="faq-h" className={SECTION}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
-            <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]">
-              <Dash />
+            <p className="text-base font-semibold text-[#1872a3]">
               Quick answers
             </p>
-            <h2 id="faq-h" className={H2}>
-              Questions about our services.
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text="Questions about our services." /></h2>
             <Link href="/faqs/" className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline">
               All FAQs <span aria-hidden="true">→</span>
             </Link>
@@ -713,7 +699,7 @@ export default function ServicesPage() {
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
          
-          className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-lg bg-[#122640] text-white"
+          className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white"
         >
           <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#1b3350]">
             <Image
@@ -727,9 +713,7 @@ export default function ServicesPage() {
           </figure>
           <div className="flex min-w-0 flex-[1.6_1_28rem] flex-col justify-center gap-6 p-8 sm:p-14">
             <div className="flex flex-col gap-3.5">
-              <h2 id="cta-h" className={H2_DARK}>
-                Tell us what you are trying to decide.
-              </h2>
+              <h2 id="cta-h" className={H2_DARK}><TwoTone text="Tell us what you are trying to decide." dark /></h2>
               <p className="max-w-[35rem] text-base leading-[1.7] text-[#d5e0ea]">
                 Describe what the business does. We will tell you which of these services is
                 actually relevant, and which are not.

@@ -49,7 +49,7 @@ export function PhotoFigure({
   className?: string;
 }) {
   return (
-    <figure className={cn("relative overflow-hidden rounded-lg bg-[#e8eef4]", aspect, className)}>
+    <figure className={cn("relative overflow-hidden rounded-[1.125rem] bg-[#e8eef4]", aspect, className)}>
       <Image
         src={photo.src}
         alt={photo.alt}

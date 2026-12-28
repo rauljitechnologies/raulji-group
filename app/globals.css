@@ -172,6 +172,29 @@
     box-shadow: var(--shadow-elevated);
   }
 
+  /* The site's button shape: a full pill, with a trailing arrow set in a soft
+     disc of the button's own text colour. Colour and padding stay with each
+     button. Used for anything pressed as a button, not for inputs. */
+  .btn-pill {
+    border-radius: 9999px;
+  }
+
+  .btn-pill > .lucide-arrow-right:last-child,
+  .btn-pill > .lucide-arrow-up-right:last-child {
+    box-sizing: content-box;
+    flex: none;
+    margin-right: -0.875rem;
+    padding: 0.5625rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-pill:hover > .lucide-arrow-right:last-child,
+  .btn-pill:hover > .lucide-arrow-up-right:last-child {
+    transform: translateX(3px);
+  }
+
   /* Vertical rhythm. The previous 16/24/32 scale put 256px of empty space
      between two desktop sections, which read as unfinished rather than
      spacious. This keeps the sections clearly separated at every breakpoint
@@ -324,13 +347,12 @@ html:lang(gu) :is(h1, h2, h3) {
   }
 
   /* ---- Fixed header chrome (components/layout/header.tsx) ----------------
-     The contact band collapses and a shadow fades in as the page scrolls,
-     both driven by the scroll timeline rather than a scroll listener. A
+     The contact band collapses as the page scrolls, driven by the scroll
+     timeline rather than a scroll listener. A
      listener would run on every frame of every scroll on all 95 pages and
      land on the interaction budget; this costs no JavaScript at all (master
-     rule 27). Where the timeline is unsupported the band stays open and the
-     header stays flat, which is the header as it was, so nothing depends on
-     the animation running.
+     rule 27). Where the timeline is unsupported the band stays open, so
+     nothing depends on the animation running.
 
      The band's height is declared here because `height` is the property the
      keyframes interpolate, and an `auto` start value gives them nothing to
@@ -343,15 +365,6 @@ html:lang(gu) :is(h1, h2, h3) {
   @supports (animation-timeline: scroll()) {
     .header-band {
       animation: header-band-collapse linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 5rem;
-    }
-
-    /* The elevation the removed backdrop blur was standing in for: it marks
-       the boundary only once the header is actually overlapping content.
-       Kept to the subtle end by rule 24. */
-    .header-chrome {
-      animation: header-chrome-raise linear both;
       animation-timeline: scroll(root block);
       animation-range: 0 5rem;
     }
@@ -394,8 +407,7 @@ html:lang(gu) :is(h1, h2, h3) {
      timeline is read as a fraction of the scroll range -- 0.01ms would snap
      the band shut on the first pixel of scroll, which is a harder jump than
      not collapsing at all. Held open instead, as before. */
-  .header-band,
-  .header-chrome {
+  .header-band {
     animation: none !important;
   }
 
@@ -430,12 +442,6 @@ html:lang(gu) :is(h1, h2, h3) {
   to {
     height: 0;
     opacity: 0;
-  }
-}
-
-@keyframes header-chrome-raise {
-  to {
-    box-shadow: 0 6px 24px rgba(25, 42, 66, 0.1);
   }
 }
 

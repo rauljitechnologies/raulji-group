@@ -24,6 +24,7 @@ import { FaqList } from "@/components/pages/service-kit";
 import type { FAQ } from "@/lib/services";
 import { breadcrumbSchema, faqSchema, graph, personSchema, type Crumb } from "@/lib/schema";
 import { H1, H2 } from "@/lib/typography";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * About Raulji Group (master rule 42), built to the "Raulji About" design
@@ -69,17 +70,14 @@ const crumbs: Crumb[] = [
 ];
 
 const EYEBROW =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+  "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]";
+  "text-base font-semibold text-[#7cc8ec]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const LIFT =
   "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
 
-function Dash() {
-  return <span className="h-0.5 w-7 bg-[#329fd2]" aria-hidden="true" />;
-}
 
 const EXPERTISE = [
   {
@@ -259,7 +257,6 @@ export default function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-[1.375rem]">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 The Raulji Group
               </p>
               <h1
@@ -280,14 +277,14 @@ export default function AboutPage() {
                   href="/contact/"
                   event="primary_cta_click"
                   params={{ label: "about_hero" }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
                 >
                   Talk to an Expert
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </TrackedLink>
                 <a
                   href="#companies"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-white/40 px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-white/40 px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:bg-[#329fd2] hover:text-[#0c1a2d]"
                 >
                   Our Group Companies
                 </a>
@@ -296,16 +293,12 @@ export default function AboutPage() {
 
             {/* The group diagram. Labels only what is confirmed: one group, two brands. */}
             <figure className="relative m-0 min-w-0">
-              <span
-                aria-hidden="true"
-                className="absolute inset-[-14px_14px_14px_-14px] rounded-md border-[1.5px] border-[#329fd2]/50"
-              />
               <div
                 role="img"
                 aria-label="Raulji Group structure: one group with two brands, Raulji Consulting Services and Raulji Technologies"
-                className="relative flex flex-col gap-5 rounded-md border border-white/[0.12] bg-[#122640] p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:p-9"
+                className="relative flex flex-col gap-5 rounded-[1.125rem] border border-white/[0.12] bg-[#122640] p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:p-9"
               >
-                <div className="flex items-center gap-4 rounded-[4px] bg-white px-5 py-[1.125rem]">
+                <div className="flex items-center gap-4 rounded-xl bg-white px-5 py-[1.125rem]">
                   <Image
                     src="/raulji-group-logo.png"
                     alt=""
@@ -314,7 +307,7 @@ export default function AboutPage() {
                     className="h-10 w-auto"
                   />
                   <div>
-                    <p className="text-xs font-bold tracking-[0.1em] text-[#1872a3]">RAULJI GROUP</p>
+                    <p className="text-sm font-semibold text-[#1872a3]">Raulji Group</p>
                     <p className="text-[0.8125rem] text-[#3a4656]">
                       {SITE.locality}, {SITE.region}
                     </p>
@@ -331,7 +324,7 @@ export default function AboutPage() {
                   ].map(([name, role]) => (
                     <div
                       key={name}
-                      className="flex flex-col gap-1 rounded-[4px] bg-white px-4 py-3.5 transition duration-300 hover:-translate-y-[3px] hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.5)]"
+                      className="flex flex-col gap-1 rounded-xl bg-white px-4 py-3.5 transition duration-300 hover:-translate-y-[3px] hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.5)]"
                     >
                       <p className="text-[0.9375rem] font-bold text-[#122640]">{name}</p>
                       <p className="text-xs font-semibold text-[#1872a3]">{role}</p>
@@ -339,8 +332,8 @@ export default function AboutPage() {
                   ))}
                 </div>
                 <div className="flex flex-col gap-3 border-t border-white/[0.12] pt-[1.125rem]">
-                  <p className="text-[0.6875rem] font-bold tracking-[0.14em] text-[#7cc8ec]">
-                    GROUP EXPERTISE
+                  <p className="text-sm font-semibold text-[#7cc8ec]">
+                    Group expertise
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {["Business Consulting", "Business Registration", "Insurance", "Technology"].map(
@@ -359,7 +352,7 @@ export default function AboutPage() {
             </figure>
           </div>
 
-          <dl className="grid gap-px overflow-hidden rounded-md border border-white/[0.12] bg-white/[0.12] grid-cols-2 lg:grid-cols-4">
+          <dl className="grid gap-px overflow-hidden rounded-[1.125rem] border border-white/[0.12] bg-white/[0.12] grid-cols-2 lg:grid-cols-4">
             {[
               ["2", "Group brands"],
               [`${EXPERTISE.length}`, "Areas of expertise"],
@@ -385,12 +378,9 @@ export default function AboutPage() {
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Who we are
             </p>
-            <h2 id="who-h" className={H2}>
-              A consulting-led group built for long-term value.
-            </h2>
+            <h2 id="who-h" className={H2}><TwoTone text="A consulting-led group built for long-term value." /></h2>
             <p className="text-pretty text-base/[1.8] leading-[1.8]">
               The group exists to answer a question most founders ask too late: given what I am
               actually building, what should I do next? Sometimes the answer is a Private Limited
@@ -402,17 +392,17 @@ export default function AboutPage() {
               remotely, so we do not need a local office to work with a business, and we do not
               claim to have one.
             </p>
-            <p className="rounded-[4px] bg-[#f4f7fa] px-[1.125rem] py-4 text-sm/[1.7] leading-[1.7]">
+            <p className="rounded-xl bg-[#f4f7fa] px-[1.125rem] py-4 text-sm/[1.7] leading-[1.7]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
           <aside
             aria-labelledby="glance-h"
-            className="min-w-0 overflow-hidden rounded-md border border-[#e3e9ef]"
+            className="min-w-0 overflow-hidden rounded-[1.125rem] border border-[#e3e9ef]"
           >
             <h3
               id="glance-h"
-              className="bg-[#122640] px-6 py-4 text-[0.8125rem] font-bold tracking-[0.12em] text-white"
+              className="bg-[#122640] px-6 py-4 text-sm font-semibold text-white"
             >
               AT A GLANCE
             </h3>
@@ -437,12 +427,9 @@ export default function AboutPage() {
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>
-                <Dash />
                 Our group services
               </p>
-              <h2 id="svc-h" className={H2}>
-                Four areas of expertise. One accountable group.
-              </h2>
+              <h2 id="svc-h" className={H2}><TwoTone text="Four areas of expertise. One accountable group." /></h2>
             </div>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end">
               Each area brings its own depth, while the group keeps strategy, execution and support
@@ -455,7 +442,7 @@ export default function AboutPage() {
               const body = (
                 <>
                   <span className="flex items-start justify-between">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f5fb]">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
                       <Icon className="h-[1.625rem] w-[1.625rem] text-[#1872a3]" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     {/* Decorative ordinal; the list carries the order, so it is
@@ -472,7 +459,7 @@ export default function AboutPage() {
                   <p className="text-[0.9375rem] leading-[1.65]">{item.body}</p>
                 </>
               );
-              const cls = `flex flex-1 flex-col gap-[1.125rem] rounded-md border border-[#e3e9ef] bg-white px-7 py-8 ${LIFT}`;
+              const cls = `flex flex-1 flex-col gap-[1.125rem] rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8 ${LIFT}`;
               return (
                 <li key={item.title} className="flex">
                   {item.external ? (
@@ -501,11 +488,7 @@ export default function AboutPage() {
       <section aria-labelledby="lead-h" className={SECTION}>
         <div className={`${CONTAINER} grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-[5.5rem]`}>
           <figure className="relative m-0 mx-auto w-full max-w-[28.75rem] pb-[18px] pr-[18px]">
-            <span
-              aria-hidden="true"
-              className="absolute inset-[18px_0_0_18px] rounded-md border-[1.5px] border-[#329fd2]"
-            />
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-md bg-[#122640]">
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-[1.125rem] bg-[#122640]">
               <Image
                 src={chairmanPhoto}
                 alt={`${LEADERSHIP.chairman.name}, ${LEADERSHIP.chairman.roles[0]}`}
@@ -518,7 +501,6 @@ export default function AboutPage() {
           </figure>
           <div className="flex min-w-0 flex-col gap-[1.375rem]">
             <p className={EYEBROW}>
-              <Dash />
               Leadership
             </p>
             <h2
@@ -533,8 +515,8 @@ export default function AboutPage() {
                   key={role}
                   className={
                     i === 0
-                      ? "rounded-[3px] bg-[#122640] px-3.5 py-2 text-[0.8125rem] font-bold text-white"
-                      : "rounded-[3px] bg-[#e8f5fb] px-3.5 py-2 text-[0.8125rem] font-bold text-[#1872a3]"
+                      ? "rounded-full bg-[#122640] px-3.5 py-2 text-[0.8125rem] font-bold text-white"
+                      : "rounded-full bg-[#e8f5fb] px-3.5 py-2 text-[0.8125rem] font-bold text-[#1872a3]"
                   }
                 >
                   {role}
@@ -552,7 +534,7 @@ export default function AboutPage() {
               work, and the person accountable for it is named on this page.
             </p>
             <div className="mt-1.5 border-t border-[#e3e9ef] pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5b6778]">
+              <p className="text-sm font-semibold text-[#5b6778]">
                 The group&rsquo;s philosophy
               </p>
               <p className="mt-2 text-[1.1875rem] font-semibold leading-normal text-[#122640]">
@@ -562,7 +544,7 @@ export default function AboutPage() {
             </div>
             <Link
               href="/team/"
-              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start rounded-[4px] border-[1.5px] border-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white hover:shadow-[0_10px_22px_-12px_rgba(18,38,64,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill border-[1.5px] border-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white hover:shadow-[0_10px_22px_-12px_rgba(18,38,64,0.6)]"
             >
               Meet the Wider Team
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -581,15 +563,12 @@ export default function AboutPage() {
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 Our group of companies
               </p>
               <h2
                 id="co-h"
                 className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl/[1.12] lg:text-[2.75rem]"
-              >
-                Two brands under one group.
-              </h2>
+              ><TwoTone text="Two brands under one group." dark /></h2>
             </div>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-[#c9d6e3] lg:justify-self-end">
               Kept separate because they do different work for different buyers, and connected
@@ -600,17 +579,17 @@ export default function AboutPage() {
             {BRANDS.map((brand) => {
               const Icon = brand.icon;
               const ctaClass =
-                "inline-flex min-h-[3rem] items-center gap-2 self-start rounded-[4px] border-[1.5px] border-[#329fd2] px-5 text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
+                "inline-flex min-h-[3rem] items-center gap-2 self-start btn-pill border-[1.5px] border-[#329fd2] px-5 text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
               return (
                 <article
                   key={brand.name}
-                  className="flex flex-col gap-[1.125rem] rounded-md border border-white/[0.14] bg-white/[0.03] p-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:bg-[#329fd2]/[0.08] sm:p-11"
+                  className="flex flex-col gap-[1.125rem] rounded-[1.125rem] border border-white/[0.14] bg-white/[0.03] p-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:bg-[#329fd2]/[0.08] sm:p-11"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-[#329fd2]/[0.18]">
+                    <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#329fd2]/[0.18]">
                       <Icon className="h-6 w-6 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
                     </span>
-                    <span className="text-xs font-bold uppercase tracking-[0.08em] text-[#7cc8ec]">
+                    <span className="text-sm font-semibold text-[#7cc8ec]">
                       {brand.tag}
                     </span>
                   </div>
@@ -645,18 +624,15 @@ export default function AboutPage() {
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>
-              <Dash />
               Our core values
             </p>
-            <h2 id="val-h" className={H2}>
-              What guides every decision we make.
-            </h2>
+            <h2 id="val-h" className={H2}><TwoTone text="What guides every decision we make." /></h2>
           </div>
           <ul className="grid gap-5 md:grid-cols-3">
             {VALUES.map(({ title, body, icon: Icon }) => (
               <li key={title} className="flex">
                 <article
-                  className={`flex flex-1 flex-col gap-4 rounded-md border border-[#e3e9ef] bg-white px-[1.875rem] py-9 ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.875rem] py-9 ${LIFT}`}
                 >
                   <Icon className="h-[2.125rem] w-[2.125rem] text-[#1872a3]" strokeWidth={1.4} aria-hidden="true" />
                   <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#122640]">{title}</h3>
@@ -666,15 +642,15 @@ export default function AboutPage() {
             ))}
           </ul>
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="flex flex-col gap-4 rounded-md bg-[#122640] p-7 text-white transition duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(18,38,64,0.6)] sm:p-12">
-              <p className="text-xs font-bold tracking-[0.14em] text-[#7cc8ec]">OUR VISION</p>
+            <article className="flex flex-col gap-4 rounded-[1.125rem] bg-[#122640] p-7 text-white transition duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(18,38,64,0.6)] sm:p-12">
+              <p className="text-sm font-semibold text-[#7cc8ec]">Our vision</p>
               <p className="text-pretty text-xl/[1.4] font-semibold leading-[1.4] sm:text-[1.625rem]">
                 To be the group businesses rely on for the long term, helping them flourish through
                 clear guidance and practical innovation.
               </p>
             </article>
-            <article className="flex flex-col gap-4 rounded-md bg-[#e8f5fb] p-7 text-[#122640] transition duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(26,124,176,0.45)] sm:p-12">
-              <p className="text-xs font-bold tracking-[0.14em] text-[#1872a3]">OUR MISSION</p>
+            <article className="flex flex-col gap-4 rounded-[1.125rem] bg-[#e8f5fb] p-7 text-[#122640] transition duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(26,124,176,0.45)] sm:p-12">
+              <p className="text-sm font-semibold text-[#1872a3]">Our mission</p>
               <p className="text-pretty text-xl/[1.4] font-semibold leading-[1.4] sm:text-[1.625rem]">
                 To deliver sustainable success by fostering trust, promoting innovation and providing
                 expert leadership across all business verticals.
@@ -690,19 +666,16 @@ export default function AboutPage() {
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>
-                <Dash />
                 How we work
               </p>
-              <h2 id="how-h" className={H2}>
-                Six things we hold to.
-              </h2>
+              <h2 id="how-h" className={H2}><TwoTone text="Six things we hold to." /></h2>
             </div>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end">
               Registration is a regulated process with no shortcuts in it. What we can control is how
               clearly it is handled.
             </p>
           </div>
-          <ol className="grid gap-px overflow-hidden rounded-md border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.map((item, i) => (
               <li
                 key={item.title}
@@ -724,12 +697,9 @@ export default function AboutPage() {
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>
-              <Dash />
               What we help you register
             </p>
-            <h2 id="reg-h" className={H2}>
-              Four structures, and a straight answer on which one fits.
-            </h2>
+            <h2 id="reg-h" className={H2}><TwoTone text="Four structures, and a straight answer on which one fits." /></h2>
           </div>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {STRUCTURES.map(({ title, body, href, icon: Icon }) => (
@@ -738,9 +708,9 @@ export default function AboutPage() {
                   href={href}
                   event="service_card_click"
                   params={{ label: `about_${href.split("/")[2]}` }}
-                  className={`flex flex-1 flex-col gap-3.5 rounded-md border border-[#e3e9ef] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-3.5 rounded-xl border border-[#e3e9ef] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
                 >
-                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-[#e8f5fb]">
+                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#e8f5fb]">
                     <Icon className="h-6 w-6 text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3 className="text-[1.1875rem] font-bold text-[#122640]">{title}</h3>
@@ -770,12 +740,9 @@ export default function AboutPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              About the group, answered.
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text="About the group, answered." /></h2>
             <Link
               href="/faqs/"
               className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline"
@@ -788,7 +755,7 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-md bg-[#122640] text-white">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
           <div className="relative min-h-[16.25rem] flex-[1_1_100%] bg-[#0c1a2d] sm:flex-[0_1_17.5rem]">
             <Image
               src={chairmanPhoto}
@@ -800,15 +767,13 @@ export default function AboutPage() {
             />
           </div>
           <div className="flex min-w-0 flex-[1_1_26rem] flex-col justify-center gap-4 p-8 sm:p-12 lg:p-16">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]">
+            <p className="text-sm font-semibold text-[#7cc8ec]">
               We don&rsquo;t just build businesses
             </p>
             <h2
               id="cta-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.75rem]"
-            >
-              We build futures. Let&rsquo;s build yours.
-            </h2>
+            ><TwoTone text="We build futures. Let’s build yours." dark /></h2>
             <p className="max-w-[33.75rem] text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
               Tell us what you are building and we will help you choose the right structure before
               anything is filed.
@@ -818,7 +783,7 @@ export default function AboutPage() {
                 href="/contact/"
                 event="primary_cta_click"
                 params={{ label: "about_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
               >
                 Start Your Business
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -828,7 +793,7 @@ export default function AboutPage() {
                 external
                 event="whatsapp_click"
                 params={{ label: "about_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
               >
                 WhatsApp Us
               </TrackedLink>

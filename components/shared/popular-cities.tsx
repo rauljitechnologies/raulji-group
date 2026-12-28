@@ -20,7 +20,7 @@ import { track } from "@/lib/analytics";
 export function PopularCities() {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
-      <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="text-sm font-semibold text-muted-foreground">
         Popular locations
       </p>
 
@@ -45,7 +45,7 @@ export function PopularCities() {
 
       <LocationDrawerTrigger
         source="home_popular_cities"
-        className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+        className="mt-5 inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 btn-pill border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
       >
         Explore All Locations
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

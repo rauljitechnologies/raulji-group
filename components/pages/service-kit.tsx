@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { getArticle } from "@/lib/blog";
 import { blogImage } from "@/lib/blog/images";
-import type { FAQ } from "@/lib/services";
 import type { Crumb } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { H1, H2, H2_DARK } from "@/lib/typography";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * The service-page design system (service-page brief, section 15).
@@ -24,16 +24,16 @@ import { H1, H2, H2_DARK } from "@/lib/typography";
 export const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 export const SECTION = "py-16 md:py-24";
 export const EYEBROW =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+  "text-base font-semibold text-[#1872a3]";
 export const EYEBROW_DARK =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]";
+  "text-base font-semibold text-[#7cc8ec]";
 export { H2, H2_DARK };
-export const CARD = "rounded-lg border border-[#e3e9ef] bg-white";
+export const CARD = "rounded-[1.125rem] border border-[#e3e9ef] bg-white";
 export const LIFT =
   "transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#329fd2] hover:shadow-[0_20px_40px_-26px_rgba(18,38,64,0.4)]";
 
 const BTN =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] px-6 text-[0.9375rem] transition duration-200";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-6 text-[0.9375rem] transition duration-200";
 /** Primary on a dark band. */
 export const BTN_LIGHT = `${BTN} bg-white font-bold text-[#122640] hover:bg-[#e8f5fb]`;
 /** Secondary on a dark band. */
@@ -43,9 +43,6 @@ export const BTN_NAVY = `${BTN} bg-[#122640] font-semibold text-white hover:bg-[
 /** Secondary on a light band. */
 export const BTN_OUTLINE = `${BTN} border-[1.5px] border-[#122640] font-semibold text-[#122640] hover:bg-[#122640] hover:text-white`;
 
-export function Dash() {
-  return <span className="h-0.5 w-7 flex-none bg-[#329fd2]" aria-hidden="true" />;
-}
 
 export function SectionHead({
   eyebrow,
@@ -63,15 +60,12 @@ export function SectionHead({
   className?: string;
 }) {
   return (
-    <div className={cn("grid items-end gap-x-16 gap-y-4 lg:grid-cols-2", className)}>
+    <div className={cn("grid items-end gap-x-16 gap-y-4", lead && "lg:grid-cols-2", className)}>
       <div className="flex min-w-0 flex-col gap-3.5">
         <p className={dark ? EYEBROW_DARK : EYEBROW}>
-          <Dash />
           {eyebrow}
         </p>
-        <h2 id={id} className={dark ? H2_DARK : H2}>
-          {title}
-        </h2>
+        <h2 id={id} className={dark ? H2_DARK : H2}><TwoTone text={title} dark={dark} /></h2>
       </div>
       {lead ? (
         <p
@@ -127,7 +121,6 @@ export function ServiceHero({
         >
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW_DARK}>
-              <Dash />
               {eyebrow}
             </p>
             <h1
@@ -154,23 +147,63 @@ export function ServiceHero({
  * without JavaScript. Every question here is also in the FAQPage schema, and
  * nothing is in the schema that is not visible here.
  */
-export function FaqList({ faqs }: { faqs: FAQ[] }) {
+export function FaqList({
+  faqs,
+  dark = false,
+  idPrefix,
+  after,
+}: {
+  faqs: { q: string; a: string }[];
+  /** On a navy band. */
+  dark?: boolean;
+  /** Gives each row an id, `${idPrefix}-1` and so on, for links to it. */
+  idPrefix?: string;
+  /** Anything to add under an answer, such as a link. */
+  after?: (index: number) => React.ReactNode;
+}) {
   return (
-    <div className="flex min-w-0 flex-col border-t border-[#dde4ec]">
-      {faqs.map((item) => (
-        <details key={item.q} className="group border-b border-[#dde4ec]">
-          <summary className="flex min-h-[3rem] cursor-pointer list-none items-center justify-between gap-5 rounded-[4px] py-5 transition-colors hover:bg-[#f4fafd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#329fd2] [&::-webkit-details-marker]:hidden">
-            <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-[#122640]">{item.q}</h3>
+    <div
+      className={cn(
+        "min-w-0 rounded-[1.25rem] border p-2",
+        dark ? "border-white/[0.12] bg-white/[0.05]" : "border-[#d9e8f2] bg-[#f0f7fb]",
+      )}
+    >
+      {faqs.map((item, i) => (
+        <details
+          key={item.q}
+          id={idPrefix ? `${idPrefix}-${i + 1}` : undefined}
+          className={cn(
+            "group rounded-xl border-t first:border-t-0 open:border-transparent",
+            dark ? "border-white/[0.12] open:bg-white/[0.08]" : "border-[#d9e8f2] open:bg-white",
+          )}
+        >
+          <summary className="flex min-h-[3rem] cursor-pointer list-none items-center justify-between gap-5 rounded-xl px-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#329fd2] sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+            <h3
+              className={cn(
+                "text-[1.0625rem] font-semibold leading-[1.4]",
+                dark ? "text-white" : "text-[#122640]",
+              )}
+            >
+              {item.q}
+            </h3>
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[#cfd9e3] text-[#1872a3] transition-transform duration-200 group-open:rotate-45"
+              className={cn(
+                "flex h-9 w-9 flex-none items-center justify-center rounded-full transition-[transform,background-color,color] duration-200 group-open:rotate-180",
+                dark
+                  ? "bg-white/10 text-[#7cc8ec] group-open:bg-white group-open:text-[#122640]"
+                  : "bg-white text-[#1872a3] group-open:bg-[#122640] group-open:text-white",
+              )}
             >
-              <Plus className="h-4 w-4" />
+              <ChevronDown className="h-4 w-4" />
             </span>
           </summary>
-          <p className="pb-6 pr-2 text-[0.9375rem] leading-[1.75] text-[#3a4656] sm:pr-12">
-            {item.a}
-          </p>
+          <div className="flex flex-col gap-3 px-4 pb-6 sm:px-6 sm:pr-14">
+            <p className={cn("text-[0.9375rem] leading-[1.75]", dark ? "text-[#d5e0ea]" : "text-[#3a4656]")}>
+              {item.a}
+            </p>
+            {after?.(i)}
+          </div>
         </details>
       ))}
     </div>
@@ -207,7 +240,7 @@ export function GuideCards({ slugs }: { slugs: string[] }) {
                 />
               ) : null}
               <span className="flex flex-1 flex-col gap-2.5 p-6">
-                <span className="text-xs font-bold uppercase tracking-[0.06em] text-[#1872a3]">
+                <span className="text-sm font-semibold text-[#1872a3]">
                   {article.category}
                 </span>
                 <span className="text-lg font-bold leading-[1.35] text-[#122640]">

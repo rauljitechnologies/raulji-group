@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -24,6 +24,8 @@ import {
   type Crumb,
 } from "@/lib/schema";
 import { H1, H2 } from "@/lib/typography";
+import { FaqList } from "@/components/pages/service-kit";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Root-level city pages: /godhra/, /ahmedabad/ and so on.
@@ -56,16 +58,16 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
 }
 
 const EYEBROW =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+  "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]";
+  "text-base font-semibold text-[#7cc8ec]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const H3_BAND = "text-balance text-[1.375rem] font-bold leading-[1.2] tracking-[-0.01em] sm:text-[1.75rem]";
 const BTN_LIGHT =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]";
 const BTN_OUTLINE =
-  "inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
+  "inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
 const PHOTO = "object-cover";
 
 /**
@@ -79,9 +81,6 @@ function environmentSizes(image: { width: number; height: number }, tall: boolea
     : `(min-width: 1024px) ${coverWidth(image, 204, 280)}px, (min-width: 640px) ${coverWidth(image, 170, 400)}px, ${coverWidth(image, 144, 270)}px`;
 }
 
-function Dash() {
-  return <span className="h-0.5 w-7 bg-[#329fd2]" aria-hidden="true" />;
-}
 
 function SectionHead({
   eyebrow,
@@ -98,12 +97,9 @@ function SectionHead({
     <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
       <div className="flex flex-col gap-3.5">
         <p className={EYEBROW}>
-          <Dash />
           {eyebrow}
         </p>
-        <h2 id={id} className={H2}>
-          {title}
-        </h2>
+        <h2 id={id} className={H2}><TwoTone text={title} /></h2>
       </div>
       {lead ? (
         <p className="max-w-[30rem] text-base/[1.7] lg:justify-self-end">{lead}</p>
@@ -191,7 +187,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-[1.375rem]">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 {city.district} district, Gujarat{isHome ? " · Our home city" : ""}
               </p>
               <h1 id="city-h" className={`${H1} text-white`}>
@@ -216,8 +211,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 </TrackedLink>
               </div>
             </div>
-            <div className="flex min-w-0 flex-col gap-3.5 rounded-lg border border-white/[0.16] bg-[rgba(12,26,45,0.72)] px-6 py-[1.375rem]">
-              <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7cc8ec]">
+            <div className="flex min-w-0 flex-col gap-3.5 rounded-[1.125rem] border border-white/[0.16] bg-[rgba(12,26,45,0.72)] px-6 py-[1.375rem]">
+              <p className="text-sm font-semibold text-[#7cc8ec]">
                 Key sectors in {city.name}
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -242,7 +237,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             {place.gallery.map((g) => (
               <li
                 key={g.caption}
-                className="relative aspect-[4/3] overflow-hidden rounded-lg bg-[#1b3350]"
+                className="relative aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#1b3350]"
               >
                 <Image
                   src={g.src}
@@ -281,7 +276,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               return (
                 <li
                   key={service.slug}
-                  className="flex flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2] sm:flex-row"
+                  className="flex flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2] sm:flex-row"
                 >
                   <div className="relative min-h-[12.5rem] bg-[#e8f5fb] sm:w-[40%] sm:flex-none">
                     {photo ? (
@@ -297,7 +292,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                         className={PHOTO}
                       />
                     ) : null}
-                    <span className="absolute left-3.5 top-3.5 rounded-[3px] bg-white px-2.5 py-1 text-xs font-bold text-[#122640]">
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-2.5 py-1 text-xs font-bold text-[#122640]">
                       {STRUCTURE_META[service.slug]?.time}
                     </span>
                   </div>
@@ -348,7 +343,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
            * read as a fifth business structure, which GST is not.
            */}
           {gstHref ? (
-            <p className="rounded-lg border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+            <p className="rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
               Registering a business is not the same as registering for GST. If you supply goods
               outside Gujarat, sell through a marketplace, or have crossed the turnover threshold,
               see{" "}
@@ -372,12 +367,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <div className={`grid items-center gap-10 ${place ? "lg:grid-cols-[1fr_1.2fr] lg:gap-20" : ""}`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>
-                <Dash />
                 Local context
               </p>
-              <h2 id="env-h" className={H2}>
-                The business environment in {city.name}.
-              </h2>
+              <h2 id="env-h" className={H2}><TwoTone text={`The business environment in ${city.name}.`} /></h2>
               <p className={`text-base/[1.75] ${place ? "" : "max-w-3xl"}`}>{city.economy}</p>
             </div>
             {place ? (
@@ -385,7 +377,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 {place.environment.map((photo, i) => (
                   <div
                     key={photo.alt}
-                    className={`relative overflow-hidden rounded-lg bg-[#1b3350] ${i === 0 ? "row-span-2" : ""}`}
+                    className={`relative overflow-hidden rounded-[1.125rem] bg-[#1b3350] ${i === 0 ? "row-span-2" : ""}`}
                   >
                     <Image
                       src={photo.src}
@@ -400,7 +392,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               </div>
             ) : null}
           </div>
-          <div className="grid gap-6 rounded-lg bg-[#122640] p-7 text-white sm:p-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:p-11">
+          <div className="grid gap-6 rounded-[1.125rem] bg-[#122640] p-7 text-white sm:p-10 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:p-11">
             <h3 className={`${H3_BAND} text-white`}>What this usually means for structure</h3>
             <p className="min-w-0 text-base/[1.75] text-[#d5e0ea]">{city.structureNote}</p>
           </div>
@@ -427,7 +419,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               return (
                 <li
                   key={area}
-                  className="flex flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white"
+                  className="flex flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white"
                 >
                   {extra ? (
                     <div className="relative aspect-[4/3] bg-[#e8f5fb]">
@@ -458,7 +450,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       {/* Served remotely, nearby markets, contact. */}
       <section aria-labelledby="rem-h" className="pb-16 md:pb-24 lg:pb-28">
         <div className={`${CONTAINER} grid gap-5 lg:grid-cols-[1.6fr_1fr]`}>
-          <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-[#f4f7fa] sm:flex-row">
+          <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] sm:flex-row">
             <div className="relative min-h-[13.75rem] bg-[#e8f5fb] sm:w-[40%] sm:flex-none">
               <Image
                 src={CITY_PAGE_PHOTOS.remote.src}
@@ -503,7 +495,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           </div>
           <div className="flex min-w-0 flex-col gap-5">
             {nearby.length ? (
-              <div className="flex flex-col gap-3.5 rounded-lg border border-[#e3e9ef] p-6">
+              <div className="flex flex-col gap-3.5 rounded-[1.125rem] border border-[#e3e9ef] p-6">
                 <h3 className="text-[1.0625rem] font-bold text-[#122640]">Nearby markets</h3>
                 <p className="text-sm/[1.6]">
                   Businesses in {city.name} often trade with these markets. We cover each of them.
@@ -524,7 +516,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                 </ul>
               </div>
             ) : null}
-            <dl className="grid grid-cols-[auto_1fr] gap-x-[1.125rem] gap-y-3 rounded-lg border border-[#e3e9ef] p-6 text-sm">
+            <dl className="grid grid-cols-[auto_1fr] gap-x-[1.125rem] gap-y-3 rounded-[1.125rem] border border-[#e3e9ef] p-6 text-sm">
               <dt className="text-[#5b6778]">Phone</dt>
               <dd>
                 <TrackedLink
@@ -570,7 +562,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           />
           <Link
             href="/compare/"
-            className="inline-flex min-h-[3rem] items-center gap-2 rounded-[4px] bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
+            className="inline-flex min-h-[3rem] items-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
           >
             Open the full comparison
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -583,17 +575,14 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <div className={`${CONTAINER} grid items-stretch gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               Start in {city.name}
             </p>
-            <h2 id="enq-h" className={H2}>
-              Register your business in {city.name}.
-            </h2>
+            <h2 id="enq-h" className={H2}><TwoTone text={`Register your business in ${city.name}.`} /></h2>
             <p className="text-base/[1.75]">
               Tell us what you are starting and we will come back to you on which structure fits,
               what documents you need and what it will cost.
             </p>
-            <div className="relative mt-2 min-h-[15rem] flex-1 overflow-hidden rounded-lg bg-[#1b3350]">
+            <div className="relative mt-2 min-h-[15rem] flex-1 overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
               <Image
                 src={CITY_PAGE_PHOTOS.enquiry.src}
                 alt={CITY_PAGE_PHOTOS.enquiry.alt}
@@ -608,7 +597,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             defaultCity={city.name}
             heading={`Business registration enquiry, ${city.name}`}
             lead="We will respond with what applies to your specific business."
-            className="rounded-lg border-0 shadow-[0_30px_70px_-40px_rgba(12,26,45,0.45),0_0_0_1px_rgba(18,38,64,0.08)]"
+            className="rounded-[1.125rem] border-0 shadow-[0_30px_70px_-40px_rgba(12,26,45,0.45),0_0_0_1px_rgba(18,38,64,0.08)]"
           />
         </div>
       </section>
@@ -618,13 +607,10 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              Business registration in {city.name}.
-            </h2>
-            <div className="relative mt-2 hidden aspect-[4/3] overflow-hidden rounded-lg bg-[#1b3350] lg:block">
+            <h2 id="faq-h" className={H2}><TwoTone text={`Business registration in ${city.name}.`} /></h2>
+            <div className="relative mt-2 hidden aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#1b3350] lg:block">
               <Image
                 src={CITY_PAGE_PHOTOS.faqs.src}
                 alt={CITY_PAGE_PHOTOS.faqs.alt}
@@ -642,21 +628,8 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               .
             </p>
           </div>
-          <div className="flex min-w-0 flex-col border-t border-[#dde4ec]">
-            {city.faqs.map((item) => (
-              <details key={item.q} className="group border-b border-[#dde4ec]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[4px] py-[1.375rem] transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-white hover:px-3.5 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-[#122640]">{item.q}</h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[#cfd9e3] bg-white text-[#1872a3] transition-transform duration-200 group-open:rotate-45"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </summary>
-                <p className="pb-6 pr-12 text-[0.9375rem] leading-[1.75]">{item.a}</p>
-              </details>
-            ))}
+          <div className="min-w-0">
+            <FaqList faqs={city.faqs} />
           </div>
         </div>
       </section>
@@ -667,12 +640,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>
-                <Dash />
                 Across Gujarat
               </p>
-              <h2 id="oc-h" className={H2}>
-                Other cities we cover in Gujarat.
-              </h2>
+              <h2 id="oc-h" className={H2}><TwoTone text="Other cities we cover in Gujarat." /></h2>
             </div>
             <TrackedLink
               href="/gujarat/"
@@ -692,7 +662,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                     href={`/${c.slug}/`}
                     event="city_page_click"
                     params={{ city: c.name, label: `city_others_${city.slug}` }}
-                    className="group flex flex-1 overflow-hidden rounded-md border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2] hover:bg-[#f4f9fc]"
+                    className="group flex flex-1 overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2] hover:bg-[#f4f9fc]"
                   >
                     {photo ? (
                       <span className="relative w-10 flex-none overflow-hidden bg-[#e8f5fb] sm:w-14">
@@ -724,7 +694,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-lg bg-[#0c1a2d] text-white">
+        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
           {place ? (
             <>
               <Image
@@ -745,9 +715,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
             <h2
               id="cta-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.625rem]"
-            >
-              Start your business in {city.name}.
-            </h2>
+            ><TwoTone text={`Start your business in ${city.name}.`} dark /></h2>
             <p className="text-base/[1.7] text-[#d5e0ea]">
               We will confirm the structure, the documents and the cost before anything is filed.
             </p>

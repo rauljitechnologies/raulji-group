@@ -16,7 +16,6 @@ import {
   BTN_LIGHT,
   CARD,
   CONTAINER,
-  Dash,
   EYEBROW,
   EYEBROW_DARK,
   FaqList,
@@ -68,6 +67,7 @@ import {
 } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, gstServiceSchema, type Crumb } from "@/lib/schema";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * GST registration and the GST certificate.
@@ -189,12 +189,9 @@ export default function GstRegistrationPage() {
         <div className={`${CONTAINER} grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Quick answer
             </p>
-            <h2 id="what-h" className={H2}>
-              What is GST registration, and what is a GST certificate?
-            </h2>
+            <h2 id="what-h" className={H2}><TwoTone text="What is GST registration, and what is a GST certificate?" /></h2>
             <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">{GST_QUICK_ANSWER}</p>
             <ul className="mt-1 flex flex-col gap-3">
               {GST_TAKEAWAYS.map((item) => (
@@ -210,7 +207,7 @@ export default function GstRegistrationPage() {
             <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
               <h3
                 id="glance-h"
-                className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]"
+                className="text-sm font-semibold text-[#122640]"
               >
                 At a glance
               </h3>
@@ -377,7 +374,7 @@ export default function GstRegistrationPage() {
             title="Six situations that bring businesses to us for GST"
             lead="Each one needs a different answer. The first job is working out which of them you are in, because one of them does not need a registration at all."
           />
-          <ol className="grid gap-px overflow-hidden rounded-lg border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
             {GST_WHO_ITS_FOR.map((item, i) => (
               <li key={item.title} className="flex flex-col gap-3 bg-white p-7">
                 <span aria-hidden="true" className="text-sm font-bold text-[#329fd2]">
@@ -468,15 +465,15 @@ export default function GstRegistrationPage() {
             lead="Seven stages. The first one is the one most providers skip, and it is the only one that can save you a registration you did not need."
           />
           <ProcessVisual steps={GST_PROCESS} />
-          <div className="grid gap-6 rounded-lg border border-white/[0.12] p-7 md:grid-cols-2 md:gap-10">
+          <div className="grid gap-6 rounded-[1.125rem] border border-white/[0.12] p-7 md:grid-cols-2 md:gap-10">
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#7cc8ec]">
+              <h3 className="text-sm font-semibold text-[#7cc8ec]">
                 Our part of the timeline
               </h3>
               <p className="leading-[1.7] text-[#c9d6e3]">{GST_TIMELINE.ours}</p>
             </div>
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#7cc8ec]">
+              <h3 className="text-sm font-semibold text-[#7cc8ec]">
                 The department&rsquo;s part
               </h3>
               <p className="leading-[1.7] text-[#c9d6e3]">{GST_TIMELINE.authority}</p>
@@ -541,7 +538,7 @@ export default function GstRegistrationPage() {
           />
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
             <div className={`${CARD} flex h-fit flex-col gap-3 border-t-4 border-t-[#329fd2] p-7`}>
-              <p className="text-sm font-semibold uppercase tracking-[0.1em] text-[#5b6778]">
+              <p className="text-sm font-semibold text-[#5b6778]">
                 New GST registration
               </p>
               <p className="text-[2.25rem] font-bold leading-none text-[#122640]">
@@ -696,7 +693,7 @@ export default function GstRegistrationPage() {
             sizes="(min-width: 1280px) 1176px, 100vw"
             aspect="aspect-[16/9] md:aspect-[21/9]"
           />
-          <ol className="grid gap-px overflow-hidden rounded-lg border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-4">
             {GST_AFTER.map((item, i) => (
               <li key={item.title} className="flex flex-col gap-3 bg-white p-7">
                 <span aria-hidden="true" className="text-sm font-bold text-[#329fd2]">
@@ -715,12 +712,9 @@ export default function GstRegistrationPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              GST registration questions, answered
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text="GST registration questions, answered" /></h2>
             <p className="leading-[1.7]">
               The thresholds, the certificate, the cost and the obligations that follow. If your
               question is about a specific supply or rate, that is a question for a GST practitioner
@@ -795,7 +789,7 @@ export default function GstRegistrationPage() {
                       href={city.path}
                       event="city_page_click"
                       params={{ label: "gst_service", city: city.name }}
-                      className="inline-flex rounded-[4px] border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
+                      className="inline-flex btn-pill border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
                     >
                       GST registration in {city.name}
                     </TrackedLink>
@@ -829,12 +823,9 @@ export default function GstRegistrationPage() {
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Talk to our team
             </p>
-            <h2 id="enq-h" className={H2_DARK}>
-              Tell us what you supply, and to whom
-            </h2>
+            <h2 id="enq-h" className={H2_DARK}><TwoTone text="Tell us what you supply, and to whom" dark /></h2>
             <p className="text-lg leading-[1.7] text-[#c9d6e3]">
               That is usually enough for us to say whether GST registration applies to you, which
               threshold you are tested against, and what the application will need. If you already
@@ -864,7 +855,7 @@ export default function GstRegistrationPage() {
               .
             </p>
             <LeadershipFigure className="mt-2" />
-            <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
@@ -873,7 +864,7 @@ export default function GstRegistrationPage() {
               defaultRegistrationType="GST Registration"
               heading="Get business guidance"
               lead="Tell us what the business supplies and where its customers are. We will come back to you on the details you provide."
-              className="rounded-lg border-0"
+              className="rounded-[1.125rem] border-0"
             />
           </div>
         </div>

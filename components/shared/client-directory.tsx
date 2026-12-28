@@ -50,7 +50,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#e3e9ef] bg-[#f4f7fa] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3e9ef] bg-[#f4f7fa] p-4">
         <div className="relative max-w-[26.25rem] flex-[1_1_17.5rem]">
           <label htmlFor="client-search" className="sr-only">
             Search clients
@@ -66,7 +66,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search a business name"
-            className="h-12 w-full rounded-[4px] border border-[#cfd9e3] bg-white pl-[2.625rem] pr-3.5 text-[0.9375rem] text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_3px_rgba(50,159,210,0.18)] focus:outline-none"
+            className="h-12 w-full rounded-[10px] border border-[#cfd9e3] bg-white pl-[2.625rem] pr-3.5 text-[0.9375rem] text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_3px_rgba(50,159,210,0.18)] focus:outline-none"
           />
         </div>
         <div
@@ -86,7 +86,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
               aria-pressed={view === key}
               onClick={() => setView(key)}
               className={cn(
-                "min-h-[2.5rem] rounded-[3px] px-4 text-sm font-semibold transition-colors",
+                "min-h-[2.5rem] rounded-full px-4 text-sm font-semibold transition-colors",
                 view === key ? "bg-[#122640] text-white" : "text-[#122640] hover:bg-[#f4f7fa]",
               )}
             >
@@ -101,7 +101,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
       </p>
 
       {shown.length === 0 ? (
-        <div className="rounded-md border border-dashed border-[#cfd9e3] p-10 text-center">
+        <div className="rounded-[1.125rem] border border-dashed border-[#cfd9e3] p-10 text-center">
           <p className="text-base font-semibold text-[#122640]">No client matches that name.</p>
         </div>
       ) : view === "grid" ? (
@@ -109,7 +109,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
           {shown.map((client) => (
             <li
               key={client.slug}
-              className="group flex flex-col overflow-hidden rounded-md border border-[#e3e9ef] bg-white transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[5px] hover:border-[#329fd2] hover:shadow-[0_20px_40px_-22px_rgba(18,38,64,0.4)]"
+              className="group flex flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[5px] hover:border-[#329fd2] hover:shadow-[0_20px_40px_-22px_rgba(18,38,64,0.4)]"
             >
               <div className="flex h-[6.875rem] items-center justify-center px-[1.375rem] py-5">
                 <Image

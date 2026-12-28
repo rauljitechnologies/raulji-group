@@ -168,7 +168,7 @@ export function FaqExplorer({
           <div className="flex max-w-[51.25rem] flex-col gap-5">{heroCopy}</div>
 
           <div className="faq-rise flex max-w-[42rem] flex-col gap-4 [--d:240ms]" role="search">
-            <div className="flex h-14 items-center gap-3 rounded-md bg-white pl-4 pr-2 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.7)] focus-within:ring-[3px] focus-within:ring-[#7cc8ec] sm:h-[3.75rem] sm:pl-[1.125rem]">
+            <div className="flex h-14 items-center gap-3 rounded-xl bg-white pl-4 pr-2 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.7)] focus-within:ring-[3px] focus-within:ring-[#7cc8ec] sm:h-[3.75rem] sm:pl-[1.125rem]">
               <Search className="h-5 w-5 flex-none text-[#1872a3]" strokeWidth={2} aria-hidden="true" />
               <label htmlFor="faq-search" className="sr-only">
                 Search the FAQs
@@ -294,7 +294,7 @@ export function FaqExplorer({
               <button
                 type="button"
                 onClick={() => setOverrides(Object.fromEntries(visibleKeys.map((k) => [k, !allOpen])))}
-                className="min-h-11 rounded-[4px] border-[1.5px] border-[#cfd9e3] bg-white px-4 text-sm font-semibold text-[#122640] transition-colors duration-200 hover:border-[#122640]"
+                className="min-h-11 btn-pill border-[1.5px] border-[#cfd9e3] bg-white px-4 text-sm font-semibold text-[#122640] transition-colors duration-200 hover:border-[#122640]"
               >
                 {allOpen ? "Collapse all" : "Expand all"}
               </button>
@@ -302,7 +302,7 @@ export function FaqExplorer({
           </div>
 
           {n === 0 ? (
-            <div className="mt-6 flex flex-col items-center gap-3 rounded-lg border border-dashed border-[#cfd9e3] px-6 py-12 text-center">
+            <div className="mt-6 flex flex-col items-center gap-3 rounded-[1.125rem] border border-dashed border-[#cfd9e3] px-6 py-12 text-center">
               <p className="text-xl font-bold text-[#122640]">
                 {searching ? <>No answer matches “{query.trim()}”.</> : "No questions in this topic."}
               </p>
@@ -313,7 +313,7 @@ export function FaqExplorer({
                 <button
                   type="button"
                   onClick={() => search("", true)}
-                  className="min-h-12 rounded-[4px] border-[1.5px] border-[#122640] bg-white px-[1.125rem] text-sm font-semibold text-[#122640] transition-colors duration-200 hover:bg-[#122640] hover:text-white"
+                  className="min-h-12 btn-pill border-[1.5px] border-[#122640] bg-white px-[1.125rem] text-sm font-semibold text-[#122640] transition-colors duration-200 hover:bg-[#122640] hover:text-white"
                 >
                   Clear search
                 </button>
@@ -322,7 +322,7 @@ export function FaqExplorer({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track("whatsapp_click", { label: "faqs_no_results" })}
-                  className="inline-flex min-h-12 items-center rounded-[4px] bg-[#122640] px-[1.125rem] text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1872a3]"
+                  className="inline-flex min-h-12 items-center btn-pill bg-[#122640] px-[1.125rem] text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1872a3]"
                 >
                   Ask on WhatsApp <span aria-hidden="true">&nbsp;→</span>
                 </a>
@@ -343,8 +343,8 @@ export function FaqExplorer({
                 className="grid scroll-mt-28 gap-6 border-t border-[#e3e9ef] py-10 md:py-14 lg:grid-cols-[18rem_1fr] lg:gap-16 [&[hidden]]:!hidden"
               >
                 <header className="flex flex-col gap-3 lg:sticky lg:top-32 lg:self-start">
-                  <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]">
-                    <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#e8f5fb]">
+                  <p className="flex items-center gap-2.5 text-base font-semibold text-[#1872a3]">
+                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-[#e8f5fb]">
                       <Icon className="h-4 w-4 text-[#1872a3]" strokeWidth={2} aria-hidden="true" />
                     </span>
                     {g.sub}
@@ -375,12 +375,12 @@ export function FaqExplorer({
                   ) : null}
                 </header>
 
-                <ol className="min-w-0 border-b border-[#e3e9ef]">
+                <ol className="min-w-0 self-start rounded-[1.25rem] border border-[#d9e8f2] bg-[#f0f7fb] p-2">
                   {g.faqs.map((f, k) => {
                     const key = keys[k]!;
                     const open = isOpen(key);
                     return (
-                      <li key={key} hidden={!matches(key)} className="border-t border-[#e3e9ef]">
+                      <li key={key} hidden={!matches(key)} className={cn("rounded-xl border-t first:border-t-0", open ? "border-transparent bg-white" : "border-[#d9e8f2]")}>
                         <h3>
                           <button
                             type="button"
@@ -388,7 +388,7 @@ export function FaqExplorer({
                             aria-expanded={open}
                             aria-controls={`${key}-a`}
                             onClick={() => setOverrides((o) => ({ ...o, [key]: !open }))}
-                            className="group/q flex w-full items-start gap-3.5 rounded-[4px] py-5 text-left focus-visible:outline-offset-[-3px] sm:gap-4 sm:py-6"
+                            className="group/q flex w-full items-start gap-3.5 rounded-xl px-3 py-5 text-left focus-visible:outline-offset-[-3px] sm:gap-4 sm:px-5 sm:py-5"
                           >
                             <span
                               aria-hidden="true"
@@ -420,7 +420,7 @@ export function FaqExplorer({
                         </h3>
                         <div id={`${key}-a`} data-open={open} className="faq-panel">
                           <div>
-                            <div className="flex max-w-[44rem] flex-col gap-3 pb-6 pl-[2.375rem] pr-2 sm:pl-10 sm:pr-12">
+                            <div className="flex max-w-[44rem] flex-col gap-3 pb-6 pl-[3.125rem] pr-3 sm:pl-[3.75rem] sm:pr-14">
                               <p className="text-pretty text-[0.9375rem] leading-[1.8] text-[#3a4656] sm:text-base/[1.8]">
                                 {f.a}
                               </p>

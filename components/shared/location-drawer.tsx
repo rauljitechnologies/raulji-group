@@ -193,7 +193,7 @@ function LocationDrawer({
         <div className="shrink-0 border-b border-border px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-4 sm:px-6">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary-ink">
+              <p className="text-sm font-semibold text-primary-ink">
                 Local business registration
               </p>
               <h2 id={headingId} className="mt-1.5 text-xl">

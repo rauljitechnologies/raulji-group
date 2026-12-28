@@ -213,7 +213,7 @@ export function StructureDiagram({
             fontSize="11"
             fontWeight="700"
           >
-            LIABILITY SHIELD
+            Liability shield
           </text>
         </>
       ) : null}

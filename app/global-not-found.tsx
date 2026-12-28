@@ -85,7 +85,7 @@ export default function NotFound() {
         <div className="container-wide">
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary-ink">
+              <p className="text-sm font-semibold text-primary-ink">
                 Error 404
               </p>
               <h1 className={`mt-3 ${H1}`}>
@@ -99,14 +99,14 @@ export default function NotFound() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
                 >
                   Go to the homepage
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/contact/"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
                 >
                   Talk to an Expert
                 </Link>
@@ -134,9 +134,9 @@ export default function NotFound() {
               <li key={item.title}>
                 <Link
                   href={item.href}
-                  className="group flex h-full flex-col rounded-md border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                  className="group flex h-full flex-col rounded-[1.125rem] border border-border bg-card p-6 transition-colors hover:border-primary/40"
                 >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] bg-accent">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-accent">
                     <item.icon className="h-5 w-5 text-primary-ink" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-lg">{item.title}</h3>
@@ -172,7 +172,7 @@ export default function NotFound() {
 
       <section className="py-14 md:py-20">
         <div className="container-wide">
-          <div className="flex flex-col gap-6 rounded-md border border-border bg-card p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 rounded-[1.125rem] border border-border bg-card p-7 sm:p-9 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2 className="text-xl md:text-2xl">Still cannot find it?</h2>
               <p className="mt-2 max-w-xl leading-relaxed text-muted-foreground">
@@ -183,7 +183,7 @@ export default function NotFound() {
             <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
               <a
                 href={telHref}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-secondary px-6 font-semibold text-secondary-foreground hover:bg-secondary/90"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-secondary px-6 font-semibold text-secondary-foreground hover:bg-secondary/90"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {SITE.phone.display}
@@ -192,7 +192,7 @@ export default function NotFound() {
                 href={whatsappHref("Hi, I landed on a page that could not be found on raulji.com.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-2 border-primary px-6 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-2 border-primary px-6 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 WhatsApp
