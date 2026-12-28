@@ -225,7 +225,7 @@ export default async function BlogPage() {
 
       {/* Still deciding. The Chairman's name and title are confirmed in lib/site.ts. */}
       <section aria-labelledby="exp-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] transition duration-[400ms] hover:border-[#cfe6f3] hover:shadow-[0_30px_60px_-36px_rgba(18,38,64,0.35)]">
+        <div className="mx-auto flex max-w-[1328px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] transition duration-[400ms] hover:border-[#cfe6f3] hover:shadow-[0_30px_60px_-36px_rgba(18,38,64,0.35)]">
           <div className="relative min-h-[17.5rem] flex-[1_1_100%] bg-[#122640] sm:flex-[0_1_18.75rem]">
             <Image
               src={LEADERSHIP.chairman.photo}
@@ -274,7 +274,7 @@ export default async function BlogPage() {
 
       {/* Quick answers. */}
       <section aria-labelledby="ans-h" className="bg-[#0c1a2d] py-14 text-white md:py-24">
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]">
+        <div className="mx-auto grid max-w-[1328px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]">
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className="text-sm font-semibold text-[#7cc8ec]">
               Quick answers
@@ -319,7 +319,7 @@ export default async function BlogPage() {
 
       {/* Related topics. */}
       <section aria-labelledby="rel-h" className="pt-14 md:pt-24">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-5 sm:px-8">
+        <div className="mx-auto flex max-w-[1328px] flex-col gap-7 px-5 sm:px-8">
           <div className="flex flex-col gap-3">
             <p className="text-sm font-semibold text-[#1872a3]">
               Related topics
@@ -355,7 +355,7 @@ export default async function BlogPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 py-14 sm:px-8 md:py-24">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-x-16 gap-y-7 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-12 lg:grid-cols-2 lg:p-16">
+        <div className="mx-auto grid max-w-[1328px] items-center gap-x-16 gap-y-7 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-12 lg:grid-cols-2 lg:p-16">
           <div className="flex flex-col gap-3.5">
             <h2
               id="cta-h"

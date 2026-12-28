@@ -66,9 +66,9 @@ export function LanguageDropdown({ locale, label }: { locale: Locale; label: str
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 items-center gap-1.5 btn-pill border border-border bg-white px-3 text-sm font-semibold text-secondary transition-colors hover:border-primary-ink group-data-[scrolled=true]/header:border-white/30 group-data-[scrolled=true]/header:bg-white/10 group-data-[scrolled=true]/header:text-white"
+        className="inline-flex h-11 items-center gap-1.5 btn-pill border border-border px-3 text-sm font-semibold text-secondary transition-colors hover:border-primary-ink"
       >
-        <Globe className="h-4 w-4 shrink-0 text-primary-ink group-data-[scrolled=true]/header:text-white" aria-hidden="true" />
+        <Globe className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
         <span className="sr-only">{label}: </span>
         <span className="hidden min-[380px]:inline lg:hidden xl:inline">{LOCALE_META[locale].label}</span>
         <span className="min-[380px]:hidden lg:inline xl:hidden" aria-hidden="true">
@@ -90,7 +90,7 @@ export function LanguageDropdown({ locale, label }: { locale: Locale; label: str
               lang={link.htmlLang}
               aria-current={link.current ? "true" : undefined}
               className={cn(
-                "flex min-h-[2.75rem] items-center justify-between rounded-[4px] px-3 text-base hover:bg-muted",
+                "flex min-h-[2.75rem] items-center justify-between rounded-lg px-3 text-base hover:bg-muted",
                 link.current ? "font-bold text-primary-ink" : "font-medium text-secondary",
               )}
             >

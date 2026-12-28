@@ -41,7 +41,7 @@ export function LocalisedThankYou({ locale }: { locale: TranslatedLocale }) {
   return (
     <div className="bg-white text-[1.0625rem] text-[#3a4656]">
       <section className="bg-[#0c1a2d] pb-14 pt-36 text-white md:pb-20">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1328px] px-5 sm:px-8">
           <h1 className="max-w-[44rem] text-balance text-[2rem] font-extrabold text-white sm:text-[2.75rem]">
             {copy.confirmHeading}
           </h1>
@@ -56,7 +56,7 @@ export function LocalisedThankYou({ locale }: { locale: TranslatedLocale }) {
         </div>
       </section>
       <section className="py-14 md:py-20">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1328px] px-5 sm:px-8">
           <h2 className={H2}>{heading}</h2>
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map((step, i) => (

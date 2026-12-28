@@ -144,7 +144,7 @@ const EYEBROW =
   "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
   "text-base font-semibold text-[#7cc8ec]";
-const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
+const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const LIFT =
   "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
@@ -283,7 +283,7 @@ export default function GujaratPage() {
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.88)_50%,rgba(12,26,45,.6)_100%)]"
         />
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
+        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>

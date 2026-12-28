@@ -88,7 +88,7 @@ const OG_HEADLINE: Record<string, string> = {
   "/disclaimer/": "Disclaimer",
 };
 
-const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
+const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const BTN =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-6 text-base font-semibold transition-colors";
 const BTN_LIGHT = `${BTN} bg-white text-[#122640] hover:bg-[#e8f5fb]`;

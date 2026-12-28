@@ -77,7 +77,7 @@ const FAQS = [
 
 const EYEBROW =
   "text-base font-semibold text-[#1872a3]";
-const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
+const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 
 
@@ -129,7 +129,7 @@ export default function ContactPage() {
         aria-labelledby="ct-h"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-7 px-5 pb-[8.75rem] pt-6 sm:px-8 md:gap-11 md:pb-[12.5rem] md:pt-8">
+        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-7 px-5 pb-[8.75rem] pt-6 sm:px-8 md:gap-11 md:pb-[12.5rem] md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>

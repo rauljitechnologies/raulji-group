@@ -123,13 +123,13 @@ export default function FaqsPage() {
         }
       />
 
-      <div className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 md:pb-24">
+      <div className="mx-auto max-w-[1328px] px-5 pb-16 sm:px-8 md:pb-24">
         <StructureCallCta source="faqs" />
       </div>
 
       {/* Where to go next: overview → comparison → guides. */}
       <section aria-labelledby="res-h" className="border-t border-[#e3e9ef] bg-[#eef5fa] py-16 md:py-24">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-5 sm:px-8">
+        <div className="mx-auto flex max-w-[1328px] flex-col gap-10 px-5 sm:px-8">
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>
               Keep reading
@@ -166,7 +166,7 @@ export default function FaqsPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="bg-[#eef5fa] px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="faq-reveal mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
+        <div className="faq-reveal mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
           <figure className="relative m-0 min-h-[240px] flex-[1_1_20rem] bg-[#1b3350]">
             <Image
               src={cta}

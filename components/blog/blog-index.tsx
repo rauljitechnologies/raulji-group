@@ -161,7 +161,7 @@ export function BlogIndex({
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.97)_0%,rgba(12,26,45,.9)_50%,rgba(12,26,45,.6)_100%)]"
         />
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
+        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
           <div className="text-[0.8125rem] [&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7d90a8]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
@@ -226,7 +226,7 @@ export function BlogIndex({
 
       {/* Listing. */}
       <section aria-labelledby="guides-h" id="guides" className="scroll-mt-28 pb-14 pt-10 md:pb-24 md:pt-16">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-8 px-5 sm:px-8">
+        <div className="mx-auto flex max-w-[1328px] flex-col gap-8 px-5 sm:px-8">
           {/*
             A real section heading, so the card titles below can be H3.
             They used to be H2s, which put two post titles over 70 characters

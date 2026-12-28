@@ -65,7 +65,7 @@ export function HealthInsuranceCta({
 
   return (
     <section aria-labelledby="health-cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-      <div className="cta-reveal relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
+      <div className="cta-reveal relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
         <Image src={ctaPhoto} alt="" aria-hidden="true" fill sizes="(min-width: 1240px) 1240px, 100vw" className="object-cover" />
         <div
           aria-hidden="true"

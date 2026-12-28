@@ -39,6 +39,17 @@ import advisePhoto from "@/public/photos/services-hub/consulting.webp";
 import preparePhoto from "@/public/photos/city-services/documents.webp";
 import approvalPhoto from "@/public/photos/services-hub/technology.webp";
 import ongoingPhoto from "@/public/photos/services-hub/pvt-compliance.webp";
+import guidancePhoto from "@/public/photos/services/business-consulting-registration-explained.webp";
+import bindersPhoto from "@/public/photos/services/private-limited-company-incorporation-documents.webp";
+import feesPhoto from "@/public/photos/services/proprietorship-business-planning-finances.webp";
+import remitPhoto from "@/public/photos/services/llp-professional-services-partners.webp";
+import longTermPhoto from "@/public/photos/services/partnership-firm-partners-roles.webp";
+import technologyPhoto from "@/public/photos/services/it-digital-solutions.webp";
+import pvtPhoto from "@/public/photos/services/private-limited-company-registration-india.webp";
+import llpPhoto from "@/public/photos/services/llp-registration-india.webp";
+import partnershipPhoto from "@/public/photos/services/partnership-firm-registration-india.webp";
+import proprietorPhoto from "@/public/photos/services/proprietorship-registration-india.webp";
+import { PhotoCards } from "@/components/shared/photo-cards";
 import { HomeTabs } from "@/components/shared/home-tabs";
 import { HomeHero } from "@/components/shared/home-hero";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
@@ -136,8 +147,8 @@ const BTN_DARK =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#122640]";
 const BTN_WHITE =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]";
-const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
-const SECTION = "py-14 md:py-20 lg:py-24";
+const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
+const SECTION = "py-14 md:py-20 lg:py-28";
 
 /** Verified facts only, in the design's key-figures band. */
 const KEY_FACTS = [
@@ -234,22 +245,26 @@ const CONSULTING_AREAS = [
 ];
 
 /** One line per structure, drawn from the verified FAQ answers. */
-const STRUCTURE_SUMMARY: Record<string, { body: string; icon: typeof Briefcase }> = {
+const STRUCTURE_SUMMARY: Record<string, { body: string; icon: typeof Briefcase; image: typeof pvtPhoto }> = {
   "pvt-registration": {
     body: "For founders planning to raise investment or issue shares.",
     icon: Briefcase,
+    image: pvtPhoto,
   },
   "llp-registration": {
     body: "Two or more partners who want their liability capped.",
     icon: Link2,
+    image: llpPhoto,
   },
   "partnership-registration": {
     body: "Two or more people starting together under a partnership deed.",
     icon: Users,
+    image: partnershipPhoto,
   },
   "proprietorship-registration": {
     body: "A single owner starting small, with the least paperwork.",
     icon: User,
+    image: proprietorPhoto,
   },
 };
 
@@ -296,31 +311,37 @@ const WHY_US = [
     title: "Clear guidance",
     body: "If a proprietorship is genuinely right for you, we will say so rather than sell you a company.",
     icon: Compass,
+    image: guidancePhoto,
   },
   {
     title: "A structured process",
     body: "You know what happens from the first conversation through to filing.",
     icon: ClipboardList,
+    image: bindersPhoto,
   },
   {
     title: "Transparent fees",
     body: "Our fee and the expected government fees are set out before any filing begins.",
     icon: Scale,
+    image: feesPhoto,
   },
   {
     title: "Straight about our remit",
     body: "Where a matter needs an advocate, CA or CS, we say so and coordinate.",
     icon: Check,
+    image: remitPhoto,
   },
   {
     title: "Long-term relationships",
     body: "The same team stays with you after registration, into compliance and growth.",
     icon: Handshake,
+    image: longTermPhoto,
   },
   {
     title: "Business + technology",
     body: "Consulting here, and technology through Raulji Technologies, under one group.",
     icon: Code2,
+    image: technologyPhoto,
   },
 ];
 
@@ -341,10 +362,11 @@ const PRESENCE = [
   { label: "Support for startups and growing businesses", icon: Users },
 ];
 
-const CONTACT_POINTS = [
-  "A straight answer on which structure fits",
-  "Fees set out before any filing begins",
-  "Enquiries handled by the team working on your file",
+/** The first three stages, as the contact page describes them. */
+const NEXT_STEPS = [
+  { title: "Send your enquiry", body: "Tell us what you are starting." },
+  { title: "Advisory call", body: "We understand your plans, partners and timeline." },
+  { title: "Written recommendation", body: "Structure, documents and the cost, before anything is filed." },
 ];
 
 /**
@@ -392,6 +414,11 @@ export default function HomePage() {
         statement="Leadership Built on Relationships. Trust Built for the Long Term."
         factsLabel="Key facts"
         facts={KEY_FACTS}
+        callouts={[
+          { title: "Business Consulting", body: "Decide before you file", href: "/services/business-consulting/", icon: Compass },
+          { title: "Business Registration", body: "Four structures, explained", href: "/services/business-registration/", icon: Building2 },
+          { title: "Insurance Services", body: "Business and personal cover", href: "/services/insurance/", icon: ShieldCheck },
+        ]}
         aside={
           <div className="w-full max-w-[24rem] rounded-[1.125rem] bg-white p-6 shadow-[0_30px_60px_-30px_rgba(18,38,64,0.45)]">
             <p className="text-sm font-semibold text-[#1872a3]">Free 15-minute consultation</p>
@@ -667,12 +694,23 @@ export default function HomePage() {
                     href={service.path}
                     event="service_card_click"
                     params={{ label: `home_${service.slug}` }}
-                    className="flex h-full flex-col gap-3.5 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8 transition duration-300 hover:-translate-y-[3px] hover:border-[#329fd2] hover:shadow-[0_16px_36px_-20px_rgba(18,38,64,0.35)]"
+                    className="group flex h-full flex-col gap-3 overflow-hidden rounded-[1.125rem] border border-[#d9e5ed] bg-white px-6 pb-7 transition duration-300 hover:-translate-y-[3px] hover:border-[#1872a3] hover:shadow-[0_22px_44px_-26px_rgba(18,38,64,0.45)]"
                   >
-                    <span className={ICON_BOX}>
+                    {summary ? (
+                      <span className="relative -mx-6 block aspect-[16/11] overflow-hidden bg-[#122640]">
+                        <Image
+                          src={summary.image}
+                          alt=""
+                          fill
+                          sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 100vw"
+                          className="photo-zoom object-cover"
+                        />
+                      </span>
+                    ) : null}
+                    <span className="relative -mt-9 flex h-12 w-12 items-center justify-center rounded-xl bg-[#1872a3] text-white ring-4 ring-white">
                       <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
                     </span>
-                    <h3 className="mt-2 text-lg/[1.3] font-bold leading-[1.3] text-[#122640]">
+                    <h3 className="mt-1 text-lg/[1.3] font-bold leading-[1.3] text-[#122640]">
                       {service.name}
                     </h3>
                     {summary ? (
@@ -807,41 +845,38 @@ export default function HomePage() {
 
       {/* 8. Why Raulji Group. */}
       <section id="why" aria-labelledby="why-h" className={SECTION}>
-        <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-2 lg:gap-20`}>
-          <div className="flex flex-col gap-5 lg:sticky lg:top-32">
-            <p className={EYEBROW}>Why Raulji Group</p>
-            <h2 id="why-h" className={H2}>
-              More Than Services.{" "}
-              <span className="block text-[#1872a3]">A Long-Term Partner.</span>
-            </h2>
-            <p className="max-w-[32.5rem] text-pretty text-base/[1.7] leading-[1.7]">
-              Setting up and running a business involves a lot of small decisions. Our job is to make
-              sure the ones that matter are made deliberately.
-            </p>
-            <TrackedLink
-              href="/contact/"
-              event="primary_cta_click"
-              params={{ label: "home_why" }}
-              className={`${BTN_DARK} mt-2 self-start`}
-            >
-              Discuss Your Business
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </TrackedLink>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {WHY_US.map(({ title, body, icon: Icon }) => (
-              <li
-                key={title}
-                className="flex flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] px-6 py-7 transition-colors hover:border-[#329fd2]"
+        <div className={`${CONTAINER} flex flex-col gap-11`}>
+          <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
+            <div className="flex flex-col gap-3.5">
+              <p className={EYEBROW}>Why Raulji Group</p>
+              <h2 id="why-h" className={H2}>
+                More Than Services.{" "}
+                <span className="block text-[#1872a3]">A Long-Term Partner.</span>
+              </h2>
+            </div>
+            <div className="flex flex-col items-start gap-5">
+              <p className="text-pretty text-base/[1.7] leading-[1.7]">
+                Setting up and running a business involves a lot of small decisions. Our job is to
+                make sure the ones that matter are made deliberately.
+              </p>
+              <TrackedLink
+                href="/contact/"
+                event="primary_cta_click"
+                params={{ label: "home_why" }}
+                className={BTN_DARK}
               >
-                <span className={ICON_BOX}>
-                  <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <h3 className="text-base/[1.35] font-bold leading-[1.35] text-[#122640]">{title}</h3>
-                <p className="text-sm/[1.6] leading-[1.6]">{body}</p>
-              </li>
-            ))}
-          </ul>
+                Discuss Your Business
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </TrackedLink>
+            </div>
+          </div>
+          <PhotoCards
+            label="Why Raulji Group"
+            cards={WHY_US.map(({ icon: Icon, ...card }) => ({
+              ...card,
+              icon: <Icon className="h-5 w-5" strokeWidth={1.7} />,
+            }))}
+          />
         </div>
       </section>
 
@@ -851,7 +886,7 @@ export default function HomePage() {
         put in a named person's mouth (master rule 13).
       */}
       <section aria-labelledby="lead-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-10 border-t border-[#e3e9ef] pt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-20">
+        <div className="mx-auto grid max-w-[1328px] items-center gap-10 border-t border-[#e3e9ef] pt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-20">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[25rem]">
             <div className="relative h-full w-full overflow-hidden rounded-[1.125rem] bg-[#122640]">
               <Image
@@ -1061,7 +1096,7 @@ export default function HomePage() {
 
       {/* 13. Final CTA with the consultation form (master rule 23). */}
       <section id="enquiry" aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
-        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.375rem] bg-[linear-gradient(160deg,#1872a3,#122640)] text-white">
+        <div className="relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.375rem] bg-[linear-gradient(160deg,#1872a3,#122640)] text-white">
           <Image
             src={ctaPhoto}
             alt=""
@@ -1085,14 +1120,23 @@ export default function HomePage() {
                 Whether you are starting a new business, choosing a structure or planning the next
                 stage, a short description of your situation is enough to start.
               </p>
-              <ul className="mt-3 flex flex-col gap-3.5">
-                {CONTACT_POINTS.map((point) => (
-                  <li key={point} className="flex items-center gap-3 text-[0.9375rem]">
-                    <Check className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#bfe3f5]" strokeWidth={2} aria-hidden="true" />
-                    {point}
+              <p className="mt-3 font-semibold text-white">What happens next</p>
+              <ol className="grid gap-5 sm:grid-cols-3 sm:gap-4">
+                {NEXT_STEPS.map((step, i) => (
+                  <li key={step.title} className="flex gap-4 sm:flex-col sm:gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#122640]"
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="text-[0.9375rem] leading-[1.5] text-[#d5e0ea]">
+                      <strong className="block font-semibold text-white">{step.title}</strong>
+                      {step.body}
+                    </span>
                   </li>
                 ))}
-              </ul>
+              </ol>
               <div className="mt-4 flex flex-col gap-3 border-t border-white/[0.14] pt-6 sm:flex-row sm:flex-wrap sm:gap-x-7">
                 <TrackedLink
                   href={telHref}
