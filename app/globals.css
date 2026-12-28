@@ -368,6 +368,15 @@ html:lang(gu) :is(h1, h2, h3) {
       animation-timeline: scroll(root block);
       animation-range: 0 5rem;
     }
+
+    /* The elevation the removed backdrop blur was standing in for: it marks
+       the boundary only once the header is actually overlapping content.
+       Kept to the subtle end by rule 24. */
+    .header-chrome {
+      animation: header-chrome-raise linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 5rem;
+    }
   }
 
   /* The page switch (app/template.tsx). A single short fade as the new route
@@ -407,7 +416,8 @@ html:lang(gu) :is(h1, h2, h3) {
      timeline is read as a fraction of the scroll range -- 0.01ms would snap
      the band shut on the first pixel of scroll, which is a harder jump than
      not collapsing at all. Held open instead, as before. */
-  .header-band {
+  .header-band,
+  .header-chrome {
     animation: none !important;
   }
 
@@ -442,6 +452,12 @@ html:lang(gu) :is(h1, h2, h3) {
   to {
     height: 0;
     opacity: 0;
+  }
+}
+
+@keyframes header-chrome-raise {
+  to {
+    box-shadow: 0 6px 24px rgba(25, 42, 66, 0.1);
   }
 }
 

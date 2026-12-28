@@ -14,20 +14,10 @@ import { SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import logo from "@/public/raulji-group-logo.png";
-import logoWhite from "@/public/raulji-group-logo-white.png";
-
-/** A top-level nav item: pill hover, and white once the header is the navy pill. */
-const NAV_ITEM =
-  "whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors xl:px-3.5 group-data-[scrolled=true]/header:text-white";
-const navTone = (on: boolean) =>
-  on
-    ? "bg-white text-primary-ink shadow-[0_1px_3px_rgba(18,38,64,0.12)] group-data-[scrolled=true]/header:bg-white/20"
-    : "text-secondary hover:text-primary-ink group-data-[scrolled=true]/header:hover:bg-white/15";
 
 export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const navRef = useRef<HTMLDivElement>(null);
 
@@ -56,41 +46,22 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
     };
   }, [mobileOpen]);
 
-  // The pill appears once the contact band has scrolled away. An observer on a
-  // marker at the top of the page, not a scroll listener: it fires twice per
-  // visit to the top rather than on every frame (master rule 27).
-  useEffect(() => {
-    const marker = document.getElementById("header-marker");
-    if (!marker) return;
-    const observer = new IntersectionObserver(([entry]) => setScrolled(!entry?.isIntersecting));
-    observer.observe(marker);
-    return () => observer.disconnect();
-  }, []);
-
   const isActive = (href?: string) =>
     !!href && (href === "/" || href === "/hi/" || href === "/gu/" ? pathname === href : pathname.startsWith(href.replace(/\/$/, "")));
 
   return (
-    <>
-    <span id="header-marker" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-16 w-px" />
-    {/*
-     * A floating pill in both states: white with the colour logo at the top of
-     * a page, brand navy with the white logo once the page scrolls. Only the
-     * colours change, so nothing moves. The hairline ring keeps the navy pill
-     * visible over the navy sections and the footer. The strip around the pill
-     * lets clicks through to the page.
+    /*
+     * Opaque, not translucent-and-blurred.
      *
-     * The pill is a solid colour, not a blurred translucent one: a blurred
-     * fixed layer is re-filtered on every scroll frame, and master rules 1 and
-     * 24 rule the look out anyway.
-     */}
-    <header
-      data-scrolled={scrolled}
-      className={cn(
-        "group/header fixed inset-x-0 top-0 z-50",
-        "pointer-events-none",
-      )}
-    >
+     * `bg-card/95 backdrop-blur-lg` meant the browser had to re-filter
+     * everything passing under a full-width fixed layer on every scroll
+     * frame, which is the one header cost that shows up as dropped frames on
+     * a mid-range Android -- and the same class of effect master rule 1 names
+     * ("excessive glassmorphism") and rule 24 asks us to avoid. A solid
+     * surface renders once. The elevation that the blur was standing in for
+     * is in `.header-chrome`, which fades a shadow in on scroll for free.
+     */
+    <header className="header-chrome fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-card">
       {/*
         Contact bar.
 
@@ -106,7 +77,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         here, because `height` is what the keyframes interpolate and `auto`
         gives them nothing to start from. See app/globals.css.
       */}
-      <div className="header-band pointer-events-auto overflow-hidden bg-secondary text-secondary-foreground">
+      <div className="header-band overflow-hidden bg-secondary text-secondary-foreground">
         <div className="container-wide flex h-full items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-4">
             <a
@@ -135,16 +106,8 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         </div>
       </div>
 
-      <div className="px-2 pt-2 min-[360px]:px-3 sm:px-4 sm:pt-2.5">
-      <div
-        className={cn(
-          "pointer-events-auto mx-auto flex max-w-[86rem] items-center justify-between gap-2 rounded-full py-2 pl-4 pr-2 min-[360px]:pl-5 sm:gap-4 ring-1 transition-[background-color,box-shadow] duration-300 sm:pl-6",
-          scrolled
-            ? "bg-[#122640] shadow-[0_18px_44px_-18px_rgba(12,26,45,0.75)] ring-white/15"
-            : "bg-white shadow-[0_14px_36px_-20px_rgba(18,38,64,0.45)] ring-[#122640]/[0.06]",
-        )}
-      >
-        <Link href={chrome.homeHref} className="relative flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
+      <div className="container-wide flex items-center justify-between gap-4 py-3">
+        <Link href={chrome.homeHref} className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
           {/*
             `priority`, which also emits a <link rel=preload> for the mark.
 
@@ -164,17 +127,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
             src={logo}
             alt={`${SITE.name} logo`}
             priority
-            className={cn("h-8 w-auto min-[360px]:h-9 sm:h-11", scrolled && "opacity-0")}
-            sizes="180px"
-          />
-          {/* The white mark for the navy pill, laid over the colour one so the
-              swap moves nothing. Always in the page, so it is ready. */}
-          <Image
-            src={logoWhite}
-            alt=""
-            loading="eager"
-            fetchPriority="low"
-            className={cn("absolute inset-0 h-8 w-auto min-[360px]:h-9 sm:h-11", !scrolled && "opacity-0")}
+            className="h-9 w-auto sm:h-11"
             sizes="180px"
           />
         </Link>
@@ -182,7 +135,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         {/* Desktop mega menu */}
         <nav aria-label="Main" className="hidden lg:block" ref={navRef}>
           <ul
-            className="flex items-center rounded-full bg-[#eef4f8] p-1 transition-colors group-data-[scrolled=true]/header:bg-white/10"
+            className="flex items-center xl:gap-1"
             onMouseLeave={() => setOpenGroup(null)}
           >
             {chrome.nav.map((group) => (
@@ -199,9 +152,10 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
               <Link
                 href={chrome.contactHref}
                 className={cn(
-                  "block",
-                  NAV_ITEM,
-                  navTone(isActive(chrome.contactHref)),
+                  "relative block whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
+                  isActive(chrome.contactHref)
+                    ? "text-primary-ink after:bg-primary-ink"
+                    : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
                 )}
               >
                 {chrome.contact}
@@ -228,7 +182,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           <Link
             href={chrome.ctaHref}
             onClick={() => track("primary_cta_click", { label: "header" })}
-            className="hidden h-11 items-center btn-pill gap-2 bg-[#1872a3] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#122640] md:inline-flex xl:px-5 group-data-[scrolled=true]/header:bg-[#329fd2] group-data-[scrolled=true]/header:text-[#122640] group-data-[scrolled=true]/header:hover:bg-white"
+            className="btn-pill hidden h-11 items-center gap-2 bg-[#1872a3] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#122640] md:inline-flex lg:px-4 xl:px-5"
           >
             {chrome.cta}
             <ArrowRight className="hidden h-4 w-4 xl:block" aria-hidden="true" />
@@ -236,7 +190,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border bg-white text-secondary lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-secondary lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
@@ -246,11 +200,9 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           </button>
         </div>
       </div>
-      </div>
 
       {mobileOpen ? <MobileMenu chrome={chrome} onNavigate={() => setMobileOpen(false)} /> : null}
     </header>
-    </>
   );
 }
 
@@ -281,9 +233,10 @@ function MegaMenuItem({
         <Link
           href={group.href}
           className={cn(
-            "block",
-            NAV_ITEM,
-            navTone(active),
+            "block relative whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
+            active
+              ? "text-primary-ink after:bg-primary-ink"
+              : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
           )}
         >
           {group.name}
@@ -307,9 +260,10 @@ function MegaMenuItem({
         aria-controls={panelId}
         onClick={() => (open ? onClose() : onOpen())}
         className={cn(
-          "flex items-center gap-0.5 xl:gap-1",
-          NAV_ITEM,
-          navTone(active || open),
+          "flex items-center gap-1 relative whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
+          active || open
+            ? "text-primary-ink after:bg-primary-ink"
+            : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
         )}
       >
         {group.name}
@@ -401,13 +355,13 @@ function MobileMenu({ chrome, onNavigate }: { chrome: Chrome; onNavigate: () => 
   return (
     <div
       id="mobile-menu"
-      className="pointer-events-auto mx-3 mt-2 max-h-[calc(100dvh-8.5rem)] overflow-y-auto rounded-[1.125rem] border border-border bg-card shadow-elevated sm:mx-6 lg:hidden"
+      className="max-h-[calc(100dvh-7rem)] overflow-y-auto border-t border-border bg-card lg:hidden"
     >
       <nav aria-label="Mobile" className="container-wide py-4">
         <Link
           href={chrome.ctaHref}
           onClick={() => track("primary_cta_click", { label: "mobile_menu" })}
-          className="mb-4 flex min-h-[3rem] items-center justify-center btn-pill bg-secondary px-5 font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
+          className="btn-pill mb-4 flex min-h-[3rem] items-center justify-center bg-[#1872a3] px-5 font-semibold text-white transition-colors hover:bg-[#122640]"
         >
           {chrome.cta}
         </Link>
@@ -479,7 +433,7 @@ function MobileMenu({ chrome, onNavigate }: { chrome: Chrome; onNavigate: () => 
  */
 function MegaMenuLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
   const { open } = useLocationDrawer();
-  const className = "block w-full rounded-[10px] px-3 py-2.5 text-left hover:bg-muted";
+  const className = "block w-full rounded-xl px-3 py-2.5 text-left hover:bg-muted";
 
   const body = (
     <>
@@ -527,7 +481,7 @@ function MegaMenuLink({ link, onNavigate }: { link: NavLink; onNavigate: () => v
 function MobileMenuLink({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
   const { open } = useLocationDrawer();
   const className =
-    "flex min-h-[2.75rem] w-full items-center rounded-xl px-3 text-left text-sm text-muted-foreground hover:bg-muted hover:text-secondary";
+    "flex min-h-[2.75rem] w-full items-center rounded-lg px-3 text-left text-sm text-muted-foreground hover:bg-muted hover:text-secondary";
 
   if (link.action === "locations" || !link.href) {
     return (
