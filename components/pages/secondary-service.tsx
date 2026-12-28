@@ -148,7 +148,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               {service.coversHeading}
             </h2>
             {service.note ? (
-              <p className="mt-2 flex gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] p-5 text-[0.9375rem] leading-[1.7]">
+              <p className="mt-2 flex gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] p-5 text-[0.9375rem] leading-[1.7]">
                 <Info className="mt-0.5 h-5 w-5 flex-none text-[#1872a3]" aria-hidden="true" />
                 <span>{service.note}</span>
               </p>
@@ -167,7 +167,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
 
       {/* Guides, only where one genuinely covers the same ground. */}
       {service.guides?.length ? (
-        <section aria-labelledby="gd-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+        <section aria-labelledby="gd-h" className={`bg-[#eef5fa] ${SECTION}`}>
           <div className={`${CONTAINER} flex flex-col gap-10`}>
             <SectionHead
               eyebrow="Related guide"
@@ -231,7 +231,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
         previously had none of.
       */}
       {faqs.length ? (
-        <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+        <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>

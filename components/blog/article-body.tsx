@@ -83,7 +83,7 @@ function BlockView({
       /* The direct answer to the heading above, pulled out so a reader, and an
          answer engine, can lift it without reading the section. */
       return (
-        <div className="rounded-[1.125rem] bg-[#f4f7fa] px-5 py-5 sm:px-7 sm:py-6">
+        <div className="rounded-[1.125rem] bg-[#eef5fa] px-5 py-5 sm:px-7 sm:py-6">
           <p className="text-base font-medium leading-[1.7] text-[#122640]">
             <RichText text={block.text} />
           </p>

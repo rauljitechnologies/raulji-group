@@ -228,7 +228,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         >
           <p className="max-w-[34rem] text-pretty text-lg leading-[1.75]">{page.lead}</p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href="#enquiry" className={`${BTN} bg-[#122640] text-white hover:bg-[#0c1a2d]`}>
+            <a href="#enquiry" className={`${BTN} bg-[#1872a3] text-white hover:bg-[#122640]`}>
               {chrome.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
@@ -388,7 +388,7 @@ function BlockSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-14 md:py-20", index % 2 ? "bg-[#f4f7fa]" : "bg-white")}
+      className={cn("py-14 md:py-20", index % 2 ? "bg-[#eef5fa]" : "bg-white")}
     >
       <div className={cn(CONTAINER, "grid gap-8", split && "lg:grid-cols-[1fr_1.35fr] lg:gap-16")}>
         <div className="flex max-w-[40rem] flex-col gap-4">

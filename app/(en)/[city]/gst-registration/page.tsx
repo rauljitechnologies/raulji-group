@@ -142,7 +142,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
       {/* Hero. */}
       <section
         aria-labelledby="city-gst-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         {place ? (
           <>
@@ -270,7 +270,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
       </section>
 
       {/* Local factors. */}
-      <section aria-labelledby="factors-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="factors-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Local considerations"
@@ -405,7 +405,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
       </section>
 
       {/* Local FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>

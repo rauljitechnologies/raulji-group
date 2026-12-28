@@ -136,7 +136,7 @@ export function StructureFeeTable() {
         .
       </p>
 
-      <div className="flex flex-col items-start gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div className="flex flex-col items-start gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <p className="text-lg font-bold leading-snug text-[#122640]">
           Confused which structure is right for you?
         </p>
@@ -145,7 +145,7 @@ export function StructureFeeTable() {
           external
           event="whatsapp_click"
           params={{ label: "home_structure_consultation" }}
-          className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
+          className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#1872a3] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#122640]"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           Book a Free 15-Minute Structure Consultation

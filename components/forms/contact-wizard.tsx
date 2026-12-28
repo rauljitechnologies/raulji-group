@@ -356,7 +356,7 @@ export function ContactWizard() {
         </p>
         <Link
           href={THANK_YOU_PATH}
-          className="inline-flex min-h-[3.375rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
+          className="inline-flex min-h-[3.375rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640]"
         >
           See what happens next
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -673,7 +673,7 @@ export function ContactWizard() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="ml-auto inline-flex h-[3.375rem] items-center gap-2.5 btn-pill bg-[#122640] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:opacity-60"
+            className="ml-auto inline-flex h-[3.375rem] items-center gap-2.5 btn-pill bg-[#1872a3] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:opacity-60"
           >
             {status === "submitting" ? (
               <>

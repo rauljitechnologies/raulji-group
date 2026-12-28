@@ -247,7 +247,7 @@ export default function AboutPage() {
       {/* Hero. */}
       <section
         aria-labelledby="about-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-[6.5rem] md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
@@ -392,7 +392,7 @@ export default function AboutPage() {
               remotely, so we do not need a local office to work with a business, and we do not
               claim to have one.
             </p>
-            <p className="rounded-xl bg-[#f4f7fa] px-[1.125rem] py-4 text-sm/[1.7] leading-[1.7]">
+            <p className="rounded-xl bg-[#eef5fa] px-[1.125rem] py-4 text-sm/[1.7] leading-[1.7]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
@@ -422,7 +422,7 @@ export default function AboutPage() {
       </section>
 
       {/* Areas of expertise. */}
-      <section aria-labelledby="svc-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="svc-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -661,7 +661,7 @@ export default function AboutPage() {
       </section>
 
       {/* How we work. */}
-      <section aria-labelledby="how-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="how-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -736,7 +736,7 @@ export default function AboutPage() {
       {/* Questions, last before the close. Same array as the FAQPage above,
           so the markup can never describe questions the page does not show
           (master rule 20). */}
-      <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>

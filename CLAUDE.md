@@ -689,7 +689,10 @@ hero layout approved on 2026-12-25; the office-towers photograph is the same.
   not used here.
 - Buttons are pills with the arrow in a disc (`.btn-pill` in `app/globals.css`), and
   cards have an 18px radius. Inputs have 10px.
-- The header becomes a floating blue pill with the white logo once the page scrolls.
+- The header is a floating pill: white at the top of a page, brand navy with the
+  white logo once it scrolls. Main buttons are brand blue `#1872a3` and turn navy on
+  hover. Tinted sections are `#eef5fa`. All three changed 2026-12-28 at the client's
+  request; the header had been blue and the buttons navy.
 - Homepage: the services and the five steps are tabs (`components/shared/home-tabs.tsx`).
   Every panel is in the HTML. Nothing advances by itself.
 - Inner pages follow it: sentence-case labels with no rule beside them, square icon

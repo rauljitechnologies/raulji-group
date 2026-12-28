@@ -161,7 +161,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       {/* Hero. */}
       <section
         aria-labelledby="city-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         {place ? (
           <>
@@ -343,7 +343,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
            * read as a fifth business structure, which GST is not.
            */}
           {gstHref ? (
-            <p className="rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+            <p className="rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
               Registering a business is not the same as registering for GST. If you supply goods
               outside Gujarat, sell through a marketplace, or have crossed the turnover threshold,
               see{" "}
@@ -362,7 +362,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </section>
 
       {/* Local business context. */}
-      <section aria-labelledby="env-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="env-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10 md:gap-14`}>
           <div className={`grid items-center gap-10 ${place ? "lg:grid-cols-[1fr_1.2fr] lg:gap-20" : ""}`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
@@ -450,7 +450,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       {/* Served remotely, nearby markets, contact. */}
       <section aria-labelledby="rem-h" className="pb-16 md:pb-24 lg:pb-28">
         <div className={`${CONTAINER} grid gap-5 lg:grid-cols-[1.6fr_1fr]`}>
-          <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] sm:flex-row">
+          <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] sm:flex-row">
             <div className="relative min-h-[13.75rem] bg-[#e8f5fb] sm:w-[40%] sm:flex-none">
               <Image
                 src={CITY_PAGE_PHOTOS.remote.src}
@@ -552,7 +552,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
        * in Gujarat") and was the largest block of text the 33 pages shared, so
        * it now lives once, on /compare/ (programmatic SEO audit, 2026-12-19).
        */}
-      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col items-start gap-6`}>
           <SectionHead
             eyebrow="Side by side"
@@ -562,7 +562,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
           />
           <Link
             href="/compare/"
-            className="inline-flex min-h-[3rem] items-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
+            className="inline-flex min-h-[3rem] items-center gap-2 btn-pill bg-[#1872a3] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#122640]"
           >
             Open the full comparison
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -603,7 +603,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
       </section>
 
       {/* City FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>

@@ -50,7 +50,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3e9ef] bg-[#f4f7fa] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#e3e9ef] bg-[#eef5fa] p-4">
         <div className="relative max-w-[26.25rem] flex-[1_1_17.5rem]">
           <label htmlFor="client-search" className="sr-only">
             Search clients
@@ -87,7 +87,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
               onClick={() => setView(key)}
               className={cn(
                 "min-h-[2.5rem] rounded-full px-4 text-sm font-semibold transition-colors",
-                view === key ? "bg-[#122640] text-white" : "text-[#122640] hover:bg-[#f4f7fa]",
+                view === key ? "bg-[#122640] text-white" : "text-[#122640] hover:bg-[#eef5fa]",
               )}
             >
               {text}

@@ -97,7 +97,7 @@ export function ArticlePage({ article }: { article: Article }) {
 
       <article className="bg-white text-[#3a4656]">
         {/* Header band. */}
-        <header className="border-b border-[#e3e9ef] bg-[#f4f7fa] pt-[5.5rem] sm:pt-24">
+        <header className="border-b border-[#e3e9ef] bg-[#eef5fa] pt-[6.25rem] sm:pt-[6.75rem]">
           <div className="mx-auto flex max-w-[55rem] flex-col gap-6 px-5 pb-10 pt-6 sm:px-8 md:pb-16 md:pt-8">
             <div className="text-[0.8125rem] [&_a]:text-[#5b6778] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-[#122640]">
               <Breadcrumbs crumbs={crumbs} inline />
@@ -199,7 +199,7 @@ export function ArticlePage({ article }: { article: Article }) {
                       href="/contact/"
                       event="primary_cta_click"
                       params={{ label: `blog_rail_${article.slug}` }}
-                      className="btn-pill bg-[#122640] px-4 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1872a3]"
+                      className="btn-pill bg-[#1872a3] px-4 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#122640]"
                     >
                       Talk to an Expert <span aria-hidden="true">→</span>
                     </TrackedLink>
@@ -211,7 +211,7 @@ export function ArticlePage({ article }: { article: Article }) {
 
           <div className="flex min-w-0 max-w-[46.25rem] flex-1 flex-col gap-[1.375rem]">
             {/* The direct answer, above the fold and quotable. */}
-            <section aria-labelledby="key-takeaway" className="flex flex-col gap-3 rounded-[1.125rem] bg-[#f4f7fa] px-5 py-6 sm:px-7">
+            <section aria-labelledby="key-takeaway" className="flex flex-col gap-3 rounded-[1.125rem] bg-[#eef5fa] px-5 py-6 sm:px-7">
               <h2 id="key-takeaway" className="text-sm font-semibold text-[#1872a3]">
                 {article.keyTakeaway.heading}
               </h2>
@@ -326,7 +326,7 @@ export function ArticlePage({ article }: { article: Article }) {
       {/* Questions. Native details: keyboard and screen-reader correct with no
           script, and every answer stays in the HTML for the FAQPage schema. */}
       {article.faqs.length ? (
-        <section aria-labelledby="faqs" className="bg-[#f4f7fa] py-14 md:py-24">
+        <section aria-labelledby="faqs" className="bg-[#eef5fa] py-14 md:py-24">
           <div className="mx-auto flex max-w-[55rem] flex-col gap-7 px-5 sm:px-8">
             <h2 id="faqs" className={H2_SECTION}><TwoTone text="Common questions" /></h2>
             <FaqList faqs={article.faqs} idPrefix="faq" />

@@ -127,7 +127,7 @@ export default function ContactPage() {
       {/* Hero. The form below overlaps its lower edge, so it carries extra bottom padding. */}
       <section
         aria-labelledby="ct-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-7 px-5 pb-[8.75rem] pt-6 sm:px-8 md:gap-11 md:pb-[12.5rem] md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
@@ -210,7 +210,7 @@ export default function ContactPage() {
               </TrackedLink>
             ))}
 
-            <p className="rounded-[1.125rem] bg-[#f4f7fa] p-5 text-xs/[1.6] leading-[1.6] text-[#5b6778]">
+            <p className="rounded-[1.125rem] bg-[#eef5fa] p-5 text-xs/[1.6] leading-[1.6] text-[#5b6778]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </aside>
@@ -218,7 +218,7 @@ export default function ContactPage() {
       </section>
 
       {/* What happens next. */}
-      <section aria-labelledby="next-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="next-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">

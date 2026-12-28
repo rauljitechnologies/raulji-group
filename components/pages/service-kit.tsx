@@ -39,7 +39,7 @@ export const BTN_LIGHT = `${BTN} bg-white font-bold text-[#122640] hover:bg-[#e8
 /** Secondary on a dark band. */
 export const BTN_GHOST_DARK = `${BTN} border-[1.5px] border-[#329fd2] font-semibold text-white hover:bg-[#329fd2] hover:text-[#0c1a2d]`;
 /** Primary on a light band. */
-export const BTN_NAVY = `${BTN} bg-[#122640] font-semibold text-white hover:bg-[#1872a3]`;
+export const BTN_NAVY = `${BTN} bg-[#1872a3] font-semibold text-white hover:bg-[#122640]`;
 /** Secondary on a light band. */
 export const BTN_OUTLINE = `${BTN} border-[1.5px] border-[#122640] font-semibold text-[#122640] hover:bg-[#122640] hover:text-white`;
 
@@ -107,7 +107,7 @@ export function ServiceHero({
   return (
     <section
       aria-labelledby="service-h1"
-      className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+      className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
     >
       <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-20 md:pt-8">
         <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">

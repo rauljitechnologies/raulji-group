@@ -46,7 +46,7 @@ export function StructureCallCta({ source, className = "" }: { source: string; c
         external
         event="whatsapp_click"
         params={{ label: `structure_call_${source}` }}
-        className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]"
+        className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#1872a3] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#122640]"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         Book a Free 15-Min Call

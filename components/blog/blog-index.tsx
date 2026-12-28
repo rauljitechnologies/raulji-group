@@ -147,7 +147,7 @@ export function BlogIndex({
   return (
     <>
       {/* Hero. */}
-      <section aria-labelledby="blog-h" className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24">
+      <section aria-labelledby="blog-h" className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]">
         <Image
           src={heroPhoto}
           alt=""

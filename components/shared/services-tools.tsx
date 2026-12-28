@@ -130,7 +130,7 @@ export function StagePicker({ stages }: { stages: Stage[] }) {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("whatsapp_click", { label: `services_stage_${stage.label.toLowerCase().replace(/\s+/g, "_")}` })}
-          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
         >
           Confirm with an Expert
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
