@@ -19,6 +19,17 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { SITE, LEADERSHIP, AUTHORITY_DISCLAIMER, telHref } from "@/lib/site";
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
+import palacePhoto from "@/public/photos/cities/vadodara/laxmi-vilas-palace.webp";
+import domesPhoto from "@/public/photos/cities/vadodara/palace-domes.webp";
+import palaceMonoPhoto from "@/public/photos/cities/vadodara/palace-monochrome.webp";
+import facadePhoto from "@/public/photos/cities/vadodara/heritage-facade.webp";
+import towerPhoto from "@/public/photos/services-hub/technology.webp";
+import officePhoto from "@/public/photos/home-companyConsulting.webp";
+import laptopPhoto from "@/public/photos/home-companyTech.webp";
+import consultingPhoto from "@/public/photos/services/business-consulting-structure-options.webp";
+import registrationPhoto from "@/public/photos/services/private-limited-company-incorporation-documents.webp";
+import insurancePhoto from "@/public/photos/services/insurance-advisory.webp";
+import digitalPhoto from "@/public/photos/services/it-digital-solutions.webp";
 import { pageMeta } from "@/lib/seo";
 import { FaqList } from "@/components/pages/service-kit";
 import type { FAQ } from "@/lib/services";
@@ -52,6 +63,11 @@ import { TwoTone } from "@/components/ui/two-tone";
  *  - The vision's "global leader among holding companies", for both reasons
  *    above. The vision keeps the design's intent without the claim.
  *
+ * Photographs (2026-12-28). The city is Vadodara, where the group is based, and
+ * says so. Pictures of people appear only on service cards, never beside the
+ * words about the team, so nobody can be taken for a Raulji Group employee.
+ * The one portrait is the Chairman's.
+ *
  * Also absent, deliberately: founding year, headcount, client numbers and
  * offices beyond Vadodara.
  */
@@ -84,24 +100,28 @@ const EXPERTISE = [
     title: "Business Consulting",
     body: "Strategy, planning, structuring and growth decisions, made before anything is filed.",
     icon: Compass,
+    image: consultingPhoto,
     href: "/services/business-consulting/",
   },
   {
     title: "Business Registration & Compliance",
     body: "Private Limited, LLP, Partnership and Proprietorship registration, and the annual filings that follow.",
     icon: Building2,
+    image: registrationPhoto,
     href: "/services/business-registration/",
   },
   {
     title: "Insurance Services",
     body: "Business and personal cover, arranged with the insurer, with the terms explained before you buy.",
     icon: ShieldCheck,
+    image: insurancePhoto,
     href: "/services/insurance/",
   },
   {
     title: "Technology & Digital",
     body: "Software, AI and digital transformation, delivered through Raulji Technologies.",
     icon: Code2,
+    image: digitalPhoto,
     href: SITE.technologies,
     external: true,
   },
@@ -124,7 +144,7 @@ const BRANDS = [
     body: "The consulting and business-services arm of the group, covering business advisory, structure decisions, registration and MCA filing support. It operates as part of Raulji Group, on this website.",
     href: "/services/business-consulting/",
     cta: "Explore Consulting",
-    icon: Briefcase,
+    image: { src: officePhoto, alt: "A bright, modern office interior" },
     external: false,
   },
   {
@@ -133,7 +153,7 @@ const BRANDS = [
     body: "The group's technology brand, covering software, AI and digital transformation. It runs on its own domain with its own team and its own service catalogue.",
     href: SITE.technologies,
     cta: "Visit Raulji Technologies",
-    icon: Code2,
+    image: { src: laptopPhoto, alt: "A laptop glowing in a dark workspace" },
     external: true,
   },
 ];
@@ -249,6 +269,19 @@ export default function AboutPage() {
         aria-labelledby="about-h"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
+        <Image
+          src={palacePhoto}
+          alt={`The Laxmi Vilas Palace in ${SITE.locality}, ${SITE.region}`}
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="object-cover object-[center_60%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.88)_48%,rgba(12,26,45,.55)_100%)]"
+        />
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-[6.5rem] md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
@@ -361,7 +394,7 @@ export default function AboutPage() {
             ].map(([value, label]) => (
               <div
                 key={label}
-                className="flex flex-col-reverse gap-1 bg-[#0c1a2d] px-[1.625rem] py-[1.375rem] transition-colors duration-300 hover:bg-[#16304f]"
+                className="flex flex-col-reverse gap-1 bg-[#0c1a2d]/85 px-[1.625rem] py-[1.375rem]"
               >
                 <dt className="text-[0.8125rem] text-[#c9d6e3]">{label}</dt>
                 <dd className="text-[1.875rem] font-extrabold tabular-nums tracking-[-0.03em] text-white sm:text-[2.625rem]">
@@ -396,6 +429,20 @@ export default function AboutPage() {
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
+          <div className="flex min-w-0 flex-col gap-5">
+          <figure className="relative m-0 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#122640]">
+            <Image
+              src={domesPhoto}
+              alt="Carved domes and arches of the Laxmi Vilas Palace"
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1024px) 34rem, 100vw"
+              className="object-cover"
+            />
+            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[#122640]">
+              {SITE.locality}, where the group is based
+            </figcaption>
+          </figure>
           <aside
             aria-labelledby="glance-h"
             className="min-w-0 overflow-hidden rounded-[1.125rem] border border-[#e3e9ef]"
@@ -404,7 +451,7 @@ export default function AboutPage() {
               id="glance-h"
               className="bg-[#122640] px-6 py-4 text-sm font-semibold text-white"
             >
-              AT A GLANCE
+              At a glance
             </h3>
             <dl>
               {GLANCE.map(([term, value]) => (
@@ -418,6 +465,7 @@ export default function AboutPage() {
               ))}
             </dl>
           </aside>
+          </div>
         </div>
       </section>
 
@@ -437,20 +485,21 @@ export default function AboutPage() {
             </p>
           </div>
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPERTISE.map((item, i) => {
+            {EXPERTISE.map((item) => {
               const Icon = item.icon;
               const body = (
                 <>
-                  <span className="flex items-start justify-between">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
-                      <Icon className="h-[1.625rem] w-[1.625rem] text-[#1872a3]" strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                    {/* Decorative ordinal; the list carries the order, so it is
-                        hidden from assistive tech. Secondary grey rather than
-                        #9aa7b5, which measured 2.45:1 (audit of 23 Oct 2026). */}
-                    <span aria-hidden="true" className="text-[0.8125rem] font-bold text-[#5b6778]">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
+                  <span className="relative -mx-6 block aspect-[16/11] overflow-hidden bg-[#122640]">
+                    <Image
+                      src={item.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 100vw"
+                      className="photo-zoom object-cover"
+                    />
+                  </span>
+                  <span className="relative -mt-[2.875rem] flex h-12 w-12 items-center justify-center rounded-xl bg-[#1872a3] text-white ring-4 ring-white">
+                    <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3 className="flex items-center gap-1.5 text-[1.1875rem] font-bold leading-[1.3] text-[#122640]">
                     {item.title}
@@ -459,7 +508,7 @@ export default function AboutPage() {
                   <p className="text-[0.9375rem] leading-[1.65]">{item.body}</p>
                 </>
               );
-              const cls = `flex flex-1 flex-col gap-[1.125rem] rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8 ${LIFT}`;
+              const cls = `group flex flex-1 flex-col gap-3.5 overflow-hidden rounded-[1.125rem] border border-[#d9e5ed] bg-white px-6 pb-7 ${LIFT}`;
               return (
                 <li key={item.title} className="flex">
                   {item.external ? (
@@ -487,7 +536,7 @@ export default function AboutPage() {
       {/* Leadership. A named, accountable person with a real photograph. */}
       <section aria-labelledby="lead-h" className={SECTION}>
         <div className={`${CONTAINER} grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-[5.5rem]`}>
-          <figure className="relative m-0 mx-auto w-full max-w-[28.75rem] pb-[18px] pr-[18px]">
+          <figure className="relative m-0 mx-auto w-full max-w-[28.75rem]">
             <div className="group relative aspect-[4/5] overflow-hidden rounded-[1.125rem] bg-[#122640]">
               <Image
                 src={chairmanPhoto}
@@ -577,24 +626,28 @@ export default function AboutPage() {
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
             {BRANDS.map((brand) => {
-              const Icon = brand.icon;
               const ctaClass =
-                "inline-flex min-h-[3rem] items-center gap-2 self-start btn-pill border-[1.5px] border-[#329fd2] px-5 text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
+                "mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]";
               return (
                 <article
                   key={brand.name}
-                  className="flex flex-col gap-[1.125rem] rounded-[1.125rem] border border-white/[0.14] bg-white/[0.03] p-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:bg-[#329fd2]/[0.08] sm:p-11"
+                  className="group relative isolate flex min-h-[27rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-6 ring-1 ring-white/10 sm:p-9"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#329fd2]/[0.18]">
-                      <Icon className="h-6 w-6 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                    <span className="text-sm font-semibold text-[#7cc8ec]">
-                      {brand.tag}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold tracking-[-0.01em] text-white">{brand.name}</h3>
-                  <p className="flex-1 text-[0.9375rem] leading-[1.7] text-[#c9d6e3]">{brand.body}</p>
+                  <Image
+                    src={brand.image.src}
+                    alt={brand.image.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 40rem, 100vw"
+                    className="photo-zoom -z-20 object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#122640_32%,rgba(18,38,64,0.78)_58%,rgba(18,38,64,0.08))]"
+                  />
+                  <p className="text-sm font-semibold text-[#7cc8ec]">{brand.tag}</p>
+                  <h3 className="text-2xl font-bold tracking-[-0.02em] text-white">{brand.name}</h3>
+                  <p className="text-[0.9375rem] leading-[1.7] text-[#dbe6f0]">{brand.body}</p>
                   {brand.external ? (
                     <TrackedLink
                       href={brand.href}
@@ -634,7 +687,9 @@ export default function AboutPage() {
                 <article
                   className={`flex flex-1 flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.875rem] py-9 ${LIFT}`}
                 >
-                  <Icon className="h-[2.125rem] w-[2.125rem] text-[#1872a3]" strokeWidth={1.4} aria-hidden="true" />
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f5fb] text-[#1872a3]">
+                    <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
+                  </span>
                   <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#122640]">{title}</h3>
                   <p className="text-[0.9375rem] leading-[1.65]">{body}</p>
                 </article>
@@ -642,15 +697,37 @@ export default function AboutPage() {
             ))}
           </ul>
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="flex flex-col gap-4 rounded-[1.125rem] bg-[#122640] p-7 text-white transition duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(18,38,64,0.6)] sm:p-12">
+            <article className="relative isolate flex min-h-[20rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-7 text-white sm:p-10">
+              <Image
+                src={palaceMonoPhoto}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40rem, 100vw"
+                className="-z-20 object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(18,38,64,.96)_25%,rgba(18,38,64,.6))]"
+              />
               <p className="text-sm font-semibold text-[#7cc8ec]">Our vision</p>
               <p className="text-pretty text-xl/[1.4] font-semibold leading-[1.4] sm:text-[1.625rem]">
                 To be the group businesses rely on for the long term, helping them flourish through
                 clear guidance and practical innovation.
               </p>
             </article>
-            <article className="flex flex-col gap-4 rounded-[1.125rem] bg-[#e8f5fb] p-7 text-[#122640] transition duration-[400ms] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-24px_rgba(26,124,176,0.45)] sm:p-12">
-              <p className="text-sm font-semibold text-[#1872a3]">Our mission</p>
+            <article className="relative isolate flex min-h-[20rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-7 text-white sm:p-10">
+              <Image
+                src={towerPhoto}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40rem, 100vw"
+                className="-z-20 object-cover"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(20,88,128,.96)_25%,rgba(24,114,163,.55))]"
+              />
+              <p className="text-sm font-semibold text-[#cdeaf8]">Our mission</p>
               <p className="text-pretty text-xl/[1.4] font-semibold leading-[1.4] sm:text-[1.625rem]">
                 To deliver sustainable success by fostering trust, promoting innovation and providing
                 expert leadership across all business verticals.
@@ -675,14 +752,14 @@ export default function AboutPage() {
               clearly it is handled.
             </p>
           </div>
-          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {PRINCIPLES.map((item, i) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-3.5 bg-white px-7 py-8 transition-colors duration-300 hover:bg-[#f4fafd]"
+                className="flex flex-col gap-3.5 rounded-[1.125rem] border border-[#d9e5ed] bg-white px-7 py-8"
               >
-                <span className="text-[0.8125rem] font-extrabold tracking-[0.06em] text-[#1872a3]">
-                  {String(i + 1).padStart(2, "0")}
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1872a3] text-[0.9375rem] font-bold text-white">
+                  {i + 1}
                 </span>
                 <h3 className="text-lg/[1.35] font-bold leading-[1.35] text-[#122640]">{item.title}</h3>
                 <p className="text-[0.9375rem] leading-[1.65]">{item.body}</p>
@@ -754,19 +831,19 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24">
+      <section aria-labelledby="cta-h" className="px-5 py-16 sm:px-8 md:py-24">
         <div className="mx-auto flex max-w-[1328px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
-          <div className="relative min-h-[16.25rem] flex-[1_1_100%] bg-[#0c1a2d] sm:flex-[0_1_17.5rem]">
+          <div className="relative min-h-[16.25rem] flex-[1_1_100%] bg-[#0c1a2d] sm:flex-[0_1_26rem]">
             <Image
-              src={chairmanPhoto}
+              src={facadePhoto}
               alt=""
               placeholder="blur"
               fill
-              sizes="(min-width: 640px) 17.5rem, 100vw"
-              className="object-cover object-[center_20%]"
+              sizes="(min-width: 640px) 26rem, 100vw"
+              className="object-cover"
             />
           </div>
-          <div className="flex min-w-0 flex-[1_1_26rem] flex-col justify-center gap-4 p-8 sm:p-12 lg:p-16">
+          <div className="flex min-w-0 flex-[1_1_24rem] flex-col justify-center gap-4 p-8 sm:p-12 lg:p-16">
             <p className="text-sm font-semibold text-[#7cc8ec]">
               We don&rsquo;t just build businesses
             </p>
