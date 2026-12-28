@@ -65,7 +65,7 @@ export function MobileActionBar({ chrome }: { chrome: Chrome }) {
         <Link
           href={chrome.contactHref}
           onClick={() => track("primary_cta_click", params)}
-          className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 bg-secondary text-xs font-semibold text-secondary-foreground"
+          className="flex min-h-[3.5rem] flex-col items-center justify-center gap-0.5 bg-[#1872a3] text-xs font-semibold text-white"
         >
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           {chrome.bar.start}

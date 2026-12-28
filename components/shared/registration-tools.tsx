@@ -125,7 +125,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
         aria-live="polite"
         className={cn(
           "flex flex-col gap-2.5 rounded-[1.125rem] border-[1.5px] px-6 py-[1.375rem] transition-colors duration-300",
-          structure ? "border-[#329fd2] bg-[#e8f5fb]" : "border-[#e3e9ef] bg-[#f4f7fa]",
+          structure ? "border-[#329fd2] bg-[#e8f5fb]" : "border-[#e3e9ef] bg-[#eef5fa]",
         )}
       >
         <p className="text-sm font-semibold text-[#1872a3]">Your likely structure</p>
@@ -144,7 +144,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { label: "structure_finder", registration_type: structure.name })}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
             >
               Confirm with an Expert
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

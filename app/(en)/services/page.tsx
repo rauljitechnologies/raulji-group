@@ -278,7 +278,7 @@ export default function ServicesPage() {
       {/* Hero, with the page index on the right. */}
       <section
         aria-labelledby="service-h1"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
@@ -447,7 +447,7 @@ export default function ServicesPage() {
       </section>
 
       {/* The four structures. */}
-      <section id="structures" aria-labelledby="four-h" className={`scroll-mt-24 bg-[#f4f7fa] ${SECTION}`}>
+      <section id="structures" aria-labelledby="four-h" className={`scroll-mt-24 bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <SectionHead
             eyebrow="Register a business"
@@ -524,7 +524,7 @@ export default function ServicesPage() {
        * copy says that, because it is the distinction readers most often get
        * wrong.
        */}
-      <section id="gst" aria-labelledby="gst-h" className={`scroll-mt-24 bg-[#f4f7fa] ${SECTION}`}>
+      <section id="gst" aria-labelledby="gst-h" className={`scroll-mt-24 bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <SectionHead

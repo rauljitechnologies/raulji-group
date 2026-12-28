@@ -503,7 +503,7 @@ export function LeadForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-1 inline-flex h-[3.375rem] w-full items-center justify-center gap-2.5 btn-pill bg-[#122640] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:translate-y-0 disabled:opacity-60"
+          className="mt-1 inline-flex h-[3.375rem] w-full items-center justify-center gap-2.5 btn-pill bg-[#1872a3] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:translate-y-0 disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>

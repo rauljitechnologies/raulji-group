@@ -21,7 +21,7 @@ export function Testimonials({
   if (TESTIMONIALS.length === 0) return null;
 
   return (
-    <section aria-labelledby="testimonials-h" className={`bg-[#f4f7fa] ${sectionClass}`}>
+    <section aria-labelledby="testimonials-h" className={`bg-[#eef5fa] ${sectionClass}`}>
       <div className={`${containerClass} flex flex-col gap-12`}>
         <div className="flex max-w-[40rem] flex-col gap-3.5">
           <p className={eyebrowClass}>Client Experiences</p>

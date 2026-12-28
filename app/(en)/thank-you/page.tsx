@@ -118,7 +118,7 @@ export default function ThankYouPage() {
                 href={telHref}
                 event="phone_click"
                 params={{ label: "thank_you_hero" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-[#1872a3] text-secondary-foreground transition-colors hover:bg-[#122640]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {SITE.phone.display}

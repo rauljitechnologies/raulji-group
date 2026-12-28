@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import logo from "@/public/raulji-group-logo.png";
 import logoWhite from "@/public/raulji-group-logo-white.png";
 
-/** A top-level nav item: pill hover, and white once the header is the blue pill. */
+/** A top-level nav item: pill hover, and white once the header is the navy pill. */
 const NAV_ITEM =
   "whitespace-nowrap rounded-full px-1.5 py-2 text-sm font-medium transition-colors xl:px-3.5 group-data-[scrolled=true]/header:text-white";
 const navTone = (on: boolean) =>
@@ -67,7 +67,6 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
     return () => observer.disconnect();
   }, []);
 
-  const isHome = pathname === "/" || /^\/(hi|gu)\/?$/.test(pathname);
   const isActive = (href?: string) =>
     !!href && (href === "/" || href === "/hi/" || href === "/gu/" ? pathname === href : pathname.startsWith(href.replace(/\/$/, "")));
 
@@ -75,10 +74,11 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
     <>
     <span id="header-marker" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-16 w-px" />
     {/*
-     * Two states. At the top of a page the header is part of the page: clear
-     * over the homepage's light hero, white everywhere else. Once the page
-     * scrolls it lifts off into a floating brand-blue pill with the white
-     * logo. The strip around the pill lets clicks through to the page.
+     * A floating pill in both states: white with the colour logo at the top of
+     * a page, brand navy with the white logo once the page scrolls. Only the
+     * colours change, so nothing moves. The hairline ring keeps the navy pill
+     * visible over the navy sections and the footer. The strip around the pill
+     * lets clicks through to the page.
      *
      * The pill is a solid colour, not a blurred translucent one: a blurred
      * fixed layer is re-filtered on every scroll frame, and master rules 1 and
@@ -88,7 +88,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
       data-scrolled={scrolled}
       className={cn(
         "group/header fixed inset-x-0 top-0 z-50",
-        scrolled ? "pointer-events-none" : isHome ? "" : "bg-card",
+        "pointer-events-none",
       )}
     >
       {/*
@@ -106,7 +106,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         here, because `height` is what the keyframes interpolate and `auto`
         gives them nothing to start from. See app/globals.css.
       */}
-      <div className="header-band overflow-hidden bg-secondary text-secondary-foreground">
+      <div className="header-band pointer-events-auto overflow-hidden bg-secondary text-secondary-foreground">
         <div className="container-wide flex h-full items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-4">
             <a
@@ -135,13 +135,13 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         </div>
       </div>
 
-      <div className={cn("transition-[padding] duration-300", scrolled ? "px-3 pt-3 sm:px-6" : "")}>
+      <div className="px-2 pt-2 min-[360px]:px-3 sm:px-4 sm:pt-2.5">
       <div
         className={cn(
-          "pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-4 transition-[background-color,box-shadow,padding] duration-300",
+          "pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full py-2 pl-4 pr-2 min-[360px]:pl-5 sm:gap-4 ring-1 transition-[background-color,box-shadow] duration-300 sm:pl-6",
           scrolled
-            ? "rounded-full bg-[#1872a3] py-2 pl-5 pr-2 shadow-[0_16px_40px_-16px_rgba(18,38,64,0.55)] sm:pl-6"
-            : "px-4 py-3 sm:px-6 lg:px-8",
+            ? "bg-[#122640] shadow-[0_18px_44px_-18px_rgba(12,26,45,0.75)] ring-white/15"
+            : "bg-white shadow-[0_14px_36px_-20px_rgba(18,38,64,0.45)] ring-[#122640]/[0.06]",
         )}
       >
         <Link href={chrome.homeHref} className="relative flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
@@ -164,17 +164,17 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
             src={logo}
             alt={`${SITE.name} logo`}
             priority
-            className={cn("h-9 w-auto sm:h-11", scrolled && "opacity-0")}
+            className={cn("h-8 w-auto min-[360px]:h-9 sm:h-11", scrolled && "opacity-0")}
             sizes="180px"
           />
-          {/* The white mark for the blue pill, laid over the colour one so the
+          {/* The white mark for the navy pill, laid over the colour one so the
               swap moves nothing. Always in the page, so it is ready. */}
           <Image
             src={logoWhite}
             alt=""
             loading="eager"
             fetchPriority="low"
-            className={cn("absolute inset-0 h-9 w-auto sm:h-11", !scrolled && "opacity-0")}
+            className={cn("absolute inset-0 h-8 w-auto min-[360px]:h-9 sm:h-11", !scrolled && "opacity-0")}
             sizes="180px"
           />
         </Link>
@@ -228,7 +228,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           <Link
             href={chrome.ctaHref}
             onClick={() => track("primary_cta_click", { label: "header" })}
-            className="hidden h-11 items-center btn-pill gap-2 bg-secondary px-4 text-sm font-semibold text-secondary-foreground transition-colors hover:bg-[#0c1a2d] md:inline-flex xl:px-5 group-data-[scrolled=true]/header:bg-white group-data-[scrolled=true]/header:text-secondary group-data-[scrolled=true]/header:hover:bg-[#e8f5fb]"
+            className="hidden h-11 items-center btn-pill gap-2 bg-[#1872a3] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#122640] md:inline-flex xl:px-5 group-data-[scrolled=true]/header:bg-[#329fd2] group-data-[scrolled=true]/header:text-[#122640] group-data-[scrolled=true]/header:hover:bg-white"
           >
             {chrome.cta}
             <ArrowRight className="hidden h-4 w-4 xl:block" aria-hidden="true" />

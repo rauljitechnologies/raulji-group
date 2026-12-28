@@ -55,7 +55,7 @@ export function CtaBanner({
               <Link
                 href="/contact/"
                 onClick={() => track("primary_cta_click", params)}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-[#1872a3] text-secondary-foreground transition-colors hover:bg-[#122640]"
               >
                 Start Your Business
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

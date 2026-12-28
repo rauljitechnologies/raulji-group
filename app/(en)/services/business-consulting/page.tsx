@@ -299,7 +299,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* What we advise on. */}
-      <section aria-labelledby="areas-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="areas-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="What we advise on"
@@ -399,7 +399,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* Where consulting leads (master rule 19). */}
-      <section aria-labelledby="rel-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="rel-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Related services"
@@ -485,7 +485,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* Guides. */}
-      <section aria-labelledby="gd-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="gd-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Related guides"

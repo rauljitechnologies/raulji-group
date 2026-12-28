@@ -225,7 +225,7 @@ export default async function BlogPage() {
 
       {/* Still deciding. The Chairman's name and title are confirmed in lib/site.ts. */}
       <section aria-labelledby="exp-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] transition duration-[400ms] hover:border-[#cfe6f3] hover:shadow-[0_30px_60px_-36px_rgba(18,38,64,0.35)]">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] transition duration-[400ms] hover:border-[#cfe6f3] hover:shadow-[0_30px_60px_-36px_rgba(18,38,64,0.35)]">
           <div className="relative min-h-[17.5rem] flex-[1_1_100%] bg-[#122640] sm:flex-[0_1_18.75rem]">
             <Image
               src={LEADERSHIP.chairman.photo}
@@ -256,7 +256,7 @@ export default async function BlogPage() {
                 href="/contact/"
                 event="primary_cta_click"
                 params={{ label: "blog_still_deciding" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
               >
                 Talk to an Expert
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

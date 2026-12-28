@@ -133,7 +133,7 @@ const ICON_BOX =
 /** A tab panel: copy on a tint beside a photograph. */
 const PANEL = "grid overflow-hidden rounded-[1.125rem] bg-[#eaf4fa] md:grid-cols-2";
 const BTN_DARK =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#122640]";
 const BTN_WHITE =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
@@ -599,7 +599,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. What we do. Consulting, the primary focus (master rule 8). */}
-      <section id="services" aria-labelledby="svc-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section id="services" aria-labelledby="svc-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -752,7 +752,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. How we work. */}
-      <section id="process" aria-labelledby="pr-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section id="process" aria-labelledby="pr-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-9`}>
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>How We Work</p>

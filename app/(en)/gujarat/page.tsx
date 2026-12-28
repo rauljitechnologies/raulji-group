@@ -268,7 +268,7 @@ export default function GujaratPage() {
       {/* Hero. */}
       <section
         aria-labelledby="gj-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <Image
           src={AHD.environment[0].src}
@@ -408,7 +408,7 @@ export default function GujaratPage() {
       </section>
 
       {/* How we work across the state. */}
-      <section aria-labelledby="st-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="st-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
@@ -542,7 +542,7 @@ export default function GujaratPage() {
                 anything is executed.
               </p>
             </div>
-            <div className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] p-6 sm:p-8">
+            <div className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] p-6 sm:p-8">
               <h3 className="text-[1.0625rem] font-bold text-[#122640]">
                 Who registers each structure
               </h3>
@@ -574,7 +574,7 @@ export default function GujaratPage() {
       </section>
 
       {/* Local markets. */}
-      <section id="cities" aria-labelledby="ct-h" className={`scroll-mt-28 bg-[#f4f7fa] ${SECTION}`}>
+      <section id="cities" aria-labelledby="ct-h" className={`scroll-mt-28 bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-7`}>
           <SectionHead
             eyebrow="Local markets"
@@ -653,7 +653,7 @@ export default function GujaratPage() {
       </section>
 
       {/* Comparison. */}
-      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-8`}>
           <SectionHead
             eyebrow="Side by side"
@@ -719,7 +719,7 @@ export default function GujaratPage() {
       </section>
 
       {/* FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
@@ -728,7 +728,7 @@ export default function GujaratPage() {
             <h2 id="faq-h" className={H2}><TwoTone text="Registering a business in Gujarat: common questions." /></h2>
             <a
               href="#enquiry"
-              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
+              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640]"
             >
               Send an Enquiry
               <ArrowRight className="h-4 w-4 rotate-90" aria-hidden="true" />

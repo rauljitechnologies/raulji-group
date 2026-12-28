@@ -75,7 +75,7 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track("whatsapp_click", { label: "doc_checklist", registration_type: structure })}
-        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
+        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640]"
       >
         Send my checklist on WhatsApp <span aria-hidden="true">→</span>
       </a>
@@ -189,7 +189,7 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.min(last, k + 1))}
             disabled={current === last}
-            className="min-h-12 btn-pill bg-[#122640] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#1872a3] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill bg-[#1872a3] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#122640] disabled:cursor-not-allowed disabled:opacity-35"
           >
             Next step →
           </button>

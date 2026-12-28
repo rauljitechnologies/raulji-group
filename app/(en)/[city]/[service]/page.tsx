@@ -280,7 +280,7 @@ export default async function CityServicePage({
       {/* Hero. */}
       <section
         aria-labelledby="hero-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <Image src={photos.hero} alt="" fill priority sizes="100vw" placeholder="blur" className={PHOTO} />
         <div
@@ -366,7 +366,7 @@ export default async function CityServicePage({
       </section>
 
       {/* Who it suits here, with how the structure is put together beside it. */}
-      <section aria-labelledby="who-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="who-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div
           className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-[5.5rem]`}
         >
@@ -482,7 +482,7 @@ export default async function CityServicePage({
 
       {/* Documents. Summarised, with the full version one click away, so the
           same lists are not reproduced across five city pages. */}
-      <section aria-labelledby="doc-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="doc-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div
           className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[5.5rem]`}
         >
@@ -600,7 +600,7 @@ export default async function CityServicePage({
 
       {/* Internal linking: the other three structures here, then the city and
           the pillar pages (master rule 19). */}
-      <section aria-labelledby="oth-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="oth-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <SectionHead
             eyebrow="Other options"

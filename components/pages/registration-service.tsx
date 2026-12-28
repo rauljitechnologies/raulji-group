@@ -312,7 +312,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       {/* 1. Hero, with the package card. */}
       <section
         aria-labelledby="service-h1"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
+        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         {heroOwn ? (
           <>
@@ -431,7 +431,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   href="#enquiry"
                   event="primary_cta_click"
                   params={{ label: "service_package", ...trackParams }}
-                  className="flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+                  className="flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
                 >
                   {service.pricing ? "Get started" : "Ask for a quote"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -485,7 +485,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
 
       {/* 3. How it is structured. */}
       {view ? (
-        <section aria-labelledby="st-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+        <section aria-labelledby="st-h" className={`bg-[#eef5fa] ${SECTION}`}>
           <div className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>
@@ -597,7 +597,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 5. Benefits, with a photograph tile. */}
-      <section aria-labelledby="bn-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="bn-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <SectionHead eyebrow="Benefits" id="bn-h" title={`Why do founders choose ${noun}?`} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -689,7 +689,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 8. Timeline, split into our part and the authority's (brief section 29). */}
-      <section aria-labelledby="time-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="time-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
           <div className="flex flex-col gap-4">
             <p className={EYEBROW}>
@@ -760,7 +760,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 10. Cost (brief section 28, master rule 12). */}
-      <section aria-labelledby="cost-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="cost-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Pricing"
@@ -818,7 +818,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 12. Common mistakes and considerations. */}
-      <section aria-labelledby="mist-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="mist-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Important considerations"
@@ -867,7 +867,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section
         id="enquiry"
         aria-labelledby="eq-h"
-        className={`scroll-mt-24 bg-[#f4f7fa] ${SECTION}`}
+        className={`scroll-mt-24 bg-[#eef5fa] ${SECTION}`}
       >
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
@@ -944,7 +944,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 16. By location, and the other structures (brief sections 34 and 35). */}
-      <section aria-labelledby="ct-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="ct-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-16`}>
           {localPages.length ? (
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
@@ -1042,7 +1042,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               GST registration, and a company, LLP or firm applies for one
               separately once it has its PAN.
             */}
-            <p className="rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+            <p className="rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
               Whichever structure you register, the tax registration is a separate application.{" "}
               <TrackedLink
                 href="/services/gst-registration/"

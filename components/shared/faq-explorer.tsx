@@ -162,7 +162,7 @@ export function FaqExplorer({
 
   return (
     <>
-      <section aria-labelledby="faq-h1" className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24">
+      <section aria-labelledby="faq-h1" className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]">
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-7 px-5 pb-10 pt-6 sm:px-8 md:gap-10 md:pb-14 md:pt-8">
           {breadcrumbs}
           <div className="flex max-w-[51.25rem] flex-col gap-5">{heroCopy}</div>
@@ -322,7 +322,7 @@ export function FaqExplorer({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track("whatsapp_click", { label: "faqs_no_results" })}
-                  className="inline-flex min-h-12 items-center btn-pill bg-[#122640] px-[1.125rem] text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1872a3]"
+                  className="inline-flex min-h-12 items-center btn-pill bg-[#1872a3] px-[1.125rem] text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#122640]"
                 >
                   Ask on WhatsApp <span aria-hidden="true">&nbsp;→</span>
                 </a>

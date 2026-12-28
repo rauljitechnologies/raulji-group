@@ -227,7 +227,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Who has to register. The threshold question, answered first. */}
-      <section aria-labelledby="who-must-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="who-must-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Eligibility"
@@ -366,7 +366,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Who comes to us for this. */}
-      <section aria-labelledby="situations-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="situations-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Who it is for"
@@ -528,7 +528,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Cost. */}
-      <section aria-labelledby="cost-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="cost-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Cost"
@@ -660,7 +660,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Mistakes, and what starts on registration. */}
-      <section aria-labelledby="mistakes-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="mistakes-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Common mistakes"
@@ -708,7 +708,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>
@@ -802,7 +802,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Guides. */}
-      <section aria-labelledby="gd-h" className={`bg-[#f4f7fa] ${SECTION}`}>
+      <section aria-labelledby="gd-h" className={`bg-[#eef5fa] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Related guides"

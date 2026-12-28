@@ -49,7 +49,7 @@ export function HealthInsuranceCta({
             web={links.web}
             label={`WhatsApp ${name}`}
             trackingLabel={trackingLabel}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-4 py-2 text-center text-[0.9375rem] font-semibold leading-snug text-white transition-colors duration-200 hover:bg-[#1872a3] sm:px-6"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-4 py-2 text-center text-[0.9375rem] font-semibold leading-snug text-white transition-colors duration-200 hover:bg-[#122640] sm:px-6"
           />
           <a
             href={`tel:${phone.e164}`}
