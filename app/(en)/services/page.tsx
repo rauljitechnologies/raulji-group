@@ -433,7 +433,7 @@ export default function ServicesPage() {
                     event="service_card_click"
                     params={{ label: "services_core", service: c.title }}
                     className={`mt-1.5 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill px-[1.375rem] text-[0.9375rem] font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.45)] ${
-                      c.dark ? "bg-white text-[#122640]" : "bg-[#122640] text-white"
+                      c.dark ? "bg-white text-[#122640]" : "bg-[#1872a3] text-white"
                     }`}
                   >
                     {c.cta}
