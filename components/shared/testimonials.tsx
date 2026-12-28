@@ -32,7 +32,7 @@ export function Testimonials({
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((t) => (
             <li key={`${t.name}-${t.service}`}>
-              <figure className="flex h-full flex-col gap-6 rounded-md border border-[#e3e9ef] bg-white px-7 py-8">
+              <figure className="flex h-full flex-col gap-6 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8">
                 <span className="w-fit rounded-[4px] bg-[#e8f5fb] px-2.5 py-1 text-xs font-semibold text-[#1872a3]">
                   {t.service}
                 </span>

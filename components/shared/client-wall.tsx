@@ -57,7 +57,7 @@ export function ClientWall({ rows, className }: { rows: Client[][]; className?: 
                 {row.map((client) => (
                   <div
                     key={client.slug}
-                    className="group/tile mr-4 flex h-[5.5rem] w-[10.5rem] shrink-0 items-center justify-center rounded-md border border-[#e3e9ef] bg-white px-[1.375rem] py-[1.125rem] transition duration-300 hover:-translate-y-1 hover:border-[#329fd2] hover:shadow-[0_14px_28px_-16px_rgba(18,38,64,0.35)] sm:h-[6.5rem] sm:w-[12.5rem]"
+                    className="group/tile mr-4 flex h-[5.5rem] w-[10.5rem] shrink-0 items-center justify-center rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.375rem] py-[1.125rem] transition duration-300 hover:-translate-y-1 hover:border-[#329fd2] hover:shadow-[0_14px_28px_-16px_rgba(18,38,64,0.35)] sm:h-[6.5rem] sm:w-[12.5rem]"
                   >
                     <Image
                       src={client.logo}

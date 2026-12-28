@@ -1,21 +1,36 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import type { Chrome, FooterLink } from "@/lib/i18n/chrome";
 import type { Locale } from "@/lib/i18n/config";
 import { SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
+import logoWhite from "@/public/raulji-group-logo-white.png";
+
+const TILE =
+  "flex min-h-[5.5rem] min-w-0 items-center gap-4 rounded-[1.125rem] border border-white/[0.14] bg-white/[0.05] px-5 py-4 text-base sm:px-6";
+
+function TileIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#7cc8ec]"
+    >
+      <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} />
+    </span>
+  );
+}
 
 /**
  * Corporate footer (master rule 30).
  *
- * Three bands, in the order someone at the bottom of a page needs them: the
- * brand line with the way to reach the group, then the site, then the legal
- * line. No city list (it lives in the shared drawer), and nothing for Rentals
+ * In the order someone at the bottom of a page needs them: the brand line, the
+ * ways to reach the group, then the site, then the legal line. No city list (it lives in the shared drawer), and nothing for Rentals
  * or Land Investment, which are discontinued.
  *
  * Links and wording come from lib/i18n/chrome.ts, one set per language.
@@ -29,52 +44,58 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         Raulji Group
       </h2>
 
-      {/* 1. The brand line and the way in. */}
-      <div className="border-b border-white/10">
-        <div className="container-wide grid gap-8 py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16 lg:py-16">
-          <p className="max-w-[44rem] text-balance text-[1.75rem] font-bold leading-[1.2] tracking-[-0.02em] sm:text-4xl/[1.18]">
+      {/* 1. The mark, the brand line and the way in. */}
+      <div className="container-wide grid gap-x-16 gap-y-8 pb-10 pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-12 lg:pt-20">
+        <div>
+          <Link href={chrome.homeHref} aria-label={`${SITE.name} home`} className="inline-block">
+            <Image src={logoWhite} alt={SITE.name} className="h-11 w-auto sm:h-12" sizes="190px" />
+          </Link>
+          <p className="mt-8 max-w-[44rem] text-balance text-[1.75rem] font-bold leading-[1.18] tracking-[-0.025em] sm:text-[2.5rem]">
             {t.statement}
           </p>
-          <Link
-            href={chrome.contactHref}
-            onClick={() => track("primary_cta_click", { label: "footer" })}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 justify-self-start rounded-[4px] bg-white px-7 text-[0.9375rem] font-bold text-[#122640] transition-colors hover:bg-[#e8f5fb]"
-          >
-            {t.cta}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
+        <Link
+          href={chrome.contactHref}
+          onClick={() => track("primary_cta_click", { label: "footer" })}
+          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 justify-self-start btn-pill bg-white px-7 text-[0.9375rem] font-bold text-[#122640] transition-colors hover:bg-[#e8f5fb]"
+        >
+          {t.cta}
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </div>
 
-      {/* 2. The site. */}
-      <div className="container-wide grid gap-x-10 gap-y-8 py-12 md:grid-cols-3 lg:grid-cols-[1.5fr_1.15fr_1fr_1fr] lg:py-14">
+      {/* 2. Three ways to reach the group, large enough to tap. */}
+      <address className="container-wide grid gap-3 not-italic md:grid-cols-3 md:gap-4">
+        <a
+          href={telHref}
+          onClick={() => track("phone_click", { label: "footer" })}
+          className={`${TILE} transition-colors hover:border-[#7cc8ec]/60 hover:bg-white/[0.09]`}
+        >
+          <TileIcon icon={Phone} />
+          <span className="font-semibold">{SITE.phone.display}</span>
+        </a>
+        <a
+          href={mailHref}
+          onClick={() => track("email_click", { label: "footer" })}
+          className={`${TILE} transition-colors hover:border-[#7cc8ec]/60 hover:bg-white/[0.09]`}
+        >
+          <TileIcon icon={Mail} />
+          <span className="font-semibold">{SITE.email}</span>
+        </a>
+        <p className={TILE}>
+          <TileIcon icon={MapPin} />
+          <span>
+            <span className="block font-semibold">{t.place}</span>
+            <span className="mt-0.5 block text-sm text-white/70">{t.hours}</span>
+          </span>
+        </p>
+      </address>
+
+      {/* 3. The site. */}
+      <div className="container-wide grid gap-x-10 gap-y-8 py-12 md:grid-cols-3 lg:grid-cols-[1.5fr_1.15fr_1fr_1fr] lg:py-16">
         <div className="md:col-span-3 lg:col-span-1">
-          <p className="text-lg font-bold">{SITE.name}</p>
-          <p className="mt-1 text-sm font-semibold leading-relaxed text-[#7cc8ec]">{t.tagline}</p>
-          <p className="mt-4 max-w-[26rem] text-sm leading-relaxed text-white/70">{t.about}</p>
-          <address className="mt-6 flex flex-col gap-1 text-sm not-italic text-white/80">
-            <a
-              href={telHref}
-              onClick={() => track("phone_click", { label: "footer" })}
-              className="inline-flex min-h-[2rem] items-center gap-2.5 self-start hover:text-[#7cc8ec]"
-            >
-              <Phone className="h-4 w-4 shrink-0 text-[#7cc8ec]" aria-hidden="true" />
-              {SITE.phone.display}
-            </a>
-            <a
-              href={mailHref}
-              onClick={() => track("email_click", { label: "footer" })}
-              className="inline-flex min-h-[2rem] items-center gap-2.5 self-start hover:text-[#7cc8ec]"
-            >
-              <Mail className="h-4 w-4 shrink-0 text-[#7cc8ec]" aria-hidden="true" />
-              {SITE.email}
-            </a>
-            <span className="flex min-h-[2rem] items-center gap-2.5">
-              <MapPin className="h-4 w-4 shrink-0 text-[#7cc8ec]" aria-hidden="true" />
-              {t.place}
-            </span>
-            <span className="pl-[1.625rem] text-white/60">{t.hours}</span>
-          </address>
+          <p className="max-w-[20rem] text-lg/[1.4] font-bold text-[#7cc8ec]">{t.tagline}</p>
+          <p className="mt-4 max-w-[24rem] text-[0.9375rem] leading-relaxed text-white/75">{t.about}</p>
         </div>
 
         {t.columns.map((column) => (
@@ -82,14 +103,14 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         ))}
       </div>
 
-      {/* 3. Locations, language and the legal line. */}
+      {/* 4. Locations, language and the legal line. */}
       <div className="border-t border-white/10">
         <div className="container-wide py-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {locale === "en" ? (
               <LocationDrawerTrigger
                 source="footer"
-                className="inline-flex min-h-[2.75rem] items-center gap-2 self-start rounded-[4px] border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
+                className="inline-flex min-h-[2.75rem] items-center gap-2 self-start btn-pill border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
               >
                 <MapPin className="h-4 w-4 text-[#7cc8ec]" aria-hidden="true" />
                 {t.locations}
@@ -97,7 +118,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
             ) : (
               <Link
                 href={`/${locale}/gujarat/#cities`}
-                className="inline-flex min-h-[2.75rem] items-center gap-2 self-start rounded-[4px] border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
+                className="inline-flex min-h-[2.75rem] items-center gap-2 self-start btn-pill border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
               >
                 <MapPin className="h-4 w-4 text-[#7cc8ec]" aria-hidden="true" />
                 {t.locations}
@@ -106,7 +127,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
             <LanguageSwitcher locale={locale} label={chrome.language} className="-ml-2.5 sm:ml-0" />
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 text-xs text-white/65 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-6 flex flex-col gap-3 text-[0.8125rem] text-white/70 lg:flex-row lg:items-center lg:justify-between">
             <p>
               &copy; {new Date().getFullYear()} {SITE.name}. {t.rights}
             </p>
@@ -122,7 +143,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           </div>
 
           {/* Kept: we must not be mistaken for a government body (spec section 36). */}
-          <p className="mt-4 max-w-[70rem] text-xs leading-relaxed text-white/65">{t.disclaimer}</p>
+          <p className="mt-4 max-w-[70rem] text-[0.8125rem] leading-relaxed text-white/70">{t.disclaimer}</p>
         </div>
       </div>
     </footer>
@@ -148,7 +169,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
   return (
     <nav aria-label={column.heading} className="-my-4 border-b border-white/10 md:my-0 md:border-0">
       <details ref={ref} className="group">
-        <summary className="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between text-sm font-bold marker:hidden md:pointer-events-none md:min-h-0 md:cursor-default">
+        <summary className="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between text-base font-bold marker:hidden md:pointer-events-none md:min-h-0 md:cursor-default">
           {column.heading}
           <span
             aria-hidden="true"
@@ -157,7 +178,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
             +
           </span>
         </summary>
-        <ul className="pb-4 text-sm md:mt-3.5 md:pb-0">
+        <ul className="pb-4 text-[0.9375rem] md:mt-3.5 md:pb-0">
           {column.links.map((link) => (
             <li key={link.name}>
               <Link
@@ -173,7 +194,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
                       ? () => track("technology_click", { label: "footer" })
                       : undefined
                 }
-                className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-white/70 hover:text-white hover:underline md:min-h-[2rem]"
+                className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-white/75 hover:text-white hover:underline md:min-h-[2.125rem]"
               >
                 {link.name}
                 {link.external ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : null}

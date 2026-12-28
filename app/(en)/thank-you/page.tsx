@@ -118,7 +118,7 @@ export default function ThankYouPage() {
                 href={telHref}
                 event="phone_click"
                 params={{ label: "thank_you_hero" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {SITE.phone.display}
@@ -130,7 +130,7 @@ export default function ThankYouPage() {
                 event="whatsapp_click"
                 params={{ label: "thank_you_hero" }}
                 external
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[1.125rem] border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <MessageSquare className="h-4 w-4" aria-hidden="true" />
                 Continue on WhatsApp
@@ -228,14 +228,14 @@ export default function ThankYouPage() {
                 href={mailHref}
                 event="email_click"
                 params={{ label: "thank_you_footer" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-secondary px-6 font-semibold text-secondary-foreground hover:bg-secondary/90"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[1.125rem] bg-secondary px-6 font-semibold text-secondary-foreground hover:bg-secondary/90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 {SITE.email}
               </TrackedLink>
               <Link
                 href="/contact/"
-                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-xl border-2 border-primary px-6 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[1.125rem] border-2 border-primary px-6 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 Contact page
               </Link>

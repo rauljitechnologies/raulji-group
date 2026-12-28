@@ -102,7 +102,7 @@ type Errors = Partial<Record<"need" | "name" | "phone" | "email", string>>;
 
 /** text-base below `sm` so iOS does not zoom on focus; see lead-form.tsx. */
 const inputClass =
-  "h-[3.25rem] w-full rounded-[4px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none";
+  "h-[3.25rem] w-full rounded-[10px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none";
 
 export function ContactWizard() {
   const pathname = usePathname();
@@ -337,7 +337,7 @@ export function ContactWizard() {
         id="lead-form"
         role="status"
         aria-live="polite"
-        className="flex scroll-mt-28 flex-col items-start gap-[1.375rem] rounded-lg bg-white p-7 shadow-[0_40px_90px_-40px_rgba(12,26,45,0.55),0_0_0_1px_rgba(18,38,64,0.06)] sm:p-[3.25rem]"
+        className="flex scroll-mt-28 flex-col items-start gap-[1.375rem] rounded-[1.125rem] bg-white p-7 shadow-[0_40px_90px_-40px_rgba(12,26,45,0.55),0_0_0_1px_rgba(18,38,64,0.06)] sm:p-[3.25rem]"
       >
         <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e8f5fb]">
           <Check className="h-[1.875rem] w-[1.875rem] text-[#1872a3]" strokeWidth={2.2} aria-hidden="true" />
@@ -356,7 +356,7 @@ export function ContactWizard() {
         </p>
         <Link
           href={THANK_YOU_PATH}
-          className="inline-flex min-h-[3.375rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
+          className="inline-flex min-h-[3.375rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
         >
           See what happens next
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -379,7 +379,7 @@ export function ContactWizard() {
     <div
       ref={rootRef}
       id="lead-form"
-      className="scroll-mt-28 overflow-hidden rounded-lg bg-white shadow-[0_40px_90px_-40px_rgba(12,26,45,0.55),0_0_0_1px_rgba(18,38,64,0.06)]"
+      className="scroll-mt-28 overflow-hidden rounded-[1.125rem] bg-white shadow-[0_40px_90px_-40px_rgba(12,26,45,0.55),0_0_0_1px_rgba(18,38,64,0.06)]"
     >
       <div className="flex flex-col gap-5 px-6 pt-7 sm:px-11 sm:pt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
@@ -451,7 +451,7 @@ export function ContactWizard() {
                       });
                     }}
                     className={cn(
-                      "flex min-h-[4.75rem] items-center gap-3 rounded-md border-[1.5px] px-4 py-3.5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:shadow-[0_10px_20px_-14px_rgba(18,38,64,0.4)]",
+                      "flex min-h-[4.75rem] items-center gap-3 rounded-xl border-[1.5px] px-4 py-3.5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:shadow-[0_10px_20px_-14px_rgba(18,38,64,0.4)]",
                       on ? "border-[#122640] bg-[#f4fafd]" : "border-[#e3e9ef] bg-white",
                       spanLast && "sm:col-span-2",
                     )}
@@ -593,7 +593,7 @@ export function ContactWizard() {
                 value={fields.message}
                 onChange={(e) => setField("message", e.target.value)}
                 placeholder="Number of partners, business activity, any deadline..."
-                className="w-full resize-y rounded-[4px] border border-[#cfd9e3] px-4 py-3.5 text-[0.9375rem] font-normal text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none"
+                className="w-full resize-y rounded-[10px] border border-[#cfd9e3] px-4 py-3.5 text-[0.9375rem] font-normal text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none"
               />
             </Field>
             {/* Honeypot. Hidden from users and from assistive technology. */}
@@ -615,7 +615,7 @@ export function ContactWizard() {
         {step === 3 ? (
           <div className="flex flex-col gap-4">
             <p className="text-[1.0625rem] font-bold text-[#122640]">Check your details</p>
-            <dl className="overflow-hidden rounded-md border border-[#e3e9ef]">
+            <dl className="overflow-hidden rounded-[1.125rem] border border-[#e3e9ef]">
               {review.map(([term, value, target]) => (
                 <div
                   key={term}
@@ -641,7 +641,7 @@ export function ContactWizard() {
         {submitError ? (
           <p
             role="alert"
-            className="flex items-start gap-2 rounded-md bg-[#c0392b]/10 px-4 py-3 text-sm text-[#c0392b]"
+            className="flex items-start gap-2 rounded-xl bg-[#c0392b]/10 px-4 py-3 text-sm text-[#c0392b]"
           >
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {submitError}
@@ -656,7 +656,7 @@ export function ContactWizard() {
                 setStep(step - 1);
                 setErrors({});
               }}
-              className="inline-flex h-[3.375rem] items-center gap-2 rounded-[4px] border-[1.5px] border-[#cfd9e3] bg-white px-[1.375rem] text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:border-[#122640]"
+              className="inline-flex h-[3.375rem] items-center gap-2 btn-pill border-[1.5px] border-[#cfd9e3] bg-white px-[1.375rem] text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:border-[#122640]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
@@ -673,7 +673,7 @@ export function ContactWizard() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="ml-auto inline-flex h-[3.375rem] items-center gap-2.5 rounded-[4px] bg-[#122640] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:opacity-60"
+            className="ml-auto inline-flex h-[3.375rem] items-center gap-2.5 btn-pill bg-[#122640] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:opacity-60"
           >
             {status === "submitting" ? (
               <>

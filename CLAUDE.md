@@ -680,6 +680,26 @@ page's word marquee were removed (rules 1, 24 and 27).
 
 ## 40. Final rule
 
+**Layout language of Raulji Technologies, 2026-12-28, by client instruction.** The
+client asked for raulji.com to share the look of rauljitechnologies.com, was shown a
+preview, and chose the light hero and the existing brand colours. This replaces the
+hero layout approved on 2026-12-25; the office-towers photograph is the same.
+
+- Colours are unchanged: `#122640`, `#1872a3`, `#329fd2`. The Technologies blue is
+  not used here.
+- Buttons are pills with the arrow in a disc (`.btn-pill` in `app/globals.css`), and
+  cards have an 18px radius. Inputs have 10px.
+- The header becomes a floating blue pill with the white logo once the page scrolls.
+- Homepage: the services and the five steps are tabs (`components/shared/home-tabs.tsx`).
+  Every panel is in the HTML. Nothing advances by itself.
+- Inner pages follow it: sentence-case labels with no rule beside them, square icon
+  boxes (numbers stay in circles), FAQs in a tinted tray (`FaqList`), and section
+  headings in two colours (`components/ui/two-tone.tsx`). Hindi and Gujarati headings
+  stay one colour, because the split is by English word order.
+- Not copied from the Technologies site: its AI hero artwork and auto-advancing hero
+  (rules 1 and 24), and its rating, project and years figures, which are not Raulji
+  Group's (rule 13).
+
 For every change, ask: does this make Raulji Group look more professional,
 trustworthy, human, consulting-focused, clear, easy to use, search-engine friendly,
 conversion friendly, scalable?

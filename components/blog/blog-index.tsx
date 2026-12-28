@@ -168,8 +168,7 @@ export function BlogIndex({
 
           <div className="flex flex-wrap items-end gap-x-20 gap-y-10">
             <div className="flex min-w-0 flex-[1.3_1_28.75rem] flex-col gap-[1.375rem]">
-              <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]">
-                <span className="h-0.5 w-7 bg-[#329fd2]" aria-hidden="true" />
+              <p className="text-base font-semibold text-[#7cc8ec]">
                 Raulji Business Guides · 2026 Series
               </p>
               <h1
@@ -195,7 +194,7 @@ export function BlogIndex({
             {featured ? (
               <Link
                 href={`/blog/${featured.slug}/`}
-                className="group flex min-w-0 max-w-[28.75rem] flex-[1_1_21.25rem] flex-col overflow-hidden rounded-lg bg-white text-[#122640] transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]"
+                className="group flex min-w-0 max-w-[28.75rem] flex-[1_1_21.25rem] flex-col overflow-hidden rounded-[1.125rem] bg-white text-[#122640] transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]"
               >
                 {featured.image ? (
                   <Image
@@ -207,7 +206,7 @@ export function BlogIndex({
                   />
                 ) : null}
                 <div className="flex flex-col gap-2.5 px-[1.375rem] pb-[1.375rem] pt-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1872a3]">
+                  <p className="text-sm font-semibold text-[#1872a3]">
                     Start here{featured.seriesMonth ? " · Part 1" : ""}
                   </p>
                   <p className="text-pretty text-xl font-bold leading-[1.3]">{featured.title}</p>
@@ -313,7 +312,7 @@ export function BlogIndex({
                   <button
                     type="button"
                     onClick={loadMore}
-                    className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-[#122640] bg-white px-7 text-[0.9375rem] font-semibold text-[#122640] transition-colors duration-200 hover:bg-[#122640] hover:text-white"
+                    className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-[#122640] bg-white px-7 text-[0.9375rem] font-semibold text-[#122640] transition-colors duration-200 hover:bg-[#122640] hover:text-white"
                   >
                     Load more guides
                     <span className="text-sm font-medium opacity-70">({more} more)</span>
@@ -322,7 +321,7 @@ export function BlogIndex({
               ) : null}
             </>
           ) : (
-            <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-[#cfd9e3] px-6 py-14 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-[1.125rem] border border-dashed border-[#cfd9e3] px-6 py-14 text-center">
               <p className="text-lg font-bold text-[#122640]">No guide matches that yet.</p>
               <button type="button" onClick={viewAll} className="text-sm font-bold text-[#1872a3] hover:underline">
                 View all guides →
@@ -339,7 +338,7 @@ function GuideCard({ card }: { card: BlogCard }) {
   return (
     <Link
       href={`/blog/${card.slug}/`}
-      className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#329fd2] hover:shadow-[0_18px_36px_-28px_rgba(18,38,64,0.45)]"
+      className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#329fd2] hover:shadow-[0_18px_36px_-28px_rgba(18,38,64,0.45)]"
     >
       <div className="aspect-[16/9] bg-[#1b3350]">
         {card.image ? (
@@ -353,7 +352,7 @@ function GuideCard({ card }: { card: BlogCard }) {
         ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-[1.375rem] pb-6 pt-5">
-        <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1872a3]">{card.category}</p>
+        <p className="text-sm font-semibold text-[#1872a3]">{card.category}</p>
         <h3 className="text-pretty text-[1.1875rem] font-bold leading-[1.35] text-[#122640]">{card.title}</h3>
         <p className="line-clamp-3 text-[0.9375rem] leading-[1.65] text-[#3a4656]">{card.excerpt}</p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#eef2f6] pt-3.5">

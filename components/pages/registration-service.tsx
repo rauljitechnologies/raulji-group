@@ -23,7 +23,6 @@ import {
   BTN_LIGHT,
   CARD,
   CONTAINER,
-  Dash,
   EYEBROW,
   EYEBROW_DARK,
   FaqList,
@@ -58,6 +57,7 @@ import enquiryPhoto from "@/public/photos/registration/enquiry.webp";
 import processPhoto from "@/public/photos/services-hub/registration.webp";
 import ctaPhoto from "@/public/photos/services-hub/consulting.webp";
 import { H1 } from "@/lib/typography";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Registration service page: Private Limited, LLP, Partnership, Proprietorship.
@@ -155,7 +155,7 @@ const STRUCTURE_VIEW: Record<
     intro:
       "Registering an LLP settles who the partners are, which of them are designated partners answerable for its filings, and how far personal liability reaches. Eligibility, documents and annual compliance all follow from that.",
     tagline: "Partners own and run it. Designated partners answer for its compliance.",
-    owners: "PARTNERS",
+    owners: "Partners",
     count: 3,
     shield: true,
     entity: "Limited Liability Partnership",
@@ -167,7 +167,7 @@ const STRUCTURE_VIEW: Record<
     intro:
       "A partnership firm is its partners, working together under a deed. The deed settles who contributes what, who shares the profit and who decides, but nothing separates the business from the people behind it.",
     tagline: "The partners own and run it, and carry its debts personally.",
-    owners: "PARTNERS",
+    owners: "Partners",
     count: 3,
     shield: false,
     entity: "Partnership Firm",
@@ -311,7 +311,6 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
             <div className="flex min-w-0 flex-col gap-5">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 {service.eyebrow}
               </p>
               <h1
@@ -323,7 +322,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               <p className="max-w-[36rem] text-pretty text-base leading-[1.75] text-[#c9d6e3] sm:text-lg/[1.75]">
                 {service.heroSub}
               </p>
-              <div className="max-w-[36rem] rounded-r-md border-l-2 border-[#329fd2] bg-white/[0.04] px-[1.125rem] py-4">
+              <div className="max-w-[36rem] rounded-xl bg-white/[0.07] px-[1.125rem] py-4">
                 <p className="text-sm leading-[1.65] text-[#d5e0ea]">
                   <strong className="text-white">What it is.</strong> {service.definition}
                 </p>
@@ -369,11 +368,11 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
 
             <aside
               aria-labelledby="pk-h"
-              className="min-w-0 overflow-hidden rounded-lg bg-white text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]"
+              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]"
             >
               <div className="flex flex-col gap-2 border-b border-[#eef2f6] px-7 pb-[1.375rem] pt-[1.625rem]">
-                <p id="pk-h" className="text-xs font-bold tracking-[0.1em] text-[#1872a3]">
-                  {service.shortName.toUpperCase()} PACKAGE
+                <p id="pk-h" className="text-sm font-semibold text-[#1872a3]">
+                  {service.shortName} package
                 </p>
                 {service.pricing ? (
                   <>
@@ -413,7 +412,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   href="#enquiry"
                   event="primary_cta_click"
                   params={{ label: "service_package", ...trackParams }}
-                  className="flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+                  className="flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
                 >
                   {service.pricing ? "Get started" : "Ask for a quote"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -429,15 +428,12 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         <div className={`${CONTAINER} grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Quick answer
             </p>
-            <h2 id="what-h" className={H2}>
-              What is {noun}?
-            </h2>
+            <h2 id="what-h" className={H2}><TwoTone text={`What is ${noun}?`} /></h2>
             <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">{service.quickAnswer}</p>
-            <div className="mt-2 rounded-lg border-l-4 border-[#329fd2] bg-[#f4f9fc] p-6">
-              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]">Key takeaways</h3>
+            <div className="mt-2 rounded-[1.125rem] bg-[#eaf4fa] p-6">
+              <h3 className="text-sm font-semibold text-[#122640]">Key takeaways</h3>
               <ul className="mt-4 space-y-3">
                 {service.takeaways.map((item) => (
                   <li key={item} className="flex gap-3 leading-[1.6]">
@@ -449,7 +445,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             </div>
           </div>
           <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
-            <h3 id="glance-h" className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]">
+            <h3 id="glance-h" className="text-sm font-semibold text-[#122640]">
               {service.shortName} at a glance
             </h3>
             <dl className="mt-5 divide-y divide-[#eef2f6]">
@@ -471,12 +467,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <div className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>
-                <Dash />
                 How it is structured
               </p>
-              <h2 id="st-h" className={H2}>
-                {view.heading}
-              </h2>
+              <h2 id="st-h" className={H2}><TwoTone text={view.heading} /></h2>
               <p className="text-base leading-[1.75]">{view.intro}</p>
               <p className="border-t border-[#dde4ec] pt-4 text-[1.0625rem] font-bold text-[#122640]">
                 {view.tagline}
@@ -487,9 +480,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               aria-label={`Diagram: ${view.owners.toLowerCase()} above ${
                 view.shield ? "a liability shield" : "no liability shield"
               }; the ${view.entity} below. ${view.identity}. ${view.liability}.`}
-              className="m-0 flex min-w-0 flex-col gap-3.5 rounded-lg bg-white p-6 sm:p-10"
+              className="m-0 flex min-w-0 flex-col gap-3.5 rounded-[1.125rem] bg-white p-6 sm:p-10"
             >
-              <p className="text-center text-[0.6875rem] font-bold tracking-[0.14em] text-[#5b6778]">
+              <p className="text-center text-sm font-semibold text-[#5b6778]">
                 {view.owners}
               </p>
               <div className="flex justify-center gap-3 sm:gap-[1.125rem]">
@@ -508,15 +501,15 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 ))}
               </div>
               {view.shield ? (
-                <div className="rounded-md bg-[linear-gradient(90deg,#329fd2,#1872a3)] p-3 text-center text-xs font-extrabold tracking-[0.16em] text-white shadow-[0_12px_24px_-14px_rgba(26,124,176,0.8)]">
-                  LIABILITY SHIELD
+                <div className="rounded-[1.125rem] bg-[linear-gradient(90deg,#329fd2,#1872a3)] p-3 text-center text-sm font-semibold text-white shadow-[0_12px_24px_-14px_rgba(26,124,176,0.8)]">
+                  Liability shield
                 </div>
               ) : (
-                <div className="rounded-md border-[1.5px] border-dashed border-[#cfd9e3] p-3 text-center text-xs font-extrabold tracking-[0.16em] text-[#8795a6]">
-                  NO LIABILITY SHIELD
+                <div className="rounded-[1.125rem] border-[1.5px] border-dashed border-[#cfd9e3] p-3 text-center text-sm font-semibold text-[#8795a6]">
+                  NO Liability shield
                 </div>
               )}
-              <div className="mt-1.5 flex flex-col gap-1.5 rounded-md bg-[#122640] p-6 text-center text-white">
+              <div className="mt-1.5 flex flex-col gap-1.5 rounded-[1.125rem] bg-[#122640] p-6 text-center text-white">
                 <p className="text-xl font-extrabold">{view.entity}</p>
                 <p className="text-sm font-semibold text-[#7cc8ec]">{view.identity}</p>
                 <p className="text-[0.8125rem] text-[#c9d6e3]">{view.liability}</p>
@@ -538,7 +531,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <div className="grid gap-5 lg:grid-cols-2">
             <article className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
               <p className="flex items-center gap-3 text-lg font-bold text-[#122640]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e8f5fb]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f5fb]">
                   <CircleCheck className="h-[1.125rem] w-[1.125rem] text-[#1872a3]" aria-hidden="true" />
                 </span>
                 A good fit for
@@ -587,7 +580,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
                 <li key={benefit.title} className={`${CARD} ${CARD_LIFT} flex flex-col gap-3.5 p-7`}>
-                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-[#122640]">
+                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#122640]">
                     <Icon className="h-6 w-6 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-bold text-[#122640]">{benefit.title}</h3>
@@ -595,7 +588,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 </li>
               );
             })}
-            <li className="group relative min-h-[16rem] overflow-hidden rounded-lg bg-[#1b3350]">
+            <li className="group relative min-h-[16rem] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
               <Image
                 src={benefitsOwn?.src ?? PHOTOS.benefits.src}
                 alt={benefitsOwn?.alt ?? PHOTOS.benefits.alt}
@@ -617,12 +610,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-6">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Eligibility
             </p>
-            <h2 id="el-h" className={H2_DARK}>
-              Who can register {noun}?
-            </h2>
+            <h2 id="el-h" className={H2_DARK}><TwoTone text={`Who can register ${noun}?`} dark /></h2>
             <p className="text-base leading-[1.75] text-[#d5e0ea]">{service.answers.qualify}</p>
             <ol className="flex flex-col">
               {service.eligibility.map((item, k) => (
@@ -678,23 +668,20 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
           <div className="flex flex-col gap-4">
             <p className={EYEBROW}>
-              <Dash />
               Timeline
             </p>
-            <h2 id="time-h" className={H2}>
-              How long does registration take?
-            </h2>
+            <h2 id="time-h" className={H2}><TwoTone text="How long does registration take?" /></h2>
             <p className="text-lg font-semibold leading-[1.5] text-[#122640]">{service.timelineEstimate}.</p>
             <p className="leading-[1.75]">{service.answers.timeline}</p>
             <p className="text-sm leading-[1.7]">An estimate, not a commitment. {TIMELINE_DISCLAIMER}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className={`${CARD} p-6`}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#1872a3]">Our part</h3>
+              <h3 className="text-sm font-semibold text-[#1872a3]">Our part</h3>
               <p className="mt-3 leading-[1.7]">{service.timeline.ours}</p>
             </div>
             <div className={`${CARD} p-6`}>
-              <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#5b6778]">
+              <h3 className="text-sm font-semibold text-[#5b6778]">
                 The authority&rsquo;s part
               </h3>
               <p className="mt-3 leading-[1.7]">{service.timeline.authority}</p>
@@ -708,12 +695,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-6">
             <p className={EYEBROW}>
-              <Dash />
               What we handle
             </p>
-            <h2 id="hd-h" className={H2}>
-              What does Raulji Group handle?
-            </h2>
+            <h2 id="hd-h" className={H2}><TwoTone text="What does Raulji Group handle?" /></h2>
             <ul className="grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {service.whatWeHandle.map((item) => (
                 <li key={item} className="flex gap-3 text-[0.9375rem] font-medium leading-[1.55] text-[#122640]">
@@ -723,8 +707,8 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               ))}
             </ul>
             {service.customerProvides.length ? (
-              <div className="mt-2 rounded-lg border border-[#e3e9ef] p-6">
-                <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]">What you provide</h3>
+              <div className="mt-2 rounded-[1.125rem] border border-[#e3e9ef] p-6">
+                <h3 className="text-sm font-semibold text-[#122640]">What you provide</h3>
                 <ul className="mt-4 space-y-2.5">
                   {service.customerProvides.map((item) => (
                     <li key={item} className="flex gap-3 text-[0.9375rem] leading-[1.6]">
@@ -736,7 +720,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </div>
             ) : null}
           </div>
-          <aside className="flex min-w-0 flex-col gap-4 rounded-lg bg-[#122640] p-7 text-[#c9d6e3] sm:p-9">
+          <aside className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] bg-[#122640] p-7 text-[#c9d6e3] sm:p-9">
             <h3 className="text-xl font-bold text-white">How the government process works</h3>
             <p className="text-sm font-semibold text-[#7cc8ec]">{service.authority}</p>
             <p className="text-[0.9375rem] leading-[1.7]">{service.governmentProcess}</p>
@@ -787,7 +771,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {service.afterRegistration.map((step, i) => (
               <li key={step.title} className={`${CARD} ${CARD_LIFT} flex flex-col gap-3 p-6`}>
-                <span className="text-xs font-bold tracking-[0.08em] text-[#1872a3]">STEP {i + 1}</span>
+                <span className="text-xs font-semibold text-[#1872a3]">STEP {i + 1}</span>
                 <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-[#122640]">{step.title}</h3>
                 <p className="text-sm leading-[1.7]">{step.body}</p>
               </li>
@@ -857,12 +841,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Talk to us
             </p>
-            <h2 id="eq-h" className={H2}>
-              Talk to us about {service.shortName}.
-            </h2>
+            <h2 id="eq-h" className={H2}><TwoTone text={`Talk to us about ${service.shortName}.`} /></h2>
             <p className="text-base leading-[1.7]">
               Send your details and we will come back to you on what your business actually needs,
               what it will cost, and how long it is likely to take.
@@ -893,7 +874,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               <dt className="font-semibold text-[#122640]">Hours</dt>
               <dd>{SITE.hours.display}</dd>
             </dl>
-            <div className="group relative mt-2 aspect-[16/10] overflow-hidden rounded-lg bg-[#1b3350]">
+            <div className="group relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
               <Image
                 src={PHOTOS.enquiry.src}
                 alt={PHOTOS.enquiry.alt}
@@ -903,12 +884,12 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               />
             </div>
           </div>
-          <div className="rounded-lg bg-white shadow-[0_30px_60px_-36px_rgba(18,38,64,0.45)]">
+          <div className="rounded-[1.125rem] bg-white shadow-[0_30px_60px_-36px_rgba(18,38,64,0.45)]">
             <LeadForm
               defaultRegistrationType={service.shortName}
               heading={`${service.name} enquiry`}
               lead="We will get back to you with what applies to your business specifically."
-              className="rounded-lg border-0"
+              className="rounded-[1.125rem] border-0"
             />
           </div>
         </div>
@@ -919,12 +900,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              {service.shortName} questions, answered.
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text={`${service.shortName} questions, answered.`} /></h2>
             <Link href="/faqs/" className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline">
               All FAQs <span aria-hidden="true">→</span>
             </Link>
@@ -941,12 +919,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
               <div className="flex flex-col gap-3.5">
                 <p className={EYEBROW}>
-                  <Dash />
                   By location
                 </p>
-                <h2 id="ct-h" className="text-balance text-2xl font-bold leading-[1.2] text-[#122640] sm:text-[2rem]">
-                  {service.shortName} registration in Gujarat, city by city.
-                </h2>
+                <h2 id="ct-h" className="text-balance text-2xl font-bold leading-[1.2] text-[#122640] sm:text-[2rem]"><TwoTone text={`${service.shortName} registration in Gujarat, city by city.`} /></h2>
                 <p className="leading-[1.7]">
                   Not listed?{" "}
                   <TrackedLink
@@ -967,7 +942,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                       href={page.path}
                       event="city_page_click"
                       params={{ city: page.name, label: "service_local", ...trackParams }}
-                      className="flex min-h-[3.5rem] flex-1 items-center justify-between gap-3 rounded-md border border-[#e3e9ef] bg-white px-5 transition duration-200 hover:translate-x-1 hover:border-[#122640]"
+                      className="flex min-h-[3.5rem] flex-1 items-center justify-between gap-3 rounded-xl border border-[#e3e9ef] bg-white px-5 transition duration-200 hover:translate-x-1 hover:border-[#122640]"
                     >
                       <span className="flex flex-col">
                         <span className="font-bold text-[#122640]">{page.name}</span>
@@ -982,15 +957,13 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </ul>
             </div>
           ) : (
-            <h2 id="ct-h" className="sr-only">
-              Other structures
-            </h2>
+            <h2 id="ct-h" className="sr-only"><TwoTone text="Other structures" /></h2>
           )}
 
           <div className="flex flex-col gap-8">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
               <div className="flex flex-col gap-2">
-                <h2 className="text-2xl font-bold text-[#122640] sm:text-[1.75rem]">Considering other structures?</h2>
+                <h2 className="text-2xl font-bold text-[#122640] sm:text-[1.75rem]"><TwoTone text="Considering other structures?" /></h2>
                 <p className="leading-[1.7]">
                   If this one does not look like the right fit, these are the alternatives. For a
                   decision that is still open, start with{" "}
@@ -1016,7 +989,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                       params={{ label: "service_related", registration_type: item.shortName }}
                       className={`flex flex-1 flex-col gap-3 p-7 ${CARD} ${CARD_LIFT}`}
                     >
-                      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#e8f5fb]">
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f5fb]">
                         {Icon ? <Icon className="h-6 w-6 text-[#122640]" strokeWidth={1.6} aria-hidden="true" /> : null}
                       </span>
                       <span className="text-lg font-bold text-[#122640]">{item.shortName}</span>
@@ -1038,7 +1011,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               GST registration, and a company, LLP or firm applies for one
               separately once it has its PAN.
             */}
-            <p className="rounded-lg border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+            <p className="rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] px-6 py-5 text-[0.9375rem] leading-[1.7]">
               Whichever structure you register, the tax registration is a separate application.{" "}
               <TrackedLink
                 href="/services/gst-registration/"
@@ -1072,7 +1045,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
          
-          className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-lg bg-[#122640] text-white"
+          className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white"
         >
           <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#1b3350]">
             <Image
@@ -1085,9 +1058,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           </figure>
           <div className="flex min-w-0 flex-[1.6_1_28rem] flex-col justify-center gap-6 p-8 sm:p-14">
             <div className="flex flex-col gap-3.5">
-              <h2 id="cta-h" className={H2_DARK}>
-                Start your {service.shortName} registration.
-              </h2>
+              <h2 id="cta-h" className={H2_DARK}><TwoTone text={`Start your ${service.shortName} registration.`} dark /></h2>
               <p className="max-w-[35rem] text-base leading-[1.7] text-[#d5e0ea]">
                 Tell us about the business and we will confirm the structure, the documents and the
                 cost before anything is filed.

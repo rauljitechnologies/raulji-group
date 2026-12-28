@@ -15,7 +15,6 @@ import {
   BTN_LIGHT,
   CARD,
   CONTAINER,
-  Dash,
   EYEBROW,
   EYEBROW_DARK,
   FaqList,
@@ -39,6 +38,7 @@ import {
   type Crumb,
 } from "@/lib/schema";
 import type { FAQ } from "@/lib/services";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Business Consulting pillar (master rule 8 and 12).
@@ -275,12 +275,9 @@ export default function BusinessConsultingPage() {
         <div className={`${CONTAINER} grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Quick answer
             </p>
-            <h2 id="what-h" className={H2}>
-              What does business consulting involve?
-            </h2>
+            <h2 id="what-h" className={H2}><TwoTone text="What does business consulting involve?" /></h2>
             <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">{QUICK_ANSWER}</p>
             <p className="leading-[1.7]">
               Consulting is the primary focus of Raulji Group. The answer usually depends on details
@@ -291,7 +288,7 @@ export default function BusinessConsultingPage() {
           <div className="flex min-w-0 flex-col gap-6">
           {photo.planning ? <PhotoFigure photo={photo.planning} sizes={split} /> : null}
           <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
-            <h3 id="glance-h" className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]">
+            <h3 id="glance-h" className="text-sm font-semibold text-[#122640]">
               At a glance
             </h3>
             <dl className="mt-5 divide-y divide-[#eef2f6]">
@@ -323,7 +320,7 @@ export default function BusinessConsultingPage() {
               aspect="aspect-[16/9] md:aspect-[21/9]"
             />
           ) : null}
-          <ol className="grid gap-px overflow-hidden rounded-lg border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
             {AREAS.map((area, i) => (
               <li key={area.title} className="flex flex-col gap-3 bg-white p-7">
                 <span aria-hidden="true" className="text-sm font-bold text-[#329fd2]">
@@ -386,12 +383,9 @@ export default function BusinessConsultingPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div className="flex flex-col gap-4">
             <p className={EYEBROW}>
-              <Dash />
               Scope
             </p>
-            <h2 id="scope-h" className={H2}>
-              What is outside our remit
-            </h2>
+            <h2 id="scope-h" className={H2}><TwoTone text="What is outside our remit" /></h2>
             <p className="leading-[1.7]">
               Knowing where a firm stops is more useful than a list of everything it claims to do.
               Where a matter needs a different professional, we say so and coordinate rather than
@@ -487,12 +481,9 @@ export default function BusinessConsultingPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              Business consulting questions
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text="Business consulting questions" /></h2>
           </div>
           <FaqList faqs={FAQS} />
         </div>
@@ -516,18 +507,15 @@ export default function BusinessConsultingPage() {
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Talk to our team
             </p>
-            <h2 id="enq-h" className={H2_DARK}>
-              Start with the question you actually have
-            </h2>
+            <h2 id="enq-h" className={H2_DARK}><TwoTone text="Start with the question you actually have" dark /></h2>
             <p className="text-lg leading-[1.7] text-[#c9d6e3]">
               Describe the situation in a few lines. If consulting is not what you need, we will
               point you to the page that is.
             </p>
             <LeadershipFigure className="mt-2" />
-            <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
@@ -536,7 +524,7 @@ export default function BusinessConsultingPage() {
               defaultRegistrationType="Business Consulting"
               heading="Get business guidance"
               lead="Tell us about the business and what you are deciding. We will come back to you on the details you provide."
-              className="rounded-lg border-0"
+              className="rounded-[1.125rem] border-0"
             />
           </div>
         </div>

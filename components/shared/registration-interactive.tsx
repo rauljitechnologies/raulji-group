@@ -24,10 +24,10 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
     (missing.length ? `. Still missing: ${missing.join("; ")}.` : ".");
 
   return (
-    <div className="flex min-w-0 flex-col gap-5 rounded-lg bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9">
+    <div className="flex min-w-0 flex-col gap-5 rounded-[1.125rem] bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <p className="text-xs font-bold tracking-[0.1em] text-[#1872a3]">DOCUMENT CHECKLIST</p>
+          <p className="text-sm font-semibold text-[#1872a3]">Document checklist</p>
           <h3 className="text-xl font-extrabold text-[#122640]">Tick what you already have</h3>
         </div>
         <p aria-live="polite" className="text-sm font-bold text-[#122640]">
@@ -51,7 +51,7 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
                 aria-checked={on}
                 onClick={() => setHave((h) => ({ ...h, [k]: !on }))}
                 className={cn(
-                  "flex w-full items-start gap-3 rounded-md border px-4 py-3 text-left text-[0.9375rem] leading-[1.5] transition-colors duration-200 hover:border-[#329fd2]",
+                  "flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-[0.9375rem] leading-[1.5] transition-colors duration-200 hover:border-[#329fd2]",
                   on ? "border-[#cfe6f3] bg-[#f4fafd]" : "border-[#eef2f6] bg-white",
                 )}
               >
@@ -75,7 +75,7 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track("whatsapp_click", { label: "doc_checklist", registration_type: structure })}
-        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
+        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
       >
         Send my checklist on WhatsApp <span aria-hidden="true">→</span>
       </a>
@@ -133,7 +133,7 @@ export function ProcessTabs({
                   }
                 }}
                 className={cn(
-                  "flex w-full items-center gap-3.5 rounded-md border px-4 py-3.5 text-left transition duration-200 hover:border-[#329fd2]",
+                  "flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left transition duration-200 hover:border-[#329fd2]",
                   on ? "border-[#122640] bg-[#122640] text-white" : "border-[#e3e9ef] bg-white text-[#122640]",
                 )}
               >
@@ -157,7 +157,7 @@ export function ProcessTabs({
         })}
       </ol>
 
-      <div className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white">
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white">
         {media}
         {steps.map((s, k) => (
           <div
@@ -168,9 +168,9 @@ export function ProcessTabs({
             hidden={k !== current}
             className="flex flex-col gap-3.5 p-6 sm:p-9 [&[hidden]]:!hidden"
           >
-            <p className="text-xs font-bold tracking-[0.1em] text-[#1872a3]">
-              STEP {k + 1} OF {steps.length}
-              {s.actor ? ` · ${s.actor.toUpperCase()}` : ""}
+            <p className="text-sm font-semibold text-[#1872a3]">
+              Step {k + 1} of {steps.length}
+              {s.actor ? ` · ${s.actor}` : ""}
             </p>
             <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#122640]">{s.title}</h3>
             <p className="text-pretty text-base leading-[1.75]">{s.body}</p>
@@ -181,7 +181,7 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.max(0, k - 1))}
             disabled={current === 0}
-            className="min-h-12 rounded-[4px] border-[1.5px] border-[#cfd9e3] px-[1.125rem] text-sm font-semibold text-[#122640] transition duration-200 hover:border-[#122640] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill border-[1.5px] border-[#cfd9e3] px-[1.125rem] text-sm font-semibold text-[#122640] transition duration-200 hover:border-[#122640] disabled:cursor-not-allowed disabled:opacity-35"
           >
             ← Previous
           </button>
@@ -189,7 +189,7 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.min(last, k + 1))}
             disabled={current === last}
-            className="min-h-12 rounded-[4px] bg-[#122640] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#1872a3] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill bg-[#122640] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#1872a3] disabled:cursor-not-allowed disabled:opacity-35"
           >
             Next step →
           </button>

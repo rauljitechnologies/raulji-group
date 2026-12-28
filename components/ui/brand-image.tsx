@@ -43,7 +43,7 @@ export function BrandImage({
         className={cn("w-full object-cover", aspect)}
       />
       {image.placeholder ? (
-        <figcaption className="absolute left-3 top-3 rounded-lg bg-secondary/90 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider text-secondary-foreground">
+        <figcaption className="absolute left-3 top-3 rounded-xl bg-secondary/90 px-2.5 py-1 text-xs font-semibold text-secondary-foreground">
           Placeholder image
         </figcaption>
       ) : null}

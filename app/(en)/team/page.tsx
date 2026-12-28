@@ -12,6 +12,7 @@ import { AUTHORITY_DISCLAIMER, SITE, LEADERSHIP, mailHref, telHref } from "@/lib
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, personSchema, type Crumb } from "@/lib/schema";
+import { TwoTone } from "@/components/ui/two-tone";
 
 export const revalidate = 3600;
 
@@ -106,7 +107,7 @@ export default async function TeamPage() {
             className="aspect-[4/5] w-full max-w-[14rem] rounded-2xl border border-border object-cover object-top"
           />
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary-ink">Leadership</p>
+            <p className="text-sm font-semibold text-primary-ink">Leadership</p>
             <h2 className="mt-3 text-2xl md:text-3xl">{LEADERSHIP.chairman.name}</h2>
             <ul className="mt-3 space-y-0.5">
               {LEADERSHIP.chairman.roles.map((role) => (
@@ -143,7 +144,7 @@ export default async function TeamPage() {
       */}
       <Section tone="muted">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-2xl md:text-3xl">Raulji Group, answered.</h2>
+          <h2 className="text-2xl md:text-3xl"><TwoTone text="Raulji Group, answered." /></h2>
           <p className="mt-3 leading-relaxed text-muted-foreground">
             Who runs the group, where it works from and how to reach it.
           </p>
@@ -222,14 +223,14 @@ export default async function TeamPage() {
             <div className="flex flex-col gap-3 sm:flex-row md:w-[15rem] md:flex-col">
               <a
                 href={telHref}
-                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 rounded-xl border-2 border-primary px-5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 btn-pill border-2 border-primary px-5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {SITE.phone.display}
               </a>
               <a
                 href={mailHref}
-                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary-ink"
+                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 btn-pill border border-border px-5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary-ink"
               >
                 <Mail className="h-4 w-4 text-primary-ink" aria-hidden="true" />
                 {SITE.email}
@@ -250,7 +251,7 @@ export default async function TeamPage() {
       <Section className="pt-0">
         <div className="grid gap-6 border-t border-border pt-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-12">
           <div className="max-w-2xl">
-            <h2 className="text-2xl">Work with us</h2>
+            <h2 className="text-2xl"><TwoTone text="Work with us" /></h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               We are open to hearing from people who want to do this work properly. If you are
               interested in joining Raulji Group, email your details and we will read them.
@@ -258,7 +259,7 @@ export default async function TeamPage() {
           </div>
           <a
             href={mailHref}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-2 border-primary px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             {SITE.email}

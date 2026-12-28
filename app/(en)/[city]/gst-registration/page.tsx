@@ -11,7 +11,6 @@ import {
   BTN_LIGHT,
   CARD,
   CONTAINER,
-  Dash,
   EYEBROW,
   EYEBROW_DARK,
   FaqList,
@@ -43,6 +42,7 @@ import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, gstServiceSchema, type Crumb } from "@/lib/schema";
 import { H1 } from "@/lib/typography";
 import { CITY_CARD_PHOTOS, CITY_PLACE_PHOTOS, CITY_SERVICE_PHOTOS } from "@/lib/city-photos";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * City GST pages: /ahmedabad/gst-registration/ and four more.
@@ -168,7 +168,6 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
           <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <div className="flex min-w-0 flex-col gap-5">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 {city.district} district, Gujarat
               </p>
               <h1 id="city-gst-h" className={`${H1} text-white`}>
@@ -200,11 +199,11 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
             </div>
             <aside
               aria-labelledby="city-glance-h"
-              className="flex flex-col gap-4 rounded-lg border border-white/[0.14] bg-white/[0.04] p-7"
+              className="flex flex-col gap-4 rounded-[1.125rem] border border-white/[0.14] bg-white/[0.04] p-7"
             >
               <h2
                 id="city-glance-h"
-                className="text-sm font-bold uppercase tracking-[0.1em] text-[#7cc8ec]"
+                className="text-sm font-semibold text-[#7cc8ec]"
               >
                 Who in {city.name} needs this
               </h2>
@@ -226,12 +225,9 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
         <div className={`${CONTAINER} grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Locally
             </p>
-            <h2 id="local-h" className={H2}>
-              Why GST registration comes up the way it does in {city.name}
-            </h2>
+            <h2 id="local-h" className={H2}><TwoTone text={`Why GST registration comes up the way it does in ${city.name}`} /></h2>
             {entry.localContext.slice(1).map((para) => (
               <p key={para} className="text-[1.0625rem] leading-[1.8] text-[#26354a]">
                 {para}
@@ -248,10 +244,10 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
             </p>
           </div>
           <div className={`${CARD} h-fit p-7`}>
-            <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#122640]">
+            <h3 className="text-sm font-semibold text-[#122640]">
               What the application needs
             </h3>
-            <figure className="relative mt-5 aspect-[16/9] overflow-hidden rounded-lg bg-[#e8f5fb]">
+            <figure className="relative mt-5 aspect-[16/9] overflow-hidden rounded-[1.125rem] bg-[#e8f5fb]">
               <Image
                 src={CITY_SERVICE_PHOTOS.documents.src}
                 alt={CITY_SERVICE_PHOTOS.documents.alt}
@@ -282,7 +278,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
             title={`What to get right in ${city.name}`}
             lead="Four things that decide whether an application here goes through in seven working days or turns into a query."
           />
-          <figure className="relative aspect-[16/9] overflow-hidden rounded-lg bg-[#e8f5fb] md:aspect-[21/9]">
+          <figure className="relative aspect-[16/9] overflow-hidden rounded-[1.125rem] bg-[#e8f5fb] md:aspect-[21/9]">
             <Image
               src={CITY_SERVICE_PHOTOS.market.src}
               alt={CITY_SERVICE_PHOTOS.market.alt}
@@ -313,7 +309,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
             title="The filing, from first question to certificate"
             lead="The same seven stages wherever the business is. Approval is the department's decision, not ours, and the timeline reflects that."
           />
-          <ol className="grid gap-px overflow-hidden rounded-lg bg-white/[0.12] md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] bg-white/[0.12] md:grid-cols-2 lg:grid-cols-4">
             {GST_PROCESS.map((step, i) => (
               <li key={step.title} className="flex flex-col gap-2.5 bg-[#0c1a2d] p-6">
                 <span aria-hidden="true" className="text-sm font-bold text-[#7cc8ec]">
@@ -324,15 +320,15 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
               </li>
             ))}
           </ol>
-          <div className="grid gap-6 rounded-lg border border-white/[0.12] p-7 md:grid-cols-2 md:gap-10">
+          <div className="grid gap-6 rounded-[1.125rem] border border-white/[0.12] p-7 md:grid-cols-2 md:gap-10">
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#7cc8ec]">
+              <h3 className="text-sm font-semibold text-[#7cc8ec]">
                 Our part
               </h3>
               <p className="leading-[1.7] text-[#c9d6e3]">{GST_TIMELINE.ours}</p>
             </div>
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-bold uppercase tracking-[0.1em] text-[#7cc8ec]">
+              <h3 className="text-sm font-semibold text-[#7cc8ec]">
                 The department&rsquo;s part
               </h3>
               <p className="leading-[1.7] text-[#c9d6e3]">{GST_TIMELINE.authority}</p>
@@ -349,12 +345,9 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
         <div className={`${CONTAINER} grid gap-12 lg:grid-cols-2 lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Scope
             </p>
-            <h2 id="scope-h" className={H2}>
-              What we handle for a {city.name} business
-            </h2>
+            <h2 id="scope-h" className={H2}><TwoTone text={`What we handle for a ${city.name} business`} /></h2>
             <ul className="flex flex-col border-t border-[#e3e9ef]">
               {GST_WE_HANDLE.map((item) => (
                 <li
@@ -373,10 +366,9 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
           </div>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW}>
-              <Dash />
               Cost
             </p>
-            <h2 className={H2}>What it costs</h2>
+            <h2 className={H2}><TwoTone text="What it costs" /></h2>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[26rem] border-collapse text-left text-[0.9375rem]">
                 <caption className="sr-only">
@@ -417,12 +409,9 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              GST questions we are asked in {city.name}
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text={`GST questions we are asked in ${city.name}`} /></h2>
             <p className="leading-[1.7]">
               The general questions, including the cost, the certificate and cancellation, are
               answered on the{" "}
@@ -456,7 +445,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex rounded-[4px] border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
+                  className="inline-flex btn-pill border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
                 >
                   {item.label}
                 </Link>
@@ -473,7 +462,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
                       href={item.path}
                       event="city_page_click"
                       params={{ label: "city_gst_sibling", city: item.name }}
-                      className="inline-flex rounded-[4px] border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
+                      className="inline-flex btn-pill border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
                     >
                       {item.name}
                     </TrackedLink>
@@ -494,12 +483,9 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Talk to our team
             </p>
-            <h2 id="enq-h" className={H2_DARK}>
-              Start your {city.name} GST registration
-            </h2>
+            <h2 id="enq-h" className={H2_DARK}><TwoTone text={`Start your ${city.name} GST registration`} dark /></h2>
             <p className="text-lg leading-[1.7] text-[#c9d6e3]">
               Tell us what the business supplies and where its customers are. That is usually enough
               for us to say whether registration applies, which threshold you are tested against, and
@@ -538,7 +524,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
                 </TrackedLink>
               </li>
             </ul>
-            <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
@@ -548,7 +534,7 @@ export default async function CityGstPage({ params }: { params: Promise<{ city: 
               defaultCity={city.name}
               heading="Get business guidance"
               lead="We will come back to you on the details you provide."
-              className="rounded-lg border-0"
+              className="rounded-[1.125rem] border-0"
             />
           </div>
         </div>

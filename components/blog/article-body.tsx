@@ -40,8 +40,8 @@ export function ArticleBody({
 
 const H2 =
   "mt-6 scroll-mt-32 text-balance text-[1.625rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#122640] md:text-[2rem]";
-const PANEL = "rounded-lg border border-[#bcd9ea] bg-[#f4f9fc] px-5 py-5 sm:px-[1.625rem] sm:py-[1.375rem]";
-const EYEBROW = "text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]";
+const PANEL = "rounded-[1.125rem] border border-[#bcd9ea] bg-[#f4f9fc] px-5 py-5 sm:px-[1.625rem] sm:py-[1.375rem]";
+const EYEBROW = "text-sm font-semibold text-[#1872a3]";
 
 function BlockView({
   block,
@@ -83,7 +83,7 @@ function BlockView({
       /* The direct answer to the heading above, pulled out so a reader, and an
          answer engine, can lift it without reading the section. */
       return (
-        <div className="rounded-lg bg-[#f4f7fa] px-5 py-5 sm:px-7 sm:py-6">
+        <div className="rounded-[1.125rem] bg-[#f4f7fa] px-5 py-5 sm:px-7 sm:py-6">
           <p className="text-base font-medium leading-[1.7] text-[#122640]">
             <RichText text={block.text} />
           </p>
@@ -133,7 +133,7 @@ function BlockView({
 
     case "checklist":
       return (
-        <div className="rounded-lg border border-[#e3e9ef] px-5 py-5 sm:px-[1.625rem] sm:py-6">
+        <div className="rounded-[1.125rem] border border-[#e3e9ef] px-5 py-5 sm:px-[1.625rem] sm:py-6">
           <p className="text-[0.9375rem] font-bold text-[#122640]">{block.title}</p>
           <ul className="mt-4 flex flex-col gap-3">
             {block.items.map((item, i) => (
@@ -164,14 +164,14 @@ function BlockView({
 
     case "links":
       return (
-        <aside className="rounded-lg border border-[#e3e9ef] px-5 py-5 sm:px-[1.625rem] sm:py-6">
+        <aside className="rounded-[1.125rem] border border-[#e3e9ef] px-5 py-5 sm:px-[1.625rem] sm:py-6">
           <p className={EYEBROW}>{block.title}</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {block.items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group flex h-full flex-col rounded-lg border border-[#e3e9ef] bg-white px-4 py-3.5 transition-colors duration-200 hover:border-[#329fd2]"
+                  className="group flex h-full flex-col rounded-xl border border-[#e3e9ef] bg-white px-4 py-3.5 transition-colors duration-200 hover:border-[#329fd2]"
                 >
                   <span className="flex items-center gap-1.5 text-[0.9375rem] font-bold leading-snug text-[#122640]">
                     {item.label}
@@ -220,7 +220,7 @@ function TableBlock({ block }: { block: Extract<Block, { kind: "table" }> }) {
         tabIndex={0}
         role="region"
         aria-label={block.caption ?? "Comparison table"}
-        className="overflow-x-auto rounded-lg border border-[#e3e9ef]"
+        className="overflow-x-auto rounded-[1.125rem] border border-[#e3e9ef]"
       >
         <table className="w-full min-w-[38.75rem] border-collapse text-left text-sm leading-[1.55]">
           <thead>

@@ -80,7 +80,7 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="e.g. Surat, Kutch"
-            className="rounded-[4px] border border-[#cfd9e3] bg-white px-3.5 py-[0.8125rem] text-base font-normal text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_3px_rgba(50,159,210,0.18)] focus:outline-none sm:text-[0.9375rem]"
+            className="rounded-[10px] border border-[#cfd9e3] bg-white px-3.5 py-[0.8125rem] text-base font-normal text-[#122640] transition hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_3px_rgba(50,159,210,0.18)] focus:outline-none sm:text-[0.9375rem]"
           />
         </label>
         <div role="group" aria-label="Filter by region" className="flex flex-wrap gap-2">
@@ -111,7 +111,7 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
       </p>
 
       {shown.length === 0 ? (
-        <div className="flex flex-col items-center gap-2.5 rounded-lg border border-dashed border-[#cfd9e3] p-8 text-center">
+        <div className="flex flex-col items-center gap-2.5 rounded-[1.125rem] border border-dashed border-[#cfd9e3] p-8 text-center">
           <p className="text-base font-semibold text-[#122640]">
             No city page matches that search. Call us and we will answer directly.
           </p>
@@ -151,7 +151,7 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
               <Link
                 href={`/${city.slug}/`}
                 onClick={() => track("city_page_click", { city: city.name, label: "gujarat_city_finder" })}
-                className="group flex flex-1 flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#329fd2] hover:shadow-[0_18px_36px_-22px_rgba(18,38,64,0.4)]"
+                className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#329fd2] hover:shadow-[0_18px_36px_-22px_rgba(18,38,64,0.4)]"
               >
                 <span className="relative block aspect-[16/10] overflow-hidden bg-[#1b3350]">
                   {city.photo ? (
@@ -209,7 +209,7 @@ export function RegionCards({ counts }: { counts: RegionSummary[] }) {
             window.dispatchEvent(new CustomEvent(REGION_EVENT, { detail: region }));
             document.getElementById("cities")?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
-          className="flex flex-col gap-1 rounded-md border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-left text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-white hover:bg-white hover:text-[#122640]"
+          className="flex flex-col gap-1 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-left text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-white hover:bg-white hover:text-[#122640]"
         >
           <span className="text-[1.375rem] font-extrabold">
             {districts}

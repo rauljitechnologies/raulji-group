@@ -90,7 +90,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
   const structure = result ? structures.find((s) => s.slug === result.slug) : undefined;
 
   return (
-    <div className="flex min-w-0 flex-col gap-[1.625rem] rounded-lg bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
+    <div className="flex min-w-0 flex-col gap-[1.625rem] rounded-[1.125rem] bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
       {QUESTIONS.map((question, n) => (
         <fieldset key={question.key} className="flex flex-col gap-3">
           <legend className="mb-3 flex items-center gap-2.5 text-base font-bold text-[#122640]">
@@ -124,11 +124,11 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
       <div
         aria-live="polite"
         className={cn(
-          "flex flex-col gap-2.5 rounded-md border-[1.5px] px-6 py-[1.375rem] transition-colors duration-300",
+          "flex flex-col gap-2.5 rounded-[1.125rem] border-[1.5px] px-6 py-[1.375rem] transition-colors duration-300",
           structure ? "border-[#329fd2] bg-[#e8f5fb]" : "border-[#e3e9ef] bg-[#f4f7fa]",
         )}
       >
-        <p className="text-xs font-bold tracking-[0.1em] text-[#1872a3]">YOUR LIKELY STRUCTURE</p>
+        <p className="text-sm font-semibold text-[#1872a3]">Your likely structure</p>
         <p className="text-2xl font-extrabold text-[#122640]">
           {structure ? structure.name : "Answer the questions above"}
         </p>
@@ -144,7 +144,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { label: "structure_finder", registration_type: structure.name })}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
             >
               Confirm with an Expert
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
             <Link
               href={structure.href}
               onClick={() => track("service_card_click", { label: "structure_finder", registration_type: structure.name })}
-              className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#122640] px-5 text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white"
+              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#122640] px-5 text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white"
             >
               About {structure.name}
             </Link>
@@ -193,7 +193,7 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
         })}
       </div>
       <div
-        className="overflow-x-auto rounded-lg border border-[#e3e9ef] bg-white"
+        className="overflow-x-auto rounded-[1.125rem] border border-[#e3e9ef] bg-white"
         tabIndex={0}
         role="region"
         aria-label="Business structure comparison, scrollable"

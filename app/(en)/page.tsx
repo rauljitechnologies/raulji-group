@@ -31,6 +31,15 @@ import companyConsultingPhoto from "@/public/photos/home-companyConsulting.webp"
 import companyTechPhoto from "@/public/photos/home-companyTech.webp";
 import consultingPhoto from "@/public/photos/home-consulting.webp";
 import ctaPhoto from "@/public/photos/cities/vadodara/palace-domes.webp";
+import structuresPhoto from "@/public/photos/services-hub/structures.webp";
+import compliancePhoto from "@/public/photos/services-hub/llp-compliance.webp";
+import insurancePhoto from "@/public/photos/registration/enquiry.webp";
+import understandPhoto from "@/public/photos/services-hub/registration.webp";
+import advisePhoto from "@/public/photos/services-hub/consulting.webp";
+import preparePhoto from "@/public/photos/city-services/documents.webp";
+import approvalPhoto from "@/public/photos/services-hub/technology.webp";
+import ongoingPhoto from "@/public/photos/services-hub/pvt-compliance.webp";
+import { HomeTabs } from "@/components/shared/home-tabs";
 import { HomeHero } from "@/components/shared/home-hero";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -44,7 +53,7 @@ import { getArticle } from "@/lib/blog";
 import { HOME_ANSWERS } from "@/lib/home-faqs";
 import { findCityBySlug } from "@/lib/city-index";
 import { SERVICES } from "@/lib/services";
-import { SITE, LEADERSHIP, telHref, mailHref } from "@/lib/site";
+import { SITE, LEADERSHIP, telHref, mailHref, whatsappHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, graph, homeServiceListSchema } from "@/lib/schema";
 import { H2 } from "@/lib/typography";
@@ -117,9 +126,16 @@ export const metadata = pageMeta({
  */
 
 /* Colours from the design, all inside the brand palette (master rule 24). */
-const EYEBROW = "text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+const EYEBROW = "text-base font-semibold text-[#1872a3]";
+const CARD = "rounded-[1.125rem] border border-[#d9e5ed] bg-white";
+const ICON_BOX =
+  "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e8f5fb] text-[#1872a3]";
+/** A tab panel: copy on a tint beside a photograph. */
+const PANEL = "grid overflow-hidden rounded-[1.125rem] bg-[#eaf4fa] md:grid-cols-2";
 const BTN_DARK =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#0c1a2d]";
+const BTN_WHITE =
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const SECTION = "py-14 md:py-20 lg:py-24";
 
@@ -131,36 +147,57 @@ const KEY_FACTS = [
   { value: "Two brands", label: "Consulting and technology", icon: Layers },
 ];
 
+/** What a visitor arrives needing, each to the part of the group that does it. */
 const JOURNEY = [
   {
     title: "Consulting",
+    need: "I need to choose the right structure",
+    heading: "Decide before you file",
     body: "Which structure fits, and what has to be in place before anything is filed.",
     icon: Compass,
+    image: consultingPhoto,
     href: "/services/business-consulting/",
+    cta: "Explore Consulting",
   },
   {
     title: "Registration",
-    body: "Private Limited, LLP, Partnership or Proprietorship.",
+    need: "I want to register a business",
+    heading: "Private Limited, LLP, Partnership or Proprietorship",
+    body: "Each has its own page covering eligibility, documents, process and cost.",
     icon: Building2,
+    image: structuresPhoto,
     href: "/services/business-registration/",
+    cta: "Explore Registration",
   },
   {
     title: "Compliance",
+    need: "I have annual filings due",
+    heading: "Annual filings, prepared and filed",
     body: "Annual filings for Private Limited companies and LLPs.",
     icon: ClipboardList,
+    image: compliancePhoto,
     href: "/services/pvt-compliance/",
+    cta: "Explore Compliance",
   },
   {
     title: "Insurance",
+    need: "I need business or personal cover",
+    heading: "Cover arranged with the insurer",
     body: "Business and personal cover, arranged with the insurer.",
     icon: ShieldCheck,
+    image: insurancePhoto,
     href: "/services/insurance/",
+    cta: "Explore Insurance",
   },
   {
     title: "Technology",
+    need: "I need software or digital work",
+    heading: "Technology, through our sister brand",
     body: "Software, AI and digital work through Raulji Technologies.",
     icon: Code2,
+    image: companyTechPhoto,
     href: SITE.technologies,
+    cta: "Explore Raulji Technologies",
     external: true,
   },
 ];
@@ -217,11 +254,36 @@ const STRUCTURE_SUMMARY: Record<string, { body: string; icon: typeof Briefcase }
 };
 
 const STEPS = [
-  "Understand what you are building",
-  "Advise on the right structure",
-  "Prepare documents and file",
-  "Follow through to approval",
-  "Ongoing compliance support",
+  {
+    tab: "Understand",
+    title: "Understand what you are building",
+    body: "We start with the business, the people in it and where you want to take it.",
+    image: understandPhoto,
+  },
+  {
+    tab: "Advise",
+    title: "Advise on the right structure",
+    body: "Ownership, liability and investment plans decide which structure fits, and we explain why.",
+    image: advisePhoto,
+  },
+  {
+    tab: "Prepare and file",
+    title: "Prepare documents and file",
+    body: "Our fee and the expected government fees are set out before any filing begins.",
+    image: preparePhoto,
+  },
+  {
+    tab: "Approval",
+    title: "Follow through to approval",
+    body: "The decision rests with the relevant authority. We follow the file until it is made.",
+    image: approvalPhoto,
+  },
+  {
+    tab: "Compliance",
+    title: "Ongoing compliance support",
+    body: "The same team stays with you after registration, into compliance and growth.",
+    image: ongoingPhoto,
+  },
 ];
 
 /*
@@ -330,6 +392,29 @@ export default function HomePage() {
         statement="Leadership Built on Relationships. Trust Built for the Long Term."
         factsLabel="Key facts"
         facts={KEY_FACTS}
+        aside={
+          <div className="w-full max-w-[24rem] rounded-[1.125rem] bg-white p-6 shadow-[0_30px_60px_-30px_rgba(18,38,64,0.45)]">
+            <p className="text-sm font-semibold text-[#1872a3]">Free 15-minute consultation</p>
+            <p className="mt-1.5 text-balance text-[1.375rem] font-bold leading-[1.25] tracking-[-0.02em] text-[#122640]">
+              Not sure which structure is right for you?
+            </p>
+            <p className="mt-2 text-[0.9375rem] leading-[1.6]">
+              Tell us what you are building and we will talk through the options.
+            </p>
+            <TrackedLink
+              href={whatsappHref(
+                "Hi Raulji Group, I would like to book the free 15-minute structure consultation.",
+              )}
+              external
+              event="whatsapp_click"
+              params={{ label: "home_hero_consultation" }}
+              className="mt-3 inline-flex min-h-[2.75rem] items-center gap-2 text-[0.9375rem] font-semibold text-[#1872a3] hover:text-[#122640]"
+            >
+              Book on WhatsApp
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </TrackedLink>
+          </div>
+        }
       >
         <p className="max-w-[32.5rem] text-pretty text-base/[1.7] leading-[1.7] sm:text-lg/[1.7]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
@@ -362,7 +447,7 @@ export default function HomePage() {
             href="/services/"
             event="service_card_click"
             params={{ label: "home_hero_services" }}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-[#122640] px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-white"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-[#122640] px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-white"
           >
             Explore Our Services
           </TrackedLink>
@@ -386,64 +471,70 @@ export default function HomePage() {
               group that knows your file, rather than a new vendor at every stage.
             </p>
           </div>
-          <ol className="grid overflow-hidden rounded-md border border-[#e3e9ef] sm:grid-cols-2 lg:grid-cols-5">
-            {JOURNEY.map((step, i) => {
-              const last = i === JOURNEY.length - 1;
-              const Icon = step.icon;
-              const inner = (
+          <HomeTabs
+            label="What do you need help with?"
+            variant="cards"
+            items={JOURNEY.map(({ icon: Icon, ...step }) => {
+              const cta = (
                 <>
-                  <span className="flex items-center justify-between">
-                    <Icon
-                      className={`h-[1.625rem] w-[1.625rem] ${last ? "text-[#329fd2]" : "text-[#1872a3]"}`}
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <span
-                      className={`text-xs font-bold tracking-[0.08em] ${last ? "text-[#329fd2]" : "text-[#1872a3]"}`}
-                    >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                  </span>
-                  <h3
-                    className={`flex items-center gap-1.5 text-[1.0625rem] font-bold leading-[1.3] ${last ? "text-white" : "text-[#122640]"}`}
-                  >
-                    {step.title}
-                    {step.external ? (
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    ) : null}
-                  </h3>
-                  <p className="text-sm/[1.55] leading-[1.55]">{step.body}</p>
+                  {step.cta}
+                  {step.external ? (
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  )}
                 </>
               );
-              const cls = `flex h-full flex-col gap-3.5 px-6 py-7 transition-colors ${
-                last
-                  ? "bg-[#122640] text-[#d5e0ea] hover:bg-[#0c1a2d]"
-                  : "bg-white hover:bg-[#fbfdfe]"
-              }`;
-              return (
-                <li
-                  key={step.title}
-                  className="border-b border-[#e3e9ef] last:border-b-0 sm:border-r lg:border-b-0"
-                >
-                  {step.external ? (
-                    <TrackedLink
-                      href={step.href}
-                      external
-                      event="technology_click"
-                      params={{ label: "home_journey" }}
-                      className={cls}
-                    >
-                      {inner}
-                    </TrackedLink>
-                  ) : (
-                    <Link href={step.href} className={cls}>
-                      {inner}
-                    </Link>
-                  )}
-                </li>
-              );
+              return {
+                key: step.title,
+                tab: (
+                  <>
+                    <span className={`${ICON_BOX} group-aria-selected/tab:bg-white/15 group-aria-selected/tab:text-white`}>
+                      <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
+                    </span>
+                    <span className="text-base/[1.35] font-bold text-[#122640] group-aria-selected/tab:text-white">
+                      {step.need}
+                    </span>
+                    <span className="mt-auto text-sm">{step.title}</span>
+                  </>
+                ),
+                panel: (
+                  <div className={PANEL}>
+                    <div className="relative min-h-[15rem] md:min-h-[23rem]">
+                      <Image
+                        src={step.image}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1240px) 620px, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-col items-start justify-center gap-3 p-6 sm:p-9 lg:p-14">
+                      <h3 className="text-balance text-2xl/[1.2] font-bold tracking-[-0.025em] text-[#122640] lg:text-[1.75rem]">
+                        {step.heading}
+                      </h3>
+                      <p className="text-base/[1.7]">{step.body}</p>
+                      {step.external ? (
+                        <TrackedLink
+                          href={step.href}
+                          external
+                          event="technology_click"
+                          params={{ label: "home_journey" }}
+                          className={`${BTN_DARK} mt-3`}
+                        >
+                          {cta}
+                        </TrackedLink>
+                      ) : (
+                        <Link href={step.href} className={`${BTN_DARK} mt-3`}>
+                          {cta}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                ),
+              };
             })}
-          </ol>
+          />
         </div>
       </section>
 
@@ -454,12 +545,11 @@ export default function HomePage() {
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>Our Group</p>
               <h2 id="co-h" className={H2}>
-                Two Brands.
-                <br />
-                One Shared Vision.
+                Two Brands.{" "}
+                <span className="block text-[#1872a3]">One Shared Vision.</span>
               </h2>
             </div>
-            <p className="text-pretty border-l-2 border-[#329fd2] pl-5 text-base/[1.7] leading-[1.7]">
+            <p className="text-pretty text-base/[1.7] leading-[1.7]">
               Raulji Group works through two brands, each focused on its own area, so you know
               which part of the group to speak to for a useful answer.
             </p>
@@ -468,49 +558,40 @@ export default function HomePage() {
             {COMPANIES.map((c) => (
               <article
                 key={c.name}
-                className="flex flex-col overflow-hidden rounded-md border border-[#e3e9ef] bg-white transition duration-300 hover:-translate-y-[3px] hover:shadow-[0_18px_40px_-18px_rgba(18,38,64,0.28)]"
+                className="group relative isolate flex min-h-[27rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-6 text-[#dbe6f0] sm:p-9"
               >
-                <div className="relative aspect-[16/9] overflow-hidden bg-[#122640]">
-                  <Image
-                    src={c.image.src}
-                    alt={c.image.alt}
-                    fill
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 38rem, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col gap-3.5 p-6 sm:p-9">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-[1.375rem] font-bold tracking-[-0.01em] text-[#122640]">
-                      {c.name}
-                    </h3>
-                    <span className="rounded-[3px] bg-[#e8f5fb] px-2.5 py-1.5 text-xs font-semibold text-[#1872a3]">
-                      {c.category}
-                    </span>
-                  </div>
-                  <p className="flex-1 text-pretty text-[0.9375rem] leading-[1.7]">{c.body}</p>
-                  {c.external ? (
-                    <TrackedLink
-                      href={c.href}
-                      external
-                      event="technology_click"
-                      params={{ label: "home_brand_card" }}
-                      className="mt-1.5 inline-flex min-h-[2.75rem] items-center gap-2 self-start text-[0.9375rem] font-semibold text-[#122640] hover:text-[#1872a3]"
-                    >
-                      {c.cta}
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </TrackedLink>
-                  ) : (
-                    <Link
-                      href={c.href}
-                      className="mt-1.5 inline-flex min-h-[2.75rem] items-center gap-2 self-start text-[0.9375rem] font-semibold text-[#122640] hover:text-[#1872a3]"
-                    >
-                      {c.cta}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  )}
-                </div>
+                <Image
+                  src={c.image.src}
+                  alt={c.image.alt}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 38rem, 100vw"
+                  className="photo-zoom -z-20 object-cover"
+                />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#122640_32%,rgba(18,38,64,0.78)_58%,rgba(18,38,64,0.08))]"
+                />
+                <p className="text-sm font-semibold text-[#7cc8ec]">{c.category}</p>
+                <h3 className="text-2xl font-bold tracking-[-0.02em] text-white">{c.name}</h3>
+                <p className="text-pretty text-[0.9375rem] leading-[1.7]">{c.body}</p>
+                {c.external ? (
+                  <TrackedLink
+                    href={c.href}
+                    external
+                    event="technology_click"
+                    params={{ label: "home_brand_card" }}
+                    className={`${BTN_WHITE} mt-3 self-start`}
+                  >
+                    {c.cta}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </TrackedLink>
+                ) : (
+                  <Link href={c.href} className={`${BTN_WHITE} mt-3 self-start`}>
+                    {c.cta}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
               </article>
             ))}
           </div>
@@ -519,48 +600,35 @@ export default function HomePage() {
 
       {/* 5. What we do. Consulting, the primary focus (master rule 8). */}
       <section id="services" aria-labelledby="svc-h" className={`bg-[#f4f7fa] ${SECTION}`}>
-        <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-2 lg:gap-20`}>
-          <div className="relative order-2 aspect-[4/5] max-h-[40rem] w-full overflow-hidden rounded-md bg-[#122640] lg:order-1">
-            <Image
-              src={consultingPhoto}
-              alt="A team working through ideas on sticky notes during a strategy session"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 60rem, (min-width: 640px) 100vw, 630px"
-              className="object-cover"
-            />
-          </div>
-          <div className="order-1 flex flex-col gap-5 lg:order-2">
-            <p className={EYEBROW}>What We Do</p>
-            <h2 id="svc-h" className={H2}>
-              Clearer Decisions.
-              <br />
-              Stronger Business Direction.
-            </h2>
-            <p className="max-w-[33.75rem] text-pretty text-base/[1.7] leading-[1.7]">
+        <div className={`${CONTAINER} flex flex-col gap-11`}>
+          <div className="grid items-end gap-x-16 gap-y-6 lg:grid-cols-2">
+            <div className="flex flex-col gap-3.5">
+              <p className={EYEBROW}>What We Do</p>
+              <h2 id="svc-h" className={H2}>
+                Clearer Decisions.{" "}
+                <span className="block text-[#1872a3]">Stronger Business Direction.</span>
+              </h2>
+            </div>
+            <p className="text-pretty text-base/[1.7] leading-[1.7]">
               Consulting is the primary focus of Raulji Group, for startups and established
               businesses alike, from our base in Vadodara. Before anything is filed, it is worth
               being certain the structure and the plan match what you are actually building.
             </p>
-            <ul className="mt-3 grid gap-px overflow-hidden rounded-md border border-[#e3e9ef] bg-[#e3e9ef] sm:grid-cols-2">
-              {CONSULTING_AREAS.map(({ label, icon: Icon }) => (
-                <li key={label} className="flex items-center gap-3.5 bg-white p-5 sm:p-[1.375rem]">
-                  <Icon
-                    className="h-[1.625rem] w-[1.625rem] shrink-0 text-[#1872a3]"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-[0.9375rem] font-semibold leading-[1.35] text-[#122640]">
-                    {label}
-                  </h3>
-                </li>
-              ))}
-            </ul>
-            <Link href="/services/business-consulting/" className={`${BTN_DARK} mt-2 self-start`}>
-              Explore Business Consulting
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {CONSULTING_AREAS.map(({ label, icon: Icon }) => (
+              <li key={label} className={`${CARD} flex items-center gap-4 p-5 sm:p-6`}>
+                <span className={ICON_BOX}>
+                  <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
+                </span>
+                <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-[#122640]">{label}</h3>
+              </li>
+            ))}
+          </ul>
+          <Link href="/services/business-consulting/" className={`${BTN_DARK} self-start`}>
+            Explore Business Consulting
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -571,9 +639,8 @@ export default function HomePage() {
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>Business Registration</p>
               <h2 id="reg-h" className={H2}>
-                Start Your Business
-                <br />
-                the Right Way.
+                Start Your Business{" "}
+                <span className="block text-[#1872a3]">the Right Way.</span>
               </h2>
             </div>
             <div className="flex flex-col items-start gap-4">
@@ -600,10 +667,10 @@ export default function HomePage() {
                     href={service.path}
                     event="service_card_click"
                     params={{ label: `home_${service.slug}` }}
-                    className="flex h-full flex-col gap-3.5 rounded-md border border-[#e3e9ef] bg-white px-7 py-8 transition duration-300 hover:-translate-y-[3px] hover:border-[#329fd2] hover:shadow-[0_16px_36px_-20px_rgba(18,38,64,0.35)]"
+                    className="flex h-full flex-col gap-3.5 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8 transition duration-300 hover:-translate-y-[3px] hover:border-[#329fd2] hover:shadow-[0_16px_36px_-20px_rgba(18,38,64,0.35)]"
                   >
-                    <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-full bg-[#e8f5fb]">
-                      <Icon className="h-6 w-6 text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
+                    <span className={ICON_BOX}>
+                      <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     <h3 className="mt-2 text-lg/[1.3] font-bold leading-[1.3] text-[#122640]">
                       {service.name}
@@ -673,7 +740,7 @@ export default function HomePage() {
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>Structures at a Glance</p>
             <h2 id="fees-h" className={H2}>
-              Timelines and Starting Fees
+              Timelines and <span className="text-[#1872a3]">Starting Fees</span>
             </h2>
             <p className="text-pretty text-base/[1.7] leading-[1.7]">
               A quick view of who each structure suits, how long it usually takes and where our
@@ -686,36 +753,55 @@ export default function HomePage() {
 
       {/* 7. How we work. */}
       <section id="process" aria-labelledby="pr-h" className={`bg-[#f4f7fa] ${SECTION}`}>
-        <div className={`${CONTAINER} flex flex-col gap-14`}>
+        <div className={`${CONTAINER} flex flex-col gap-9`}>
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>How We Work</p>
             <h2 id="pr-h" className={H2}>
-              A Simple, Transparent Process.
+              A Simple, <span className="block text-[#1872a3]">Transparent Process.</span>
             </h2>
             <p className="text-base/[1.7] leading-[1.7]">
               You know what happens at each stage. Approval always rests with the relevant
               authority; our job is to make sure what reaches them is complete and correct.
             </p>
           </div>
-          <ol className="relative flex flex-col lg:grid lg:grid-cols-5">
-            <span
-              aria-hidden="true"
-              className="absolute bottom-6 left-6 top-6 w-px bg-[#c9d6e3] lg:bottom-auto lg:left-[10%] lg:right-[10%] lg:top-7 lg:h-px lg:w-auto lg:bg-[#122640]"
-            />
-            {STEPS.map((title, i) => (
-              <li
-                key={title}
-                className="relative flex items-center gap-5 py-3 lg:flex-col lg:gap-4 lg:px-3 lg:py-0 lg:text-center"
-              >
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-[1.5px] border-[#122640] bg-white text-sm font-bold text-[#122640] lg:h-14 lg:w-14 lg:text-[0.9375rem]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-base/[1.4] font-semibold leading-[1.4] text-[#122640] lg:max-w-[11.25rem]">
-                  {title}
-                </h3>
-              </li>
-            ))}
-          </ol>
+          <HomeTabs
+            label="The five steps"
+            variant="pills"
+            items={STEPS.map((step, i) => ({
+              key: step.tab,
+              tab: step.tab,
+              panel: (
+                <div className="grid overflow-hidden rounded-[1.125rem] bg-white md:grid-cols-2">
+                  <div className="flex flex-col justify-center gap-3 p-6 sm:p-9 lg:p-14">
+                    <span aria-hidden="true" className="mb-3 flex gap-1.5">
+                      {STEPS.map((s, j) => (
+                        <span
+                          key={s.tab}
+                          className={`h-[3px] flex-1 rounded-full ${j <= i ? "bg-[#122640]" : "bg-[#cfe0ea]"}`}
+                        />
+                      ))}
+                    </span>
+                    <p className="text-sm font-semibold text-[#1872a3]">
+                      Step {i + 1} of {STEPS.length}
+                    </p>
+                    <h3 className="text-balance text-2xl/[1.2] font-bold tracking-[-0.025em] text-[#122640] lg:text-[1.75rem]">
+                      {step.title}
+                    </h3>
+                    <p className="text-base/[1.7]">{step.body}</p>
+                  </div>
+                  <div className="relative min-h-[15rem] md:min-h-[23rem]">
+                    <Image
+                      src={step.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1240px) 620px, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              ),
+            }))}
+          />
         </div>
       </section>
 
@@ -725,8 +811,8 @@ export default function HomePage() {
           <div className="flex flex-col gap-5 lg:sticky lg:top-32">
             <p className={EYEBROW}>Why Raulji Group</p>
             <h2 id="why-h" className={H2}>
-              More Than Services.
-              <br />A Long-Term Partner.
+              More Than Services.{" "}
+              <span className="block text-[#1872a3]">A Long-Term Partner.</span>
             </h2>
             <p className="max-w-[32.5rem] text-pretty text-base/[1.7] leading-[1.7]">
               Setting up and running a business involves a lot of small decisions. Our job is to make
@@ -746,9 +832,11 @@ export default function HomePage() {
             {WHY_US.map(({ title, body, icon: Icon }) => (
               <li
                 key={title}
-                className="flex flex-col gap-4 rounded-md border border-[#e3e9ef] px-6 py-7 transition-colors hover:border-[#329fd2]"
+                className="flex flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] px-6 py-7 transition-colors hover:border-[#329fd2]"
               >
-                <Icon className="h-7 w-7 text-[#1872a3]" strokeWidth={1.5} aria-hidden="true" />
+                <span className={ICON_BOX}>
+                  <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
+                </span>
                 <h3 className="text-base/[1.35] font-bold leading-[1.35] text-[#122640]">{title}</h3>
                 <p className="text-sm/[1.6] leading-[1.6]">{body}</p>
               </li>
@@ -764,12 +852,8 @@ export default function HomePage() {
       */}
       <section aria-labelledby="lead-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
         <div className="mx-auto grid max-w-[1240px] items-center gap-10 border-t border-[#e3e9ef] pt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-20">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[25rem] pb-[18px] pr-[18px]">
-            <span
-              aria-hidden="true"
-              className="absolute inset-[18px_0_0_18px] rounded-md border-[1.5px] border-[#329fd2]"
-            />
-            <div className="relative h-full w-full overflow-hidden rounded-md bg-[#122640]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[25rem]">
+            <div className="relative h-full w-full overflow-hidden rounded-[1.125rem] bg-[#122640]">
               <Image
                 src={LEADERSHIP.chairman.photo}
                 alt={`${LEADERSHIP.chairman.name}, ${LEADERSHIP.chairman.roles[0]}`}
@@ -821,16 +905,15 @@ export default function HomePage() {
       <section aria-labelledby="pres-h" className={`overflow-hidden bg-[#0c1a2d] text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div className="flex flex-col gap-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]">
+            <p className="text-base font-semibold text-[#7cc8ec]">
               Where We Work
             </p>
             <h2
               id="pres-h"
               className="text-[1.875rem] text-white font-bold leading-[1.12] tracking-[-0.02em] sm:text-4xl/[1.12] lg:text-[2.75rem]"
             >
-              Serving Businesses
-              <br />
-              Across Gujarat &amp; India.
+              Serving Businesses{" "}
+              <span className="block text-[#7cc8ec]">Across Gujarat &amp; India.</span>
             </h2>
             <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-[#c9d6e3]">
               Company and LLP incorporation is filed online, so founders in any Indian state can
@@ -849,7 +932,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#c9d6e3]">
+              <p className="text-sm font-semibold text-[#c9d6e3]">
                 Key Gujarat hubs
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -859,7 +942,7 @@ export default function HomePage() {
                       href={`/${city.slug}/`}
                       event="city_page_click"
                       params={{ city: city.name, label: "home_presence" }}
-                      className="inline-flex min-h-[2.5rem] items-center rounded-[4px] border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-[#329fd2] hover:text-[#7cc8ec]"
+                      className="inline-flex min-h-[2.5rem] items-center btn-pill border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-[#329fd2] hover:text-[#7cc8ec]"
                     >
                       {city.name}
                       {city.slug === "vadodara" ? (
@@ -875,14 +958,14 @@ export default function HomePage() {
                 href="/gujarat/"
                 event="gujarat_page_click"
                 params={{ label: "home_presence" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]"
               >
                 Business Support in Gujarat
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </TrackedLink>
               <LocationDrawerTrigger
                 source="home_presence"
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-white/60 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-white/60 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white"
               >
                 Explore All Locations
               </LocationDrawerTrigger>
@@ -918,7 +1001,8 @@ export default function HomePage() {
             <div className="flex flex-col gap-3.5">
               <p className={EYEBROW}>Insights</p>
               <h2 id="ins-h" className={H2}>
-                Guides for People Deciding What to Register.
+                Guides for People{" "}
+                <span className="block text-[#1872a3]">Deciding What to Register.</span>
               </h2>
             </div>
             <div className="flex flex-col items-start gap-4">
@@ -940,9 +1024,9 @@ export default function HomePage() {
               <li key={guide.slug}>
                 <Link
                   href={`/blog/${guide.slug}/`}
-                  className="flex h-full flex-col gap-3.5 rounded-md border border-[#e3e9ef] bg-white px-7 py-8 transition duration-300 hover:-translate-y-[3px] hover:border-[#329fd2] hover:shadow-[0_16px_36px_-20px_rgba(18,38,64,0.35)]"
+                  className="flex h-full flex-col gap-3.5 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8 transition duration-300 hover:-translate-y-[3px] hover:border-[#329fd2] hover:shadow-[0_16px_36px_-20px_rgba(18,38,64,0.35)]"
                 >
-                  <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#1872a3]">
+                  <span className="flex items-center gap-2 text-sm font-semibold text-[#1872a3]">
                     <BookOpen className="h-4 w-4" aria-hidden="true" />
                     {guide.category}
                   </span>
@@ -977,7 +1061,7 @@ export default function HomePage() {
 
       {/* 13. Final CTA with the consultation form (master rule 23). */}
       <section id="enquiry" aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
-        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-md bg-[#122640] text-white">
+        <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.375rem] bg-[linear-gradient(160deg,#1872a3,#122640)] text-white">
           <Image
             src={ctaPhoto}
             alt=""
@@ -987,14 +1071,15 @@ export default function HomePage() {
           />
           <div className="relative grid items-start gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
             <div className="flex flex-col gap-[1.125rem] pt-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]">
+              <p className="text-base font-semibold text-[#cdeaf8]">
                 Talk to an Expert
               </p>
               <h2
                 id="cta-h"
                 className="text-balance text-white text-[1.875rem] font-bold leading-[1.1] tracking-[-0.02em] sm:text-4xl/[1.1] lg:text-5xl/[1.1]"
               >
-                Let&rsquo;s Build Your Future Together.
+                Let&rsquo;s Build Your{" "}
+                <span className="block text-[#bfe3f5]">Future Together.</span>
               </h2>
               <p className="max-w-[30rem] text-pretty text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
                 Whether you are starting a new business, choosing a structure or planning the next
@@ -1003,7 +1088,7 @@ export default function HomePage() {
               <ul className="mt-3 flex flex-col gap-3.5">
                 {CONTACT_POINTS.map((point) => (
                   <li key={point} className="flex items-center gap-3 text-[0.9375rem]">
-                    <Check className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#329fd2]" strokeWidth={2} aria-hidden="true" />
+                    <Check className="h-[1.125rem] w-[1.125rem] shrink-0 text-[#bfe3f5]" strokeWidth={2} aria-hidden="true" />
                     {point}
                   </li>
                 ))}
@@ -1013,27 +1098,27 @@ export default function HomePage() {
                   href={telHref}
                   event="phone_click"
                   params={{ label: "home_cta" }}
-                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-[#7cc8ec]"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-[#cdeaf8]"
                 >
-                  <Phone className="h-[1.125rem] w-[1.125rem] text-[#329fd2]" strokeWidth={1.6} aria-hidden="true" />
+                  <Phone className="h-[1.125rem] w-[1.125rem] text-[#bfe3f5]" strokeWidth={1.6} aria-hidden="true" />
                   {SITE.phone.display}
                 </TrackedLink>
                 <TrackedLink
                   href={mailHref}
                   event="email_click"
                   params={{ label: "home_cta" }}
-                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-[#7cc8ec]"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-[#cdeaf8]"
                 >
-                  <Mail className="h-[1.125rem] w-[1.125rem] text-[#329fd2]" strokeWidth={1.6} aria-hidden="true" />
+                  <Mail className="h-[1.125rem] w-[1.125rem] text-[#bfe3f5]" strokeWidth={1.6} aria-hidden="true" />
                   {SITE.email}
                 </TrackedLink>
               </div>
-              <p className="text-sm text-[#c9d6e3]">{SITE.hours.display}</p>
+              <p className="text-sm text-[#d5e0ea]">{SITE.hours.display}</p>
             </div>
             <LeadForm
               heading="Get Business Guidance"
               lead="Send us the details and a member of the Raulji Group team will get back to you."
-              className="rounded-md border-0 text-[#3a4656] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]"
+              className="rounded-[1.125rem] border-0 text-[#3a4656] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]"
             />
           </div>
         </div>

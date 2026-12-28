@@ -5,6 +5,7 @@ import { ArrowRight, Phone } from "lucide-react";
 import { HealthInsuranceWhatsApp } from "@/components/blog/health-insurance-whatsapp";
 import { HEALTH_INSURANCE_CONTACT, healthInsuranceWhatsApp } from "@/lib/blog/health-insurance-contact";
 import ctaPhoto from "@/public/photos/faqs/cta.webp";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * The health insurance enquiry call to action.
@@ -35,9 +36,9 @@ export function HealthInsuranceCta({
     return (
       <aside
         aria-label="Health insurance guidance"
-        className="cta-reveal my-2 flex flex-col gap-2 rounded-lg border border-[#bcd9ea] bg-[#f4f9fc] px-5 py-6 sm:px-7"
+        className="cta-reveal my-2 flex flex-col gap-2 rounded-[1.125rem] border border-[#bcd9ea] bg-[#f4f9fc] px-5 py-6 sm:px-7"
       >
-        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]">Health insurance guidance</p>
+        <p className="text-sm font-semibold text-[#1872a3]">Health insurance guidance</p>
         <p className="text-lg font-bold leading-snug text-[#122640]">Need help understanding health insurance?</p>
         <p className="text-[0.9375rem] leading-[1.7]">
           Speak directly with {name} about your health insurance requirement.
@@ -48,11 +49,11 @@ export function HealthInsuranceCta({
             web={links.web}
             label={`WhatsApp ${name}`}
             trackingLabel={trackingLabel}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-4 py-2 text-center text-[0.9375rem] font-semibold leading-snug text-white transition-colors duration-200 hover:bg-[#1872a3] sm:px-6"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-4 py-2 text-center text-[0.9375rem] font-semibold leading-snug text-white transition-colors duration-200 hover:bg-[#1872a3] sm:px-6"
           />
           <a
             href={`tel:${phone.e164}`}
-            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-[#122640] bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors duration-200 hover:bg-[#122640] hover:text-white"
+            className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-[#122640] bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors duration-200 hover:bg-[#122640] hover:text-white"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             Call {phone.display}
@@ -64,20 +65,18 @@ export function HealthInsuranceCta({
 
   return (
     <section aria-labelledby="health-cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-      <div className="cta-reveal relative mx-auto max-w-[1240px] overflow-hidden rounded-lg bg-[#0c1a2d] text-white">
+      <div className="cta-reveal relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
         <Image src={ctaPhoto} alt="" aria-hidden="true" fill sizes="(min-width: 1240px) 1240px, 100vw" className="object-cover" />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.95)_0%,rgba(12,26,45,.86)_55%,rgba(12,26,45,.5)_100%)]"
         />
         <div className="relative flex max-w-[42rem] flex-col gap-4 px-7 py-10 sm:px-14 md:py-[4.5rem]">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#7cc8ec]">Health insurance guidance</p>
+          <p className="text-sm font-semibold text-[#7cc8ec]">Health insurance guidance</p>
           <h2
             id="health-cta-h"
             className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white md:text-[2.625rem]"
-          >
-            Need help understanding health insurance?
-          </h2>
+          ><TwoTone text="Need help understanding health insurance?" dark /></h2>
           <p className="text-base leading-[1.7] text-[#d5e0ea]">
             Every health insurance policy has different coverage, exclusions, waiting periods and conditions. If
             you want to discuss your health insurance requirement, contact {name}.
@@ -88,11 +87,11 @@ export function HealthInsuranceCta({
               web={links.web}
               label={`WhatsApp ${name}`}
               trackingLabel={trackingLabel}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-5 py-2 text-center text-[0.9375rem] font-bold leading-snug text-[#122640] transition-colors duration-200 hover:bg-[#e8f5fb] sm:px-6"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-5 py-2 text-center text-[0.9375rem] font-bold leading-snug text-[#122640] transition-colors duration-200 hover:bg-[#e8f5fb] sm:px-6"
             />
             <a
               href={`tel:${phone.e164}`}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] border-[1.5px] border-[#329fd2] px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-[#329fd2] px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call {phone.display}

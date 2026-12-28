@@ -4,6 +4,7 @@ import Link from "next/link";
 import { MessageCircle, ArrowRight } from "lucide-react";
 import { SITE, telHref, whatsappHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Conversion block at the foot of every major page (spec section 26):
@@ -46,7 +47,7 @@ export function CtaBanner({
         <div className="rounded-3xl border border-primary/25 bg-accent/50 p-8 md:p-12">
           <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-14">
             <div>
-              <h2 className="text-2xl leading-[1.25] md:text-3xl md:leading-[1.2]">{title}</h2>
+              <h2 className="text-2xl leading-[1.25] md:text-3xl md:leading-[1.2]"><TwoTone text={title} /></h2>
               <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">{body}</p>
             </div>
 
@@ -54,7 +55,7 @@ export function CtaBanner({
               <Link
                 href="/contact/"
                 onClick={() => track("primary_cta_click", params)}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-secondary text-secondary-foreground transition-colors hover:bg-[#0c1a2d]"
               >
                 Start Your Business
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -64,7 +65,7 @@ export function CtaBanner({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("whatsapp_click", params)}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border-2 border-primary bg-card px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[1.125rem] border-2 border-primary bg-card px-7 font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Talk to an Expert

@@ -60,7 +60,7 @@ export function GuideLinks({
                   />
                 ) : null}
                 <div className="flex flex-1 flex-col p-5">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-primary-ink">
+                  <span className="text-sm font-semibold text-primary-ink">
                     {article.category}
                   </span>
                   <span className="mt-2 font-bold leading-snug text-secondary">

@@ -6,7 +6,6 @@ import {
   Compass,
   FileText,
   Lightbulb,
-  Plus,
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
@@ -29,6 +28,8 @@ import {
 } from "@/lib/schema";
 import { H1, H2, H2_DARK } from "@/lib/typography";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
+import { FaqList } from "@/components/pages/service-kit";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * Business Registration pillar (master rule 13).
@@ -170,17 +171,14 @@ const GUIDES = [
   .filter((article): article is NonNullable<typeof article> => article !== null);
 
 const EYEBROW =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]";
+  "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
-  "flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]";
+  "text-base font-semibold text-[#7cc8ec]";
 const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const LIFT =
   "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
 
-function Dash() {
-  return <span className="h-0.5 w-7 bg-[#329fd2]" aria-hidden="true" />;
-}
 
 function SectionHead({
   eyebrow,
@@ -197,12 +195,9 @@ function SectionHead({
     <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
       <div className="flex flex-col gap-3.5">
         <p className={EYEBROW}>
-          <Dash />
           {eyebrow}
         </p>
-        <h2 id={id} className={H2}>
-          {title}
-        </h2>
+        <h2 id={id} className={H2}><TwoTone text={title} /></h2>
       </div>
       {lead ? <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end">{lead}</p> : null}
     </div>
@@ -245,7 +240,6 @@ export default function BusinessRegistrationPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
             <div className="flex min-w-0 flex-col gap-[1.375rem]">
               <p className={EYEBROW_DARK}>
-                <Dash />
                 Business Registration
               </p>
               <h1
@@ -263,7 +257,7 @@ export default function BusinessRegistrationPage() {
               <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href="#finder"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
                 >
                   Find My Structure
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -272,7 +266,7 @@ export default function BusinessRegistrationPage() {
                   href="/contact/"
                   event="primary_cta_click"
                   params={{ label: "registration_hero" }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
                 >
                   Talk to an Expert
                 </TrackedLink>
@@ -290,9 +284,9 @@ export default function BusinessRegistrationPage() {
             </div>
 
             <div className="flex min-w-0 flex-col gap-2.5">
-              <p className="flex justify-between text-[0.6875rem] font-bold tracking-[0.14em] text-[#7cc8ec]">
-                <span>MORE CONTROL &amp; SCALE</span>
-                <span>SIMPLER</span>
+              <p className="flex justify-between text-sm font-semibold text-[#7cc8ec]">
+                <span>More control &amp; scale</span>
+                <span>Simpler</span>
               </p>
               {SERVICES.map((service) => {
                 const meta = STRUCTURE_META[service.slug];
@@ -303,9 +297,9 @@ export default function BusinessRegistrationPage() {
                     href={service.path}
                     event="service_card_click"
                     params={{ label: "registration_hero", registration_type: service.shortName }}
-                    className="group flex items-center gap-4 rounded-md border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#122640]"
+                    className="group flex items-center gap-4 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#122640]"
                   >
-                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#329fd2]/20">
+                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#329fd2]/20">
                       <Icon className="h-5 w-5 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -352,13 +346,13 @@ export default function BusinessRegistrationPage() {
                     href={service.path}
                     event="service_card_click"
                     params={{ label: "registration_cards", registration_type: service.shortName }}
-                    className={`flex flex-1 flex-col gap-3.5 rounded-lg border border-[#e3e9ef] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
+                    className={`flex flex-1 flex-col gap-3.5 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
                   >
                     <span className="flex items-center justify-between gap-2">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e8f5fb]">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
                         <Icon className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
                       </span>
-                      <span className="rounded-[3px] bg-[#e8f5fb] px-2 py-1 text-xs font-bold text-[#1872a3]">
+                      <span className="rounded-full bg-[#e8f5fb] px-2 py-1 text-xs font-bold text-[#1872a3]">
                         {meta.time}
                       </span>
                     </span>
@@ -389,12 +383,9 @@ export default function BusinessRegistrationPage() {
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
-              <Dash />
               Structure finder
             </p>
-            <h2 id="fd-h" className={H2_DARK}>
-              Three questions. One likely answer.
-            </h2>
+            <h2 id="fd-h" className={H2_DARK}><TwoTone text="Three questions. One likely answer." dark /></h2>
             <p className="text-base/[1.7] leading-[1.7] text-[#c9d6e3]">
               A quick starting point based on the factors that decide most structures. An advisor
               confirms it with you before anything is filed.
@@ -423,7 +414,7 @@ export default function BusinessRegistrationPage() {
             title="Four things that decide it."
             lead="Most structure decisions come down to these, in this order. If the first two point the same way, the choice is usually already made."
           />
-          <ol className="grid gap-px overflow-hidden rounded-lg border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-4">
             {DECIDING_FACTORS.map((item, i) => (
               <li
                 key={item.title}
@@ -476,15 +467,15 @@ export default function BusinessRegistrationPage() {
             {STAGES.map(({ key, title, body, icon: Icon }, i) => (
               <li
                 key={key}
-                className={`flex flex-col gap-3 rounded-lg border border-[#e3e9ef] bg-white px-[1.375rem] py-[1.625rem] ${LIFT}`}
+                className={`flex flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.375rem] py-[1.625rem] ${LIFT}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold tracking-[0.08em] text-[#1872a3]">STEP {i + 1}</span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#122640]">
+                  <span className="text-xs font-semibold text-[#1872a3]">STEP {i + 1}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#122640]">
                     <Icon className="h-[1.125rem] w-[1.125rem] text-white" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                 </div>
-                <p className="text-[0.8125rem] font-bold uppercase tracking-[0.06em] text-[#329fd2]">{key}</p>
+                <p className="text-sm font-semibold text-[#329fd2]">{key}</p>
                 <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-[#122640]">{title}</h3>
                 <p className="text-sm/[1.65] leading-[1.65]">{body}</p>
               </li>
@@ -499,12 +490,9 @@ export default function BusinessRegistrationPage() {
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
-              <Dash />
               What we handle
             </p>
-            <h2 id="hdl-h" className={H2_DARK}>
-              Every filing that can go wrong, handled.
-            </h2>
+            <h2 id="hdl-h" className={H2_DARK}><TwoTone text="Every filing that can go wrong, handled." dark /></h2>
             <p className="text-base/[1.7] leading-[1.7] text-[#c9d6e3]">
               Registration involves a sequence of filings, each of which can be rejected for a
               formatting or documentation reason. This is the part we take on.
@@ -528,7 +516,7 @@ export default function BusinessRegistrationPage() {
               is a separate application to a different authority, and for most new businesses it
               follows immediately once the PAN is issued.
             </p>
-            <p className="rounded-[4px] border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
@@ -553,12 +541,9 @@ export default function BusinessRegistrationPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               Where we work
             </p>
-            <h2 id="guj-h" className={H2}>
-              Registration support across Gujarat.
-            </h2>
+            <h2 id="guj-h" className={H2}><TwoTone text="Registration support across Gujarat." /></h2>
             <p className="text-base/[1.75] leading-[1.75]">
               Incorporation is filed through the MCA portal, so the process and the timeline are the
               same wherever you are. Our city pages cover the local business character of each
@@ -568,7 +553,7 @@ export default function BusinessRegistrationPage() {
               href="/gujarat/"
               event="gujarat_page_click"
               params={{ label: "registration_where" }}
-              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
             >
               Gujarat Coverage
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -581,7 +566,7 @@ export default function BusinessRegistrationPage() {
                   href={`/${city.slug}/`}
                   event="city_page_click"
                   params={{ city: city.name, label: "registration_where" }}
-                  className="flex flex-1 items-center justify-between gap-2 rounded-md border border-[#e3e9ef] px-3 py-4 text-sm sm:gap-2.5 sm:px-[1.125rem] sm:text-[0.9375rem] font-semibold text-[#122640] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-[#122640] hover:bg-[#122640] hover:text-white"
+                  className="flex flex-1 items-center justify-between gap-2 rounded-xl border border-[#e3e9ef] px-3 py-4 text-sm sm:gap-2.5 sm:px-[1.125rem] sm:text-[0.9375rem] font-semibold text-[#122640] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-[#122640] hover:bg-[#122640] hover:text-white"
                 >
                   <span>{city.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -597,35 +582,19 @@ export default function BusinessRegistrationPage() {
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
-              <Dash />
               FAQs
             </p>
-            <h2 id="faq-h" className={H2}>
-              Business registration questions.
-            </h2>
+            <h2 id="faq-h" className={H2}><TwoTone text="Business registration questions." /></h2>
             <a
               href="#finder"
-              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
+              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3]"
             >
               Try the Structure Finder
               <ArrowRight className="h-4 w-4 -rotate-90" aria-hidden="true" />
             </a>
           </div>
-          <div className="flex min-w-0 flex-col border-t border-[#dde4ec]">
-            {FAQS.map((item) => (
-              <details key={item.q} className="group border-b border-[#dde4ec]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[4px] py-[1.375rem] transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-white hover:px-3.5 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-[#122640]">{item.q}</h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[#cfd9e3] text-[#1872a3] transition-transform duration-200 group-open:rotate-45"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </summary>
-                <p className="pb-6 pr-12 text-[0.9375rem] leading-[1.75]">{item.a}</p>
-              </details>
-            ))}
+          <div className="min-w-0">
+            <FaqList faqs={FAQS} />
           </div>
           <StructureCallCta source="registration_pillar" className="lg:col-span-full" />
         </div>
@@ -636,21 +605,18 @@ export default function BusinessRegistrationPage() {
         <div className={`${CONTAINER} flex flex-col gap-8`}>
           <div className="flex flex-col gap-3.5">
             <p className={EYEBROW}>
-              <Dash />
               From the blog
             </p>
-            <h2 id="gd-h" className={H2}>
-              Guides that go deeper.
-            </h2>
+            <h2 id="gd-h" className={H2}><TwoTone text="Guides that go deeper." /></h2>
           </div>
           <ul className="grid gap-5 md:grid-cols-3">
             {GUIDES.map((guide) => (
               <li key={guide.slug} className="flex">
                 <Link
                   href={`/blog/${guide.slug}/`}
-                  className={`flex flex-1 flex-col gap-3 rounded-lg border border-[#e3e9ef] bg-white px-[1.625rem] py-7 ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.625rem] py-7 ${LIFT}`}
                 >
-                  <span className="text-xs font-bold uppercase tracking-[0.04em] text-[#1872a3]">
+                  <span className="text-sm font-semibold text-[#1872a3]">
                     {guide.category}
                   </span>
                   <span className="text-lg/[1.35] font-bold leading-[1.35] text-[#122640]">{guide.title}</span>
@@ -667,7 +633,7 @@ export default function BusinessRegistrationPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-lg bg-[#122640] text-white">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
           <div className="relative min-h-[15rem] flex-[1_1_100%] bg-[#0c1a2d] sm:flex-[0_1_16.25rem]">
             <Image
               src={LEADERSHIP.chairman.photo}
@@ -681,9 +647,7 @@ export default function BusinessRegistrationPage() {
           <h2
             id="cta-h"
             className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.5rem]"
-          >
-            Still deciding which structure to register?
-          </h2>
+          ><TwoTone text="Still deciding which structure to register?" dark /></h2>
           <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
             Tell us what the business does, who is involved and whether outside investment is
             likely. That is usually enough to narrow it to one option.
@@ -693,7 +657,7 @@ export default function BusinessRegistrationPage() {
               href="/contact/"
               event="primary_cta_click"
               params={{ label: "registration_footer_cta" }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
             >
               Start Your Business
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -705,7 +669,7 @@ export default function BusinessRegistrationPage() {
               external
               event="whatsapp_click"
               params={{ label: "registration_footer_cta" }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
             >
               WhatsApp an Expert
             </TrackedLink>

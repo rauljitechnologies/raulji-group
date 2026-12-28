@@ -66,9 +66,9 @@ export function LanguageDropdown({ locale, label }: { locale: Locale; label: str
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 items-center gap-1.5 rounded-[4px] border border-border px-2.5 text-sm font-semibold text-secondary transition-colors hover:border-primary-ink"
+        className="inline-flex h-11 items-center gap-1.5 btn-pill border border-border bg-white px-3 text-sm font-semibold text-secondary transition-colors hover:border-primary-ink group-data-[scrolled=true]/header:border-white/30 group-data-[scrolled=true]/header:bg-white/10 group-data-[scrolled=true]/header:text-white"
       >
-        <Globe className="h-4 w-4 shrink-0 text-primary-ink" aria-hidden="true" />
+        <Globe className="h-4 w-4 shrink-0 text-primary-ink group-data-[scrolled=true]/header:text-white" aria-hidden="true" />
         <span className="sr-only">{label}: </span>
         <span className="hidden min-[380px]:inline lg:hidden xl:inline">{LOCALE_META[locale].label}</span>
         <span className="min-[380px]:hidden lg:inline xl:hidden" aria-hidden="true">
@@ -80,7 +80,7 @@ export function LanguageDropdown({ locale, label }: { locale: Locale; label: str
       <ul
         id={id}
         hidden={!open}
-        className="absolute right-0 top-full z-50 mt-2 w-44 rounded-md border border-border bg-card p-1.5 shadow-elevated"
+        className="absolute right-0 top-full z-50 mt-2 w-44 rounded-xl border border-border bg-card p-1.5 shadow-elevated"
       >
         {links.map((link) => (
           <li key={link.code}>

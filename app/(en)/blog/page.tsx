@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -11,6 +11,8 @@ import { getPublishedPosts } from "@/lib/content";
 import { pageMeta } from "@/lib/seo";
 import { abs, breadcrumbSchema, faqSchema, graph, type Crumb } from "@/lib/schema";
 import { LEADERSHIP, SITE, telHref } from "@/lib/site";
+import { FaqList } from "@/components/pages/service-kit";
+import { TwoTone } from "@/components/ui/two-tone";
 
 // Rebuild hourly so anything published through Supabase appears without a
 // redeploy. The nine guides are compiled in and do not need it.
@@ -223,7 +225,7 @@ export default async function BlogPage() {
 
       {/* Still deciding. The Chairman's name and title are confirmed in lib/site.ts. */}
       <section aria-labelledby="exp-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-md border border-[#e3e9ef] bg-[#f4f7fa] transition duration-[400ms] hover:border-[#cfe6f3] hover:shadow-[0_30px_60px_-36px_rgba(18,38,64,0.35)]">
+        <div className="mx-auto flex max-w-[1240px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#f4f7fa] transition duration-[400ms] hover:border-[#cfe6f3] hover:shadow-[0_30px_60px_-36px_rgba(18,38,64,0.35)]">
           <div className="relative min-h-[17.5rem] flex-[1_1_100%] bg-[#122640] sm:flex-[0_1_18.75rem]">
             <Image
               src={LEADERSHIP.chairman.photo}
@@ -238,15 +240,13 @@ export default async function BlogPage() {
             </div>
           </div>
           <div className="flex min-w-0 flex-[1_1_26rem] flex-col justify-center gap-[1.125rem] p-7 sm:p-10 lg:p-[3.25rem]">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]">
+            <p className="text-sm font-semibold text-[#1872a3]">
               Still deciding?
             </p>
             <h2
               id="exp-h"
               className="text-balance text-2xl/[1.18] font-bold leading-[1.18] tracking-[-0.02em] text-[#122640] sm:text-[2.125rem]"
-            >
-              The guides explain the options. A conversation settles which one is yours.
-            </h2>
+            ><TwoTone text="The guides explain the options. A conversation settles which one is yours." /></h2>
             <p className="max-w-[35rem] text-[0.9375rem] leading-[1.7]">
               Leadership built on relationships. Trust built for the long term. Speak to the team
               that prepares the filings, before anything is submitted.
@@ -256,14 +256,14 @@ export default async function BlogPage() {
                 href="/contact/"
                 event="primary_cta_click"
                 params={{ label: "blog_still_deciding" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#1872a3] hover:shadow-[0_10px_22px_-10px_rgba(26,124,176,0.6)]"
               >
                 Talk to an Expert
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </TrackedLink>
               <Link
                 href="/compare/"
-                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#122640] px-5 text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white"
+                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#122640] px-5 text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white"
               >
                 Compare Structures
               </Link>
@@ -276,15 +276,13 @@ export default async function BlogPage() {
       <section aria-labelledby="ans-h" className="bg-[#0c1a2d] py-14 text-white md:py-24">
         <div className="mx-auto grid max-w-[1240px] gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]">
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7cc8ec]">
+            <p className="text-sm font-semibold text-[#7cc8ec]">
               Quick answers
             </p>
             <h2
               id="ans-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.14] tracking-[-0.02em] text-white sm:text-[2.5rem]"
-            >
-              The short version, before you read the guides.
-            </h2>
+            ><TwoTone text="The short version, before you read the guides." dark /></h2>
             <p className="text-[0.9375rem] leading-[1.7] text-[#c9d6e3]">
               Direct answers to the questions we are asked most. Each links to the guide that
               explains it in full.
@@ -304,31 +302,17 @@ export default async function BlogPage() {
               ) : null}
             </div>
           </div>
-          <div className="flex min-w-0 flex-col border-t border-white/[0.14]">
-            {QUICK_ANSWERS.map((item) => (
-              <details key={item.q} className="group border-b border-white/[0.14]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[4px] py-[1.375rem] transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-[#329fd2]/[0.08] hover:px-3.5 [&::-webkit-details-marker]:hidden">
-                  <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-white">
-                    {item.q}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-white/30 text-[#7cc8ec] transition-transform duration-200 group-open:rotate-45"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </span>
-                </summary>
-                <div className="flex flex-col gap-3 pb-6 pr-12">
-                  <p className="text-[0.9375rem] leading-[1.7] text-[#d5e0ea]">{item.a}</p>
-                  <Link
-                    href={`/blog/${item.slug}/`}
+          <div className="min-w-0">
+            <FaqList
+              dark
+              faqs={QUICK_ANSWERS}
+              after={(i) => <Link
+                    href={`/blog/${QUICK_ANSWERS[i]!.slug}/`}
                     className="self-start text-sm font-semibold text-[#7cc8ec] hover:text-white hover:underline"
                   >
-                    Read: {item.link} <span aria-hidden="true">→</span>
-                  </Link>
-                </div>
-              </details>
-            ))}
+                    Read: {QUICK_ANSWERS[i]!.link} <span aria-hidden="true">→</span>
+                  </Link>}
+            />
           </div>
         </div>
       </section>
@@ -337,22 +321,20 @@ export default async function BlogPage() {
       <section aria-labelledby="rel-h" className="pt-14 md:pt-24">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-5 sm:px-8">
           <div className="flex flex-col gap-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1872a3]">
+            <p className="text-sm font-semibold text-[#1872a3]">
               Related topics
             </p>
             <h2
               id="rel-h"
               className="text-[1.625rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#122640] sm:text-[2.25rem]"
-            >
-              If you would rather go straight to the detail.
-            </h2>
+            ><TwoTone text="If you would rather go straight to the detail." /></h2>
           </div>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {RELATED.map((link) => (
               <li key={link.href} className="flex">
                 <Link
                   href={link.href}
-                  className="flex flex-1 flex-col gap-2.5 rounded-md border border-[#e3e9ef] bg-white px-6 py-[1.625rem] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#329fd2] hover:bg-[#f4fafd] hover:shadow-[0_16px_32px_-18px_rgba(18,38,64,0.3)]"
+                  className="flex flex-1 flex-col gap-2.5 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-6 py-[1.625rem] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#329fd2] hover:bg-[#f4fafd] hover:shadow-[0_16px_32px_-18px_rgba(18,38,64,0.3)]"
                 >
                   <span className="flex items-center justify-between gap-3 text-[1.0625rem] font-bold text-[#122640]">
                     {link.label}
@@ -373,14 +355,12 @@ export default async function BlogPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 py-14 sm:px-8 md:py-24">
-        <div className="mx-auto grid max-w-[1240px] items-center gap-x-16 gap-y-7 rounded-md bg-[#122640] p-8 text-white sm:p-12 lg:grid-cols-2 lg:p-16">
+        <div className="mx-auto grid max-w-[1240px] items-center gap-x-16 gap-y-7 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-12 lg:grid-cols-2 lg:p-16">
           <div className="flex flex-col gap-3.5">
             <h2
               id="cta-h"
               className="text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.75rem]"
-            >
-              Ready to start your business?
-            </h2>
+            ><TwoTone text="Ready to start your business?" dark /></h2>
             <p className="max-w-[32.5rem] text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
               Tell us what you are building and we will help you choose the right structure before
               anything is filed.
@@ -392,7 +372,7 @@ export default async function BlogPage() {
                 href="/contact/"
                 event="primary_cta_click"
                 params={{ label: "blog_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
               >
                 Start Your Business
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -402,7 +382,7 @@ export default async function BlogPage() {
                 external
                 event="whatsapp_click"
                 params={{ label: "blog_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#329fd2]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#329fd2]"
               >
                 WhatsApp an Expert
               </TrackedLink>

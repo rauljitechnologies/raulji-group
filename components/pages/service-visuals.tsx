@@ -94,10 +94,10 @@ export function ProcessVisual({
           return (
             <li
               key={step.title}
-              className="relative flex flex-col gap-4 rounded-lg border border-white/[0.12] bg-white/[0.04] p-6"
+              className="relative flex flex-col gap-4 rounded-[1.125rem] border border-white/[0.12] bg-white/[0.04] p-6"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#329fd2]/15 ring-1 ring-[#329fd2]/40">
+                <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#329fd2]/15 ring-1 ring-[#329fd2]/40">
                   <Icon className="h-6 w-6 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <span
@@ -192,9 +192,9 @@ export function InfoCards({ service }: { service: RegistrationService }) {
   return (
     <ul className="grid content-start gap-4 sm:grid-cols-2">
       {infoGroups(service).map(({ title, icon: Icon, items }) => (
-        <li key={title} className="flex flex-col gap-3 rounded-lg border border-[#e3e9ef] bg-white p-5">
+        <li key={title} className="flex flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
           <span className="flex items-center gap-3">
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#e8f5fb]">
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#e8f5fb]">
               <Icon className="h-5 w-5 text-[#122640]" strokeWidth={1.7} aria-hidden="true" />
             </span>
             <h3 className="text-base font-bold leading-[1.3] text-[#122640]">{title}</h3>
@@ -280,9 +280,9 @@ export function VersusComparison({
         {rows.map((row) => (
           <li
             key={row.label}
-            className="grid gap-2 rounded-lg border border-[#e3e9ef] bg-white p-4 md:grid-cols-[1fr_9rem_1fr] md:items-center md:gap-5 md:p-5"
+            className="grid gap-2 rounded-[1.125rem] border border-[#e3e9ef] bg-white p-4 md:grid-cols-[1fr_9rem_1fr] md:items-center md:gap-5 md:p-5"
           >
-            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3] md:order-2 md:text-center">
+            <h3 className="text-sm font-semibold text-[#1872a3] md:order-2 md:text-center">
               {row.label}
             </h3>
             <p className="text-sm leading-[1.6] text-[#26354a] md:order-1 md:text-right">
@@ -315,11 +315,11 @@ export function LeadershipFigure({ className }: { className?: string }) {
   return (
     <figure
       className={cn(
-        "grid grid-cols-[minmax(0,11rem)_1fr] items-center gap-5 rounded-lg border border-white/[0.12] bg-white/[0.04] p-4 sm:grid-cols-[minmax(0,13rem)_1fr] sm:p-5",
+        "grid grid-cols-[minmax(0,11rem)_1fr] items-center gap-5 rounded-[1.125rem] border border-white/[0.12] bg-white/[0.04] p-4 sm:grid-cols-[minmax(0,13rem)_1fr] sm:p-5",
         className,
       )}
     >
-      <div className="relative aspect-square overflow-hidden rounded-md bg-[#122640]">
+      <div className="relative aspect-square overflow-hidden rounded-[1.125rem] bg-[#122640]">
         <Image
           src={chairman.photo}
           alt={`${chairman.name}, ${chairman.roles[0]}`}

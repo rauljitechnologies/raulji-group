@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaqList } from "@/components/pages/service-kit";
 import { ArrowRight, ExternalLink, Phone } from "lucide-react";
 
 import { ArticleBody } from "@/components/blog/article-body";
@@ -24,6 +25,7 @@ import { LEADERSHIP, SITE, whatsappHref } from "@/lib/site";
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
 import ctaPhoto from "@/public/photos/faqs/cta.webp";
 import { StructureCallCta, STRUCTURE_GUIDE_SLUGS } from "@/components/shared/structure-call-cta";
+import { TwoTone } from "@/components/ui/two-tone";
 
 /**
  * An article, laid out to the "Raulji Blog Detail" design (claude.ai/design).
@@ -101,7 +103,7 @@ export function ArticlePage({ article }: { article: Article }) {
               <Breadcrumbs crumbs={crumbs} inline />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase tracking-[0.12em]">
+            <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold">
               <Link
                 href="/blog/"
                 className="rounded-full border border-[#bcd9ea] bg-white px-3 py-1.5 text-[#1872a3] transition-colors duration-200 hover:border-[#329fd2] hover:text-[#122640]"
@@ -159,7 +161,7 @@ export function ArticlePage({ article }: { article: Article }) {
               sizes="(min-width: 1080px) 1016px, calc(100vw - 2.5rem)"
               priority
               placeholder="blur"
-              className="mx-auto w-full max-w-[63.5rem] rounded-lg"
+              className="mx-auto w-full max-w-[63.5rem] rounded-[1.125rem]"
             />
           </div>
         ) : null}
@@ -170,8 +172,8 @@ export function ArticlePage({ article }: { article: Article }) {
             <aside aria-label="On this page" className="min-w-0 xl:sticky xl:top-28 xl:w-[16.25rem] xl:flex-none">
               {/* A collapsed list below xl, so it does not push the first
                   paragraph off a phone screen; open beside the text above. */}
-              <details className="group rounded-lg border border-[#e3e9ef] xl:hidden">
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3] [&::-webkit-details-marker]:hidden">
+              <details className="group rounded-[1.125rem] border border-[#e3e9ef] xl:hidden">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-[#1872a3] [&::-webkit-details-marker]:hidden">
                   On this page
                   <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-open:rotate-45">
                     +
@@ -182,11 +184,11 @@ export function ArticlePage({ article }: { article: Article }) {
 
               <div className="hidden flex-col gap-6 xl:flex">
                 <nav className="flex flex-col gap-1">
-                  <p className="mb-2 text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]">On this page</p>
+                  <p className="mb-2 text-sm font-semibold text-[#1872a3]">On this page</p>
                   <TocLinks contents={contents} />
                 </nav>
                 {!healthCta ? (
-                  <div className="flex flex-col gap-3 rounded-lg border border-[#e3e9ef] bg-white p-5">
+                  <div className="flex flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
                     <p className="text-[0.9375rem] font-bold leading-snug text-[#122640]">
                       Have a question about your own situation?
                     </p>
@@ -197,7 +199,7 @@ export function ArticlePage({ article }: { article: Article }) {
                       href="/contact/"
                       event="primary_cta_click"
                       params={{ label: `blog_rail_${article.slug}` }}
-                      className="rounded-[4px] bg-[#122640] px-4 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1872a3]"
+                      className="btn-pill bg-[#122640] px-4 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#1872a3]"
                     >
                       Talk to an Expert <span aria-hidden="true">→</span>
                     </TrackedLink>
@@ -209,8 +211,8 @@ export function ArticlePage({ article }: { article: Article }) {
 
           <div className="flex min-w-0 max-w-[46.25rem] flex-1 flex-col gap-[1.375rem]">
             {/* The direct answer, above the fold and quotable. */}
-            <section aria-labelledby="key-takeaway" className="flex flex-col gap-3 rounded-lg bg-[#f4f7fa] px-5 py-6 sm:px-7">
-              <h2 id="key-takeaway" className="text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]">
+            <section aria-labelledby="key-takeaway" className="flex flex-col gap-3 rounded-[1.125rem] bg-[#f4f7fa] px-5 py-6 sm:px-7">
+              <h2 id="key-takeaway" className="text-sm font-semibold text-[#1872a3]">
                 {article.keyTakeaway.heading}
               </h2>
               <p className="text-base leading-[1.7] text-[#122640]">
@@ -232,7 +234,7 @@ export function ArticlePage({ article }: { article: Article }) {
             {/* Where to go next on the site, named per article. */}
             {article.services.length ? (
               <nav aria-labelledby="next-steps" className="mt-6 flex flex-col gap-4 border-t border-[#e3e9ef] pt-8">
-                <h2 id="next-steps" className="text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]">
+                <h2 id="next-steps" className="text-sm font-semibold text-[#1872a3]">
                   Next steps
                 </h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
@@ -240,7 +242,7 @@ export function ArticlePage({ article }: { article: Article }) {
                     <li key={service.href}>
                       <Link
                         href={service.href}
-                        className="group flex h-full flex-col gap-1 rounded-lg border border-[#e3e9ef] px-4 py-3.5 transition-colors duration-200 hover:border-[#329fd2]"
+                        className="group flex h-full flex-col gap-1 rounded-xl border border-[#e3e9ef] px-4 py-3.5 transition-colors duration-200 hover:border-[#329fd2]"
                       >
                         <span className="flex items-center gap-1.5 text-[0.9375rem] font-bold leading-snug text-[#122640]">
                           {service.label}
@@ -259,7 +261,7 @@ export function ArticlePage({ article }: { article: Article }) {
 
             {article.sources.length ? (
               <section aria-labelledby="sources" className="flex flex-col gap-3 border-t border-[#e3e9ef] pt-8">
-                <h2 id="sources" className="text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]">
+                <h2 id="sources" className="text-sm font-semibold text-[#1872a3]">
                   Sources
                 </h2>
                 <ul className="flex flex-col gap-3">
@@ -285,11 +287,11 @@ export function ArticlePage({ article }: { article: Article }) {
                 biography, and the contact number this article was assigned. */}
             <section
               aria-labelledby="author"
-              className="mt-4 flex flex-wrap items-start gap-5 rounded-lg border border-[#e3e9ef] p-6"
+              className="mt-4 flex flex-wrap items-start gap-5 rounded-[1.125rem] border border-[#e3e9ef] p-6"
             >
               <AuthorMark isPerson={isPerson} size={64} />
               <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-1.5">
-                <h2 id="author" className="text-xs font-bold uppercase tracking-[0.12em] text-[#1872a3]">
+                <h2 id="author" className="text-sm font-semibold text-[#1872a3]">
                   Written by
                 </h2>
                 <p className="text-[1.0625rem] font-bold text-[#122640]">{article.author.name}</p>
@@ -326,25 +328,8 @@ export function ArticlePage({ article }: { article: Article }) {
       {article.faqs.length ? (
         <section aria-labelledby="faqs" className="bg-[#f4f7fa] py-14 md:py-24">
           <div className="mx-auto flex max-w-[55rem] flex-col gap-7 px-5 sm:px-8">
-            <h2 id="faqs" className={H2_SECTION}>
-              Common questions
-            </h2>
-            <div className="flex flex-col border-t border-[#dde4ec]">
-              {article.faqs.map((faq, i) => (
-                <details key={faq.q} id={`faq-${i + 1}`} className="group border-b border-[#dde4ec]">
-                  <summary className="group/q flex cursor-pointer list-none items-center justify-between gap-5 py-[1.375rem] [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-[1.0625rem] font-semibold leading-[1.4] text-[#122640] transition-colors duration-200 group-hover/q:text-[#1872a3]">{faq.q}</h3>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-8 w-8 flex-none items-center justify-center rounded-full border border-[#cfd9e3] bg-white text-lg text-[#1872a3] transition-transform duration-200 group-open:rotate-45"
-                    >
-                      +
-                    </span>
-                  </summary>
-                  <p className="pb-6 pr-0 text-[0.9375rem] leading-[1.75] text-[#3a4656] sm:pr-12">{faq.a}</p>
-                </details>
-              ))}
-            </div>
+            <h2 id="faqs" className={H2_SECTION}><TwoTone text="Common questions" /></h2>
+            <FaqList faqs={article.faqs} idPrefix="faq" />
             {STRUCTURE_GUIDE_SLUGS.has(article.slug) ? (
               <StructureCallCta source={`guide_${article.slug}`} />
             ) : null}
@@ -356,9 +341,7 @@ export function ArticlePage({ article }: { article: Article }) {
         <section aria-labelledby="rel-h" className="py-14 md:py-24">
           <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-              <h2 id="rel-h" className={H2_SECTION}>
-                Keep reading
-              </h2>
+              <h2 id="rel-h" className={H2_SECTION}><TwoTone text="Keep reading" /></h2>
               <Link href="/blog/" className="text-[0.9375rem] font-bold text-[#1872a3] hover:text-[#122640] hover:underline">
                 All business guides <span aria-hidden="true">→</span>
               </Link>
@@ -378,23 +361,21 @@ export function ArticlePage({ article }: { article: Article }) {
         <HealthInsuranceCta variant="final" location={healthCta.location} trackingLabel={healthCta.trackingLabel} />
       ) : (
         <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-          <div className="cta-reveal relative mx-auto max-w-[1240px] overflow-hidden rounded-lg bg-[#0c1a2d] text-white">
+          <div className="cta-reveal relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
             <Image src={ctaPhoto} alt="" aria-hidden="true" fill sizes="(min-width: 1240px) 1240px, 100vw" className="object-cover" />
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.95)_0%,rgba(12,26,45,.86)_55%,rgba(12,26,45,.5)_100%)]"
             />
             <div className="relative flex max-w-[40rem] flex-col gap-4 px-7 py-10 sm:px-14 md:py-[4.5rem]">
-              <h2 id="cta-h" className="text-balance text-[1.75rem] font-bold text-white leading-[1.1] tracking-[-0.02em] md:text-[2.625rem]">
-                {article.cta.title}
-              </h2>
+              <h2 id="cta-h" className="text-balance text-[1.75rem] font-bold text-white leading-[1.1] tracking-[-0.02em] md:text-[2.625rem]"><TwoTone text={article.cta.title} dark /></h2>
               <p className="text-base leading-[1.7] text-[#d5e0ea]">{article.cta.body}</p>
               <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <TrackedLink
                   href="/contact/"
                   event="primary_cta_click"
                   params={{ label: `blog_footer_${article.slug}` }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-[4px] bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition-colors duration-200 hover:bg-[#e8f5fb]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition-colors duration-200 hover:bg-[#e8f5fb]"
                 >
                   Talk to an Expert
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -404,7 +385,7 @@ export function ArticlePage({ article }: { article: Article }) {
                   external
                   event="whatsapp_click"
                   params={{ label: `blog_footer_${article.slug}` }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center rounded-[4px] border-[1.5px] border-[#329fd2] px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
                 >
                   WhatsApp Us
                 </TrackedLink>
@@ -465,7 +446,7 @@ function RelatedCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/blog/${article.slug}/`}
-      className="flex flex-1 flex-col overflow-hidden rounded-lg border border-[#e3e9ef] bg-white transition-colors duration-200 hover:border-[#329fd2]"
+      className="flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-colors duration-200 hover:border-[#329fd2]"
     >
       {image ? (
         <Image
@@ -477,7 +458,7 @@ function RelatedCard({ article }: { article: Article }) {
         />
       ) : null}
       <div className="flex flex-col gap-2.5 px-[1.375rem] pb-6 pt-5">
-        <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1872a3]">{article.category}</p>
+        <p className="text-sm font-semibold text-[#1872a3]">{article.category}</p>
         <h3 className="text-pretty text-lg font-bold leading-[1.35] text-[#122640]">{article.title}</h3>
         <p className="text-[0.8125rem] text-[#5b6778]">{article.readMinutes} min read</p>
       </div>
