@@ -47,11 +47,10 @@ export interface SecondaryService {
   includes: string[];
   note?: string;
   /**
-   * The panel this page shows. These pages are compact by design, and the left
+   * The picture this page shows. These pages are compact by design, and the left
    * column runs out well before the enquiry form beside it does, which left a
    * blank half-page on every one of them. One image per service closes it.
-   * Pages in the same group share a panel; nothing here is drawn twice for the
-   * sake of having a different picture.
+   * Each page has its own photograph (docs/photo-sources.md).
    */
   image: ImageSlot;
   /**
@@ -136,7 +135,7 @@ export const SECONDARY_SERVICES: SecondaryService[] = [
       "Support through the claims process",
     ],
     note: "Policy terms, premiums and claim outcomes are set by the insurer, not by us. We help you understand and arrange cover; we do not underwrite it.",
-    image: "insurance",
+    image: "insurancePhoto",
     guides: [
       "health-insurance-policy-guide-india",
       "health-insurance-panchmahal-gujarat",
@@ -190,7 +189,7 @@ export const SECONDARY_SERVICES: SecondaryService[] = [
       "Cloud and infrastructure support",
     ],
     note: "Technology services are offered through Raulji Technologies at rauljitechnologies.com.",
-    image: "technologies",
+    image: "itPhoto",
     faqs: {
       heading: "Which brand does the technology work?",
       items: [
@@ -230,7 +229,7 @@ export const SECONDARY_SERVICES: SecondaryService[] = [
       "Analytics and reporting",
     ],
     note: "Digital marketing services are offered through Raulji Technologies at rauljitechnologies.com.",
-    image: "technologies",
+    image: "digitalPhoto",
     faqs: {
       heading: "Which brand does the marketing work?",
       items: [
@@ -268,7 +267,7 @@ export const SECONDARY_SERVICES: SecondaryService[] = [
       "Board meeting and minute record-keeping",
     ],
     note: "Statutory audit is required for a Private Limited Company from its first financial year regardless of turnover. Late ROC filing attracts additional fees that accrue over time.",
-    image: "compliance",
+    image: "pvtCompliancePhoto",
     guides: ["after-company-incorporation-compliance-checklist"],
     faqs: {
       heading: "Private Limited compliance questions, answered.",
@@ -317,7 +316,7 @@ export const SECONDARY_SERVICES: SecondaryService[] = [
       "Designated partner KYC",
     ],
     note: "Audit is required where turnover exceeds ₹40 lakh or contribution exceeds ₹25 lakh. Late filing of Form 8 or Form 11 attracts an additional fee that steps up the longer the delay runs.",
-    image: "compliance",
+    image: "llpCompliancePhoto",
     guides: ["after-company-incorporation-compliance-checklist"],
     faqs: {
       heading: "LLP compliance questions, answered.",

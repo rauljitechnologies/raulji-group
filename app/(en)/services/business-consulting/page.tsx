@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowRight, CircleCheck, MinusCircle } from "lucide-react";
-import { BrandImage } from "@/components/ui/brand-image";
 import { JsonLd } from "@/components/ui/json-ld";
 import {
   PhotoFigure,
@@ -26,7 +25,6 @@ import {
   SectionHead,
   ServiceHero,
 } from "@/components/pages/service-kit";
-import type { ImageSlot } from "@/lib/images";
 import { SERVICES } from "@/lib/services";
 import { AUTHORITY_DISCLAIMER, SITE } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -195,12 +193,8 @@ const FAQS: FAQ[] = [
 const QUICK_ANSWER =
   "Business consulting at Raulji Group is advisory work on specific business decisions: which structure to use, what has to be in place before starting, what changes as the business grows, and whether existing paperwork still matches how the business operates. It starts with a conversation about your situation and ends with a plan you can act on. Where the plan involves registration or MCA filings, we carry them out.";
 
-const PANEL: Record<string, ImageSlot> = {
-  "pvt-registration": "pvtStructure",
-  "llp-registration": "llpStructure",
-  "partnership-registration": "partnershipStructure",
-  "proprietorship-registration": "proprietorshipStructure",
-};
+/** Each structure's own hero photograph, so the card and the page it opens match. */
+const cards = Object.fromEntries(SERVICES.map((s) => [s.slug, resolvePhoto(s.slug, "hero")]));
 
 const GUIDES = [
   "how-to-choose-business-structure-india",
@@ -443,12 +437,13 @@ export default function BusinessConsultingPage() {
                   params={{ label: "consulting_related", registration_type: service.shortName }}
                   className={`flex flex-1 flex-col overflow-hidden ${CARD} ${LIFT}`}
                 >
-                  <BrandImage
-                    slot={PANEL[service.slug]}
-                    sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 100vw"
-                    aspect="aspect-[4/3]"
-                    className="rounded-none border-0"
-                  />
+                  {cards[service.slug] ? (
+                    <PhotoFigure
+                      photo={{ ...cards[service.slug]!, alt: "" }}
+                      sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 100vw"
+                      className="rounded-none"
+                    />
+                  ) : null}
                   <span className="flex flex-1 flex-col gap-2 p-6">
                     <span className="text-lg font-bold leading-[1.3] text-[#122640]">{service.name}</span>
                     <span className="flex-1 text-sm leading-[1.6]">{service.cardBlurb}</span>

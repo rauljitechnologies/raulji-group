@@ -16,6 +16,11 @@ import pvtStructure from "@/public/photos/private-limited-company-registration.w
 import llpStructure from "@/public/photos/llp-registration-india.webp";
 import partnershipStructure from "@/public/photos/partnership-firm-registration.webp";
 import proprietorshipStructure from "@/public/photos/proprietorship-registration.webp";
+import insurancePhoto from "@/public/photos/services/insurance-advisory.webp";
+import itPhoto from "@/public/photos/services/it-digital-solutions.webp";
+import digitalPhoto from "@/public/photos/services/digital-marketing.webp";
+import pvtCompliancePhoto from "@/public/photos/services/private-limited-compliance.webp";
+import llpCompliancePhoto from "@/public/photos/services/llp-compliance.webp";
 
 /**
  * The image slots from the plan in AUDIT.md.
@@ -153,6 +158,34 @@ export const IMAGES = {
   proprietorshipStructure: {
     src: proprietorshipStructure,
     alt: "A single owner in one unbroken ring: the person and the business are one legal entity",
+    placeholder: false,
+  },
+
+  /* Photographs for the compliance, insurance and technology pages.
+     Sources: docs/photo-sources.md. */
+  insurancePhoto: {
+    src: insurancePhoto,
+    alt: "Two women talking across a small table by a window",
+    placeholder: false,
+  },
+  itPhoto: {
+    src: itPhoto,
+    alt: "Two developers working at their screens in a bright office",
+    placeholder: false,
+  },
+  digitalPhoto: {
+    src: digitalPhoto,
+    alt: "A laptop and a phone showing charts on a wooden desk",
+    placeholder: false,
+  },
+  pvtCompliancePhoto: {
+    src: pvtCompliancePhoto,
+    alt: "A person writing in a notebook with a calculator in hand",
+    placeholder: false,
+  },
+  llpCompliancePhoto: {
+    src: llpCompliancePhoto,
+    alt: "Two people at a table, one holding a document and a pen",
     placeholder: false,
   },
 } as const satisfies Record<string, BrandImageEntry>;

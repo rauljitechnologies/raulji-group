@@ -18,13 +18,13 @@ import hiVillagesGodhra from "@/public/blog/health-insurance-villages-godhra-pan
 import hiKakanpur from "@/public/blog/health-insurance-kakanpur-panchmahal.webp";
 import hiTuwa from "@/public/blog/health-insurance-tuwa-panchmahal.webp";
 import hiKantadi from "@/public/blog/health-insurance-kantadi-panchmahal.webp";
-// Second batch of business guides, 23 Oct 2026 (scripts/gen-blog-images-batch2.py).
+// Second batch of business guides, 23 Oct 2026. Photographs since 28 Dec 2026: docs/photo-sources.md.
 import gstGujarat from "@/public/blog/gst-registration-gujarat.webp";
 import udyamMsme from "@/public/blog/udyam-registration-msme.webp";
 import gujaratShops from "@/public/blog/gujarat-shops-establishments-registration.webp";
 import partnershipDeed from "@/public/blog/partnership-deed-checklist.webp";
 import afterIncorporation from "@/public/blog/after-company-incorporation-checklist.webp";
-// Third batch, 23 Oct 2026 (scripts/gen-blog-images-batch3.py).
+// Third batch, 23 Oct 2026. Photographs since 28 Dec 2026: docs/photo-sources.md.
 import trademark from "@/public/blog/trademark-registration-india.webp";
 import fssai from "@/public/blog/fssai-registration-food-licence.webp";
 import iec from "@/public/blog/import-export-code-iec.webp";
@@ -131,47 +131,47 @@ export const BLOG_IMAGES = {
   },
   "gst-gujarat": {
     src: gstGujarat,
-    alt: "Diagram: GST thresholds, 40 lakh for goods and 20 lakh with services, and the state line",
+    alt: "A cloth merchant standing among folded and hanging fabrics at his stall",
   },
   "udyam-msme": {
     src: udyamMsme,
-    alt: "Diagram: micro, small and medium categories nested on investment and turnover axes",
+    alt: "A welder at work on steel sections in a dark workshop, sparks lighting the floor",
   },
   "gujarat-shops": {
     src: gujaratShops,
-    alt: "Diagram: intimation below ten workers, registration from ten, both within 60 days",
+    alt: "A covered arcade of clothing shops with shoppers walking between them",
   },
   "partnership-deed": {
     src: partnershipDeed,
-    alt: "Diagram: two partners either side of a deed with twelve clause rows, ten agreed and two still open",
+    alt: "Two people leaning over a table as one signs a document",
   },
   "after-incorporation": {
     src: afterIncorporation,
-    alt: "Timeline: board and auditor by 30 days, share certificates by 2 months, INC-20A by 180 days",
+    alt: "An open monthly planner with two pens lying across it",
   },
   trademark: {
     src: trademark,
-    alt: "Timeline from filing to registration, with a four-month opposition window after advertisement",
+    alt: "A brown glass jar with a blank white label on a kitchen counter",
   },
   fssai: {
     src: fssai,
-    alt: "Diagram: FSSAI registration up to 1.5 crore, state licence to 50 crore, central licence above",
+    alt: "Two cooks at a food stall, one tossing a pan over an open flame",
   },
   iec: {
     src: iec,
-    alt: "Diagram: trade between India and the world, with IEC equal to PAN and the April to June update",
+    alt: "Rows of shipping containers under cranes at a port",
   },
   "gst-returns": {
     src: gstReturns,
-    alt: "Diagram: a monthly filing line with one empty period still filed, and a quarterly line below it",
+    alt: "A calculator and a pen resting among receipts and a ledger book",
   },
   "gst-ecommerce": {
     src: gstEcommerce,
-    alt: "Diagram: a seller and a platform, with one buyer inside Gujarat and one across the state line",
+    alt: "An online seller checking her phone beside a laptop and packed parcels",
   },
   "gst-types": {
     src: gstTypes,
-    alt: "Diagram: a sale splitting into CGST and SGST inside the state, into IGST across it",
+    alt: "Hands entering figures on a calculator at a desk",
   },
 } as const satisfies Record<string, BlogImage>;
 
