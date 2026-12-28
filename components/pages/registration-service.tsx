@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
-import { resolvePhoto } from "@/components/ui/service-hero-image";
+import { PhotoFigure, resolvePhoto } from "@/components/ui/service-hero-image";
 import { VersusComparison } from "@/components/pages/service-visuals";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { LeadForm } from "@/components/forms/lead-form";
@@ -201,6 +201,9 @@ const PHOTOS: Record<"benefits" | "process" | "enquiry" | "cta", { src: StaticIm
 
 /** Hover zoom, see `.photo-zoom` in globals.css. The parent carries `group`. */
 const ZOOM = "object-cover photo-zoom";
+/** `sizes` for a photograph in one column, and for one across the page. */
+const HALF = "(min-width: 1240px) 530px, (min-width: 1024px) 45vw, 100vw";
+const WIDE = "(min-width: 1240px) 1176px, 100vw";
 const CARD_LIFT =
   "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
 const CHECK = (
@@ -253,8 +256,15 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
   const ownKey = COMPARISON_KEY[service.slug];
   const otherKey = other ? COMPARISON_KEY[other.slug] : undefined;
 
-  // A structure's own photograph for a scene, once supplied, replaces the design's.
-  const benefitsOwn = resolvePhoto(service.slug, "benefits");
+  // This structure's own photographs (lib/service-photos.ts). Each structure has
+  // a different set, so any scene may be absent and its section closes up.
+  const scene = (slot: string) => resolvePhoto(service.slug, slot);
+  const benefitsOwn = scene("benefits");
+  const heroOwn = scene("hero");
+  const introOwn = scene("intro");
+  const audienceOwn = scene("audience");
+  const documentsOwn = scene("documents");
+  const considerationsOwn = scene("considerations") ?? scene("after");
 
   /**
    * City pages that exist for this structure. Derived from the data so it can
@@ -304,6 +314,15 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         aria-labelledby="service-h1"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[5.5rem] text-white sm:pt-24"
       >
+        {heroOwn ? (
+          <>
+            <Image src={heroOwn.src} alt={heroOwn.alt} fill priority sizes="100vw" className="object-cover" />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.97)_0%,rgba(12,26,45,.92)_50%,rgba(12,26,45,.6)_100%)]"
+            />
+          </>
+        ) : null}
         <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
@@ -444,6 +463,8 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </ul>
             </div>
           </div>
+          <div className="flex min-w-0 flex-col gap-5">
+            {introOwn ? <PhotoFigure photo={introOwn} sizes={HALF} aspect="aspect-[16/10]" /> : null}
           <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
             <h3 id="glance-h" className="text-sm font-semibold text-[#122640]">
               {service.shortName} at a glance
@@ -458,6 +479,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             </dl>
             <p className="mt-4 text-xs leading-[1.6] text-[#5b6778]">{TIMELINE_DISCLAIMER}</p>
           </aside>
+          </div>
         </div>
       </section>
 
@@ -528,6 +550,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             title={`Who should choose ${noun}, and where does it not fit?`}
             lead="Worth weighing before you commit, because changing structure later is not free."
           />
+          {audienceOwn ? (
+            <PhotoFigure photo={audienceOwn} sizes={WIDE} aspect="aspect-[16/9] md:aspect-[21/8]" />
+          ) : null}
           <div className="grid gap-5 lg:grid-cols-2">
             <article className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
               <p className="flex items-center gap-3 text-lg font-bold text-[#122640]">
@@ -720,6 +745,8 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </div>
             ) : null}
           </div>
+          <div className="flex min-w-0 flex-col gap-5">
+            {documentsOwn ? <PhotoFigure photo={documentsOwn} sizes={HALF} aspect="aspect-[16/10]" /> : null}
           <aside className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] bg-[#122640] p-7 text-[#c9d6e3] sm:p-9">
             <h3 className="text-xl font-bold text-white">How the government process works</h3>
             <p className="text-sm font-semibold text-[#7cc8ec]">{service.authority}</p>
@@ -728,6 +755,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               {AUTHORITY_DISCLAIMER}
             </p>
           </aside>
+          </div>
         </div>
       </section>
 
@@ -798,6 +826,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             title={`What mistakes should you avoid with ${noun}?`}
             lead={`The problems we see most often with ${noun}, and how to avoid each one.`}
           />
+          {considerationsOwn ? (
+            <PhotoFigure photo={considerationsOwn} sizes={WIDE} aspect="aspect-[16/9] md:aspect-[21/8]" />
+          ) : null}
           <ul className="grid gap-5 md:grid-cols-2">
             {service.considerations.map((item) => (
               <li key={item.title} className={`${CARD} flex gap-4 p-6`}>

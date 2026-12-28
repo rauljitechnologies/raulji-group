@@ -48,7 +48,7 @@ Add this to every prompt so the set reads as one visual system:
 | Format | WebP, quality about 80. Next.js serves AVIF and WebP at responsive widths from this one file |
 | Hero | 1600 x 900 px (16:9) |
 | Everything else | 1600 x 1200 px (4:3). Two slots are shown at 4:5 and one at 21:9, so keep the subject centred with space around it |
-| Weight | Under 250 KB each |
+| Weight | Under 200 KB each, the budget scripts/seo-validate.mjs enforces |
 | Folder | `public/photos/services/`, under the exact filename below |
 
 ## Installing

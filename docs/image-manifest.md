@@ -3,6 +3,10 @@
 Generated from `public/` on 2026-10-17 by walking the directory and reading
 each file's real dimensions with `sharp`. 188 files, 11.4 MB on disk.
 
+Photographs added on 28 December 2026 (eleven guides, the service pages and the
+five secondary services) are listed with their sources in
+[photo-sources.md](photo-sources.md), not in the tables below.
+
 ## Source and licence policy
 
 | Class | Where it applies | Licence record |
