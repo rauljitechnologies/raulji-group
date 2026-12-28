@@ -255,7 +255,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
       {/* Close: an enquiry for our own services, a gateway for technology. */}
       {isTechnology ? (
         <section aria-labelledby="tech-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-6 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mx-auto flex max-w-[1328px] flex-col gap-6 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 id="tech-h" className="text-2xl font-bold leading-[1.2] text-white sm:text-[1.75rem]"><TwoTone text="Technology is a separate brand" dark /></h2>
               <p className="mt-3 leading-[1.7] text-[#c9d6e3]">

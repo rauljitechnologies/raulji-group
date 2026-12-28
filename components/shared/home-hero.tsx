@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Building2, Code2, Compass, ShieldCheck, type LucideIcon } from "lucide-react";
 import heroPhoto from "@/public/photos/home-hero.webp";
 
@@ -23,6 +24,7 @@ export function HomeHero({
   factsLabel,
   facts,
   aside,
+  callouts,
 }: {
   eyebrow: string;
   heading: React.ReactNode;
@@ -37,6 +39,8 @@ export function HomeHero({
   facts: { label: string; value: string; icon: LucideIcon }[];
   /** Optional card over the photograph, in place of the brand statement. */
   aside?: React.ReactNode;
+  /** Three services set over the photograph from lg, in place of `points`. */
+  callouts?: { title: string; body: string; href: string; icon: LucideIcon }[];
 }) {
   return (
     <>
@@ -46,7 +50,7 @@ export function HomeHero({
       >
         {/* Below lg the photograph sits under the copy; from lg it runs the full
             width behind it, and the wash keeps the copy on a plain ground. */}
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-5 pb-10 pt-8 sm:px-8 lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-14 lg:pb-14 lg:pt-8">
+        <div className="mx-auto grid max-w-[1328px] gap-10 px-5 pb-10 pt-8 sm:px-8 lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-14 lg:pb-14 lg:pt-8">
           <div className="flex flex-col gap-6 self-center">
             <p className="text-[1.0625rem] font-semibold text-[#1872a3]">{eyebrow}</p>
             <div className="flex flex-col gap-4">
@@ -61,7 +65,7 @@ export function HomeHero({
               </p>
             </div>
             {children}
-            <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-3">
+            <ul className={`mt-1 flex flex-wrap gap-x-6 gap-y-3 ${callouts ? "lg:hidden" : ""}`}>
               {points.map((label, i) => {
                 const Icon = POINT_ICONS[i] ?? Compass;
                 return (
@@ -74,7 +78,7 @@ export function HomeHero({
             </ul>
           </div>
 
-          <div className="relative -mx-5 flex min-h-[20rem] items-end px-5 pb-5 sm:-mx-8 sm:min-h-[26rem] sm:px-8 sm:pb-8 lg:static lg:mx-0 lg:min-h-0 lg:justify-end lg:p-0">
+          <div className={`relative -mx-5 flex min-h-[20rem] items-end px-5 pb-5 sm:-mx-8 sm:min-h-[26rem] sm:px-8 sm:pb-8 lg:static lg:mx-0 lg:min-h-0 lg:flex-col lg:items-end ${callouts ? "lg:justify-between" : "lg:justify-end"} lg:gap-10 lg:self-stretch lg:p-0`}>
             <div className="absolute inset-0 -z-10">
               <Image
                 src={heroPhoto}
@@ -90,6 +94,29 @@ export function HomeHero({
                 className="absolute inset-0 hidden bg-[linear-gradient(90deg,#f0f6fa_38%,rgba(240,246,250,0.86)_54%,rgba(240,246,250,0)_80%)] lg:block"
               />
             </div>
+            {callouts ? (
+              <ul className="hidden w-full flex-col gap-4 pt-6 lg:flex">
+                {callouts.map(({ title, body, href, icon: Icon }, i) => (
+                  <li key={title} className={["self-start", "self-end", "self-center"][i % 3]}>
+                    <Link
+                      href={href}
+                      className="flex items-center gap-3 rounded-2xl bg-[#122640] py-2.5 pl-2.5 pr-5 text-white shadow-[0_18px_40px_-20px_rgba(12,26,45,0.7)] transition-colors hover:bg-[#1872a3]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#1872a3]"
+                      >
+                        <Icon className="h-5 w-5" strokeWidth={1.7} />
+                      </span>
+                      <span className="flex flex-col">
+                        <span className="text-[0.9375rem] font-semibold leading-tight">{title}</span>
+                        <span className="mt-0.5 text-[0.8125rem] leading-tight text-[#d5e0ea]">{body}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
             {aside ?? (
               <p className="max-w-[20rem] rounded-[1.125rem] bg-[#122640] p-6 text-base/[1.5] font-medium text-white">
                 {statement}
@@ -102,7 +129,7 @@ export function HomeHero({
       {/* Verified facts only (master rule 13). One <dt> and one <dd> per group,
           the only shape a <dl> allows; the icon lives inside the <dd>. */}
       <section aria-label={factsLabel} className="bg-[#122640] text-white">
-        <dl className="mx-auto grid max-w-[1240px] px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
+        <dl className="mx-auto grid max-w-[1328px] px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           {facts.map(({ value, label, icon: Icon }) => (
             <div
               key={label}

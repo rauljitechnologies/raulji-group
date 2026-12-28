@@ -163,7 +163,7 @@ export function FaqExplorer({
   return (
     <>
       <section aria-labelledby="faq-h1" className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]">
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-7 px-5 pb-10 pt-6 sm:px-8 md:gap-10 md:pb-14 md:pt-8">
+        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-7 px-5 pb-10 pt-6 sm:px-8 md:gap-10 md:pb-14 md:pt-8">
           {breadcrumbs}
           <div className="flex max-w-[51.25rem] flex-col gap-5">{heroCopy}</div>
 
@@ -234,7 +234,7 @@ export function FaqExplorer({
 
       <section id="faqs" aria-label="Frequently asked questions" className="scroll-mt-24">
         <div className="border-b border-[#e3e9ef] bg-white">
-          <div className="faq-fade mx-auto max-w-[1240px] px-5 sm:px-8 [--d:200ms]">
+          <div className="faq-fade mx-auto max-w-[1328px] px-5 sm:px-8 [--d:200ms]">
             <div
               role="group"
               aria-label="Filter questions by topic"
@@ -274,7 +274,7 @@ export function FaqExplorer({
           </div>
         </div>
 
-        <div ref={listRef} className="mx-auto max-w-[1240px] px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-10">
+        <div ref={listRef} className="mx-auto max-w-[1328px] px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
             <div className="flex flex-wrap items-center gap-x-3 text-sm">
               <p aria-live="polite" className="font-semibold text-[#122640]">

@@ -154,7 +154,7 @@ export function ArticlePage({ article }: { article: Article }) {
 
         {/* Featured image. */}
         {image ? (
-          <div className="mx-auto max-w-[1240px] px-5 pt-7 sm:px-8 md:pt-12">
+          <div className="mx-auto max-w-[1328px] px-5 pt-7 sm:px-8 md:pt-12">
             <Image
               src={image.src}
               alt={image.alt}
@@ -167,7 +167,7 @@ export function ArticlePage({ article }: { article: Article }) {
         ) : null}
 
         {/* Contents rail and body. */}
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-10 px-5 py-10 sm:px-8 md:py-[4.5rem] xl:flex-row xl:items-start xl:gap-20">
+        <div className="mx-auto flex max-w-[1328px] flex-col gap-10 px-5 py-10 sm:px-8 md:py-[4.5rem] xl:flex-row xl:items-start xl:gap-20">
           {contents.length ? (
             <aside aria-label="On this page" className="min-w-0 xl:sticky xl:top-28 xl:w-[16.25rem] xl:flex-none">
               {/* A collapsed list below xl, so it does not push the first
@@ -339,7 +339,7 @@ export function ArticlePage({ article }: { article: Article }) {
 
       {related.length ? (
         <section aria-labelledby="rel-h" className="py-14 md:py-24">
-          <div className="mx-auto flex max-w-[1240px] flex-col gap-7 px-5 sm:px-8">
+          <div className="mx-auto flex max-w-[1328px] flex-col gap-7 px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
               <h2 id="rel-h" className={H2_SECTION}><TwoTone text="Keep reading" /></h2>
               <Link href="/blog/" className="text-[0.9375rem] font-bold text-[#1872a3] hover:text-[#122640] hover:underline">
@@ -361,7 +361,7 @@ export function ArticlePage({ article }: { article: Article }) {
         <HealthInsuranceCta variant="final" location={healthCta.location} trackingLabel={healthCta.trackingLabel} />
       ) : (
         <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-          <div className="cta-reveal relative mx-auto max-w-[1240px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
+          <div className="cta-reveal relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
             <Image src={ctaPhoto} alt="" aria-hidden="true" fill sizes="(min-width: 1240px) 1240px, 100vw" className="object-cover" />
             <div
               aria-hidden="true"

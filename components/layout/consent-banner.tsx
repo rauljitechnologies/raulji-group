@@ -91,7 +91,7 @@ export function ConsentBanner({ chrome }: { chrome: { consent: Chrome["consent"]
         aria-describedby="consent-body"
         className="fixed inset-x-0 bottom-0 z-[60] border-t border-[#2a3f5c] bg-[#0c1a2d] text-white shadow-[0_-12px_40px_-16px_rgba(0,0,0,0.5)]"
       >
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-4 sm:gap-5 sm:px-8 sm:py-5 lg:flex-row lg:items-center lg:gap-10 lg:py-6">
+        <div className="mx-auto flex max-w-[1328px] flex-col gap-4 px-5 py-4 sm:gap-5 sm:px-8 sm:py-5 lg:flex-row lg:items-center lg:gap-10 lg:py-6">
           <div className="flex min-w-0 flex-col gap-1.5">
             <p id="consent-heading" ref={headingRef} className="text-[0.9375rem] font-bold">
               {t.heading}

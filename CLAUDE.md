@@ -693,6 +693,11 @@ hero layout approved on 2026-12-25; the office-towers photograph is the same.
   white logo once it scrolls. Main buttons are brand blue `#1872a3` and turn navy on
   hover. Tinted sections are `#eef5fa`. All three changed 2026-12-28 at the client's
   request; the header had been blue and the buttons navy.
+- Second round, 2026-12-28, also asked for: content is up to 1264px wide inside a
+  1328px container, the hero sets three service labels over the photograph, the
+  registration cards carry photographs, "Why Raulji Group" is a row of photograph
+  cards (`components/shared/photo-cards.tsx`), and the enquiry panel lists what
+  happens next. The client does not want the header in the Technologies blue.
 - Homepage: the services and the five steps are tabs (`components/shared/home-tabs.tsx`).
   Every panel is in the HTML. Nothing advances by itself.
 - Inner pages follow it: sentence-case labels with no rule beside them, square icon

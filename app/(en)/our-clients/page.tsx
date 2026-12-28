@@ -138,7 +138,7 @@ const EYEBROW =
   "text-base font-semibold text-[#1872a3]";
 const EYEBROW_DARK =
   "text-base font-semibold text-[#7cc8ec]";
-const CONTAINER = "mx-auto max-w-[1240px] px-5 sm:px-8";
+const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 
 
@@ -173,7 +173,7 @@ export default function OurClientsPage() {
         aria-labelledby="cl-h"
         className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-12 pt-6 sm:px-8 md:gap-14 md:pb-20 md:pt-8">
+        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-12 pt-6 sm:px-8 md:gap-14 md:pb-20 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
@@ -460,7 +460,7 @@ export default function OurClientsPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 py-14 sm:px-8 md:py-24">
-        <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-16 gap-y-7 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-12 lg:p-16">
+        <div className="mx-auto flex max-w-[1328px] flex-wrap items-center justify-between gap-x-16 gap-y-7 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-12 lg:p-16">
           <div className="flex flex-[1_1_27.5rem] flex-col gap-3.5">
             <h2
               id="cta-h"

@@ -323,7 +323,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             />
           </>
         ) : null}
-        <div className="relative mx-auto flex max-w-[1240px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-24 md:pt-8">
+        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-24 md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
@@ -1076,7 +1076,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
          
-          className="mx-auto flex max-w-[1176px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white"
+          className="mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white"
         >
           <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#1b3350]">
             <Image

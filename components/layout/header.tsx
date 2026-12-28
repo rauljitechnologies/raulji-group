@@ -138,7 +138,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
       <div className="px-2 pt-2 min-[360px]:px-3 sm:px-4 sm:pt-2.5">
       <div
         className={cn(
-          "pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-full py-2 pl-4 pr-2 min-[360px]:pl-5 sm:gap-4 ring-1 transition-[background-color,box-shadow] duration-300 sm:pl-6",
+          "pointer-events-auto mx-auto flex max-w-[86rem] items-center justify-between gap-2 rounded-full py-2 pl-4 pr-2 min-[360px]:pl-5 sm:gap-4 ring-1 transition-[background-color,box-shadow] duration-300 sm:pl-6",
           scrolled
             ? "bg-[#122640] shadow-[0_18px_44px_-18px_rgba(12,26,45,0.75)] ring-white/15"
             : "bg-white shadow-[0_14px_36px_-20px_rgba(18,38,64,0.45)] ring-[#122640]/[0.06]",
