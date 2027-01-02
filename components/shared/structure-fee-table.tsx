@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
+import { Until } from "@/components/shared/until";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { LLP_OFFER } from "@/lib/offers";
 import { PROFESSIONAL_FEE, SERVICES } from "@/lib/services";
@@ -111,9 +112,11 @@ export function StructureFeeTable() {
                     <dt className="mb-1 text-sm text-th-muted">
                       Starting fee
                       {row.slug === "llp-registration" && LLP_OFFER ? (
-                        <span className="ml-2 rounded-full bg-th-deep px-2.5 py-1 text-xs font-semibold text-white">
-                          First LLP {LLP_OFFER.now}
-                        </span>
+                        <Until ends={LLP_OFFER.ends}>
+                          <span className="ml-2 rounded-full bg-th-deep px-2.5 py-1 text-xs font-semibold text-white">
+                            First LLP {LLP_OFFER.now}
+                          </span>
+                        </Until>
                       ) : null}
                     </dt>
                   </div>

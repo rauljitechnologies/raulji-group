@@ -718,13 +718,11 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
   from the legal pages. The photograph credits page was removed on 2027-01-03 along with
   the ten CC BY-SA photographs that needed it: never add a photograph that requires
   attribution.
-- Offers live in `lib/offers.ts`. On 2027-01-02 the client set the first: Raulji Group's
-  own fee is free on a customer's first LLP registration, and the customer pays the
-  government fees. Set it to null to end it everywhere: the hero card, the strip
-  at the top of English pages, the LLP page and the fee cards. The client turned down a
-  separate landing page for it. The homepage also shows the free
-  15-minute structure consultation. Add another offer, a limit or a deadline only when the
-  client has set it (rules 12 and 13).
+- Offers live in `lib/offers.ts` and are listed on `/offers/`, current and past. The LLP
+  offer (the group's fee free on a customer's first LLP, code LLPFREE) ends on 20 January
+  2027. A dated offer leaves every page by itself when it ends (`<Until>`) and moves to
+  past offers; never delete one that has run. Add an offer only with the client's own
+  terms and end date (rules 12 and 13). The client turned down a separate landing page.
 - New artwork is drawn, in `components/shared/illustrations.tsx`, and takes the page's
   colours. No AI-generated people or offices (rule 1).
 - Dharmendrasinh Raulji is the only person named or pictured as the group's. Do not add
