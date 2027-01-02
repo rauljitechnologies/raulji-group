@@ -56,6 +56,7 @@ import { getCity } from "@/lib/cities";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { QuestionPicker, type Question } from "@/components/shared/question-picker";
 import { HomeTabs } from "@/components/shared/home-tabs";
+import { LlpOfferCard } from "@/components/shared/llp-offer-card";
 import { HomeOffer } from "@/components/shared/home-offer";
 import { HomeHero } from "@/components/shared/home-hero";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
@@ -592,6 +593,7 @@ export default function HomePage() {
         facts={KEY_FACTS}
         services={HERO_SERVICES}
         offer={<HomeOffer />}
+        card={<LlpOfferCard />}
       >
         <p className="max-w-[36rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business

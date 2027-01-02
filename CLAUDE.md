@@ -720,7 +720,9 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
   attribution.
 - Offers live in `lib/offers.ts`. On 2027-01-02 the client set the first: Raulji Group's
   own fee is free on a customer's first LLP registration, and the customer pays the
-  government fees. Set it to null to end it everywhere. The homepage also shows the free
+  government fees. Set it to null to end it everywhere: the hero card, the strip
+  at the top of English pages, the LLP page and the fee cards. The client turned down a
+  separate landing page for it. The homepage also shows the free
   15-minute structure consultation. Add another offer, a limit or a deadline only when the
   client has set it (rules 12 and 13).
 - New artwork is drawn, in `components/shared/illustrations.tsx`, and takes the page's

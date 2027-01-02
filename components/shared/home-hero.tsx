@@ -30,6 +30,7 @@ export function HomeHero({
   facts,
   services,
   offer,
+  card,
 }: {
   eyebrow: string;
   heading: React.ReactNode;
@@ -42,6 +43,8 @@ export function HomeHero({
   services: HeroService[];
   /** Shown directly under the hero, above the service cards. */
   offer?: React.ReactNode;
+  /** Beside the headline, on the first screen. */
+  card?: React.ReactNode;
 }) {
   const [base, ...rest] = facts;
   return (
@@ -60,16 +63,24 @@ export function HomeHero({
           className="-z-20 object-cover object-[60%_50%]"
         />
         <div aria-hidden="true" className={cn("absolute inset-0 -z-10", HERO_WASH)} />
-        <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col justify-center px-5 py-10 sm:px-8">
-          <p className="text-base font-semibold text-th-glow-text">{eyebrow}</p>
-          <h1
-            id="hero-h"
-            className="mt-4 max-w-[50rem] text-balance text-[2.375rem] font-medium leading-[1.08] tracking-[-0.045em] text-white sm:text-[3.5rem] xl:text-[4.25rem]"
-          >
-            {heading}
-          </h1>
-          <p className="mt-5 text-pretty text-lg font-semibold tracking-[-0.01em] text-white sm:text-[1.375rem]">{brandLine}</p>
-          <div className="mt-4 flex flex-col items-start gap-8">{children}</div>
+        <div
+          className={cn(
+            "mx-auto grid w-full max-w-[1328px] flex-1 items-center gap-10 px-5 py-10 sm:px-8",
+            card && "lg:grid-cols-[1.35fr_1fr] lg:gap-12",
+          )}
+        >
+          <div className="min-w-0">
+            <p className="text-base font-semibold text-th-glow-text">{eyebrow}</p>
+            <h1
+              id="hero-h"
+              className="mt-4 max-w-[50rem] text-balance text-[2.375rem] font-medium leading-[1.08] tracking-[-0.045em] text-white sm:text-[3.5rem] xl:text-[4rem]"
+            >
+              {heading}
+            </h1>
+            <p className="mt-5 text-pretty text-lg font-semibold tracking-[-0.01em] text-white sm:text-[1.375rem]">{brandLine}</p>
+            <div className="mt-4 flex flex-col items-start gap-8">{children}</div>
+          </div>
+          {card}
         </div>
         <div className="hidden border-t border-white/20 bg-th-deeper/80 lg:block">
           <div className="mx-auto max-w-[1328px] px-8">
