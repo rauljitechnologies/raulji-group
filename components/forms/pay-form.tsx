@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Lock } from "lucide-react";
 import { SITE } from "@/lib/site";
@@ -143,6 +144,17 @@ export function PayForm() {
           <input name="email" type="email" autoComplete="email" required maxLength={200} className={FIELD} />
         </label>
       </div>
+      <p className="text-sm/[1.6]">
+        By continuing you accept our{" "}
+        <Link href="/terms/" className="font-semibold text-th-link underline underline-offset-4">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/refund-policy/" className="font-semibold text-th-link underline underline-offset-4">
+          Refund Policy
+        </Link>
+        . Government fees cannot be refunded once paid.
+      </p>
       {error ? (
         <p role="alert" className="rounded-xl bg-[#fdf1f0] px-4 py-3 text-[0.9375rem] text-[#a5281b]">
           {error}

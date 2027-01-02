@@ -182,6 +182,7 @@ const en: Chrome = {
     legal: [
       { name: "Privacy Policy", href: "/privacy/" },
       { name: "Terms of Service", href: "/terms/" },
+      { name: "Refund Policy", href: "/refund-policy/" },
     ],
     legalMore: [
       { name: "Disclaimer", href: "/disclaimer/" },
@@ -552,6 +553,8 @@ function translated(locale: TranslatedLocale): Chrome {
       legal: [
         { name: w.privacy, href: to("/privacy/") },
         { name: w.terms, href: to("/terms/") },
+        // English only, like the credits page.
+        { name: english(locale === "hi" ? "रिफ़ंड नीति" : "રિફંડ નીતિ"), href: "/refund-policy/" },
       ],
       legalMore: [
         { name: w.disclaimerLink, href: to("/disclaimer/") },
