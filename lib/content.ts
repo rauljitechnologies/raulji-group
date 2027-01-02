@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
 /**
- * Read-only content layer over the existing Supabase tables (blog_posts,
- * team_members). Both have public read policies for published/active rows.
+ * Read-only content layer over the existing Supabase table blog_posts, which
+ * has a public read policy for published rows.
  *
  * Queries run on the server, so the anon key is never needed in the browser.
  * When Supabase is not configured the helpers return empty results and the
@@ -32,16 +32,6 @@ export interface BlogPost {
   updated_at: string;
 }
 
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  bio: string | null;
-  linkedin_url: string | null;
-  photo_url: string | null;
-  display_order: number | null;
-}
-
 export async function getPublishedPosts(): Promise<BlogPost[]> {
   if (!client) return [];
   const { data, error } = await client
@@ -69,18 +59,4 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     return null;
   }
   return (data as BlogPost) ?? null;
-}
-
-export async function getTeamMembers(): Promise<TeamMember[]> {
-  if (!client) return [];
-  const { data, error } = await client
-    .from("team_members")
-    .select("id,name,role,bio,linkedin_url,photo_url,display_order")
-    .eq("active", true)
-    .order("display_order", { ascending: true });
-  if (error) {
-    console.error("Failed to load team members:", error.message);
-    return [];
-  }
-  return (data ?? []) as TeamMember[];
 }

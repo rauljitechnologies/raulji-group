@@ -33,6 +33,7 @@ import {
 } from "@/components/pages/service-kit";
 import { TimelineBars } from "@/components/shared/structure-cards";
 import { AFTER_PHOTOS, STEP_PHOTOS } from "@/lib/page-photos";
+import type { SceneName } from "@/components/shared/illustrations";
 import { PageFx } from "@/components/shared/page-fx";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { DocChecklist, ProcessTabs } from "@/components/shared/registration-interactive";
@@ -40,7 +41,6 @@ import type { ComparisonRow } from "@/lib/comparison";
 import { CITY_SERVICES, CITY_SERVICE_SLUGS } from "@/lib/city-services";
 import { getCity } from "@/lib/cities";
 import manifest from "@/lib/generated/sitemap-manifest.json";
-import type { ImageSlot } from "@/lib/images";
 import { SERVICES, STEP_ACTOR, getService, type RegistrationService } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import {
@@ -97,14 +97,6 @@ const COMPARISON_KEY: Record<string, keyof Omit<ComparisonRow, "feature">> = {
   "llp-registration": "llp",
   "partnership-registration": "partnership",
   "proprietorship-registration": "proprietorship",
-};
-
-/** The drawn panel for each structure, for the comparison header. */
-const PANEL: Record<string, ImageSlot> = {
-  "pvt-registration": "pvtStructure",
-  "llp-registration": "llpStructure",
-  "partnership-registration": "partnershipStructure",
-  "proprietorship-registration": "proprietorshipStructure",
 };
 
 /** Where the annual compliance that follows registration is covered, where we offer it. */
@@ -868,8 +860,8 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               lead={service.compareNote}
             />
             <VersusComparison
-              a={{ key: ownKey, name: service.shortName, panel: PANEL[service.slug] }}
-              b={{ key: otherKey, name: other.shortName, panel: PANEL[other.slug] }}
+              a={{ key: ownKey, name: service.shortName, scene: service.slug as SceneName }}
+              b={{ key: otherKey, name: other.shortName, scene: other.slug as SceneName }}
             />
           </div>
         </section>

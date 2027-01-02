@@ -3,6 +3,7 @@ import { ArrowRight, Check, Mail, MapPin, MessageCircle, Phone, type LucideIcon 
 
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Illustration } from "@/components/shared/illustrations";
 import { CONTACT_PHOTOS } from "@/lib/page-photos";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { ContactWizard, OpenStatus } from "@/components/forms/contact-wizard";
@@ -292,6 +293,7 @@ export default function ContactPage() {
                 </dd>
               </div>
             </dl>
+            <Illustration name="palace" className="mt-3" />
           </div>
           <div className="flex min-w-0 flex-col gap-4">
             <p className="text-sm font-semibold text-th-ink">

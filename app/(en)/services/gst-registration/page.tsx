@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CircleCheck, MinusCircle } from "lucide-react";
 import { BrandImage } from "@/components/ui/brand-image";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Illustration } from "@/components/shared/illustrations";
 import { PhotoBand } from "@/components/shared/photo-band";
 import { PAGE_PHOTOS } from "@/lib/page-photos";
 import {
@@ -286,6 +287,7 @@ export default function GstRegistrationPage() {
                 export and inter-state supply made by everyone sharing one PAN, across India.
                 Exempt sales count towards it even though no tax is charged on them.
               </p>
+              <Illustration name="truck" className="mt-3" />
             </div>
             <div className="flex min-w-0 flex-col gap-5">
               <h3 className="text-lg font-bold text-th-ink">

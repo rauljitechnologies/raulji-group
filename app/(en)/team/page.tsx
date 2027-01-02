@@ -1,20 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Linkedin, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { PageHeader } from "@/components/ui/page-header";
 import { JsonLd } from "@/components/ui/json-ld";
 import { CtaBanner } from "@/components/shared/cta-banner";
-import { getTeamMembers } from "@/lib/content";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import type { FAQ } from "@/lib/services";
 import { AUTHORITY_DISCLAIMER, SITE, LEADERSHIP, mailHref, telHref } from "@/lib/site";
 import chairmanPhoto from "@/public/leadership/dharmendrasinh-raulji.jpg";
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, personSchema, type Crumb } from "@/lib/schema";
+import { Illustration } from "@/components/shared/illustrations";
 import { TwoTone } from "@/components/ui/two-tone";
-
-export const revalidate = 3600;
 
 /*
  * The title, the description and the H1 all named registration and compliance
@@ -75,9 +73,7 @@ const crumbs: Crumb[] = [
   { name: "Team", path: "/team/" },
 ];
 
-export default async function TeamPage() {
-  const members = await getTeamMembers();
-
+export default function TeamPage() {
   return (
     <>
       <JsonLd data={graph(breadcrumbSchema(crumbs), personSchema(), faqSchema(FAQS))} />
@@ -152,93 +148,37 @@ export default async function TeamPage() {
         </div>
       </Section>
 
-      {members.length > 0 ? (
-        <Section>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {members.map((member) => (
-              <li key={member.id} className="rounded-2xl border border-border bg-card p-6">
-                {member.photo_url ? (
-                  <Image
-                    src={member.photo_url}
-                    alt=""
-                    width={96}
-                    height={96}
-                    className="h-24 w-24 rounded-full object-cover"
-                    unoptimized
-                  />
-                ) : (
-                  <span
-                    aria-hidden="true"
-                    className="brand-gradient flex h-24 w-24 items-center justify-center rounded-full text-2xl font-bold text-primary-foreground"
-                  >
-                    {member.name
-                      .split(" ")
-                      .map((part) => part[0])
-                      .slice(0, 2)
-                      .join("")}
-                  </span>
-                )}
-                <h2 className="mt-5 text-lg">{member.name}</h2>
-                <p className="text-sm font-medium text-primary-ink">{member.role}</p>
-                {member.bio ? (
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
-                ) : null}
-                {member.linkedin_url ? (
-                  <a
-                    href={member.linkedin_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-ink hover:underline"
-                  >
-                    <Linkedin className="h-4 w-4" aria-hidden="true" />
-                    LinkedIn
-                    <span className="sr-only"> profile of {member.name}</span>
-                  </a>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : (
-        /*
-          No placeholder profiles (master rule 13), and no placeholder heading
-          either. This block used to be headed "Team profiles are being
-          updated", which the audit flagged as visible placeholder text telling
-          every reader and crawler that the page is unfinished (TF-17). The
-          contact routes under it are genuinely useful, so the section keeps
-          them and is headed by what it actually offers. When the team table
-          has profiles, the branch above renders them instead and this never
-          shows.
-        */
-        <Section tone="muted">
-          <div className="grid gap-6 rounded-2xl border border-border bg-card p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
-            <div>
-              <h2 className="text-xl">Speak to the person who would handle your work</h2>
-              <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-                Raulji Group keeps a small team, so an enquiry reaches someone who does the work
-                rather than a call centre. Call or email and you will be speaking to the person who
-                would advise on the structure or prepare and file the application.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:w-[15rem] md:flex-col">
-              <a
-                href={telHref}
-                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 btn-pill border-2 border-primary px-5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
-              >
-                <Phone className="h-4 w-4" aria-hidden="true" />
-                {SITE.phone.display}
-              </a>
-              <a
-                href={mailHref}
-                className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 btn-pill border border-border px-5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary-ink"
-              >
-                <Mail className="h-4 w-4 text-primary-ink" aria-hidden="true" />
-                {SITE.email}
-              </a>
-            </div>
+      {/* Only the Chairman is named on this page, or anywhere on the site (client
+          instruction, 2027-01-02). The database team list is no longer read. */}
+      <Section tone="muted">
+        <div className="grid items-center gap-8 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:grid-cols-2 lg:gap-x-12">
+          <Illustration name="palace" className="lg:row-span-2" />
+          <div>
+            <h2 className="text-xl">Speak to the person who would handle your work</h2>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+              Raulji Group keeps a small team, so an enquiry reaches someone who does the work
+              rather than a call centre. Call or email and you will be speaking to the person who
+              would advise on the structure or prepare and file the application.
+            </p>
           </div>
-        </Section>
-      )}
+          <div className="flex flex-col gap-3 sm:flex-row lg:self-start">
+            <a
+              href={telHref}
+              className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 btn-pill border-2 border-primary px-5 text-sm font-semibold text-primary-ink transition-colors hover:bg-primary hover:text-secondary"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              {SITE.phone.display}
+            </a>
+            <a
+              href={mailHref}
+              className="inline-flex min-h-[3rem] flex-1 items-center justify-center gap-2 btn-pill border border-border px-5 text-sm font-semibold text-secondary transition-colors hover:border-primary hover:text-primary-ink"
+            >
+              <Mail className="h-4 w-4 text-primary-ink" aria-hidden="true" />
+              {SITE.email}
+            </a>
+          </div>
+        </div>
+      </Section>
 
       {/* Careers. A short note, not a centred display heading over two lines of
           text: there is no vacancy list to justify the weight.

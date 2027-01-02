@@ -23,9 +23,8 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import { BrandImage } from "@/components/ui/brand-image";
+import { Illustration, type SceneName } from "@/components/shared/illustrations";
 import { COMPARISON_ROWS, type ComparisonRow } from "@/lib/comparison";
-import type { ImageSlot } from "@/lib/images";
 import type { RegistrationService, Step } from "@/lib/services";
 import { LEADERSHIP } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -245,8 +244,8 @@ export function VersusComparison({
   a,
   b,
 }: {
-  a: { key: StructureKey; name: string; panel: ImageSlot };
-  b: { key: StructureKey; name: string; panel: ImageSlot };
+  a: { key: StructureKey; name: string; scene: SceneName };
+  b: { key: StructureKey; name: string; scene: SceneName };
 }) {
   const rows = VERSUS_ROWS.map((row) => {
     const source = row.value ?? COMPARISON_ROWS.find((r) => r.feature === row.feature);
@@ -259,12 +258,7 @@ export function VersusComparison({
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-5">
         {[a, b].map((side, i) => (
           <div key={side.key} className={cn("flex flex-col gap-3", i === 1 && "order-3")}>
-            <BrandImage
-              slot={side.panel}
-              sizes="(min-width: 1024px) 30rem, 45vw"
-              aspect="aspect-[16/9]"
-              className="border-th-line"
-            />
+            <Illustration name={side.scene} />
             <p className="text-center text-base font-extrabold text-th-ink sm:text-xl">{side.name}</p>
           </div>
         ))}

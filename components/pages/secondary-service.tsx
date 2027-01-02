@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleCheck, Info } from "lucide-react";
 import { BrandImage } from "@/components/ui/brand-image";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Illustration, SERVICE_SCENE } from "@/components/shared/illustrations";
 import { PhotoBand } from "@/components/shared/photo-band";
 import { PAGE_PHOTOS } from "@/lib/page-photos";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -153,6 +154,9 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
                 <Info className="mt-0.5 h-5 w-5 flex-none text-th-link" aria-hidden="true" />
                 <span>{service.note}</span>
               </p>
+            ) : null}
+            {SERVICE_SCENE[service.slug] ? (
+              <Illustration name={SERVICE_SCENE[service.slug] ?? "calendar"} className="mt-2" />
             ) : null}
           </div>
           <div className={`${TRAY} self-start`}>
