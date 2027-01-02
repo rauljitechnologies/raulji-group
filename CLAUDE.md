@@ -656,7 +656,7 @@ Gujarati.
   article. A test fails if a translation states a rupee amount its English
   article does not, so a change to a figure has to be made in all three. A new
   guide needs its slug in `lib/i18n/blog-slugs.ts` and both translations.
-- Not translated: the 25 city + service pages and `/image-credits/`. They carry
+- Not translated: the 25 city + service pages and `/refund-policy/`. They carry
   no hreflang.
 - City pages: each city has its own text in `lib/i18n/content/cities.ts`, and a
   test fails if two cities share any (rule 17).
@@ -714,9 +714,10 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
 - The footer follows rauljitechnologies.com's layout but holds only raulji.com's own
   pages, at the client's request: no link to, or social profile of, the sister brand.
   It names seven cities; the full list stays in the drawer. "See more about Raulji Group"
-  under the disclaimer opens four short texts. Disclaimer and Photograph Credits are off
-  the footer and linked from the legal pages; the credits also from the pages that show
-  CC BY-SA photographs. Keep that link: the licence needs it.
+  under the disclaimer opens four short texts. Disclaimer is off the footer and linked
+  from the legal pages. The photograph credits page was removed on 2027-01-03 along with
+  the ten CC BY-SA photographs that needed it: never add a photograph that requires
+  attribution.
 - Offers live in `lib/offers.ts`. On 2027-01-02 the client set the first: Raulji Group's
   own fee is free on a customer's first LLP registration, and the customer pays the
   government fees. Set it to null to end it everywhere. The homepage also shows the free

@@ -15,7 +15,6 @@ five secondary services) are listed with their sources in
 | Client-supplied photograph | `leadership/` portrait | Supplied by the client 2026-10-02, used with permission |
 | Client logos | `clients/` | Supplied by the client for the `/our-clients/` wall |
 | Unsplash | Most site and city photography | Unsplash Licence — no attribution required |
-| Wikimedia Commons, CC BY-SA 4.0 | Rajkot, Godhra, Dwarka, Junagadh city photography | **Attribution required.** Recorded in `lib/image-credits.ts` and published at `/image-credits/` |
 | Drawn panel | `raulji-group-*.webp` panels | Rendered by `scripts/gen-panels.py`, this project's own artwork |
 | Vector | `maps/*.svg` | This project's own artwork |
 
@@ -25,9 +24,9 @@ page already says, and their alt text describes the drawing rather than
 implying a photograph — see the note at the top of `lib/images.ts`.
 
 **Before adding an image:** if its licence or source is unknown, it does not
-ship. A Commons photograph added to `lib/city-photos.ts` without a matching
-entry in `lib/image-credits.ts` is published without the attribution its
-licence requires.
+ship. No photograph on the site needs attribution: the ten CC BY-SA photographs of
+Rajkot and Godhra, and the `/image-credits/` page that credited them, were removed
+on 2027-01-03 at the client's request. Do not add one that does.
 
 ## Technical standards applied
 
@@ -74,21 +73,11 @@ licence requires.
 | `photos/cities/gandhinagar/skyline-sunset.webp` | 1400x934 | webp | 35 kB | no |
 | `photos/cities/gandhinagar/sun-over-tower.webp` | 1920x2880 | webp | 31 kB | no |
 | `photos/cities/gandhinagar/tower-sunset.webp` | 1000x667 | webp | 20 kB | no |
-| `photos/cities/godhra/bus-stand.webp` | 1800x1013 | webp | 97 kB | **yes — CC BY-SA** |
-| `photos/cities/godhra/jain-temple.webp` | 1600x1067 | webp | 186 kB | **yes — CC BY-SA** |
-| `photos/cities/godhra/nehru-park.webp` | 1440x810 | webp | 166 kB | **yes — CC BY-SA** |
-| `photos/cities/godhra/railway-junction.webp` | 1920x1080 | webp | 106 kB | **yes — CC BY-SA** |
-| `photos/cities/godhra/ramsagar-lake.webp` | 1920x1080 | webp | 91 kB | **yes — CC BY-SA** |
 | `photos/cities/junagadh/mahabat-maqbara.webp` | 800x449 | webp | 45 kB | **yes — CC BY-SA** |
 | `photos/cities/office-cabin.webp` | 1000x638 | webp | 66 kB | no |
 | `photos/cities/office-desks.webp` | 1000x666 | webp | 32 kB | no |
 | `photos/cities/office-open-plan.webp` | 1000x667 | webp | 62 kB | no |
 | `photos/cities/office-workstations.webp` | 1000x667 | webp | 50 kB | no |
-| `photos/cities/rajkot/aji-dam.webp` | 1800x1197 | webp | 44 kB | **yes — CC BY-SA** |
-| `photos/cities/rajkot/city-aerial.webp` | 1920x1080 | webp | 173 kB | **yes — CC BY-SA** |
-| `photos/cities/rajkot/high-street-ring-road.webp` | 1920x1080 | webp | 136 kB | **yes — CC BY-SA** |
-| `photos/cities/rajkot/skyline-dusk.webp` | 1920x1080 | webp | 34 kB | **yes — CC BY-SA** |
-| `photos/cities/rajkot/watson-museum.webp` | 1440x960 | webp | 195 kB | **yes — CC BY-SA** |
 | `photos/cities/remote.webp` | 1000x565 | webp | 47 kB | no |
 | `photos/cities/structure-llp.webp` | 1000x562 | webp | 84 kB | no |
 | `photos/cities/structure-partnership.webp` | 1000x667 | webp | 64 kB | no |
@@ -291,17 +280,13 @@ Nothing exceeds 199 kB. The 17 files above 150 kB:
 - 199 kB — `photos/home-hero.webp` (1600x1067)
 - 196 kB — `photos/cities/vadodara/heritage-facade.webp` (1000x1333)
 - 196 kB — `photos/cities/vadodara/heritage-mural.webp` (1000x1333)
-- 195 kB — `photos/cities/rajkot/watson-museum.webp` (1440x960)
 - 195 kB — `photos/home-cta.webp` (1600x1067)
 - 193 kB — `photos/cities/vadodara/laxmi-vilas-palace.webp` (1920x1080)
 - 193 kB — `photos/services-hub/technology.webp` (1600x2220)
-- 186 kB — `photos/cities/godhra/jain-temple.webp` (1600x1067)
 - 185 kB — `photos/cities/dwarka/temple-street.webp` (1000x1778)
 - 183 kB — `photos/cities/vadodara/palace-monochrome.webp` (1920x1280)
 - 174 kB — `photos/cities/vadodara/palace-domes.webp` (1440x809)
-- 173 kB — `photos/cities/rajkot/city-aerial.webp` (1920x1080)
 - 166 kB — `photos/cities/gandhinagar/gift-city.webp` (1920x1080)
-- 166 kB — `photos/cities/godhra/nehru-park.webp` (1440x810)
 - 163 kB — `photos/city-services/hero-industry.webp` (1920x840)
 - 157 kB — `photos/cities/ahmedabad/old-city-rooftops.webp` (1600x556)
 - 151 kB — `photos/services-hub/stage.webp` (1600x900)

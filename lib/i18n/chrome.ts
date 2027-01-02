@@ -186,9 +186,6 @@ const en: Chrome = {
     ],
     legalMore: [
       { name: "Disclaimer", href: "/disclaimer/" },
-      // The CC BY-SA licence on the Rajkot and Godhra photographs requires
-      // this page to be reachable: see lib/image-credits.ts.
-      { name: "Photograph Credits", href: "/image-credits/" },
     ],
     contact: "Contact",
     place: `${SITE.locality}, ${SITE.region}, India`,
@@ -272,7 +269,6 @@ interface Words {
   privacy: string;
   terms: string;
   disclaimerLink: string;
-  credits: string;
   place: string;
   hours: string;
   talk: string;
@@ -339,7 +335,6 @@ const WORDS: Record<TranslatedLocale, Words> = {
     privacy: "गोपनीयता नीति",
     terms: "सेवा की शर्तें",
     disclaimerLink: "अस्वीकरण",
-    credits: "फ़ोटो क्रेडिट",
     place: "वडोदरा, गुजरात, भारत",
     hours: "सोमवार से शनिवार, सुबह 9:00 से शाम 7:00",
     talk: "हमारी टीम से बात करें",
@@ -413,7 +408,6 @@ const WORDS: Record<TranslatedLocale, Words> = {
     privacy: "ગોપનીયતા નીતિ",
     terms: "સેવાની શરતો",
     disclaimerLink: "અસ્વીકરણ",
-    credits: "ફોટો ક્રેડિટ",
     place: "વડોદરા, ગુજરાત, ભારત",
     hours: "સોમવારથી શનિવાર, સવારે 9:00 થી સાંજે 7:00",
     talk: "અમારી ટીમ સાથે વાત કરો",
@@ -553,12 +547,11 @@ function translated(locale: TranslatedLocale): Chrome {
       legal: [
         { name: w.privacy, href: to("/privacy/") },
         { name: w.terms, href: to("/terms/") },
-        // English only, like the credits page.
+        // English only.
         { name: english(locale === "hi" ? "रिफ़ंड नीति" : "રિફંડ નીતિ"), href: "/refund-policy/" },
       ],
       legalMore: [
         { name: w.disclaimerLink, href: to("/disclaimer/") },
-        { name: english(w.credits), href: "/image-credits/" },
       ],
       contact: w.contact,
       place: w.place,

@@ -1295,12 +1295,6 @@ export default function HomePage() {
               );
             })}
           </ul>
-          {/* The Rajkot and Godhra photographs are CC BY-SA, so their credits stay one click away. */}
-          <p className="mt-4 text-right text-[0.8125rem]">
-            <Link href="/image-credits/" className="link-target text-th-on underline-offset-4 hover:text-white hover:underline">
-              Photograph credits
-            </Link>
-          </p>
         </div>
       </section>
 

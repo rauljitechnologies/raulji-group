@@ -232,7 +232,7 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
 
       {/* The city in pictures. */}
       {place ? (
-        <section aria-label={`${city.name} in pictures`} className="pt-5 md:pt-8">
+        <section aria-label={`Business in ${city.name}`} className="pt-5 md:pt-8">
           <ul className={`${CONTAINER} grid grid-cols-2 gap-3 lg:grid-cols-4`}>
             {place.gallery.map((g) => (
               <li
@@ -257,11 +257,6 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               </li>
             ))}
           </ul>
-          <p className={`${CONTAINER} mt-3 text-right text-[0.8125rem]`}>
-            <Link href="/image-credits/" className="link-target text-th-muted underline-offset-4 hover:text-th-link hover:underline">
-              Photograph credits
-            </Link>
-          </p>
         </section>
       ) : null}
 
