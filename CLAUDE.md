@@ -711,8 +711,10 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
 - `PhotoBand` and `lib/page-photos.ts` add photographs to the pages that had few. They
   are licensed photographs already on the site. Captions name a subject and never claim
   that the people shown are the group's team or clients (rule 13).
-- The footer follows rauljitechnologies.com's. Its social icons are that brand's profiles
-  and are labelled so; Raulji Group has supplied none of its own.
+- The footer follows rauljitechnologies.com's layout but holds only raulji.com's own
+  pages, at the client's request: no link to, or social profile of, the sister brand.
+  It names seven cities; the full list stays in the drawer. Four dropdowns say what the
+  group does.
 - New artwork is drawn, in `components/shared/illustrations.tsx`, and takes the page's
   colours. No AI-generated people or offices (rule 1).
 - Dharmendrasinh Raulji is the only person named or pictured as the group's. Do not add
