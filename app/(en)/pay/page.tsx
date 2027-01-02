@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PayForm } from "@/components/forms/pay-form";
 import { CONTAINER, H2 } from "@/components/pages/service-kit";
 import { paymentConfig } from "@/lib/payments/razorpay";
+import { pageMeta } from "@/lib/seo";
 import { SITE, telHref } from "@/lib/site";
 
 /** Read per request, so adding the keys turns the page on without a code change. */
 export const dynamic = "force-dynamic";
 
 /** For clients who have a quote, not for search. Linked from nowhere. */
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Pay Raulji Group",
-  robots: { index: false, follow: false },
-};
+  description: "Pay an amount Raulji Group has already quoted to you in writing, by UPI, card or net banking.",
+  path: "/pay/",
+  noindex: true,
+});
 
 const BEFORE = [
   "Pay only an amount we have already confirmed to you in writing.",
