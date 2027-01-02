@@ -24,6 +24,7 @@ import {
   Scale,
   Settings2,
   ShieldCheck,
+  ShoppingBag,
   Target,
   TrendingUp,
   User,
@@ -293,14 +294,15 @@ const COMPANIES = [
     category: "Consulting, registration and compliance",
     icon: Compass,
     body: "The consulting and business-services arm of the group. It works with founders and business owners on the decisions that come before paperwork: which structure fits, what the obligations will be, and what has to be in place before the business can grow.",
+    together: "Not sure what applies to you? Start with a conversation. The structure is settled first, and the filing follows from it.",
     image: "services/business-consulting-india.webp",
     alt: "Two people in conversation across an office table",
     work: [
-      { label: "Business Consulting", href: "/services/business-consulting/", icon: Compass },
-      { label: "Business Registration", href: "/services/business-registration/", icon: Building2 },
-      { label: "GST Registration", href: "/services/gst-registration/", icon: ReceiptText },
-      { label: "Annual Compliance", href: "/services/pvt-compliance/", icon: ClipboardList },
-      { label: "Insurance Services", href: "/services/insurance/", icon: ShieldCheck },
+      { label: "Business Consulting", note: "Structure, planning and growth decisions", href: "/services/business-consulting/", icon: Compass },
+      { label: "Business Registration", note: "Private Limited, LLP, Partnership, Proprietorship", href: "/services/business-registration/", icon: Building2 },
+      { label: "GST Registration", note: "New registration, amendment, cancellation", href: "/services/gst-registration/", icon: ReceiptText },
+      { label: "Annual Compliance", note: "Yearly filings for companies and LLPs", href: "/services/pvt-compliance/", icon: ClipboardList },
+      { label: "Insurance Services", note: "Business and personal cover", href: "/services/insurance/", icon: ShieldCheck },
     ],
     href: "/services/business-consulting/",
     cta: "Explore Consulting",
@@ -310,15 +312,17 @@ const COMPANIES = [
     name: "Raulji Technologies",
     category: "Software, AI and digital",
     icon: Code2,
-    body: "The group's technology brand. It operates on its own website, where the full technology service catalogue lives.",
+    body: "The group's technology brand. It builds the software, websites and online stores a business runs on once it is set up, and looks after them as the business grows. It has its own team and its own website, where every service is explained in full.",
+    together: "Registering with us and need a website or software next? We introduce you to the technology team, so you do not have to explain your business twice.",
     image: "services/it-digital-solutions.webp",
     alt: "Two developers working at their screens",
     work: [
-      { label: "Software Development", icon: Code2 },
-      { label: "Web Applications", icon: Layers },
-      { label: "AI", icon: Lightbulb },
-      { label: "Cloud", icon: Cloud },
-      { label: "Digital Transformation", icon: TrendingUp },
+      { label: "Software Development", note: "Systems built around how a business works", icon: Code2 },
+      { label: "Web Applications", note: "Websites and portals that do a job", icon: Layers },
+      { label: "E-commerce", note: "Online stores, including Shopify and Magento", icon: ShoppingBag },
+      { label: "AI and Automation", note: "Repeated manual work, handled by software", icon: Lightbulb },
+      { label: "Cloud", note: "Hosting and running what has been built", icon: Cloud },
+      { label: "Digital Transformation", note: "Moving paper and spreadsheets to one system", icon: TrendingUp },
     ],
     href: SITE.technologies,
     cta: "Explore Raulji Technologies",
@@ -619,15 +623,20 @@ export default function HomePage() {
                     <ul className="grid w-full gap-2 sm:grid-cols-2">
                       {c.work.map((item) => {
                         const cls =
-                          "flex min-h-[3.25rem] items-center gap-3 rounded-xl border border-th-line bg-white px-4 py-2 text-[0.9375rem] font-medium text-th-ink";
+                          "flex h-full min-h-[4.25rem] items-center gap-3.5 rounded-xl border border-th-line bg-white px-4 py-3";
                         const inner = (
                           <>
-                            <item.icon className="h-5 w-5 shrink-0 text-th-link" strokeWidth={1.7} aria-hidden="true" />
-                            {item.label}
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-th-tint text-th-link">
+                              <item.icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-base/[1.3] font-semibold text-th-ink">{item.label}</span>
+                              <span className="mt-0.5 block text-sm/[1.4] text-th-muted">{item.note}</span>
+                            </span>
                           </>
                         );
                         return (
-                          <li key={item.label}>
+                          <li key={item.label} className="sm:last:odd:col-span-2">
                             {"href" in item ? (
                               <Link href={item.href} className={`${cls} group transition-colors hover:border-th-deep`}>
                                 {inner}
@@ -643,6 +652,7 @@ export default function HomePage() {
                         );
                       })}
                     </ul>
+                    <p className="border-l-[3px] border-th-accent pl-4 text-[0.9375rem]/[1.65] text-th-ink">{c.together}</p>
                     {c.external ? (
                       <TrackedLink
                         href={c.href}
