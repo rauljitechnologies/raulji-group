@@ -306,33 +306,6 @@ function Palace() {
   );
 }
 
-/** Questions: two founders, and what they want to ask. */
-function Questions() {
-  return (
-    <>
-      <Sun x={560} y={70} />
-      <rect className="fill-white" x="92" y="40" width="210" height="76" rx="20" />
-      <path className="fill-white" d="M168 112h34l-14 30z" />
-      {[60, 80].map((y, i) => (
-        <rect key={y} className={i ? "fill-th-tint2" : "fill-th-deep"} x="114" y={y} width={i ? 120 : 160} height="9" rx="4.5" />
-      ))}
-      <rect className="fill-th-deep" x="346" y="82" width="206" height="76" rx="20" />
-      <path className="fill-th-deep" d="M432 154h34l-20 30z" />
-      {[104, 124].map((y, i) => (
-        <rect key={y} className={i ? "fill-th-on3" : "fill-white"} x="368" y={y} width={i ? 110 : 150} height="9" rx="4.5" />
-      ))}
-      <circle className="fill-th-accent" cx="322" cy="62" r="24" />
-      <path className="stroke-white" d="M314 56c0-11 17-11 17 0 0 7-8 7-8 14m0 7v1" fill="none" strokeWidth="5" strokeLinecap="round" />
-      <Person x={186} y={150} s={1.6} />
-      <Person x={446} y={186} s={1.3} body="fill-th-mid2" />
-      <rect className="fill-th-deeper" x="60" y="292" width="520" height="20" rx="6" />
-      <path className="fill-th-on3" d="M276 292l12-58h86l12 58z" />
-      <rect className="fill-th-accent" x="524" y="262" width="26" height="30" rx="5" />
-      <Ground />
-    </>
-  );
-}
-
 const SCENES = {
   "pvt-registration": Company,
   "llp-registration": Llp,
@@ -343,7 +316,6 @@ const SCENES = {
   truck: Truck,
   screens: Screens,
   palace: Palace,
-  questions: Questions,
 } as const;
 
 export type SceneName = keyof typeof SCENES;

@@ -15,14 +15,6 @@ export interface HeroService {
   image: string;
 }
 
-/** Behind the key facts, in the order they are passed. */
-const FACT_PHOTOS = [
-  "cities/vadodara/palace-domes.webp",
-  "cities/rajkot/city-aerial.webp",
-  "services/business-consulting-strategy-discussion.webp",
-  "home-companyTech.webp",
-];
-
 /**
  * Homepage hero, in all three languages: one photograph across the whole
  * screen with a headline, one paragraph and two buttons over it, and a slim
@@ -44,9 +36,11 @@ export function HomeHero({
   /** Supporting copy and the calls to action. */
   children: React.ReactNode;
   factsLabel: string;
-  facts: { label: string; value: string; icon: LucideIcon }[];
+  /** The first is the headquarters, and is set over the photograph. */
+  facts: { label: string; value: string; note?: string; icon: LucideIcon }[];
   services: HeroService[];
 }) {
+  const [base, ...rest] = facts;
   return (
     <>
       <section
@@ -94,7 +88,7 @@ export function HomeHero({
         </div>
       </section>
 
-      <div className="bg-th-mist py-12 md:py-16">
+      <div className="bg-white py-12 md:py-16">
         <ul className="mx-auto grid max-w-[1328px] gap-3 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:gap-4">
           {services.map(({ title, body, href, icon: Icon, image }) => (
             <li key={href}>
@@ -130,35 +124,53 @@ export function HomeHero({
         </ul>
       </div>
 
-      {/* Verified facts only (master rule 13). One <dt> and one <dd> per group,
-          the only shape a <dl> allows; the icon lives inside the <dd>. */}
-      <section aria-label={factsLabel} className="border-t border-white/[0.14] bg-th-deeper py-10 text-white md:py-14">
-        <div className="mx-auto max-w-[1328px] px-5 sm:px-8">
-          <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-            {facts.map(({ value, label, icon: Icon }, i) => (
-              <div
-                key={label}
-                className="relative isolate flex min-h-[10.5rem] flex-col-reverse justify-start gap-1 overflow-hidden rounded-[1.125rem] bg-th-deep p-5"
-              >
-                <dt className="text-sm text-th-on">{label}</dt>
-                <dd className="flex flex-col gap-3 text-lg font-semibold tracking-[-0.01em]">
-                  <span aria-hidden="true" className="absolute inset-0 -z-10">
-                    <Image
-                      src={`/photos/${FACT_PHOTOS[i % FACT_PHOTOS.length]}`}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 100vw"
-                      className="object-cover"
-                    />
-                    <span className="absolute inset-0 bg-[linear-gradient(0deg,rgb(var(--th-deeper)/0.95)_20%,rgb(var(--th-deeper)/0.45)_100%)]" />
-                  </span>
-                  <Icon className="h-6 w-6 text-th-glow-text" strokeWidth={1.6} aria-hidden="true" />
-                  {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+      {/* Verified facts only (master rule 13). One <dt> and one or two <dd> per
+          group, the only shape a <dl> allows. */}
+      <section aria-label={factsLabel} className="bg-th-mist py-14 md:py-20">
+        <dl className="mx-auto grid max-w-[1328px] gap-4 px-5 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:gap-6">
+          {base ? (
+            <div className="relative isolate flex min-h-[21rem] flex-col justify-end overflow-hidden rounded-[1.5rem] bg-th-mid2 p-6 text-white sm:min-h-[26rem] sm:p-10 lg:row-span-3">
+              <dt className="order-1 flex items-center gap-2.5 text-base font-medium text-th-on2">
+                <base.icon className="h-5 w-5 text-th-glow-text" strokeWidth={1.8} aria-hidden="true" />
+                {base.label}
+              </dt>
+              <dd className="order-2 mt-2 text-[2rem] font-medium leading-[1.1] tracking-[-0.04em] sm:text-[2.75rem]">
+                <span aria-hidden="true" className="absolute inset-0 -z-10">
+                  <Image
+                    src="/photos/cities/vadodara/laxmi-vilas-palace.webp"
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 44rem, 100vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute inset-0 bg-[linear-gradient(0deg,rgb(var(--th-darkest)/.92)_0%,rgb(var(--th-darkest)/.45)_38%,rgb(var(--th-darkest)/0)_68%)]" />
+                </span>
+                {base.value}
+              </dd>
+              {base.note ? (
+                <dd className="order-3 mt-3 max-w-[32rem] text-base leading-[1.65] text-th-on2">{base.note}</dd>
+              ) : null}
+            </div>
+          ) : null}
+          {rest.map(({ label, value, note, icon: Icon }) => (
+            <div
+              key={label}
+              className="grid grid-cols-[3.25rem_1fr] content-center gap-x-5 rounded-[1.5rem] border border-th-line bg-white p-6 sm:p-7"
+            >
+              <dt className="col-start-2 text-[0.9375rem] text-th-muted">{label}</dt>
+              <dd className="col-start-2 mt-0.5 text-xl font-semibold leading-snug tracking-[-0.02em] text-th-ink sm:text-2xl/[1.3]">
+                <span
+                  aria-hidden="true"
+                  className="float-left -ml-[4.5rem] -mt-5 flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-th-deep text-white"
+                >
+                  <Icon className="h-6 w-6" strokeWidth={1.6} />
+                </span>
+                {value}
+              </dd>
+              {note ? <dd className="col-start-2 mt-1.5 text-[0.9375rem] leading-[1.6] text-th-body">{note}</dd> : null}
+            </div>
+          ))}
+        </dl>
       </section>
     </>
   );
