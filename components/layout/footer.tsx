@@ -3,148 +3,210 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, MapPin, Minus, Plus } from "lucide-react";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import type { Chrome, FooterLink } from "@/lib/i18n/chrome";
 import type { Locale } from "@/lib/i18n/config";
-import { SITE, telHref, mailHref } from "@/lib/site";
+import { LEADERSHIP, SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
+import palace from "@/public/photos/cities/vadodara/laxmi-vilas-palace.webp";
 import logoWhite from "@/public/raulji-group-logo-white.png";
 
-const TILE =
-  "flex min-h-[5.5rem] min-w-0 items-center gap-4 rounded-[1.125rem] border border-white/[0.14] bg-white/[0.05] px-5 py-4 text-base sm:px-6";
-
-function TileIcon({ icon: Icon }: { icon: LucideIcon }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-th-glow-text"
-    >
-      <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} />
-    </span>
-  );
-}
+/** Small strings that are only used here. */
+const LABELS: Record<Locale, { talk: string; top: string; social: string }> = {
+  en: { talk: "Talk to us", top: "Back to top", social: "Follow Raulji Technologies" },
+  hi: { talk: "हमसे बात करें", top: "ऊपर जाएँ", social: "Raulji Technologies को फ़ॉलो करें" },
+  gu: { talk: "અમારી સાથે વાત કરો", top: "ઉપર જાઓ", social: "Raulji Technologies ને ફૉલો કરો" },
+};
 
 /**
- * Corporate footer (master rule 30).
- *
- * In the order someone at the bottom of a page needs them: the brand line, the
- * ways to reach the group, then the site, then the legal line. No city list (it lives in the shared drawer), and nothing for Rentals
- * or Land Investment, which are discontinued.
+ * Raulji Technologies' own profiles, as its website links them. Labelled as
+ * that brand's, because Raulji Group has supplied no profiles of its own: a
+ * bare row of icons here would claim these are the group's (master rule 13).
+ */
+const SOCIAL = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/raulji-technologies",
+    path: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6c.6-1 1.9-1.9 3.7-1.9 3.3 0 4.5 2 4.5 5.3V21h-4v-5.6c0-1.6-.5-2.6-1.9-2.6-1.5 0-2.1 1.1-2.1 2.6V21h-4z",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/rauljitechnologies/",
+    path: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3zm4 2.75a4.25 4.25 0 1 1 0 8.5 4.25 4.25 0 0 1 0-8.5zm0 2a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5zM16.9 6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/rauljitechnologies",
+    path: "M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z",
+  },
+  {
+    name: "YouTube",
+    href: "https://www.youtube.com/@rauljitechnologies",
+    path: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800zM10 15V9l5.2 3z",
+  },
+  {
+    name: "X",
+    href: "https://x.com/rauljitech",
+    path: "M17.5 4h3l-6.6 7.500L21.7 20h-6.100l-4.8-6.200L5.3 20h-3l7.1-8.100L2 4h6.200l4.3 5.700zm-1.1 14.200h1.700L7.3 5.700H5.500z",
+  },
+];
+
+/**
+ * Corporate footer (master rule 30), laid out like rauljitechnologies.com's at
+ * the client's request (2027-01-02): a picture band with the way in, then on
+ * white the contact details beside the link columns, then social profiles and
+ * the legal line. No city list, which lives in the shared drawer.
  *
  * Links and wording come from lib/i18n/chrome.ts, one set per language.
  */
 export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
   const t = chrome.footer;
+  const l = LABELS[locale];
+  const place =
+    "btn-pill inline-flex min-h-[3.25rem] items-center justify-center gap-2 border-[1.5px] border-white/50 px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:border-white hover:bg-white/10";
 
   return (
-    <footer className="bg-th-deeper text-secondary-foreground" aria-labelledby="footer-heading">
+    <footer className="bg-white text-th-body" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
-        Raulji Group
+        {SITE.name}
       </h2>
 
-      {/* 1. The mark, the brand line and the way in. */}
-      <div className="container-wide grid gap-x-16 gap-y-8 pb-10 pt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pb-12 lg:pt-20">
-        <div>
+      {/* 1. The brand line and the way in, over Vadodara. */}
+      <div className="relative isolate overflow-hidden bg-th-deep text-white">
+        <Image src={palace} alt="" fill sizes="100vw" className="-z-20 object-cover object-[50%_60%]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-th-deep/85 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(var(--th-deep)/.97)_0%,rgb(var(--th-deep)/.86)_45%,rgb(var(--th-deep)/.35)_100%)]"
+        />
+        <div className="container-wide flex flex-col items-start gap-7 py-14 md:py-20 lg:py-24">
           <Link href={chrome.homeHref} aria-label={`${SITE.name} home`} className="inline-block">
             <Image src={logoWhite} alt={SITE.name} className="h-11 w-auto sm:h-12" sizes="190px" />
           </Link>
-          <p className="mt-8 max-w-[44rem] text-balance text-[1.75rem] font-bold leading-[1.18] tracking-[-0.025em] sm:text-[2.5rem]">
+          <p className="max-w-[44rem] text-balance text-[1.875rem] font-medium leading-[1.14] tracking-[-0.035em] sm:text-[2.75rem]">
             {t.statement}
           </p>
-        </div>
-        <Link
-          href={chrome.contactHref}
-          onClick={() => track("primary_cta_click", { label: "footer" })}
-          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 justify-self-start btn-pill bg-white px-7 text-[0.9375rem] font-bold text-th-ink transition-colors hover:bg-th-tint"
-        >
-          {t.cta}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </div>
-
-      {/* 2. Three ways to reach the group, large enough to tap. */}
-      <address className="container-wide grid gap-3 not-italic md:grid-cols-3 md:gap-4">
-        <a
-          href={telHref}
-          onClick={() => track("phone_click", { label: "footer" })}
-          className={`${TILE} transition-colors hover:border-th-glow-text/60 hover:bg-white/[0.09]`}
-        >
-          <TileIcon icon={Phone} />
-          <span className="font-semibold">{SITE.phone.display}</span>
-        </a>
-        <a
-          href={mailHref}
-          onClick={() => track("email_click", { label: "footer" })}
-          className={`${TILE} transition-colors hover:border-th-glow-text/60 hover:bg-white/[0.09]`}
-        >
-          <TileIcon icon={Mail} />
-          <span className="font-semibold">{SITE.email}</span>
-        </a>
-        <p className={TILE}>
-          <TileIcon icon={MapPin} />
-          <span>
-            <span className="block font-semibold">{t.place}</span>
-            <span className="mt-0.5 block text-sm text-white/70">{t.hours}</span>
-          </span>
-        </p>
-      </address>
-
-      {/* 3. The site. */}
-      <div className="container-wide grid gap-x-10 gap-y-8 py-12 md:grid-cols-3 lg:grid-cols-[1.5fr_1.15fr_1fr_1fr] lg:py-16">
-        <div className="md:col-span-3 lg:col-span-1">
-          <p className="max-w-[20rem] text-lg/[1.4] font-bold text-th-glow-text">{t.tagline}</p>
-          <p className="mt-4 max-w-[24rem] text-[0.9375rem] leading-relaxed text-white/75">{t.about}</p>
-        </div>
-
-        {t.columns.map((column) => (
-          <FooterColumn key={column.heading} column={column} />
-        ))}
-      </div>
-
-      {/* 4. Locations, language and the legal line. */}
-      <div className="border-t border-white/10">
-        <div className="container-wide py-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[36rem] text-base leading-[1.7] text-th-on2">{t.about}</p>
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+            <Link
+              href={chrome.contactHref}
+              onClick={() => track("primary_cta_click", { label: "footer" })}
+              className="btn-pill inline-flex min-h-[3.25rem] items-center justify-center gap-2 bg-white px-7 text-[0.9375rem] font-bold text-th-link transition-colors hover:bg-th-tint"
+            >
+              {t.cta}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
             {locale === "en" ? (
-              <LocationDrawerTrigger
-                source="footer"
-                className="inline-flex min-h-[2.75rem] items-center gap-2 self-start btn-pill border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
-              >
-                <MapPin className="h-4 w-4 text-th-glow-text" aria-hidden="true" />
+              <LocationDrawerTrigger source="footer" className={place}>
+                <MapPin className="h-4 w-4" aria-hidden="true" />
                 {t.locations}
               </LocationDrawerTrigger>
             ) : (
-              <Link
-                href={`/${locale}/gujarat/#cities`}
-                className="inline-flex min-h-[2.75rem] items-center gap-2 self-start btn-pill border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
-              >
-                <MapPin className="h-4 w-4 text-th-glow-text" aria-hidden="true" />
+              <Link href={`/${locale}/gujarat/#cities`} className={place}>
+                <MapPin className="h-4 w-4" aria-hidden="true" />
                 {t.locations}
               </Link>
             )}
-            <LanguageSwitcher locale={locale} label={chrome.language} className="-ml-2.5 sm:ml-0" />
           </div>
+        </div>
+      </div>
 
-          <div className="mt-6 flex flex-col gap-3 text-[0.8125rem] text-white/70 lg:flex-row lg:items-center lg:justify-between">
-            <p>
-              &copy; {new Date().getFullYear()} {SITE.name}. {t.rights}
+      {/* 2. Contact details beside the site's links. */}
+      <div className="container-wide grid gap-x-14 gap-y-10 py-12 md:py-16 lg:grid-cols-[1fr_1.75fr]">
+        <address className="flex flex-col items-start not-italic">
+          <h3 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-th-ink">{l.talk}</h3>
+          <a
+            href={mailHref}
+            onClick={() => track("email_click", { label: "footer" })}
+            className="footer-link mt-5 text-xl font-medium text-th-link sm:text-[1.375rem]"
+          >
+            {SITE.email}
+          </a>
+          <a
+            href={telHref}
+            onClick={() => track("phone_click", { label: "footer" })}
+            className="footer-link mt-3 text-xl font-medium text-th-link sm:text-[1.375rem]"
+          >
+            {SITE.phone.display}
+          </a>
+          <p className="mt-4 text-[0.9375rem] leading-relaxed">
+            <span className="block font-semibold text-th-ink">{t.place}</span>
+            {t.hours}
+          </p>
+          <div className="mt-6 flex items-center gap-3.5">
+            <Image
+              src={LEADERSHIP.chairman.photo}
+              alt=""
+              width={56}
+              height={56}
+              className="h-14 w-14 rounded-full object-cover object-top"
+            />
+            <p className="text-[0.9375rem] leading-snug">
+              <strong className="block font-semibold text-th-ink">{LEADERSHIP.chairman.name}</strong>
+              {LEADERSHIP.chairman.roles[0]}
             </p>
+          </div>
+        </address>
+
+        <div className="grid gap-x-10 md:grid-cols-3">
+          {t.columns.map((column) => (
+            <FooterColumn key={column.heading} column={column} />
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Social profiles, language and the legal line. */}
+      <div className="container-wide">
+        <div className="flex flex-col gap-6 border-t border-th-line py-7 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-5">
+            <h3 className="text-base font-semibold text-th-ink">{l.social}</h3>
+            <ul className="flex gap-2.5">
+              {SOCIAL.map(({ name, href, path }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Raulji Technologies, ${name}`}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-th-line2 text-th-link transition duration-300 hover:-translate-y-1 hover:border-th-deep hover:bg-th-deep hover:text-white"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+                      <path d={path} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <LanguageSwitcher locale={locale} label={chrome.language} className="-ml-2.5 md:ml-0" />
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-th-line py-6 text-sm lg:flex-row lg:items-center lg:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} {SITE.name}. {t.rights}
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
               {t.legal.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="link-target hover:text-white hover:underline">
+                  <Link href={link.href} className="link-target hover:text-th-link hover:underline">
                     {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
+            <a href="#top" className="link-target inline-flex items-center gap-1.5 font-semibold text-th-link">
+              {l.top}
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
-
-          {/* Kept: we must not be mistaken for a government body (spec section 36). */}
-          <p className="mt-4 max-w-[70rem] text-[0.8125rem] leading-relaxed text-white/70">{t.disclaimer}</p>
         </div>
+
+        {/* Kept: we must not be mistaken for a government body (spec section 36). */}
+        <p className="max-w-[70rem] border-t border-th-line pb-10 pt-6 text-[0.8125rem] leading-relaxed text-th-muted">
+          {t.disclaimer}
+        </p>
       </div>
     </footer>
   );
@@ -167,15 +229,16 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
   const ref = useExpandedOnDesktop();
 
   return (
-    <nav aria-label={column.heading} className="-my-4 border-b border-white/10 md:my-0 md:border-0">
+    <nav aria-label={column.heading} className="border-t border-th-line last:border-b md:border-0 md:last:border-b-0">
       <details ref={ref} className="group">
-        <summary className="flex min-h-[3.25rem] cursor-pointer list-none items-center justify-between text-base font-bold marker:hidden md:pointer-events-none md:min-h-0 md:cursor-default">
+        <summary className="flex min-h-[3.75rem] cursor-pointer list-none items-center justify-between text-lg font-semibold text-th-ink marker:hidden md:pointer-events-none md:min-h-0 md:cursor-default">
           {column.heading}
           <span
             aria-hidden="true"
-            className="text-lg leading-none text-th-glow-text transition-transform group-open:rotate-45 md:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-th-tint text-th-link transition-colors group-open:bg-th-deep group-open:text-white md:hidden"
           >
-            +
+            <Plus className="h-4 w-4 group-open:hidden" />
+            <Minus className="hidden h-4 w-4 group-open:block" />
           </span>
         </summary>
         <ul className="pb-4 text-[0.9375rem] md:mt-3.5 md:pb-0">
@@ -194,9 +257,9 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
                       ? () => track("technology_click", { label: "footer" })
                       : undefined
                 }
-                className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-white/75 hover:text-white hover:underline md:min-h-[2.125rem]"
+                className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-th-body transition-colors hover:text-th-link md:min-h-[2.25rem]"
               >
-                {link.name}
+                <span className="footer-link">{link.name}</span>
                 {link.external ? <ArrowUpRight className="h-3 w-3" aria-hidden="true" /> : null}
               </Link>
             </li>

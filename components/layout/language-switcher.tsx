@@ -119,7 +119,7 @@ export function LanguageSwitcher({
     <nav aria-label={label} className={className}>
       <ul className="flex items-center">
         {links.map((link) => (
-          <li key={link.code} className="border-l border-secondary-foreground/25 first:border-l-0">
+          <li key={link.code} className="border-l border-th-line2 first:border-l-0">
             <a
               href={link.href}
               hrefLang={link.htmlLang}
@@ -128,8 +128,8 @@ export function LanguageSwitcher({
               className={cn(
                 "inline-flex min-h-[1.75rem] items-center whitespace-nowrap px-2.5 text-[0.8125rem] leading-none",
                 link.current
-                  ? "font-bold text-secondary-foreground"
-                  : "text-secondary-foreground/75 underline-offset-4 hover:text-secondary-foreground hover:underline",
+                  ? "font-bold text-th-ink"
+                  : "text-th-body underline-offset-4 hover:text-th-link hover:underline",
               )}
             >
               {link.label}

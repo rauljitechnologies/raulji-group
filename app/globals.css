@@ -221,6 +221,18 @@
     transform: translateX(3px);
   }
 
+  /* An underline that draws itself in on hover, for the footer's links. */
+  .footer-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+    transition: background-size 300ms ease;
+  }
+
+  .footer-link:hover,
+  a:hover > .footer-link,
+  a:focus-visible > .footer-link {
+    background-size: 100% 1.5px;
+  }
+
   /* Vertical rhythm. The previous 16/24/32 scale put 256px of empty space
      between two desktop sections, which read as unfinished rather than
      spacious. This keeps the sections clearly separated at every breakpoint
@@ -493,6 +505,66 @@ html:lang(gu) :is(h1, h2, h3) {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Fan of cards
+
+   From lg one card in the row is wide and shows its .fan-more: the one under
+   the pointer or holding focus, else the first. Below lg all of them show it.
+   --------------------------------------------------------------------------- */
+.fan-more {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .fan > li {
+    flex: 1 1 0;
+    min-width: 0;
+    transition: flex-grow 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .fan .fan-more {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 500ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 300ms ease;
+  }
+
+  .fan > li:is(:hover, :focus-within),
+  .fan:not(:hover, :focus-within) > li:first-child {
+    flex-grow: 2.1;
+  }
+
+  .fan > li:is(:hover, :focus-within) .fan-more,
+  .fan:not(:hover, :focus-within) > li:first-child .fan-more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Rise on scroll
+
+   Blocks with .rise-in lift into place as they enter the screen. Pure CSS on
+   the scroll timeline: no listener, and where the browser lacks it, or the
+   reader asks for less motion, the block is simply there.
+   --------------------------------------------------------------------------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(3.5rem) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise-in {
+      animation: rise-in both cubic-bezier(0.2, 0.7, 0.2, 1);
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
 

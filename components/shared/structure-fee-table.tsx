@@ -11,14 +11,14 @@ import { whatsappHref } from "@/lib/site";
  * Structure, timeline and starting-fee summary for the homepage.
  *
  * Added 2026-12-19 by client instruction, as a recorded exception to master
- * rules 3 and 12 (see CLAUDE.md rule 12). It is deliberately compact: one row
- * per structure, no package detail, and every row links on to its service
+ * rules 3 and 12 (see CLAUDE.md rule 12). It is deliberately compact: one card
+ * per structure, no package detail, and every card links on to its service
  * page, where the full cost breakdown lives. Nothing here is typed twice:
  *
  * - Best for, timeline and compliance come from STRUCTURE_META, which already
  *   draws them from lib/comparison.ts and the service pages.
  * - Fees come from PROFESSIONAL_FEE. Only Private Limited and LLP have a
- *   verified published fee; the other two say "Quoted on enquiry" rather than
+ *   verified published fee; the other two say "On enquiry" rather than
  *   carry a placeholder or an invented figure (master rule 12).
  * - One Person Company is not in the table. The client's brief listed it, but
  *   the group does not offer it as a service (master rule 8).
@@ -58,75 +58,71 @@ const rows = ORDER.flatMap((slug) => {
       path: service.path,
       bestFor: meta.body.replace(/^For /, "").replace(/^./, (c) => c.toUpperCase()),
       time: meta.time,
-      fee: fee ? `${fee} onwards*` : "Quoted on enquiry*",
+      amount: fee,
+      load: meta.load,
       compliance: COMPLIANCE[meta.load] ?? "",
     },
   ];
 });
 
-const TH = "px-5 py-4 text-left text-sm font-semibold text-white";
-
 export function StructureFeeTable() {
   return (
     <div className="flex flex-col gap-6">
-      {/* Desktop and tablet: a real table (master rule 25). */}
-      <div className="hidden overflow-hidden rounded-[1.125rem] border border-th-line md:block">
-        <table className="w-full border-collapse bg-white text-[0.9375rem]">
-          <caption className="sr-only">
-            Business structures compared by who they suit, typical timeline, Raulji Group&apos;s
-            starting professional fee and compliance level
-          </caption>
-          <thead className="bg-th-deep">
-            <tr>
-              <th scope="col" className={TH}>Business Structure</th>
-              <th scope="col" className={TH}>Best For</th>
-              <th scope="col" className={TH}>Typical Timeline</th>
-              <th scope="col" className={TH}>Approx. Starting Fee</th>
-              <th scope="col" className={TH}>Compliance Level</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.slug} className="border-t border-th-line align-middle">
-                <th scope="row" className="px-5 py-5 text-left font-bold text-th-ink">
-                  <span className="flex items-center gap-4">
-                    <Illustration name={row.slug} className="hidden w-28 shrink-0 rounded-lg lg:block" />
-                    <Link href={row.path} className="hover:text-th-link hover:underline">
-                      {row.name}
-                    </Link>
-                  </span>
-                </th>
-                <td className="px-5 py-5 leading-[1.6]">{row.bestFor}</td>
-                <td className="whitespace-nowrap px-5 py-5">{row.time}</td>
-                <td className="whitespace-nowrap px-5 py-5 font-semibold text-th-ink">
-                  {row.fee}
-                </td>
-                <td className="px-5 py-5">{row.compliance}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Mobile: one card per structure, same data, no horizontal scroll. */}
-      <ul className="flex flex-col gap-4 md:hidden">
+      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {rows.map((row) => (
-          <li key={row.slug} className="overflow-hidden rounded-[1.125rem] border border-th-line bg-white p-5 pt-0">
-            <Illustration name={row.slug} className="-mx-5 mb-5 w-[calc(100%+2.5rem)] rounded-none" />
-            <h3 className="text-lg font-bold text-th-ink">
-              <Link href={row.path} className="hover:text-th-link hover:underline">
-                {row.name}
-              </Link>
-            </h3>
-            <p className="mt-1.5 text-[0.9375rem] leading-[1.6]">{row.bestFor}</p>
-            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-th-line pt-4 text-sm">
-              <dt className="text-th-muted">Typical timeline</dt>
-              <dd className="font-medium text-th-ink">{row.time}</dd>
-              <dt className="text-th-muted">Starting fee</dt>
-              <dd className="font-semibold text-th-ink">{row.fee}</dd>
-              <dt className="text-th-muted">Compliance</dt>
-              <dd className="font-medium text-th-ink">{row.compliance}</dd>
-            </dl>
+          <li key={row.slug} className="rise-in flex">
+            <article className="group flex w-full flex-col overflow-hidden rounded-[1.5rem] border border-th-line bg-white transition-shadow duration-300 hover:shadow-[0_28px_56px_-32px_rgb(var(--th-deeper)/0.55)]">
+              <div className="overflow-hidden">
+                <Illustration
+                  name={row.slug}
+                  className="aspect-[16/10] rounded-none transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl font-semibold leading-tight tracking-[-0.02em] text-th-ink">{row.name}</h3>
+                <p className="mt-2 text-[0.9375rem] leading-[1.6]">{row.bestFor}</p>
+                <dl className="mt-auto flex flex-col pt-6 text-[0.9375rem]">
+                  <div className="flex flex-col-reverse justify-end border-t border-th-line py-4">
+                    <dd className="text-2xl font-semibold leading-tight tracking-[-0.03em] text-th-link">
+                      {row.amount ?? "On enquiry"}
+                      {row.amount ? (
+                        <span className="text-base font-medium tracking-normal text-th-muted"> onwards*</span>
+                      ) : (
+                        "*"
+                      )}
+                    </dd>
+                    <dt className="mb-1 text-sm text-th-muted">Starting fee</dt>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-th-line py-3.5">
+                    <dt className="text-sm text-th-muted">Typical timeline</dt>
+                    <dd className="text-right font-semibold text-th-ink">{row.time}</dd>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-th-line py-3.5">
+                    <dt className="text-sm text-th-muted">Compliance</dt>
+                    <dd className="flex items-center gap-2.5 font-semibold text-th-ink">
+                      <span aria-hidden="true" className="flex items-end gap-[3px]">
+                        {[1, 2, 3, 4].map((k) => (
+                          <span
+                            key={k}
+                            className={k <= row.load ? "w-1.5 rounded-sm bg-th-deep" : "w-1.5 rounded-sm bg-th-tint2"}
+                            style={{ height: `${6 + k * 3}px` }}
+                          />
+                        ))}
+                      </span>
+                      {row.compliance}
+                    </dd>
+                  </div>
+                </dl>
+                <Link
+                  href={row.path}
+                  className="btn-pill mt-3 inline-flex min-h-[3rem] items-center justify-center gap-2 border-[1.5px] border-th-deep px-5 text-[0.9375rem] font-semibold text-th-link transition-colors hover:bg-th-deep hover:text-white"
+                >
+                  Explore
+                  <span className="sr-only"> {row.name}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </article>
           </li>
         ))}
       </ul>
