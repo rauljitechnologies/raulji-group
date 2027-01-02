@@ -85,13 +85,13 @@ export default function FaqsPage() {
   ];
 
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd data={graph(breadcrumbSchema(crumbs), faqSchema(allFaqs))} />
 
       <FaqExplorer
         groups={groups}
         breadcrumbs={
-          <div className="faq-fade [&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
+          <div className="faq-fade [&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
         }
@@ -101,9 +101,9 @@ export default function FaqsPage() {
               Raulji Group · FAQ Library
             </p>
             <h1 id="faq-h1" className={`faq-rise ${H1} text-white [--d:80ms]`}>
-              Business registration, <span className="text-[#7cc8ec]">answered plainly.</span>
+              Business registration, <span className="text-[#b9d87c]">answered plainly.</span>
             </h1>
-            <p className="faq-rise max-w-[40rem] text-pretty text-base leading-[1.75] text-[#c9d6e3] [--d:160ms] sm:text-lg/[1.75]">
+            <p className="faq-rise max-w-[40rem] text-pretty text-base leading-[1.75] text-[#cfe3dc] [--d:160ms] sm:text-lg/[1.75]">
               Clear answers to common questions about business structures, registration, documents,
               costs, compliance and getting started in India.
             </p>
@@ -113,7 +113,7 @@ export default function FaqsPage() {
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse gap-1">
-                <dt className="text-[0.8125rem] font-medium text-[#c9d6e3]">{s.label}</dt>
+                <dt className="text-[0.8125rem] font-medium text-[#cfe3dc]">{s.label}</dt>
                 <dd className="text-[1.75rem] font-bold leading-none tracking-[-0.02em] text-white sm:text-[2rem]">
                   {s.value}
                 </dd>
@@ -128,7 +128,7 @@ export default function FaqsPage() {
       </div>
 
       {/* Where to go next: overview → comparison → guides. */}
-      <section aria-labelledby="res-h" className="border-t border-[#e3e9ef] bg-[#eef5fa] py-16 md:py-24">
+      <section aria-labelledby="res-h" className="border-t border-[#dce6d8] bg-[#f4f8f1] py-16 md:py-24">
         <div className="mx-auto flex max-w-[1328px] flex-col gap-10 px-5 sm:px-8">
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>
@@ -143,17 +143,17 @@ export default function FaqsPage() {
                 <li key={r.href} className="faq-reveal">
                   <Link
                     href={r.href}
-                    className={`${CARD} group flex h-full flex-col gap-4 p-6 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[#329fd2] hover:shadow-[0_18px_36px_-28px_rgba(18,38,64,0.45)] sm:p-7`}
+                    className={`${CARD} group flex h-full flex-col gap-4 p-6 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[#95bf47] hover:shadow-[0_18px_36px_-28px_rgba(0,56,46,0.45)] sm:p-7`}
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f5fb]">
-                      <Icon className="h-5 w-5 text-[#1872a3]" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e6f1d8]">
+                      <Icon className="h-5 w-5 text-[#004c3f]" strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <span className="flex flex-1 flex-col gap-2">
-                      <span className="text-lg font-bold text-[#122640]">{r.title}</span>
-                      <span className="text-[0.9375rem] leading-[1.65] text-[#4a5668]">{r.body}</span>
+                      <span className="text-lg font-bold text-[#0e211c]">{r.title}</span>
+                      <span className="text-[0.9375rem] leading-[1.65] text-[#47554f]">{r.body}</span>
                     </span>
                     <ArrowRight
-                      className="h-5 w-5 text-[#1872a3] transition-transform duration-200 group-hover:translate-x-1"
+                      className="h-5 w-5 text-[#004c3f] transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </Link>
@@ -165,9 +165,9 @@ export default function FaqsPage() {
       </section>
 
       {/* Closing CTA. */}
-      <section aria-labelledby="cta-h" className="bg-[#eef5fa] px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="faq-reveal mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
-          <figure className="relative m-0 min-h-[240px] flex-[1_1_20rem] bg-[#1b3350]">
+      <section aria-labelledby="cta-h" className="bg-[#f4f8f1] px-5 pb-16 sm:px-8 md:pb-24">
+        <div className="faq-reveal mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#004c3f] text-white">
+          <figure className="relative m-0 min-h-[240px] flex-[1_1_20rem] bg-[#0b5f50]">
             <Image
               src={cta}
               alt={CTA_ALT}
@@ -180,7 +180,7 @@ export default function FaqsPage() {
           <div className="flex min-w-0 flex-[1.6_1_28rem] flex-col justify-center gap-6 p-7 sm:p-12 lg:p-14">
             <div className="flex flex-col gap-3.5">
               <h2 id="cta-h" className={H2_DARK}><TwoTone text="Still have a business question?" dark /></h2>
-              <p className="max-w-[35rem] text-base leading-[1.7] text-[#d5e0ea]">
+              <p className="max-w-[35rem] text-base leading-[1.7] text-[#d9e9e3]">
                 Every business is different. Tell us what you&apos;re trying to set up or change, and
                 we&apos;ll point you toward the relevant structure, process or service.
               </p>

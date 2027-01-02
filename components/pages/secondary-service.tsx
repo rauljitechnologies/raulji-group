@@ -79,7 +79,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
   const schema = graph(...nodes);
 
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd data={schema} />
 
       <ServiceHero
@@ -148,8 +148,8 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               {service.coversHeading}
             </h2>
             {service.note ? (
-              <p className="mt-2 flex gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] p-5 text-[0.9375rem] leading-[1.7]">
-                <Info className="mt-0.5 h-5 w-5 flex-none text-[#1872a3]" aria-hidden="true" />
+              <p className="mt-2 flex gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-[#f4f8f1] p-5 text-[0.9375rem] leading-[1.7]">
+                <Info className="mt-0.5 h-5 w-5 flex-none text-[#004c3f]" aria-hidden="true" />
                 <span>{service.note}</span>
               </p>
             ) : null}
@@ -157,8 +157,8 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
           <ul className="grid gap-3 sm:grid-cols-2">
             {service.includes.map((item) => (
               <li key={item} className={`${CARD} flex gap-3 p-5`}>
-                <CircleCheck className="mt-0.5 h-5 w-5 flex-none text-[#1872a3]" aria-hidden="true" />
-                <span className="leading-[1.6] text-[#26354a]">{item}</span>
+                <CircleCheck className="mt-0.5 h-5 w-5 flex-none text-[#004c3f]" aria-hidden="true" />
+                <span className="leading-[1.6] text-[#1c322b]">{item}</span>
               </li>
             ))}
           </ul>
@@ -167,7 +167,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
 
       {/* Guides, only where one genuinely covers the same ground. */}
       {service.guides?.length ? (
-        <section aria-labelledby="gd-h" className={`bg-[#eef5fa] ${SECTION}`}>
+        <section aria-labelledby="gd-h" className={`bg-[#f4f8f1] ${SECTION}`}>
           <div className={`${CONTAINER} flex flex-col gap-10`}>
             <SectionHead
               eyebrow="Related guide"
@@ -191,7 +191,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               <>
                 Each structure page covers who it suits, documents, process and cost. Not sure
                 which applies?{" "}
-                <Link href="/compare/" className="font-semibold text-[#1872a3] hover:underline">
+                <Link href="/compare/" className="font-semibold text-[#004c3f] hover:underline">
                   Compare all four
                 </Link>
                 .
@@ -207,11 +207,11 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
                   params={{ label: "secondary_structures", registration_type: item.shortName }}
                   className={`flex flex-1 flex-col gap-2 p-6 ${CARD} ${LIFT}`}
                 >
-                  <span className="text-lg font-bold text-[#122640]">{item.shortName}</span>
+                  <span className="text-lg font-bold text-[#0e211c]">{item.shortName}</span>
                   <span className="flex-1 text-sm leading-[1.6]">
                     {STRUCTURE_META[item.slug]?.body ?? item.cardBlurb}
                   </span>
-                  <span className="mt-2 text-sm font-bold text-[#1872a3]">
+                  <span className="mt-2 text-sm font-bold text-[#004c3f]">
                     Explore Service <span aria-hidden="true">→</span>
                   </span>
                 </TrackedLink>
@@ -231,7 +231,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
         previously had none of.
       */}
       {faqs.length ? (
-        <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
+        <section aria-labelledby="faq-h" className={`bg-[#f4f8f1] ${SECTION}`}>
           <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>
@@ -242,7 +242,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               </h2>
               <Link
                 href="/faqs/"
-                className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline"
+                className="self-start text-[0.9375rem] font-semibold text-[#004c3f] hover:underline"
               >
                 All FAQs <span aria-hidden="true">&rarr;</span>
               </Link>
@@ -255,10 +255,10 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
       {/* Close: an enquiry for our own services, a gateway for technology. */}
       {isTechnology ? (
         <section aria-labelledby="tech-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-          <div className="mx-auto flex max-w-[1328px] flex-col gap-6 rounded-[1.125rem] bg-[#122640] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mx-auto flex max-w-[1328px] flex-col gap-6 rounded-[1.125rem] bg-[#004c3f] p-8 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2 id="tech-h" className="text-2xl font-bold leading-[1.2] text-white sm:text-[1.75rem]"><TwoTone text="Technology is a separate brand" dark /></h2>
-              <p className="mt-3 leading-[1.7] text-[#c9d6e3]">
+              <p className="mt-3 leading-[1.7] text-[#cfe3dc]">
                 Software, AI and digital work is delivered through Raulji Technologies, on its own
                 website with its own team. Raulji.com covers business consulting and registration.
               </p>
@@ -279,7 +279,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
         <section
           id="enquiry"
           aria-labelledby="enq-h"
-          className={`scroll-mt-24 bg-[#0c1a2d] text-white ${SECTION}`}
+          className={`scroll-mt-24 bg-[#00382e] text-white ${SECTION}`}
         >
           <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
             <div className="flex min-w-0 flex-col gap-5">
@@ -287,15 +287,15 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
                 Enquiry
               </p>
               <h2 id="enq-h" className={H2_DARK}><TwoTone text="Tell us what you need" dark /></h2>
-              <p className="text-lg leading-[1.7] text-[#c9d6e3]">
+              <p className="text-lg leading-[1.7] text-[#cfe3dc]">
                 A few lines about the business is enough. We will come back to you on the details
                 you provide.
               </p>
-              <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+              <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
                 {AUTHORITY_DISCLAIMER}
               </p>
             </div>
-            <div className="text-[#3a4656]">
+            <div className="text-[#47554f]">
               <LeadForm
                 heading={`${service.name} enquiry`}
                 defaultRegistrationType={service.formOption}

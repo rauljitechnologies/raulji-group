@@ -86,13 +86,13 @@ const crumbs: Crumb[] = [
 ];
 
 const EYEBROW =
-  "text-base font-semibold text-[#1872a3]";
+  "text-base font-semibold text-[#004c3f]";
 const EYEBROW_DARK =
-  "text-base font-semibold text-[#7cc8ec]";
+  "text-base font-semibold text-[#b9d87c]";
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const LIFT =
-  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
+  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]";
 
 
 const EXPERTISE = [
@@ -261,13 +261,13 @@ const WHATSAPP_HREF = `https://wa.me/${SITE.phone.whatsapp}?text=${encodeURIComp
 
 export default function AboutPage() {
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd data={graph(breadcrumbSchema(crumbs), personSchema(), faqSchema(FAQS))} />
 
       {/* Hero. */}
       <section
         aria-labelledby="about-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
+        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <Image
           src={palacePhoto}
@@ -280,10 +280,10 @@ export default function AboutPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.88)_48%,rgba(12,26,45,.55)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,46,38,.96)_0%,rgba(0,46,38,.88)_48%,rgba(0,46,38,.55)_100%)]"
         />
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-[6.5rem] md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
+          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
 
@@ -297,9 +297,9 @@ export default function AboutPage() {
                 className={`${H1} text-white`}
               >
                 Leadership Built on Relationships.{" "}
-                <span className="text-[#7cc8ec]">Trust Built for the Long Term.</span>
+                <span className="text-[#b9d87c]">Trust Built for the Long Term.</span>
               </h1>
-              <p className="max-w-[36.25rem] text-pretty text-base/[1.75] leading-[1.75] text-[#c9d6e3] sm:text-lg/[1.75]">
+              <p className="max-w-[36.25rem] text-pretty text-base/[1.75] leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
                 Raulji Group is a consulting-focused business group based in {SITE.locality},{" "}
                 {SITE.region}. We work with entrepreneurs and business owners on the practical
                 decisions that shape a business: how it should be structured, what has to be
@@ -310,14 +310,14 @@ export default function AboutPage() {
                   href="/contact/"
                   event="primary_cta_click"
                   params={{ label: "about_hero" }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
                 >
                   Talk to an Expert
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </TrackedLink>
                 <a
                   href="#companies"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-white/40 px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-[#329fd2] hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-white/40 px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:border-[#95bf47] hover:bg-[#95bf47] hover:text-[#00382e]"
                 >
                   Our Group Companies
                 </a>
@@ -329,7 +329,7 @@ export default function AboutPage() {
               <div
                 role="img"
                 aria-label="Raulji Group structure: one group with two brands, Raulji Consulting Services and Raulji Technologies"
-                className="relative flex flex-col gap-5 rounded-[1.125rem] border border-white/[0.12] bg-[#122640] p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:p-9"
+                className="relative flex flex-col gap-5 rounded-[1.125rem] border border-white/[0.12] bg-[#004c3f] p-6 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:p-9"
               >
                 <div className="flex items-center gap-4 rounded-xl bg-white px-5 py-[1.125rem]">
                   <Image
@@ -340,15 +340,15 @@ export default function AboutPage() {
                     className="h-10 w-auto"
                   />
                   <div>
-                    <p className="text-sm font-semibold text-[#1872a3]">Raulji Group</p>
-                    <p className="text-[0.8125rem] text-[#3a4656]">
+                    <p className="text-sm font-semibold text-[#004c3f]">Raulji Group</p>
+                    <p className="text-[0.8125rem] text-[#47554f]">
                       {SITE.locality}, {SITE.region}
                     </p>
                   </div>
                 </div>
                 <div aria-hidden="true" className="mx-[24%] -my-2 grid h-[22px] grid-cols-2">
-                  <span className="rounded-tl-[4px] border-l-[1.5px] border-t-[1.5px] border-[#329fd2]" />
-                  <span className="rounded-tr-[4px] border-r-[1.5px] border-t-[1.5px] border-[#329fd2]" />
+                  <span className="rounded-tl-[4px] border-l-[1.5px] border-t-[1.5px] border-[#95bf47]" />
+                  <span className="rounded-tr-[4px] border-r-[1.5px] border-t-[1.5px] border-[#95bf47]" />
                 </div>
                 <div className="grid grid-cols-2 gap-3.5">
                   {[
@@ -359,13 +359,13 @@ export default function AboutPage() {
                       key={name}
                       className="flex flex-col gap-1 rounded-xl bg-white px-4 py-3.5 transition duration-300 hover:-translate-y-[3px] hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.5)]"
                     >
-                      <p className="text-[0.9375rem] font-bold text-[#122640]">{name}</p>
-                      <p className="text-xs font-semibold text-[#1872a3]">{role}</p>
+                      <p className="text-[0.9375rem] font-bold text-[#0e211c]">{name}</p>
+                      <p className="text-xs font-semibold text-[#004c3f]">{role}</p>
                     </div>
                   ))}
                 </div>
                 <div className="flex flex-col gap-3 border-t border-white/[0.12] pt-[1.125rem]">
-                  <p className="text-sm font-semibold text-[#7cc8ec]">
+                  <p className="text-sm font-semibold text-[#b9d87c]">
                     Group expertise
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -373,7 +373,7 @@ export default function AboutPage() {
                       (chip) => (
                         <span
                           key={chip}
-                          className="rounded-[14px] border border-white/[0.22] px-[0.6875rem] py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#329fd2] hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                          className="rounded-[14px] border border-white/[0.22] px-[0.6875rem] py-1.5 text-xs font-semibold text-white transition-colors hover:border-[#95bf47] hover:bg-[#95bf47] hover:text-[#00382e]"
                         >
                           {chip}
                         </span>
@@ -394,9 +394,9 @@ export default function AboutPage() {
             ].map(([value, label]) => (
               <div
                 key={label}
-                className="flex flex-col-reverse gap-1 bg-[#0c1a2d]/85 px-[1.625rem] py-[1.375rem]"
+                className="flex flex-col-reverse gap-1 bg-[#00382e]/85 px-[1.625rem] py-[1.375rem]"
               >
-                <dt className="text-[0.8125rem] text-[#c9d6e3]">{label}</dt>
+                <dt className="text-[0.8125rem] text-[#cfe3dc]">{label}</dt>
                 <dd className="text-[1.875rem] font-extrabold tabular-nums tracking-[-0.03em] text-white sm:text-[2.625rem]">
                   {value}
                 </dd>
@@ -425,12 +425,12 @@ export default function AboutPage() {
               remotely, so we do not need a local office to work with a business, and we do not
               claim to have one.
             </p>
-            <p className="rounded-xl bg-[#eef5fa] px-[1.125rem] py-4 text-sm/[1.7] leading-[1.7]">
+            <p className="rounded-xl bg-[#f4f8f1] px-[1.125rem] py-4 text-sm/[1.7] leading-[1.7]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
           <div className="flex min-w-0 flex-col gap-5">
-          <figure className="relative m-0 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#122640]">
+          <figure className="relative m-0 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#004c3f]">
             <Image
               src={domesPhoto}
               alt="Carved domes and arches of the Laxmi Vilas Palace"
@@ -439,17 +439,17 @@ export default function AboutPage() {
               sizes="(min-width: 1024px) 34rem, 100vw"
               className="object-cover"
             />
-            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[#122640]">
+            <figcaption className="absolute bottom-3 left-3 rounded-full bg-white px-3.5 py-1.5 text-[0.8125rem] font-semibold text-[#0e211c]">
               {SITE.locality}, where the group is based
             </figcaption>
           </figure>
           <aside
             aria-labelledby="glance-h"
-            className="min-w-0 overflow-hidden rounded-[1.125rem] border border-[#e3e9ef]"
+            className="min-w-0 overflow-hidden rounded-[1.125rem] border border-[#dce6d8]"
           >
             <h3
               id="glance-h"
-              className="bg-[#122640] px-6 py-4 text-sm font-semibold text-white"
+              className="bg-[#004c3f] px-6 py-4 text-sm font-semibold text-white"
             >
               At a glance
             </h3>
@@ -457,10 +457,10 @@ export default function AboutPage() {
               {GLANCE.map(([term, value]) => (
                 <div
                   key={term}
-                  className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-t border-[#eef2f6] px-6 py-3.5 transition-colors first:border-t-0 hover:bg-[#f4fafd] sm:grid-cols-[8.125rem_minmax(0,1fr)]"
+                  className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-t border-[#e9f0e6] px-6 py-3.5 transition-colors first:border-t-0 hover:bg-[#f7faf3] sm:grid-cols-[8.125rem_minmax(0,1fr)]"
                 >
-                  <dt className="text-[0.8125rem] text-[#5b6778]">{term}</dt>
-                  <dd className="text-sm/[1.5] font-semibold leading-normal text-[#122640]">{value}</dd>
+                  <dt className="text-[0.8125rem] text-[#55635c]">{term}</dt>
+                  <dd className="text-sm/[1.5] font-semibold leading-normal text-[#0e211c]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -470,7 +470,7 @@ export default function AboutPage() {
       </section>
 
       {/* Areas of expertise. */}
-      <section aria-labelledby="svc-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="svc-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -489,7 +489,7 @@ export default function AboutPage() {
               const Icon = item.icon;
               const body = (
                 <>
-                  <span className="relative -mx-6 block aspect-[16/11] overflow-hidden bg-[#122640]">
+                  <span className="relative -mx-6 block aspect-[16/11] overflow-hidden bg-[#004c3f]">
                     <Image
                       src={item.image}
                       alt=""
@@ -498,17 +498,17 @@ export default function AboutPage() {
                       className="photo-zoom object-cover"
                     />
                   </span>
-                  <span className="relative -mt-[2.875rem] flex h-12 w-12 items-center justify-center rounded-xl bg-[#1872a3] text-white ring-4 ring-white">
+                  <span className="relative -mt-[2.875rem] flex h-12 w-12 items-center justify-center rounded-xl bg-[#004c3f] text-white ring-4 ring-white">
                     <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
-                  <h3 className="flex items-center gap-1.5 text-[1.1875rem] font-bold leading-[1.3] text-[#122640]">
+                  <h3 className="flex items-center gap-1.5 text-[1.1875rem] font-bold leading-[1.3] text-[#0e211c]">
                     {item.title}
                     {item.external ? <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /> : null}
                   </h3>
                   <p className="text-[0.9375rem] leading-[1.65]">{item.body}</p>
                 </>
               );
-              const cls = `group flex flex-1 flex-col gap-3.5 overflow-hidden rounded-[1.125rem] border border-[#d9e5ed] bg-white px-6 pb-7 ${LIFT}`;
+              const cls = `group flex flex-1 flex-col gap-3.5 overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white px-6 pb-7 ${LIFT}`;
               return (
                 <li key={item.title} className="flex">
                   {item.external ? (
@@ -537,7 +537,7 @@ export default function AboutPage() {
       <section aria-labelledby="lead-h" className={SECTION}>
         <div className={`${CONTAINER} grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-[5.5rem]`}>
           <figure className="relative m-0 mx-auto w-full max-w-[28.75rem]">
-            <div className="group relative aspect-[4/5] overflow-hidden rounded-[1.125rem] bg-[#122640]">
+            <div className="group relative aspect-[4/5] overflow-hidden rounded-[1.125rem] bg-[#004c3f]">
               <Image
                 src={chairmanPhoto}
                 alt={`${LEADERSHIP.chairman.name}, ${LEADERSHIP.chairman.roles[0]}`}
@@ -554,7 +554,7 @@ export default function AboutPage() {
             </p>
             <h2
               id="lead-h"
-              className="text-[2.125rem] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#122640] sm:text-5xl/[1.06] lg:text-[3.375rem]"
+              className="text-[2.125rem] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0e211c] sm:text-5xl/[1.06] lg:text-[3.375rem]"
             >
               {LEADERSHIP.chairman.name}
             </h2>
@@ -564,8 +564,8 @@ export default function AboutPage() {
                   key={role}
                   className={
                     i === 0
-                      ? "rounded-full bg-[#122640] px-3.5 py-2 text-[0.8125rem] font-bold text-white"
-                      : "rounded-full bg-[#e8f5fb] px-3.5 py-2 text-[0.8125rem] font-bold text-[#1872a3]"
+                      ? "rounded-full bg-[#004c3f] px-3.5 py-2 text-[0.8125rem] font-bold text-white"
+                      : "rounded-full bg-[#e6f1d8] px-3.5 py-2 text-[0.8125rem] font-bold text-[#004c3f]"
                   }
                 >
                   {role}
@@ -582,18 +582,18 @@ export default function AboutPage() {
               It is also why the group is deliberately personal. You deal with the people doing the
               work, and the person accountable for it is named on this page.
             </p>
-            <div className="mt-1.5 border-t border-[#e3e9ef] pt-5">
-              <p className="text-sm font-semibold text-[#5b6778]">
+            <div className="mt-1.5 border-t border-[#dce6d8] pt-5">
+              <p className="text-sm font-semibold text-[#55635c]">
                 The group&rsquo;s philosophy
               </p>
-              <p className="mt-2 text-[1.1875rem] font-semibold leading-normal text-[#122640]">
+              <p className="mt-2 text-[1.1875rem] font-semibold leading-normal text-[#0e211c]">
                 {SITE.taglineParts[0]}{" "}
-                <span className="text-[#1872a3]">{SITE.taglineParts[1]}</span>
+                <span className="text-[#004c3f]">{SITE.taglineParts[1]}</span>
               </p>
             </div>
             <Link
               href="/team/"
-              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill border-[1.5px] border-[#122640] px-[1.375rem] text-[0.9375rem] font-semibold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:text-white hover:shadow-[0_10px_22px_-12px_rgba(18,38,64,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill border-[1.5px] border-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:text-white hover:shadow-[0_10px_22px_-12px_rgba(0,56,46,0.6)]"
             >
               Meet the Wider Team
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -606,7 +606,7 @@ export default function AboutPage() {
       <section
         id="companies"
         aria-labelledby="co-h"
-        className={`scroll-mt-28 bg-[#0c1a2d] text-white ${SECTION}`}
+        className={`scroll-mt-28 bg-[#00382e] text-white ${SECTION}`}
       >
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
@@ -619,7 +619,7 @@ export default function AboutPage() {
                 className="text-[1.875rem] font-bold leading-[1.12] tracking-[-0.02em] text-white sm:text-4xl/[1.12] lg:text-[2.75rem]"
               ><TwoTone text="Two brands under one group." dark /></h2>
             </div>
-            <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-[#c9d6e3] lg:justify-self-end">
+            <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-[#cfe3dc] lg:justify-self-end">
               Kept separate because they do different work for different buyers, and connected
               because the same leadership stands behind both.
             </p>
@@ -627,11 +627,11 @@ export default function AboutPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             {BRANDS.map((brand) => {
               const ctaClass =
-                "mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:bg-[#e8f5fb]";
+                "mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#0e211c] transition-colors hover:bg-[#e6f1d8]";
               return (
                 <article
                   key={brand.name}
-                  className="group relative isolate flex min-h-[27rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-6 ring-1 ring-white/10 sm:p-9"
+                  className="group relative isolate flex min-h-[27rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#004c3f] p-6 ring-1 ring-white/10 sm:p-9"
                 >
                   <Image
                     src={brand.image.src}
@@ -643,11 +643,11 @@ export default function AboutPage() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#122640_32%,rgba(18,38,64,0.78)_58%,rgba(18,38,64,0.08))]"
+                    className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#00382e_32%,rgba(0,56,46,0.78)_58%,rgba(0,56,46,0.08))]"
                   />
-                  <p className="text-sm font-semibold text-[#7cc8ec]">{brand.tag}</p>
+                  <p className="text-sm font-semibold text-[#b9d87c]">{brand.tag}</p>
                   <h3 className="text-2xl font-bold tracking-[-0.02em] text-white">{brand.name}</h3>
-                  <p className="text-[0.9375rem] leading-[1.7] text-[#dbe6f0]">{brand.body}</p>
+                  <p className="text-[0.9375rem] leading-[1.7] text-[#d9e9e3]">{brand.body}</p>
                   {brand.external ? (
                     <TrackedLink
                       href={brand.href}
@@ -685,19 +685,19 @@ export default function AboutPage() {
             {VALUES.map(({ title, body, icon: Icon }) => (
               <li key={title} className="flex">
                 <article
-                  className={`flex flex-1 flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.875rem] py-9 ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-4 rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.875rem] py-9 ${LIFT}`}
                 >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e8f5fb] text-[#1872a3]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6f1d8] text-[#004c3f]">
                     <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
-                  <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#122640]">{title}</h3>
+                  <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#0e211c]">{title}</h3>
                   <p className="text-[0.9375rem] leading-[1.65]">{body}</p>
                 </article>
               </li>
             ))}
           </ul>
           <div className="grid gap-5 lg:grid-cols-2">
-            <article className="relative isolate flex min-h-[20rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-7 text-white sm:p-10">
+            <article className="relative isolate flex min-h-[20rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#004c3f] p-7 text-white sm:p-10">
               <Image
                 src={palaceMonoPhoto}
                 alt=""
@@ -707,15 +707,15 @@ export default function AboutPage() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(18,38,64,.96)_25%,rgba(18,38,64,.6))]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(0,56,46,.96)_25%,rgba(0,56,46,.6))]"
               />
-              <p className="text-sm font-semibold text-[#7cc8ec]">Our vision</p>
+              <p className="text-sm font-semibold text-[#b9d87c]">Our vision</p>
               <p className="text-pretty text-xl/[1.4] font-semibold leading-[1.4] sm:text-[1.625rem]">
                 To be the group businesses rely on for the long term, helping them flourish through
                 clear guidance and practical innovation.
               </p>
             </article>
-            <article className="relative isolate flex min-h-[20rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#122640] p-7 text-white sm:p-10">
+            <article className="relative isolate flex min-h-[20rem] flex-col justify-end gap-3 overflow-hidden rounded-[1.125rem] bg-[#004c3f] p-7 text-white sm:p-10">
               <Image
                 src={towerPhoto}
                 alt=""
@@ -725,9 +725,9 @@ export default function AboutPage() {
               />
               <span
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(20,88,128,.96)_25%,rgba(24,114,163,.55))]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(0,76,63,.96)_25%,rgba(0,76,63,.55))]"
               />
-              <p className="text-sm font-semibold text-[#cdeaf8]">Our mission</p>
+              <p className="text-sm font-semibold text-[#d8eab4]">Our mission</p>
               <p className="text-pretty text-xl/[1.4] font-semibold leading-[1.4] sm:text-[1.625rem]">
                 To deliver sustainable success by fostering trust, promoting innovation and providing
                 expert leadership across all business verticals.
@@ -738,7 +738,7 @@ export default function AboutPage() {
       </section>
 
       {/* How we work. */}
-      <section aria-labelledby="how-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="how-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -756,12 +756,12 @@ export default function AboutPage() {
             {PRINCIPLES.map((item, i) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-3.5 rounded-[1.125rem] border border-[#d9e5ed] bg-white px-7 py-8"
+                className="flex flex-col gap-3.5 rounded-[1.125rem] border border-[#dce6d8] bg-white px-7 py-8"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1872a3] text-[0.9375rem] font-bold text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#004c3f] text-[0.9375rem] font-bold text-white">
                   {i + 1}
                 </span>
-                <h3 className="text-lg/[1.35] font-bold leading-[1.35] text-[#122640]">{item.title}</h3>
+                <h3 className="text-lg/[1.35] font-bold leading-[1.35] text-[#0e211c]">{item.title}</h3>
                 <p className="text-[0.9375rem] leading-[1.65]">{item.body}</p>
               </li>
             ))}
@@ -785,14 +785,14 @@ export default function AboutPage() {
                   href={href}
                   event="service_card_click"
                   params={{ label: `about_${href.split("/")[2]}` }}
-                  className={`flex flex-1 flex-col gap-3.5 rounded-xl border border-[#e3e9ef] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-3.5 rounded-xl border border-[#dce6d8] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
                 >
-                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#e8f5fb]">
-                    <Icon className="h-6 w-6 text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
+                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#e6f1d8]">
+                    <Icon className="h-6 w-6 text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
-                  <h3 className="text-[1.1875rem] font-bold text-[#122640]">{title}</h3>
+                  <h3 className="text-[1.1875rem] font-bold text-[#0e211c]">{title}</h3>
                   <p className="flex-1 text-sm/[1.6] leading-[1.6]">{body}</p>
-                  <span className="text-sm font-semibold text-[#1872a3]">
+                  <span className="text-sm font-semibold text-[#004c3f]">
                     Explore {title} <span aria-hidden="true">→</span>
                   </span>
                 </TrackedLink>
@@ -801,7 +801,7 @@ export default function AboutPage() {
           </ul>
           <p className="text-sm">
             Not sure which fits?{" "}
-            <Link href="/compare/" className="font-semibold text-[#1872a3] hover:underline">
+            <Link href="/compare/" className="font-semibold text-[#004c3f] hover:underline">
               Compare all four structures
             </Link>
             .
@@ -813,7 +813,7 @@ export default function AboutPage() {
       {/* Questions, last before the close. Same array as the FAQPage above,
           so the markup can never describe questions the page does not show
           (master rule 20). */}
-      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
@@ -822,7 +822,7 @@ export default function AboutPage() {
             <h2 id="faq-h" className={H2}><TwoTone text="About the group, answered." /></h2>
             <Link
               href="/faqs/"
-              className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline"
+              className="self-start text-[0.9375rem] font-semibold text-[#004c3f] hover:underline"
             >
               All FAQs <span aria-hidden="true">&rarr;</span>
             </Link>
@@ -832,8 +832,8 @@ export default function AboutPage() {
       </section>
 
       <section aria-labelledby="cta-h" className="px-5 py-16 sm:px-8 md:py-24">
-        <div className="mx-auto flex max-w-[1328px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white">
-          <div className="relative min-h-[16.25rem] flex-[1_1_100%] bg-[#0c1a2d] sm:flex-[0_1_26rem]">
+        <div className="mx-auto flex max-w-[1328px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#004c3f] text-white">
+          <div className="relative min-h-[16.25rem] flex-[1_1_100%] bg-[#00382e] sm:flex-[0_1_26rem]">
             <Image
               src={facadePhoto}
               alt=""
@@ -844,14 +844,14 @@ export default function AboutPage() {
             />
           </div>
           <div className="flex min-w-0 flex-[1_1_24rem] flex-col justify-center gap-4 p-8 sm:p-12 lg:p-16">
-            <p className="text-sm font-semibold text-[#7cc8ec]">
+            <p className="text-sm font-semibold text-[#b9d87c]">
               We don&rsquo;t just build businesses
             </p>
             <h2
               id="cta-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.75rem]"
             ><TwoTone text="We build futures. Let’s build yours." dark /></h2>
-            <p className="max-w-[33.75rem] text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
+            <p className="max-w-[33.75rem] text-base/[1.7] leading-[1.7] text-[#d9e9e3]">
               Tell us what you are building and we will help you choose the right structure before
               anything is filed.
             </p>
@@ -860,7 +860,7 @@ export default function AboutPage() {
                 href="/contact/"
                 event="primary_cta_click"
                 params={{ label: "about_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
               >
                 Start Your Business
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -870,7 +870,7 @@ export default function AboutPage() {
                 external
                 event="whatsapp_click"
                 params={{ label: "about_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#95bf47] hover:text-[#00382e]"
               >
                 WhatsApp Us
               </TrackedLink>
@@ -878,7 +878,7 @@ export default function AboutPage() {
                 href={telHref}
                 event="phone_click"
                 params={{ label: "about_footer_cta" }}
-                className="inline-flex min-h-[2.75rem] items-center text-[0.9375rem] font-semibold text-white hover:text-[#7cc8ec] hover:underline"
+                className="inline-flex min-h-[2.75rem] items-center text-[0.9375rem] font-semibold text-white hover:text-[#b9d87c] hover:underline"
               >
                 {SITE.phone.display}
               </TrackedLink>

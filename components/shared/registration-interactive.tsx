@@ -24,19 +24,19 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
     (missing.length ? `. Still missing: ${missing.join("; ")}.` : ".");
 
   return (
-    <div className="flex min-w-0 flex-col gap-5 rounded-[1.125rem] bg-white p-6 text-[#3a4656] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9">
+    <div className="flex min-w-0 flex-col gap-5 rounded-[1.125rem] bg-white p-6 text-[#47554f] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-semibold text-[#1872a3]">Document checklist</p>
-          <h3 className="text-xl font-extrabold text-[#122640]">Tick what you already have</h3>
+          <p className="text-sm font-semibold text-[#004c3f]">Document checklist</p>
+          <h3 className="text-xl font-extrabold text-[#0e211c]">Tick what you already have</h3>
         </div>
-        <p aria-live="polite" className="text-sm font-bold text-[#122640]">
+        <p aria-live="polite" className="text-sm font-bold text-[#0e211c]">
           {ready} of {docs.length} ready
         </p>
       </div>
-      <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-[#eef2f6]">
+      <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-[#e9f0e6]">
         <div
-          className="h-full rounded-full bg-[linear-gradient(90deg,#1872a3,#329fd2)] transition-[width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
+          className="h-full rounded-full bg-[linear-gradient(90deg,#004c3f,#95bf47)] transition-[width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
           style={{ width: `${Math.round((ready / docs.length) * 100)}%` }}
         />
       </div>
@@ -51,20 +51,20 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
                 aria-checked={on}
                 onClick={() => setHave((h) => ({ ...h, [k]: !on }))}
                 className={cn(
-                  "flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-[0.9375rem] leading-[1.5] transition-colors duration-200 hover:border-[#329fd2]",
-                  on ? "border-[#cfe6f3] bg-[#f4fafd]" : "border-[#eef2f6] bg-white",
+                  "flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-[0.9375rem] leading-[1.5] transition-colors duration-200 hover:border-[#95bf47]",
+                  on ? "border-[#d3e6b6] bg-[#f7faf3]" : "border-[#e9f0e6] bg-white",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
                     "mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-[4px] border-[1.5px] text-xs font-bold text-white transition-colors duration-200",
-                    on ? "border-[#1872a3] bg-[#1872a3]" : "border-[#cfd9e3] bg-white",
+                    on ? "border-[#004c3f] bg-[#004c3f]" : "border-[#c9d8c6] bg-white",
                   )}
                 >
                   {on ? "✓" : ""}
                 </span>
-                <span className={cn("text-[#122640]", on && "line-through opacity-60")}>{doc}</span>
+                <span className={cn("text-[#0e211c]", on && "line-through opacity-60")}>{doc}</span>
               </button>
             </li>
           );
@@ -75,7 +75,7 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track("whatsapp_click", { label: "doc_checklist", registration_type: structure })}
-        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640]"
+        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e]"
       >
         Send my checklist on WhatsApp <span aria-hidden="true">→</span>
       </a>
@@ -133,21 +133,21 @@ export function ProcessTabs({
                   }
                 }}
                 className={cn(
-                  "flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left transition duration-200 hover:border-[#329fd2]",
-                  on ? "border-[#122640] bg-[#122640] text-white" : "border-[#e3e9ef] bg-white text-[#122640]",
+                  "flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left transition duration-200 hover:border-[#95bf47]",
+                  on ? "border-[#004c3f] bg-[#004c3f] text-white" : "border-[#dce6d8] bg-white text-[#0e211c]",
                 )}
               >
                 <span
                   className={cn(
                     "flex h-8 w-8 flex-none items-center justify-center rounded-full text-[0.8125rem] font-bold",
-                    on ? "bg-[#329fd2] text-white" : "bg-[#e8f5fb] text-[#1872a3]",
+                    on ? "bg-[#95bf47] text-white" : "bg-[#e6f1d8] text-[#004c3f]",
                   )}
                 >
                   {k + 1}
                 </span>
                 <span className="min-w-0 flex-1 text-[0.9375rem] font-bold leading-[1.35]">{s.title}</span>
                 {s.actor ? (
-                  <span className={cn("hidden text-xs sm:block", on ? "text-[#9fd3ee]" : "text-[#5b6778]")}>
+                  <span className={cn("hidden text-xs sm:block", on ? "text-[#c3de8c]" : "text-[#55635c]")}>
                     {s.actor}
                   </span>
                 ) : null}
@@ -157,7 +157,7 @@ export function ProcessTabs({
         })}
       </ol>
 
-      <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white">
+      <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white">
         {media}
         {steps.map((s, k) => (
           <div
@@ -168,11 +168,11 @@ export function ProcessTabs({
             hidden={k !== current}
             className="flex flex-col gap-3.5 p-6 sm:p-9 [&[hidden]]:!hidden"
           >
-            <p className="text-sm font-semibold text-[#1872a3]">
+            <p className="text-sm font-semibold text-[#004c3f]">
               Step {k + 1} of {steps.length}
               {s.actor ? ` · ${s.actor}` : ""}
             </p>
-            <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#122640]">{s.title}</h3>
+            <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#0e211c]">{s.title}</h3>
             <p className="text-pretty text-base leading-[1.75]">{s.body}</p>
           </div>
         ))}
@@ -181,7 +181,7 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.max(0, k - 1))}
             disabled={current === 0}
-            className="min-h-12 btn-pill border-[1.5px] border-[#cfd9e3] px-[1.125rem] text-sm font-semibold text-[#122640] transition duration-200 hover:border-[#122640] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill border-[1.5px] border-[#c9d8c6] px-[1.125rem] text-sm font-semibold text-[#0e211c] transition duration-200 hover:border-[#004c3f] disabled:cursor-not-allowed disabled:opacity-35"
           >
             ← Previous
           </button>
@@ -189,7 +189,7 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.min(last, k + 1))}
             disabled={current === last}
-            className="min-h-12 btn-pill bg-[#1872a3] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#122640] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill bg-[#004c3f] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#00382e] disabled:cursor-not-allowed disabled:opacity-35"
           >
             Next step →
           </button>

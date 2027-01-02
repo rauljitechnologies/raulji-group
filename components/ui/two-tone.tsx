@@ -12,7 +12,7 @@ export function TwoTone({ text, dark = false }: { text: string; dark?: boolean }
   return (
     <>
       {text.slice(0, at)}{" "}
-      <span className={dark ? "text-[#7cc8ec]" : "text-[#1872a3]"}>{text.slice(at + 1)}</span>
+      <span className={dark ? "text-[#b9d87c]" : "text-[#004c3f]"}>{text.slice(at + 1)}</span>
     </>
   );
 }

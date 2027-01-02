@@ -21,7 +21,7 @@ export function Testimonials({
   if (TESTIMONIALS.length === 0) return null;
 
   return (
-    <section aria-labelledby="testimonials-h" className={`bg-[#eef5fa] ${sectionClass}`}>
+    <section aria-labelledby="testimonials-h" className={`bg-[#f4f8f1] ${sectionClass}`}>
       <div className={`${containerClass} flex flex-col gap-12`}>
         <div className="flex max-w-[40rem] flex-col gap-3.5">
           <p className={eyebrowClass}>Client Experiences</p>
@@ -32,17 +32,17 @@ export function Testimonials({
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {TESTIMONIALS.map((t) => (
             <li key={`${t.name}-${t.service}`}>
-              <figure className="flex h-full flex-col gap-6 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-7 py-8">
-                <span className="w-fit rounded-[4px] bg-[#e8f5fb] px-2.5 py-1 text-xs font-semibold text-[#1872a3]">
+              <figure className="flex h-full flex-col gap-6 rounded-[1.125rem] border border-[#dce6d8] bg-white px-7 py-8">
+                <span className="w-fit rounded-[4px] bg-[#e6f1d8] px-2.5 py-1 text-xs font-semibold text-[#004c3f]">
                   {t.service}
                 </span>
-                <blockquote className="flex-1 text-[1.0625rem] leading-[1.7] text-[#122640]">
+                <blockquote className="flex-1 text-[1.0625rem] leading-[1.7] text-[#0e211c]">
                   <p>&ldquo;{t.quote}&rdquo;</p>
                 </blockquote>
-                <figcaption className="border-t border-[#e3e9ef] pt-5 text-sm">
-                  <strong className="block text-base font-bold text-[#122640]">{t.name}</strong>
+                <figcaption className="border-t border-[#dce6d8] pt-5 text-sm">
+                  <strong className="block text-base font-bold text-[#0e211c]">{t.name}</strong>
                   {t.role}
-                  <span className="block text-[#5b6778]">{t.city}</span>
+                  <span className="block text-[#55635c]">{t.city}</span>
                 </figcaption>
               </figure>
             </li>

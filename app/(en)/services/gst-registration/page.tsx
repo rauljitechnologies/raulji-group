@@ -144,7 +144,7 @@ export default function GstRegistrationPage() {
     );
 
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd
         data={graph(
           breadcrumbSchema(crumbs),
@@ -192,11 +192,11 @@ export default function GstRegistrationPage() {
               Quick answer
             </p>
             <h2 id="what-h" className={H2}><TwoTone text="What is GST registration, and what is a GST certificate?" /></h2>
-            <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">{GST_QUICK_ANSWER}</p>
+            <p className="text-[1.0625rem] leading-[1.8] text-[#1c322b]">{GST_QUICK_ANSWER}</p>
             <ul className="mt-1 flex flex-col gap-3">
               {GST_TAKEAWAYS.map((item) => (
                 <li key={item} className="flex gap-3 leading-[1.7]">
-                  <CircleCheck className="mt-1 h-4 w-4 flex-none text-[#1872a3]" aria-hidden="true" />
+                  <CircleCheck className="mt-1 h-4 w-4 flex-none text-[#004c3f]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -207,15 +207,15 @@ export default function GstRegistrationPage() {
             <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
               <h3
                 id="glance-h"
-                className="text-sm font-semibold text-[#122640]"
+                className="text-sm font-semibold text-[#0e211c]"
               >
                 At a glance
               </h3>
-              <dl className="mt-5 divide-y divide-[#eef2f6]">
+              <dl className="mt-5 divide-y divide-[#e9f0e6]">
                 {glance.map(([term, value]) => (
                   <div key={term} className="grid gap-1 py-3.5 sm:grid-cols-[9.5rem_1fr] sm:gap-4">
-                    <dt className="text-sm text-[#5b6778]">{term}</dt>
-                    <dd className="text-[0.9375rem] font-semibold leading-[1.5] text-[#122640]">
+                    <dt className="text-sm text-[#55635c]">{term}</dt>
+                    <dd className="text-[0.9375rem] font-semibold leading-[1.5] text-[#0e211c]">
                       {value}
                     </dd>
                   </div>
@@ -227,7 +227,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Who has to register. The threshold question, answered first. */}
-      <section aria-labelledby="who-must-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="who-must-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Eligibility"
@@ -237,13 +237,13 @@ export default function GstRegistrationPage() {
           />
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div className="flex min-w-0 flex-col gap-5">
-              <h3 className="text-lg font-bold text-[#122640]">
+              <h3 className="text-lg font-bold text-[#0e211c]">
                 The turnover threshold in Gujarat
               </h3>
               <p className="leading-[1.7]">
                 Section 22 of the CGST Act sets ₹20 lakh. Gujarat applies the higher ₹40 lakh limit,
                 notified in Notification 10/2019-Central Tax, but only to businesses supplying{" "}
-                <strong className="font-semibold text-[#122640]">exclusively</strong> goods. A
+                <strong className="font-semibold text-[#0e211c]">exclusively</strong> goods. A
                 trader who also earns commission, rent or job-work income is no longer an exclusive
                 supplier of goods, so the ₹20 lakh limit applies to the whole business.
               </p>
@@ -254,19 +254,19 @@ export default function GstRegistrationPage() {
                     Which GST turnover threshold applies to a business in Gujarat
                   </caption>
                   <thead>
-                    <tr className="border-b-2 border-[#122640]">
-                      <th scope="col" className="py-3 pr-4 font-bold text-[#122640]">
+                    <tr className="border-b-2 border-[#004c3f]">
+                      <th scope="col" className="py-3 pr-4 font-bold text-[#0e211c]">
                         What the business supplies
                       </th>
-                      <th scope="col" className="py-3 font-bold text-[#122640]">
+                      <th scope="col" className="py-3 font-bold text-[#0e211c]">
                         Threshold for registration
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     {GST_THRESHOLDS.map((row) => (
-                      <tr key={row.supplies} className="border-b border-[#dde4ec]">
-                        <th scope="row" className="py-3.5 pr-4 font-semibold text-[#26354a]">
+                      <tr key={row.supplies} className="border-b border-[#d5e0d2]">
+                        <th scope="row" className="py-3.5 pr-4 font-semibold text-[#1c322b]">
                           {row.supplies}
                         </th>
                         <td className="py-3.5 leading-[1.6]">{row.threshold}</td>
@@ -282,18 +282,18 @@ export default function GstRegistrationPage() {
               </p>
             </div>
             <div className="flex min-w-0 flex-col gap-5">
-              <h3 className="text-lg font-bold text-[#122640]">
+              <h3 className="text-lg font-bold text-[#0e211c]">
                 When registration is compulsory whatever your turnover
               </h3>
               <ul className="flex flex-col gap-4">
                 {GST_COMPULSORY.map((item) => (
                   <li key={item.title} className={`${CARD} flex flex-col gap-2 p-5`}>
-                    <h4 className="font-bold text-[#122640]">{item.title}</h4>
+                    <h4 className="font-bold text-[#0e211c]">{item.title}</h4>
                     <p className="text-[0.9375rem] leading-[1.7]">{item.body}</p>
                   </li>
                 ))}
               </ul>
-              <p className="border-l-2 border-[#329fd2] pl-4 text-[0.9375rem] leading-[1.7]">
+              <p className="border-l-2 border-[#95bf47] pl-4 text-[0.9375rem] leading-[1.7]">
                 Exemptions from compulsory registration carry conditions, and the conditions change
                 by notification. Before treating your business as exempt, have the current position
                 checked against what you actually supply.
@@ -314,20 +314,20 @@ export default function GstRegistrationPage() {
           />
           <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
             <div className="flex min-w-0 flex-col gap-5">
-              <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">
+              <p className="text-[1.0625rem] leading-[1.8] text-[#1c322b]">
                 {GST_CERTIFICATE.what}
               </p>
               <p className="leading-[1.7]">{GST_CERTIFICATE.display}</p>
               <div className="mt-1">{illustration(photo.certificate, "office")}</div>
             </div>
             <div className="flex min-w-0 flex-col gap-6">
-              <div className={`${CARD} flex flex-col gap-3 border-t-4 border-t-[#329fd2] p-6`}>
-                <h3 className="text-lg font-bold text-[#122640]">What it establishes</h3>
+              <div className={`${CARD} flex flex-col gap-3 border-t-4 border-t-[#95bf47] p-6`}>
+                <h3 className="text-lg font-bold text-[#0e211c]">What it establishes</h3>
                 <ul className="flex flex-col gap-2.5">
                   {GST_CERTIFICATE.proves.map((item) => (
                     <li key={item} className="flex gap-3 text-[0.9375rem] leading-[1.7]">
                       <CircleCheck
-                        className="mt-1 h-4 w-4 flex-none text-[#1872a3]"
+                        className="mt-1 h-4 w-4 flex-none text-[#004c3f]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -335,13 +335,13 @@ export default function GstRegistrationPage() {
                   ))}
                 </ul>
               </div>
-              <div className={`${CARD} flex flex-col gap-3 border-t-4 border-t-[#5b6778] p-6`}>
-                <h3 className="text-lg font-bold text-[#122640]">What it does not</h3>
+              <div className={`${CARD} flex flex-col gap-3 border-t-4 border-t-[#55635c] p-6`}>
+                <h3 className="text-lg font-bold text-[#0e211c]">What it does not</h3>
                 <ul className="flex flex-col gap-2.5">
                   {GST_CERTIFICATE.doesNotProve.map((item) => (
                     <li key={item} className="flex gap-3 text-[0.9375rem] leading-[1.7]">
                       <MinusCircle
-                        className="mt-1 h-4 w-4 flex-none text-[#5b6778]"
+                        className="mt-1 h-4 w-4 flex-none text-[#55635c]"
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -353,7 +353,7 @@ export default function GstRegistrationPage() {
                   with{" "}
                   <Link
                     href="/services/business-registration/"
-                    className="font-semibold text-[#1872a3] hover:underline"
+                    className="font-semibold text-[#004c3f] hover:underline"
                   >
                     choosing a business structure
                   </Link>
@@ -366,7 +366,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Who comes to us for this. */}
-      <section aria-labelledby="situations-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="situations-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Who it is for"
@@ -374,13 +374,13 @@ export default function GstRegistrationPage() {
             title="Six situations that bring businesses to us for GST"
             lead="Each one needs a different answer. The first job is working out which of them you are in, because one of them does not need a registration at all."
           />
-          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-[#dce6d8] md:grid-cols-2 lg:grid-cols-3">
             {GST_WHO_ITS_FOR.map((item, i) => (
               <li key={item.title} className="flex flex-col gap-3 bg-white p-7">
-                <span aria-hidden="true" className="text-sm font-bold text-[#329fd2]">
+                <span aria-hidden="true" className="text-sm font-bold text-[#95bf47]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-lg font-bold leading-[1.35] text-[#122640]">{item.title}</h3>
+                <h3 className="text-lg font-bold leading-[1.35] text-[#0e211c]">{item.title}</h3>
                 <p className="flex-1 text-[0.9375rem] leading-[1.7]">{item.body}</p>
               </li>
             ))}
@@ -398,19 +398,19 @@ export default function GstRegistrationPage() {
             lead="The portal shows only the documents relevant to the constitution and premises you select. Scan clearly and compress before you start: each upload has a size limit."
           />
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-            <ul className="flex flex-col border-t border-[#e3e9ef]">
+            <ul className="flex flex-col border-t border-[#dce6d8]">
               {GST_DOCUMENTS.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 border-b border-[#e3e9ef] py-4 text-[0.9375rem] leading-[1.7]"
+                  className="flex gap-3 border-b border-[#dce6d8] py-4 text-[0.9375rem] leading-[1.7]"
                 >
-                  <CircleCheck className="mt-1 h-4 w-4 flex-none text-[#1872a3]" aria-hidden="true" />
+                  <CircleCheck className="mt-1 h-4 w-4 flex-none text-[#004c3f]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
             <div className="flex min-w-0 flex-col gap-5">
-              <h3 className="text-lg font-bold text-[#122640]">
+              <h3 className="text-lg font-bold text-[#0e211c]">
                 Proof of the principal place of business
               </h3>
               <p className="text-[0.9375rem] leading-[1.7]">
@@ -423,19 +423,19 @@ export default function GstRegistrationPage() {
                     Proof of the principal place of business, as the GST portal lists it
                   </caption>
                   <thead>
-                    <tr className="border-b-2 border-[#122640]">
-                      <th scope="col" className="py-3 pr-4 font-bold text-[#122640]">
+                    <tr className="border-b-2 border-[#004c3f]">
+                      <th scope="col" className="py-3 pr-4 font-bold text-[#0e211c]">
                         How the premises are held
                       </th>
-                      <th scope="col" className="py-3 font-bold text-[#122640]">
+                      <th scope="col" className="py-3 font-bold text-[#0e211c]">
                         What to upload
                       </th>
                     </tr>
                   </thead>
                   <tbody>
                     {GST_PREMISES_PROOF.map((row) => (
-                      <tr key={row.held} className="border-b border-[#dde4ec]">
-                        <th scope="row" className="py-3.5 pr-4 font-semibold text-[#26354a]">
+                      <tr key={row.held} className="border-b border-[#d5e0d2]">
+                        <th scope="row" className="py-3.5 pr-4 font-semibold text-[#1c322b]">
                           {row.held}
                         </th>
                         <td className="py-3.5 leading-[1.6]">{row.upload}</td>
@@ -454,7 +454,7 @@ export default function GstRegistrationPage() {
       <section
         id="process"
         aria-labelledby="process-h"
-        className={`scroll-mt-24 bg-[#0c1a2d] text-white ${SECTION}`}
+        className={`scroll-mt-24 bg-[#00382e] text-white ${SECTION}`}
       >
         <div className={`${CONTAINER} flex flex-col gap-12`}>
           <SectionHead
@@ -467,18 +467,18 @@ export default function GstRegistrationPage() {
           <ProcessVisual steps={GST_PROCESS} />
           <div className="grid gap-6 rounded-[1.125rem] border border-white/[0.12] p-7 md:grid-cols-2 md:gap-10">
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold text-[#7cc8ec]">
+              <h3 className="text-sm font-semibold text-[#b9d87c]">
                 Our part of the timeline
               </h3>
-              <p className="leading-[1.7] text-[#c9d6e3]">{GST_TIMELINE.ours}</p>
+              <p className="leading-[1.7] text-[#cfe3dc]">{GST_TIMELINE.ours}</p>
             </div>
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold text-[#7cc8ec]">
+              <h3 className="text-sm font-semibold text-[#b9d87c]">
                 The department&rsquo;s part
               </h3>
-              <p className="leading-[1.7] text-[#c9d6e3]">{GST_TIMELINE.authority}</p>
+              <p className="leading-[1.7] text-[#cfe3dc]">{GST_TIMELINE.authority}</p>
             </div>
-            <p className="text-[0.8125rem] leading-[1.6] text-[#9fb3c8] md:col-span-2">
+            <p className="text-[0.8125rem] leading-[1.6] text-[#a9c6bc] md:col-span-2">
               {TIMELINE_DISCLAIMER}
             </p>
           </div>
@@ -495,27 +495,27 @@ export default function GstRegistrationPage() {
             lead="And, just as usefully, what it does not. Knowing where we stop is more use to you than a list of everything we could claim."
           />
           <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
-            <ul className="flex flex-col border-t border-[#e3e9ef]">
+            <ul className="flex flex-col border-t border-[#dce6d8]">
               {GST_WE_HANDLE.map((item) => (
                 <li
                   key={item}
-                  className="flex gap-3 border-b border-[#e3e9ef] py-4 text-[0.9375rem] leading-[1.7]"
+                  className="flex gap-3 border-b border-[#dce6d8] py-4 text-[0.9375rem] leading-[1.7]"
                 >
-                  <CircleCheck className="mt-1 h-4 w-4 flex-none text-[#1872a3]" aria-hidden="true" />
+                  <CircleCheck className="mt-1 h-4 w-4 flex-none text-[#004c3f]" aria-hidden="true" />
                   <span>{item}</span>
                 </li>
               ))}
             </ul>
             <div className="flex min-w-0 flex-col gap-5">
-              <h3 className="text-lg font-bold text-[#122640]">Outside our remit</h3>
-              <ul className="flex flex-col border-t border-[#e3e9ef]">
+              <h3 className="text-lg font-bold text-[#0e211c]">Outside our remit</h3>
+              <ul className="flex flex-col border-t border-[#dce6d8]">
                 {GST_NOT_OUR_REMIT.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 border-b border-[#e3e9ef] py-4 text-[0.9375rem] leading-[1.7]"
+                    className="flex gap-3 border-b border-[#dce6d8] py-4 text-[0.9375rem] leading-[1.7]"
                   >
                     <MinusCircle
-                      className="mt-1 h-4 w-4 flex-none text-[#5b6778]"
+                      className="mt-1 h-4 w-4 flex-none text-[#55635c]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -528,7 +528,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Cost. */}
-      <section aria-labelledby="cost-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="cost-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Cost"
@@ -537,11 +537,11 @@ export default function GstRegistrationPage() {
             lead="One figure for a new registration, and the table sets out every component of the cost and who sets each one, so nothing on this page can be read as a charge we do not make."
           />
           <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
-            <div className={`${CARD} flex h-fit flex-col gap-3 border-t-4 border-t-[#329fd2] p-7`}>
-              <p className="text-sm font-semibold text-[#5b6778]">
+            <div className={`${CARD} flex h-fit flex-col gap-3 border-t-4 border-t-[#95bf47] p-7`}>
+              <p className="text-sm font-semibold text-[#55635c]">
                 New GST registration
               </p>
-              <p className="text-[2.25rem] font-bold leading-none text-[#122640]">
+              <p className="text-[2.25rem] font-bold leading-none text-[#0e211c]">
                 {GST_FEE.amount}
               </p>
               <p className="text-[0.9375rem] leading-[1.6]">
@@ -551,7 +551,7 @@ export default function GstRegistrationPage() {
                 href="#enquiry"
                 event="primary_cta_click"
                 params={{ label: "gst_price", ...trackParams }}
-                className="mt-2 text-sm font-bold text-[#1872a3] hover:underline"
+                className="mt-2 text-sm font-bold text-[#004c3f] hover:underline"
               >
                 Start your registration <span aria-hidden="true">→</span>
               </TrackedLink>
@@ -562,22 +562,22 @@ export default function GstRegistrationPage() {
                   Every component of the cost of a GST registration, and who sets it
                 </caption>
                 <thead>
-                  <tr className="border-b-2 border-[#122640]">
-                    <th scope="col" className="py-3 pr-4 font-bold text-[#122640]">
+                  <tr className="border-b-2 border-[#004c3f]">
+                    <th scope="col" className="py-3 pr-4 font-bold text-[#0e211c]">
                       Item
                     </th>
-                    <th scope="col" className="py-3 pr-4 font-bold text-[#122640]">
+                    <th scope="col" className="py-3 pr-4 font-bold text-[#0e211c]">
                       Set by
                     </th>
-                    <th scope="col" className="py-3 font-bold text-[#122640]">
+                    <th scope="col" className="py-3 font-bold text-[#0e211c]">
                       Detail
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {GST_COSTS.map((row) => (
-                    <tr key={row.item} className="border-b border-[#dde4ec]">
-                      <th scope="row" className="py-3.5 pr-4 font-semibold text-[#26354a]">
+                    <tr key={row.item} className="border-b border-[#d5e0d2]">
+                      <th scope="row" className="py-3.5 pr-4 font-semibold text-[#1c322b]">
                         {row.item}
                       </th>
                       <td className="py-3.5 pr-4 leading-[1.6]">{row.setBy}</td>
@@ -602,51 +602,51 @@ export default function GstRegistrationPage() {
           />
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div className="flex min-w-0 flex-col gap-5">
-              <h3 className="text-xl font-bold text-[#122640]">Amendment</h3>
+              <h3 className="text-xl font-bold text-[#0e211c]">Amendment</h3>
               <p className="leading-[1.7]">{GST_AMENDMENT.lead}</p>
               <div className={`${CARD} flex flex-col gap-3 p-6`}>
-                <h4 className="font-bold text-[#122640]">{GST_AMENDMENT.core.heading}</h4>
+                <h4 className="font-bold text-[#0e211c]">{GST_AMENDMENT.core.heading}</h4>
                 <ul className="flex flex-col gap-2 text-[0.9375rem] leading-[1.7]">
                   {GST_AMENDMENT.core.items.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-2.5 h-1 w-3 flex-none bg-[#329fd2]" />
+                      <span aria-hidden="true" className="mt-2.5 h-1 w-3 flex-none bg-[#95bf47]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="text-[0.875rem] leading-[1.65] text-[#4a5668]">
+                <p className="text-[0.875rem] leading-[1.65] text-[#47554f]">
                   {GST_AMENDMENT.core.note}
                 </p>
               </div>
               <div className={`${CARD} flex flex-col gap-3 p-6`}>
-                <h4 className="font-bold text-[#122640]">{GST_AMENDMENT.nonCore.heading}</h4>
+                <h4 className="font-bold text-[#0e211c]">{GST_AMENDMENT.nonCore.heading}</h4>
                 <ul className="flex flex-col gap-2 text-[0.9375rem] leading-[1.7]">
                   {GST_AMENDMENT.nonCore.items.map((item) => (
                     <li key={item} className="flex gap-3">
-                      <span aria-hidden="true" className="mt-2.5 h-1 w-3 flex-none bg-[#9fb3c8]" />
+                      <span aria-hidden="true" className="mt-2.5 h-1 w-3 flex-none bg-[#a9c6bc]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-                <p className="text-[0.875rem] leading-[1.65] text-[#4a5668]">
+                <p className="text-[0.875rem] leading-[1.65] text-[#47554f]">
                   {GST_AMENDMENT.nonCore.note}
                 </p>
               </div>
-              <p className="border-l-2 border-[#329fd2] pl-4 text-[0.9375rem] leading-[1.7]">
+              <p className="border-l-2 border-[#95bf47] pl-4 text-[0.9375rem] leading-[1.7]">
                 {GST_AMENDMENT.newState}
               </p>
             </div>
             <div className="flex min-w-0 flex-col gap-5">
-              <h3 className="text-xl font-bold text-[#122640]">Cancellation</h3>
+              <h3 className="text-xl font-bold text-[#0e211c]">Cancellation</h3>
               <p className="leading-[1.7]">{GST_CANCELLATION.lead}</p>
-              <ul className="flex flex-col border-t border-[#e3e9ef]">
+              <ul className="flex flex-col border-t border-[#dce6d8]">
                 {GST_CANCELLATION.points.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 border-b border-[#e3e9ef] py-4 text-[0.9375rem] leading-[1.7]"
+                    className="flex gap-3 border-b border-[#dce6d8] py-4 text-[0.9375rem] leading-[1.7]"
                   >
                     <CircleCheck
-                      className="mt-1 h-4 w-4 flex-none text-[#1872a3]"
+                      className="mt-1 h-4 w-4 flex-none text-[#004c3f]"
                       aria-hidden="true"
                     />
                     <span>{item}</span>
@@ -660,7 +660,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Mistakes, and what starts on registration. */}
-      <section aria-labelledby="mistakes-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="mistakes-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Common mistakes"
@@ -671,7 +671,7 @@ export default function GstRegistrationPage() {
           <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {GST_MISTAKES.map((item) => (
               <li key={item.title} className={`${CARD} flex flex-col gap-2.5 p-6`}>
-                <h3 className="text-lg font-bold leading-[1.35] text-[#122640]">{item.title}</h3>
+                <h3 className="text-lg font-bold leading-[1.35] text-[#0e211c]">{item.title}</h3>
                 <p className="text-[0.9375rem] leading-[1.7]">{item.body}</p>
               </li>
             ))}
@@ -693,13 +693,13 @@ export default function GstRegistrationPage() {
             sizes="(min-width: 1280px) 1176px, 100vw"
             aspect="aspect-[16/9] md:aspect-[21/9]"
           />
-          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-[#e3e9ef] md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-[#dce6d8] md:grid-cols-2 lg:grid-cols-4">
             {GST_AFTER.map((item, i) => (
               <li key={item.title} className="flex flex-col gap-3 bg-white p-7">
-                <span aria-hidden="true" className="text-sm font-bold text-[#329fd2]">
+                <span aria-hidden="true" className="text-sm font-bold text-[#95bf47]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-lg font-bold leading-[1.35] text-[#122640]">{item.title}</h3>
+                <h3 className="text-lg font-bold leading-[1.35] text-[#0e211c]">{item.title}</h3>
                 <p className="flex-1 text-[0.9375rem] leading-[1.7]">{item.body}</p>
               </li>
             ))}
@@ -708,7 +708,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <p className={EYEBROW}>
@@ -764,11 +764,11 @@ export default function GstRegistrationPage() {
                   params={{ label: "gst_related" }}
                   className={`flex flex-1 flex-col gap-2.5 p-6 ${CARD} ${LIFT}`}
                 >
-                  <span className="text-lg font-bold leading-[1.3] text-[#122640]">
+                  <span className="text-lg font-bold leading-[1.3] text-[#0e211c]">
                     {item.title}
                   </span>
                   <span className="flex-1 text-sm leading-[1.6]">{item.body}</span>
-                  <span className="mt-2 text-sm font-bold text-[#1872a3]">
+                  <span className="mt-2 text-sm font-bold text-[#004c3f]">
                     Explore Service <span aria-hidden="true">→</span>
                   </span>
                 </TrackedLink>
@@ -776,8 +776,8 @@ export default function GstRegistrationPage() {
             ))}
           </ul>
           {GST_CITY_LINKS.length ? (
-            <div className="flex flex-col gap-4 border-t border-[#e3e9ef] pt-8">
-              <h3 className="text-lg font-bold text-[#122640]">GST registration in your city</h3>
+            <div className="flex flex-col gap-4 border-t border-[#dce6d8] pt-8">
+              <h3 className="text-lg font-bold text-[#0e211c]">GST registration in your city</h3>
               <p className="max-w-[48rem] leading-[1.7]">
                 Written for each city: the local supply patterns that decide which threshold applies,
                 and what to expect at the GST Suvidha Kendra for biometric authentication.
@@ -789,7 +789,7 @@ export default function GstRegistrationPage() {
                       href={city.path}
                       event="city_page_click"
                       params={{ label: "gst_service", city: city.name }}
-                      className="inline-flex btn-pill border border-[#cfd9e3] px-4 py-2 text-[0.9375rem] font-semibold text-[#122640] transition-colors hover:border-[#1872a3] hover:bg-[#e8f5fb] hover:text-[#1872a3]"
+                      className="inline-flex btn-pill border border-[#c9d8c6] px-4 py-2 text-[0.9375rem] font-semibold text-[#0e211c] transition-colors hover:border-[#004c3f] hover:bg-[#e6f1d8] hover:text-[#004c3f]"
                     >
                       GST registration in {city.name}
                     </TrackedLink>
@@ -802,7 +802,7 @@ export default function GstRegistrationPage() {
       </section>
 
       {/* Guides. */}
-      <section aria-labelledby="gd-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="gd-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Related guides"
@@ -818,7 +818,7 @@ export default function GstRegistrationPage() {
       <section
         id="enquiry"
         aria-labelledby="enq-h"
-        className={`scroll-mt-24 bg-[#0c1a2d] text-white ${SECTION}`}
+        className={`scroll-mt-24 bg-[#00382e] text-white ${SECTION}`}
       >
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
@@ -826,12 +826,12 @@ export default function GstRegistrationPage() {
               Talk to our team
             </p>
             <h2 id="enq-h" className={H2_DARK}><TwoTone text="Tell us what you supply, and to whom" dark /></h2>
-            <p className="text-lg leading-[1.7] text-[#c9d6e3]">
+            <p className="text-lg leading-[1.7] text-[#cfe3dc]">
               That is usually enough for us to say whether GST registration applies to you, which
               threshold you are tested against, and what the application will need. If you already
               hold a registration and need it changed or cancelled, say which.
             </p>
-            <p className="text-[0.9375rem] leading-[1.7] text-[#c9d6e3]">
+            <p className="text-[0.9375rem] leading-[1.7] text-[#cfe3dc]">
               Call{" "}
               <TrackedLink
                 href={telHref}
@@ -855,11 +855,11 @@ export default function GstRegistrationPage() {
               .
             </p>
             <LeadershipFigure className="mt-2" />
-            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#9fb3c8]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
-          <div className="text-[#3a4656]">
+          <div className="text-[#47554f]">
             <LeadForm
               defaultRegistrationType="GST Registration"
               heading="Get business guidance"

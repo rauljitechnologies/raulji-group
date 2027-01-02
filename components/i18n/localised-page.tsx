@@ -91,7 +91,7 @@ const OG_HEADLINE: Record<string, string> = {
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const BTN =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-6 text-base font-semibold transition-colors";
-const BTN_LIGHT = `${BTN} bg-white text-[#122640] hover:bg-[#e8f5fb]`;
+const BTN_LIGHT = `${BTN} bg-white text-[#0e211c] hover:bg-[#e6f1d8]`;
 const BTN_GHOST = `${BTN} border-[1.5px] border-white/40 text-white hover:border-white hover:bg-white/5`;
 
 export function localisedMetadata(locale: TranslatedLocale, path: string) {
@@ -204,7 +204,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
   );
 
   return (
-    <div className="bg-white text-[1.0625rem] text-[#3a4656]">
+    <div className="bg-white text-[1.0625rem] text-[#47554f]">
       <JsonLd data={graph(...nodes)} />
 
       {isHome ? (
@@ -213,12 +213,10 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
           heading={page.h1}
           brandLine={
             <>
-              {t.brand[0]} <span className="text-[#1872a3]">{t.brand[1]}</span>
+              {t.brand[0]} <span className="text-[#b9d87c]">{t.brand[1]}</span>
             </>
           }
-          points={t.points}
           photoAlt={page.alt ?? ""}
-          statement={chrome.footer.statement}
           factsLabel={t.glance}
           facts={(page.glance ?? []).map(([label, value], i) => ({
             label,
@@ -228,20 +226,20 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
         >
           <p className="max-w-[34rem] text-pretty text-lg leading-[1.75]">{page.lead}</p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href="#enquiry" className={`${BTN} bg-[#1872a3] text-white hover:bg-[#122640]`}>
+            <a href="#enquiry" className={`${BTN} bg-white text-[#004c3f] hover:bg-[#e6f1d8]`}>
               {chrome.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
               href={localePath("/services/", locale)}
-              className={`${BTN} border-[1.5px] border-[#122640] text-[#122640] hover:bg-white`}
+              className={`${BTN} border-[1.5px] border-white/50 text-white hover:border-white`}
             >
               {t.explore}
             </Link>
           </div>
         </HomeHero>
       ) : (
-        <section aria-labelledby="page-h1" className="bg-[#0c1a2d] pt-[6.75rem] text-white sm:pt-28">
+        <section aria-labelledby="page-h1" className="bg-[#00382e] pt-[6.75rem] text-white sm:pt-28">
           <div className={CONTAINER}>
             <Trail crumbs={crumbs} label={t.breadcrumb} />
             <div
@@ -251,18 +249,18 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
               )}
             >
               <div className="flex min-w-0 flex-col gap-5">
-                <p className="text-base font-semibold text-[#7cc8ec]">{page.eyebrow}</p>
+                <p className="text-base font-semibold text-[#b9d87c]">{page.eyebrow}</p>
                 <h1
                   id="page-h1"
                   className="text-balance text-[2rem] font-extrabold text-white sm:text-[2.625rem] lg:text-[2.875rem]"
                 >
                   {page.h1}
                 </h1>
-                <p className="max-w-[38rem] text-pretty text-lg leading-[1.75] text-[#c9d6e3]">{page.lead}</p>
+                <p className="max-w-[38rem] text-pretty text-lg leading-[1.75] text-[#cfe3dc]">{page.lead}</p>
                 {isLegal ? null : <div className="mt-2">{actions}</div>}
               </div>
               {photo ? (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#122640]">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#004c3f]">
                   <Image
                     src={photo}
                     alt={page.alt ?? ""}
@@ -280,13 +278,13 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
       )}
 
       {!isHome && page.glance ? (
-        <section aria-label={t.glance} className="border-b border-[#e3e9ef]">
+        <section aria-label={t.glance} className="border-b border-[#dce6d8]">
           <div className={`${CONTAINER} py-10 md:py-12`}>
             <dl className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {page.glance.map(([label, value]) => (
-                <div key={label} className="border-t border-[#e3e9ef] py-4">
-                  <dt className="text-[0.9375rem] text-[#5b6778]">{label}</dt>
-                  <dd className="mt-0.5 font-semibold leading-[1.6] text-[#122640]">{value}</dd>
+                <div key={label} className="border-t border-[#dce6d8] py-4">
+                  <dt className="text-[0.9375rem] text-[#55635c]">{label}</dt>
+                  <dd className="mt-0.5 font-semibold leading-[1.6] text-[#0e211c]">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -306,18 +304,18 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
       {path === "/gujarat/" ? <Cities locale={locale} /> : null}
 
       {page.faqs?.length ? (
-        <section aria-labelledby="faq-h" className="border-t border-[#e3e9ef] py-14 md:py-20">
+        <section aria-labelledby="faq-h" className="border-t border-[#dce6d8] py-14 md:py-20">
           <div className={`${CONTAINER} grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-16`}>
             <h2 id="faq-h" className={H2}>
               {t.faq}
             </h2>
-            <div className="border-t border-[#d5dee7]">
+            <div className="border-t border-[#cbd8c8]">
               {page.faqs.map(([q, a]) => (
-                <details key={q} className="group border-b border-[#d5dee7]">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-lg font-semibold leading-[1.6] text-[#122640] marker:hidden [&::-webkit-details-marker]:hidden">
+                <details key={q} className="group border-b border-[#cbd8c8]">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-lg font-semibold leading-[1.6] text-[#0e211c] marker:hidden [&::-webkit-details-marker]:hidden">
                     <h3 className="text-lg font-semibold">{q}</h3>
                     <Plus
-                      className="mt-1.5 h-5 w-5 shrink-0 text-[#1872a3] transition-transform group-open:rotate-45"
+                      className="mt-1.5 h-5 w-5 shrink-0 text-[#004c3f] transition-transform group-open:rotate-45"
                       aria-hidden="true"
                     />
                   </summary>
@@ -333,10 +331,10 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
 
       {isContact || isLegal ? null : <Enquiry locale={locale} page={page} path={path} phone={phone} />}
 
-      <div className={`${CONTAINER} py-8 text-[0.9375rem] leading-[1.7] text-[#5b6778]`}>
+      <div className={`${CONTAINER} py-8 text-[0.9375rem] leading-[1.7] text-[#55635c]`}>
         <p>
           {isLegal ? null : <>{article || path === "/blog/" ? t.articleNote : t.timeline} </>}
-          <a href={path} hrefLang="en-IN" className="font-semibold text-[#1872a3] underline-offset-4 hover:underline">
+          <a href={path} hrefLang="en-IN" className="font-semibold text-[#004c3f] underline-offset-4 hover:underline">
             {t.english}
           </a>
         </p>
@@ -348,7 +346,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
 function Trail({ crumbs, label }: { crumbs: Crumb[]; label: string }) {
   return (
     <nav aria-label={label} className="pt-3">
-      <ol className="flex flex-wrap items-center gap-1 text-[0.9375rem] text-[#c9d6e3]">
+      <ol className="flex flex-wrap items-center gap-1 text-[0.9375rem] text-[#cfe3dc]">
         {crumbs.map((crumb, i) => (
           <li key={crumb.path} className="flex items-center gap-1">
             {i > 0 ? <ChevronRight className="h-4 w-4 text-white/40" aria-hidden="true" /> : null}
@@ -388,7 +386,7 @@ function BlockSection({
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-14 md:py-20", index % 2 ? "bg-[#eef5fa]" : "bg-white")}
+      className={cn("py-14 md:py-20", index % 2 ? "bg-[#f4f8f1]" : "bg-white")}
     >
       <div className={cn(CONTAINER, "grid gap-8", split && "lg:grid-cols-[1fr_1.35fr] lg:gap-16")}>
         <div className="flex max-w-[40rem] flex-col gap-4">
@@ -416,10 +414,10 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
 
     case "list":
       return (
-        <ul className="border-t border-[#d5dee7]">
+        <ul className="border-t border-[#cbd8c8]">
           {block.items.map((item) => (
-            <li key={item} className="flex gap-3.5 border-b border-[#d5dee7] py-4 leading-[1.7]">
-              <span className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 bg-[#329fd2]" aria-hidden="true" />
+            <li key={item} className="flex gap-3.5 border-b border-[#cbd8c8] py-4 leading-[1.7]">
+              <span className="mt-[0.7rem] h-1.5 w-1.5 shrink-0 bg-[#95bf47]" aria-hidden="true" />
               {item}
             </li>
           ))}
@@ -432,16 +430,16 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
           {block.items.map(([title, body], i) => (
             <li key={title} className="relative flex gap-5 pb-8 last:pb-0">
               {i < block.items.length - 1 ? (
-                <span className="absolute bottom-0 left-5 top-10 w-px bg-[#c9d6e3]" aria-hidden="true" />
+                <span className="absolute bottom-0 left-5 top-10 w-px bg-[#cfe3dc]" aria-hidden="true" />
               ) : null}
               <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#122640] text-[0.9375rem] font-bold text-white"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#004c3f] text-[0.9375rem] font-bold text-white"
                 aria-hidden="true"
               >
                 {i + 1}
               </span>
               <div className="pt-1">
-                <h3 className="text-lg font-bold text-[#122640]">{title}</h3>
+                <h3 className="text-lg font-bold text-[#0e211c]">{title}</h3>
                 <p className="mt-1 leading-[1.75]">{body}</p>
               </div>
             </li>
@@ -453,7 +451,7 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
       return (
         <ul
           className={cn(
-            "grid gap-px overflow-hidden rounded-[1.125rem] border border-[#dbe3eb] bg-[#dbe3eb] sm:grid-cols-2",
+            "grid gap-px overflow-hidden rounded-[1.125rem] border border-[#d5e0d2] bg-[#d5e0d2] sm:grid-cols-2",
             block.items.length % 3 === 0 && "lg:grid-cols-3",
             block.items.length === 4 && "lg:grid-cols-4",
           )}
@@ -470,15 +468,15 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
       return (
         <div className="grid gap-6 md:grid-cols-2">
           {[block.good, block.bad].map(([title, items], i) => (
-            <div key={title} className="rounded-[1.125rem] border border-[#dbe3eb] bg-white p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-[#122640]">{title}</h3>
+            <div key={title} className="rounded-[1.125rem] border border-[#d5e0d2] bg-white p-6 sm:p-8">
+              <h3 className="text-xl font-bold text-[#0e211c]">{title}</h3>
               <ul className="mt-4 flex flex-col gap-3">
                 {items.map((item) => (
                   <li key={item} className="flex gap-3 leading-[1.7]">
                     {i === 0 ? (
-                      <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#1872a3]" aria-hidden="true" />
+                      <Check className="mt-1.5 h-4 w-4 shrink-0 text-[#004c3f]" aria-hidden="true" />
                     ) : (
-                      <X className="mt-1.5 h-4 w-4 shrink-0 text-[#5b6778]" aria-hidden="true" />
+                      <X className="mt-1.5 h-4 w-4 shrink-0 text-[#55635c]" aria-hidden="true" />
                     )}
                     {item}
                   </li>
@@ -493,10 +491,10 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
       return (
         <div>
           {/* md and up: a table. Below: one block per row, so nothing scrolls sideways. */}
-          <div className="hidden overflow-hidden rounded-[1.125rem] border border-[#dbe3eb] bg-white md:block">
+          <div className="hidden overflow-hidden rounded-[1.125rem] border border-[#d5e0d2] bg-white md:block">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">{block.h}</caption>
-              <thead className="bg-[#122640] text-white">
+              <thead className="bg-[#004c3f] text-white">
                 <tr>
                   {block.head.map((cell) => (
                     <th key={cell} scope="col" className="px-5 py-4 text-base font-semibold leading-[1.5]">
@@ -507,8 +505,8 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
               </thead>
               <tbody>
                 {block.rows.map(([first, ...rest]) => (
-                  <tr key={first} className="border-t border-[#e3e9ef] align-top">
-                    <th scope="row" className="px-5 py-4 font-bold leading-[1.6] text-[#122640]">
+                  <tr key={first} className="border-t border-[#dce6d8] align-top">
+                    <th scope="row" className="px-5 py-4 font-bold leading-[1.6] text-[#0e211c]">
                       {first}
                     </th>
                     {rest.map((cell, i) => (
@@ -521,15 +519,15 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
               </tbody>
             </table>
           </div>
-          <ul className="border-t border-[#d5dee7] md:hidden">
+          <ul className="border-t border-[#cbd8c8] md:hidden">
             {block.rows.map(([first, ...rest]) => (
-              <li key={first} className="border-b border-[#d5dee7] py-5">
-                <p className="text-lg font-bold leading-[1.5] text-[#122640]">{first}</p>
+              <li key={first} className="border-b border-[#cbd8c8] py-5">
+                <p className="text-lg font-bold leading-[1.5] text-[#0e211c]">{first}</p>
                 <dl className="mt-2 flex flex-col gap-1.5">
                   {rest.map((cell, i) => (
                     <div key={block.head[i + 1]} className="grid grid-cols-[8.5rem_1fr] gap-3 leading-[1.6]">
-                      <dt className="text-[0.9375rem] text-[#5b6778]">{block.head[i + 1]}</dt>
-                      <dd className="font-medium text-[#122640]">{cell}</dd>
+                      <dt className="text-[0.9375rem] text-[#55635c]">{block.head[i + 1]}</dt>
+                      <dd className="font-medium text-[#0e211c]">{cell}</dd>
                     </div>
                   ))}
                 </dl>
@@ -537,7 +535,7 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
             ))}
           </ul>
           {block.note ? (
-            <p className="mt-5 max-w-[52rem] text-[0.9375rem] leading-[1.75] text-[#5b6778]">{block.note}</p>
+            <p className="mt-5 max-w-[52rem] text-[0.9375rem] leading-[1.75] text-[#55635c]">{block.note}</p>
           ) : null}
         </div>
       );
@@ -547,10 +545,10 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
 function Card({ item: [title, body, href], locale, learn }: { item: Item; locale: TranslatedLocale; learn: string }) {
   const inner = (
     <>
-      <h3 className="text-xl font-bold text-[#122640]">{title}</h3>
+      <h3 className="text-xl font-bold text-[#0e211c]">{title}</h3>
       <p className="mt-2 leading-[1.75]">{body}</p>
       {href ? (
-        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-base font-semibold text-[#1872a3]">
+        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-base font-semibold text-[#004c3f]">
           {learn}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </span>
@@ -567,7 +565,7 @@ function Card({ item: [title, body, href], locale, learn }: { item: Item; locale
       external={external}
       event={external ? "technology_click" : "service_card_click"}
       params={{ label: `${locale}_${href}` }}
-      className={`${box} group transition-colors hover:bg-[#f4f9fc]`}
+      className={`${box} group transition-colors hover:bg-[#f7faf3]`}
     >
       {inner}
     </TrackedLink>
@@ -579,7 +577,7 @@ function Leadership({ locale }: { locale: TranslatedLocale }) {
   const t = LABELS[locale];
   const { chairman } = LEADERSHIP;
   return (
-    <section aria-labelledby="lead-h" className="bg-[#0c1a2d] py-14 text-white md:py-20">
+    <section aria-labelledby="lead-h" className="bg-[#00382e] py-14 text-white md:py-20">
       <div className={`${CONTAINER} grid items-center gap-10 md:grid-cols-[18rem_1fr] md:gap-16`}>
         <div className="relative aspect-[4/5] w-full max-w-[18rem] overflow-hidden rounded-[1.125rem]">
           <Image
@@ -591,12 +589,12 @@ function Leadership({ locale }: { locale: TranslatedLocale }) {
           />
         </div>
         <div>
-          <p className="text-base font-semibold text-[#7cc8ec]">{t.leadership}</p>
+          <p className="text-base font-semibold text-[#b9d87c]">{t.leadership}</p>
           <h2 id="lead-h" className="mt-3 text-[1.875rem] font-bold text-white sm:text-4xl">
             {chairman.name}
           </h2>
-          <p className="mt-2 text-lg text-[#c9d6e3]">{t.chairman}</p>
-          <p className="mt-6 max-w-[36rem] border-l-2 border-[#329fd2] pl-5 text-xl font-semibold leading-[1.6]">
+          <p className="mt-2 text-lg text-[#cfe3dc]">{t.chairman}</p>
+          <p className="mt-6 max-w-[36rem] border-l-2 border-[#95bf47] pl-5 text-xl font-semibold leading-[1.6]">
             {getChrome(locale).footer.statement}
           </p>
         </div>
@@ -608,7 +606,7 @@ function Leadership({ locale }: { locale: TranslatedLocale }) {
 function Cities({ locale }: { locale: TranslatedLocale }) {
   const t = LABELS[locale];
   return (
-    <section id="cities" aria-labelledby="cities-h" className="border-t border-[#e3e9ef] py-14 md:py-20">
+    <section id="cities" aria-labelledby="cities-h" className="border-t border-[#dce6d8] py-14 md:py-20">
       <div className={CONTAINER}>
         <h2 id="cities-h" className={H2}>
           {t.cities}
@@ -616,15 +614,15 @@ function Cities({ locale }: { locale: TranslatedLocale }) {
         <p className="mt-4">{t.citiesLead}</p>
         <ul className="mt-8 grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-5">
           {CITY_INDEX.map((city) => (
-            <li key={city.slug} className="border-t border-[#e3e9ef]">
+            <li key={city.slug} className="border-t border-[#dce6d8]">
               <TrackedLink
                 href={localePath(`/${city.slug}/`, locale)}
                 event="city_page_click"
                 params={{ city: city.name, label: `${locale}_gujarat` }}
-                className="flex min-h-[3.25rem] items-center justify-between gap-2 font-semibold text-[#122640] hover:text-[#1872a3]"
+                className="flex min-h-[3.25rem] items-center justify-between gap-2 font-semibold text-[#0e211c] hover:text-[#004c3f]"
               >
                 {CITY_NAMES[city.slug]?.[locale] ?? city.name}
-                <ArrowRight className="h-4 w-4 text-[#1872a3]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-[#004c3f]" aria-hidden="true" />
               </TrackedLink>
             </li>
           ))}
@@ -638,9 +636,9 @@ function Nearby({ slug, locale }: { slug: string; locale: TranslatedLocale }) {
   const nearby = CITIES.find((city) => city.slug === slug)?.nearby ?? [];
   if (!nearby.length) return null;
   return (
-    <section aria-labelledby="nearby-h" className="border-t border-[#e3e9ef] py-10 md:py-12">
+    <section aria-labelledby="nearby-h" className="border-t border-[#dce6d8] py-10 md:py-12">
       <div className={`${CONTAINER} flex flex-col gap-5 md:flex-row md:items-center md:gap-10`}>
-        <h2 id="nearby-h" className="text-xl font-bold text-[#122640]">
+        <h2 id="nearby-h" className="text-xl font-bold text-[#0e211c]">
           {LABELS[locale].nearby}
         </h2>
         <ul className="flex flex-wrap gap-2.5">
@@ -648,7 +646,7 @@ function Nearby({ slug, locale }: { slug: string; locale: TranslatedLocale }) {
             <li key={near}>
               <Link
                 href={localePath(`/${near}/`, locale)}
-                className="inline-flex min-h-[2.75rem] items-center btn-pill border border-[#cfd9e3] px-4 font-semibold text-[#122640] hover:border-[#1872a3] hover:text-[#1872a3]"
+                className="inline-flex min-h-[2.75rem] items-center btn-pill border border-[#c9d8c6] px-4 font-semibold text-[#0e211c] hover:border-[#004c3f] hover:text-[#004c3f]"
               >
                 {CITY_NAMES[near]?.[locale] ?? near}
               </Link>
@@ -663,12 +661,12 @@ function Nearby({ slug, locale }: { slug: string; locale: TranslatedLocale }) {
 /** The same 37 logos as the English page (lib/clients.ts), as a still grid. */
 function ClientGrid({ heading }: { heading: string }) {
   return (
-    <section aria-label={heading} className="border-t border-[#e3e9ef] py-14 md:py-20">
+    <section aria-label={heading} className="border-t border-[#dce6d8] py-14 md:py-20">
       <ul className={`${CONTAINER} grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5`}>
         {CLIENTS.map((client) => (
-          <li key={client.slug} className="flex flex-col items-center gap-2 rounded-xl border border-[#e3e9ef] p-4 text-center">
+          <li key={client.slug} className="flex flex-col items-center gap-2 rounded-xl border border-[#dce6d8] p-4 text-center">
             <Image src={client.logo} alt="" sizes="180px" className="h-auto w-full max-w-[10rem]" />
-            <span lang="en" className="text-[0.9375rem] font-semibold leading-snug text-[#122640]">
+            <span lang="en" className="text-[0.9375rem] font-semibold leading-snug text-[#0e211c]">
               {client.name}
             </span>
           </li>
@@ -683,26 +681,26 @@ function ArticleFoot({ article, locale }: { article: Article; locale: Translated
   const t = LABELS[locale];
   const related = getRelated(article);
   return (
-    <section className="border-t border-[#e3e9ef] py-12 md:py-16">
+    <section className="border-t border-[#dce6d8] py-12 md:py-16">
       <div className={`${CONTAINER} grid gap-10 md:grid-cols-2 md:gap-16`}>
         <div>
-          <h2 className="text-xl font-bold text-[#122640]">{t.related}</h2>
-          <ul className="mt-4 border-t border-[#d5dee7]">
+          <h2 className="text-xl font-bold text-[#0e211c]">{t.related}</h2>
+          <ul className="mt-4 border-t border-[#cbd8c8]">
             {related.map((item) => (
-              <li key={item.slug} className="border-b border-[#d5dee7]">
+              <li key={item.slug} className="border-b border-[#cbd8c8]">
                 <Link
                   href={localePath(`/blog/${item.slug}/`, locale)}
-                  className="flex min-h-[3.25rem] items-center justify-between gap-4 py-2 font-semibold text-[#122640] hover:text-[#1872a3]"
+                  className="flex min-h-[3.25rem] items-center justify-between gap-4 py-2 font-semibold text-[#0e211c] hover:text-[#004c3f]"
                 >
                   {getPage(locale, `/blog/${item.slug}/`).h1}
-                  <ArrowRight className="h-4 w-4 shrink-0 text-[#1872a3]" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[#004c3f]" aria-hidden="true" />
                 </Link>
               </li>
             ))}
           </ul>
         </div>
         <div>
-          <h2 className="text-xl font-bold text-[#122640]">{t.sources}</h2>
+          <h2 className="text-xl font-bold text-[#0e211c]">{t.sources}</h2>
           <ul className="mt-4 flex flex-col gap-3">
             {article.sources.map((source) => (
               <li key={source.url}>
@@ -711,7 +709,7 @@ function ArticleFoot({ article, locale }: { article: Article; locale: Translated
                   target="_blank"
                   rel="noopener noreferrer"
                   lang="en"
-                  className="font-medium text-[#1872a3] underline-offset-4 hover:underline"
+                  className="font-medium text-[#004c3f] underline-offset-4 hover:underline"
                 >
                   {source.label}
                 </a>
@@ -737,24 +735,24 @@ function Enquiry({
 }) {
   const chrome = getChrome(locale);
   const label = `${locale}_enquiry`;
-  const row = "flex min-h-[3.25rem] items-center gap-4 border-t border-[#d5dee7] py-3 font-semibold text-[#122640]";
+  const row = "flex min-h-[3.25rem] items-center gap-4 border-t border-[#cbd8c8] py-3 font-semibold text-[#0e211c]";
 
   return (
-    <section id="enquiry" aria-labelledby="enquiry-h" className="bg-[#eaf1f6] py-14 md:py-20">
+    <section id="enquiry" aria-labelledby="enquiry-h" className="bg-[#edf3e8] py-14 md:py-20">
       <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16`}>
         <div>
           <h2 id="enquiry-h" className={H2}>
             {page.cta}
           </h2>
-          <ul className="mt-8 border-b border-[#d5dee7]">
+          <ul className="mt-8 border-b border-[#cbd8c8]">
             <li>
               <TrackedLink
                 href={`tel:${phone.e164}`}
                 event="phone_click"
                 params={{ label }}
-                className={`${row} hover:text-[#1872a3]`}
+                className={`${row} hover:text-[#004c3f]`}
               >
-                <Phone className="h-5 w-5 text-[#1872a3]" aria-hidden="true" />
+                <Phone className="h-5 w-5 text-[#004c3f]" aria-hidden="true" />
                 {phone.display}
               </TrackedLink>
             </li>
@@ -764,23 +762,23 @@ function Enquiry({
                 external
                 event="whatsapp_click"
                 params={{ label }}
-                className={`${row} hover:text-[#1872a3]`}
+                className={`${row} hover:text-[#004c3f]`}
               >
-                <MessageCircle className="h-5 w-5 text-[#1872a3]" aria-hidden="true" />
+                <MessageCircle className="h-5 w-5 text-[#004c3f]" aria-hidden="true" />
                 WhatsApp
               </TrackedLink>
             </li>
             <li>
-              <TrackedLink href={mailHref} event="email_click" params={{ label }} className={`${row} hover:text-[#1872a3]`}>
-                <ArrowRight className="h-5 w-5 text-[#1872a3]" aria-hidden="true" />
+              <TrackedLink href={mailHref} event="email_click" params={{ label }} className={`${row} hover:text-[#004c3f]`}>
+                <ArrowRight className="h-5 w-5 text-[#004c3f]" aria-hidden="true" />
                 {SITE.email}
               </TrackedLink>
             </li>
             <li className={row}>
-              <MapPin className="h-5 w-5 shrink-0 text-[#1872a3]" aria-hidden="true" />
+              <MapPin className="h-5 w-5 shrink-0 text-[#004c3f]" aria-hidden="true" />
               <span>
                 {chrome.footer.place}
-                <span className="block text-[0.9375rem] font-normal text-[#4a5668]">{chrome.footer.hours}</span>
+                <span className="block text-[0.9375rem] font-normal text-[#47554f]">{chrome.footer.hours}</span>
               </span>
             </li>
           </ul>

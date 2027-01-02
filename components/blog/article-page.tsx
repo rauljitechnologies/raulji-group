@@ -48,7 +48,7 @@ import { TwoTone } from "@/components/ui/two-tone";
  */
 
 const H2_SECTION =
-  "text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#122640] md:text-[2.5rem]";
+  "text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-[#0e211c] md:text-[2.5rem]";
 
 export function ArticlePage({ article }: { article: Article }) {
   const crumbs: Crumb[] = [
@@ -95,49 +95,49 @@ export function ArticlePage({ article }: { article: Article }) {
         )}
       />
 
-      <article className="bg-white text-[#3a4656]">
+      <article className="bg-white text-[#47554f]">
         {/* Header band. */}
-        <header className="border-b border-[#e3e9ef] bg-[#eef5fa] pt-[6.25rem] sm:pt-[6.75rem]">
+        <header className="border-b border-[#dce6d8] bg-[#f4f8f1] pt-[6.25rem] sm:pt-[6.75rem]">
           <div className="mx-auto flex max-w-[55rem] flex-col gap-6 px-5 pb-10 pt-6 sm:px-8 md:pb-16 md:pt-8">
-            <div className="text-[0.8125rem] [&_a]:text-[#5b6778] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-[#122640]">
+            <div className="text-[0.8125rem] [&_a]:text-[#55635c] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-[#0e211c]">
               <Breadcrumbs crumbs={crumbs} inline />
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold">
               <Link
                 href="/blog/"
-                className="rounded-full border border-[#bcd9ea] bg-white px-3 py-1.5 text-[#1872a3] transition-colors duration-200 hover:border-[#329fd2] hover:text-[#122640]"
+                className="rounded-full border border-[#c6dba6] bg-white px-3 py-1.5 text-[#004c3f] transition-colors duration-200 hover:border-[#95bf47] hover:text-[#0e211c]"
               >
                 {article.category}
               </Link>
               {/* An editorial position, not a publication date; the real
                   date is in the byline below. */}
               {part > 0 ? (
-                <span className="text-[#5b6778]">
+                <span className="text-[#55635c]">
                   Part {part} of the 2026 Guide Series
                 </span>
               ) : null}
             </div>
 
-            <h1 className="text-balance text-[2.125rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#122640] md:text-5xl lg:text-[3.5rem]">
+            <h1 className="text-balance text-[2.125rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0e211c] md:text-5xl lg:text-[3.5rem]">
               {article.title}
             </h1>
 
-            <p className="text-pretty text-[1.0625rem] leading-[1.7] text-[#3a4656] md:text-[1.1875rem]">
+            <p className="text-pretty text-[1.0625rem] leading-[1.7] text-[#47554f] md:text-[1.1875rem]">
               {article.excerpt}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-[#dde4ec] pt-5">
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 border-t border-[#d5e0d2] pt-5">
               <div className="flex items-center gap-3">
                 <AuthorMark isPerson={isPerson} size={44} />
                 <div className="flex flex-col gap-0.5">
-                  <p className="text-sm font-bold text-[#122640]">{article.author.name}</p>
-                  <p className="text-[0.8125rem] text-[#5b6778]">
+                  <p className="text-sm font-bold text-[#0e211c]">{article.author.name}</p>
+                  <p className="text-[0.8125rem] text-[#55635c]">
                     {isPerson ? LEADERSHIP.chairman.roles[0] : `${SITE.locality}, ${SITE.region}`}
                   </p>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem] text-[#5b6778]">
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.8125rem] text-[#55635c]">
                 <p>
                   Published <time dateTime={article.published}>{formatArticleDate(article.published)}</time>
                 </p>
@@ -172,8 +172,8 @@ export function ArticlePage({ article }: { article: Article }) {
             <aside aria-label="On this page" className="min-w-0 xl:sticky xl:top-28 xl:w-[16.25rem] xl:flex-none">
               {/* A collapsed list below xl, so it does not push the first
                   paragraph off a phone screen; open beside the text above. */}
-              <details className="group rounded-[1.125rem] border border-[#e3e9ef] xl:hidden">
-                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-[#1872a3] [&::-webkit-details-marker]:hidden">
+              <details className="group rounded-[1.125rem] border border-[#dce6d8] xl:hidden">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-sm font-semibold text-[#004c3f] [&::-webkit-details-marker]:hidden">
                   On this page
                   <span aria-hidden="true" className="text-lg leading-none transition-transform duration-200 group-open:rotate-45">
                     +
@@ -184,12 +184,12 @@ export function ArticlePage({ article }: { article: Article }) {
 
               <div className="hidden flex-col gap-6 xl:flex">
                 <nav className="flex flex-col gap-1">
-                  <p className="mb-2 text-sm font-semibold text-[#1872a3]">On this page</p>
+                  <p className="mb-2 text-sm font-semibold text-[#004c3f]">On this page</p>
                   <TocLinks contents={contents} />
                 </nav>
                 {!healthCta ? (
-                  <div className="flex flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
-                    <p className="text-[0.9375rem] font-bold leading-snug text-[#122640]">
+                  <div className="flex flex-col gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-white p-5">
+                    <p className="text-[0.9375rem] font-bold leading-snug text-[#0e211c]">
                       Have a question about your own situation?
                     </p>
                     <p className="text-sm leading-[1.6]">
@@ -199,7 +199,7 @@ export function ArticlePage({ article }: { article: Article }) {
                       href="/contact/"
                       event="primary_cta_click"
                       params={{ label: `blog_rail_${article.slug}` }}
-                      className="btn-pill bg-[#1872a3] px-4 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#122640]"
+                      className="btn-pill bg-[#004c3f] px-4 py-3 text-center text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#00382e]"
                     >
                       Talk to an Expert <span aria-hidden="true">→</span>
                     </TrackedLink>
@@ -211,15 +211,15 @@ export function ArticlePage({ article }: { article: Article }) {
 
           <div className="flex min-w-0 max-w-[46.25rem] flex-1 flex-col gap-[1.375rem]">
             {/* The direct answer, above the fold and quotable. */}
-            <section aria-labelledby="key-takeaway" className="flex flex-col gap-3 rounded-[1.125rem] bg-[#eef5fa] px-5 py-6 sm:px-7">
-              <h2 id="key-takeaway" className="text-sm font-semibold text-[#1872a3]">
+            <section aria-labelledby="key-takeaway" className="flex flex-col gap-3 rounded-[1.125rem] bg-[#f4f8f1] px-5 py-6 sm:px-7">
+              <h2 id="key-takeaway" className="text-sm font-semibold text-[#004c3f]">
                 {article.keyTakeaway.heading}
               </h2>
-              <p className="text-base leading-[1.7] text-[#122640]">
+              <p className="text-base leading-[1.7] text-[#0e211c]">
                 <RichText text={article.keyTakeaway.body} />
               </p>
               {article.keyTakeaway.points?.length ? (
-                <ul className="flex list-disc flex-col gap-2 pl-5 text-base leading-[1.65] marker:text-[#329fd2]">
+                <ul className="flex list-disc flex-col gap-2 pl-5 text-base leading-[1.65] marker:text-[#95bf47]">
                   {article.keyTakeaway.points.map((point, i) => (
                     <li key={i}>
                       <RichText text={point} />
@@ -233,8 +233,8 @@ export function ArticlePage({ article }: { article: Article }) {
 
             {/* Where to go next on the site, named per article. */}
             {article.services.length ? (
-              <nav aria-labelledby="next-steps" className="mt-6 flex flex-col gap-4 border-t border-[#e3e9ef] pt-8">
-                <h2 id="next-steps" className="text-sm font-semibold text-[#1872a3]">
+              <nav aria-labelledby="next-steps" className="mt-6 flex flex-col gap-4 border-t border-[#dce6d8] pt-8">
+                <h2 id="next-steps" className="text-sm font-semibold text-[#004c3f]">
                   Next steps
                 </h2>
                 <ul className="grid gap-3 sm:grid-cols-2">
@@ -242,12 +242,12 @@ export function ArticlePage({ article }: { article: Article }) {
                     <li key={service.href}>
                       <Link
                         href={service.href}
-                        className="group flex h-full flex-col gap-1 rounded-xl border border-[#e3e9ef] px-4 py-3.5 transition-colors duration-200 hover:border-[#329fd2]"
+                        className="group flex h-full flex-col gap-1 rounded-xl border border-[#dce6d8] px-4 py-3.5 transition-colors duration-200 hover:border-[#95bf47]"
                       >
-                        <span className="flex items-center gap-1.5 text-[0.9375rem] font-bold leading-snug text-[#122640]">
+                        <span className="flex items-center gap-1.5 text-[0.9375rem] font-bold leading-snug text-[#0e211c]">
                           {service.label}
                           <ArrowRight
-                            className="h-3.5 w-3.5 shrink-0 text-[#1872a3] transition-transform duration-200 group-hover:translate-x-0.5"
+                            className="h-3.5 w-3.5 shrink-0 text-[#004c3f] transition-transform duration-200 group-hover:translate-x-0.5"
                             aria-hidden="true"
                           />
                         </span>
@@ -260,8 +260,8 @@ export function ArticlePage({ article }: { article: Article }) {
             ) : null}
 
             {article.sources.length ? (
-              <section aria-labelledby="sources" className="flex flex-col gap-3 border-t border-[#e3e9ef] pt-8">
-                <h2 id="sources" className="text-sm font-semibold text-[#1872a3]">
+              <section aria-labelledby="sources" className="flex flex-col gap-3 border-t border-[#dce6d8] pt-8">
+                <h2 id="sources" className="text-sm font-semibold text-[#004c3f]">
                   Sources
                 </h2>
                 <ul className="flex flex-col gap-3">
@@ -271,12 +271,12 @@ export function ArticlePage({ article }: { article: Article }) {
                         href={source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-semibold text-[#1872a3] hover:underline"
+                        className="inline-flex items-center gap-1.5 font-semibold text-[#004c3f] hover:underline"
                       >
                         {source.label}
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       </a>
-                      <span className="block text-[#5b6778]">{source.supports}</span>
+                      <span className="block text-[#55635c]">{source.supports}</span>
                     </li>
                   ))}
                 </ul>
@@ -287,27 +287,27 @@ export function ArticlePage({ article }: { article: Article }) {
                 biography, and the contact number this article was assigned. */}
             <section
               aria-labelledby="author"
-              className="mt-4 flex flex-wrap items-start gap-5 rounded-[1.125rem] border border-[#e3e9ef] p-6"
+              className="mt-4 flex flex-wrap items-start gap-5 rounded-[1.125rem] border border-[#dce6d8] p-6"
             >
               <AuthorMark isPerson={isPerson} size={64} />
               <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-1.5">
-                <h2 id="author" className="text-sm font-semibold text-[#1872a3]">
+                <h2 id="author" className="text-sm font-semibold text-[#004c3f]">
                   Written by
                 </h2>
-                <p className="text-[1.0625rem] font-bold text-[#122640]">{article.author.name}</p>
+                <p className="text-[1.0625rem] font-bold text-[#0e211c]">{article.author.name}</p>
                 <p className="text-[0.9375rem] leading-[1.65]">{article.author.context}</p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                  <a href={telHref} className="link-target gap-2 font-semibold text-[#1872a3] hover:underline">
+                  <a href={telHref} className="link-target gap-2 font-semibold text-[#004c3f] hover:underline">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                     {article.author.phone.display}
                   </a>
                   {isPerson ? (
-                    <Link href="/team/" className="link-target gap-1.5 font-semibold text-[#122640] hover:text-[#1872a3]">
+                    <Link href="/team/" className="link-target gap-1.5 font-semibold text-[#0e211c] hover:text-[#004c3f]">
                       About {article.author.name.split(" ")[0]}
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
                   ) : (
-                    <Link href="/about/" className="link-target gap-1.5 font-semibold text-[#122640] hover:text-[#1872a3]">
+                    <Link href="/about/" className="link-target gap-1.5 font-semibold text-[#0e211c] hover:text-[#004c3f]">
                       About Raulji Group
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
@@ -317,7 +317,7 @@ export function ArticlePage({ article }: { article: Article }) {
             </section>
 
             {article.disclaimer ? (
-              <p className="text-[0.8125rem] leading-[1.6] text-[#5b6778]">{article.disclaimer}</p>
+              <p className="text-[0.8125rem] leading-[1.6] text-[#55635c]">{article.disclaimer}</p>
             ) : null}
           </div>
         </div>
@@ -326,7 +326,7 @@ export function ArticlePage({ article }: { article: Article }) {
       {/* Questions. Native details: keyboard and screen-reader correct with no
           script, and every answer stays in the HTML for the FAQPage schema. */}
       {article.faqs.length ? (
-        <section aria-labelledby="faqs" className="bg-[#eef5fa] py-14 md:py-24">
+        <section aria-labelledby="faqs" className="bg-[#f4f8f1] py-14 md:py-24">
           <div className="mx-auto flex max-w-[55rem] flex-col gap-7 px-5 sm:px-8">
             <h2 id="faqs" className={H2_SECTION}><TwoTone text="Common questions" /></h2>
             <FaqList faqs={article.faqs} idPrefix="faq" />
@@ -342,7 +342,7 @@ export function ArticlePage({ article }: { article: Article }) {
           <div className="mx-auto flex max-w-[1328px] flex-col gap-7 px-5 sm:px-8">
             <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
               <h2 id="rel-h" className={H2_SECTION}><TwoTone text="Keep reading" /></h2>
-              <Link href="/blog/" className="text-[0.9375rem] font-bold text-[#1872a3] hover:text-[#122640] hover:underline">
+              <Link href="/blog/" className="text-[0.9375rem] font-bold text-[#004c3f] hover:text-[#0e211c] hover:underline">
                 All business guides <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -361,21 +361,21 @@ export function ArticlePage({ article }: { article: Article }) {
         <HealthInsuranceCta variant="final" location={healthCta.location} trackingLabel={healthCta.trackingLabel} />
       ) : (
         <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
-          <div className="cta-reveal relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] text-white">
+          <div className="cta-reveal relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.125rem] bg-[#00382e] text-white">
             <Image src={ctaPhoto} alt="" aria-hidden="true" fill sizes="(min-width: 1240px) 1240px, 100vw" className="object-cover" />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.95)_0%,rgba(12,26,45,.86)_55%,rgba(12,26,45,.5)_100%)]"
+              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,46,38,.95)_0%,rgba(0,46,38,.86)_55%,rgba(0,46,38,.5)_100%)]"
             />
             <div className="relative flex max-w-[40rem] flex-col gap-4 px-7 py-10 sm:px-14 md:py-[4.5rem]">
               <h2 id="cta-h" className="text-balance text-[1.75rem] font-bold text-white leading-[1.1] tracking-[-0.02em] md:text-[2.625rem]"><TwoTone text={article.cta.title} dark /></h2>
-              <p className="text-base leading-[1.7] text-[#d5e0ea]">{article.cta.body}</p>
+              <p className="text-base leading-[1.7] text-[#d9e9e3]">{article.cta.body}</p>
               <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <TrackedLink
                   href="/contact/"
                   event="primary_cta_click"
                   params={{ label: `blog_footer_${article.slug}` }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition-colors duration-200 hover:bg-[#e8f5fb]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition-colors duration-200 hover:bg-[#e6f1d8]"
                 >
                   Talk to an Expert
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -385,7 +385,7 @@ export function ArticlePage({ article }: { article: Article }) {
                   external
                   event="whatsapp_click"
                   params={{ label: `blog_footer_${article.slug}` }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#95bf47] hover:text-[#00382e]"
                 >
                   WhatsApp Us
                 </TrackedLink>
@@ -405,7 +405,7 @@ function TocLinks({ contents, className }: { contents: { id: string; text: strin
         <li key={entry.id}>
           <a
             href={`#${entry.id}`}
-            className="block border-l-2 border-[#e3e9ef] py-2 pl-3.5 text-sm leading-[1.45] text-[#3a4656] transition-colors duration-200 hover:border-[#329fd2] hover:text-[#122640]"
+            className="block border-l-2 border-[#dce6d8] py-2 pl-3.5 text-sm leading-[1.45] text-[#47554f] transition-colors duration-200 hover:border-[#95bf47] hover:text-[#0e211c]"
           >
             {entry.text}
           </a>
@@ -446,7 +446,7 @@ function RelatedCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/blog/${article.slug}/`}
-      className="flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-colors duration-200 hover:border-[#329fd2]"
+      className="flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white transition-colors duration-200 hover:border-[#95bf47]"
     >
       {image ? (
         <Image
@@ -454,13 +454,13 @@ function RelatedCard({ article }: { article: Article }) {
           alt=""
           aria-hidden="true"
           sizes="(min-width: 768px) 24rem, 100vw"
-          className="aspect-[16/9] w-full bg-[#1b3350] object-cover"
+          className="aspect-[16/9] w-full bg-[#0b5f50] object-cover"
         />
       ) : null}
       <div className="flex flex-col gap-2.5 px-[1.375rem] pb-6 pt-5">
-        <p className="text-sm font-semibold text-[#1872a3]">{article.category}</p>
-        <h3 className="text-pretty text-lg font-bold leading-[1.35] text-[#122640]">{article.title}</h3>
-        <p className="text-[0.8125rem] text-[#5b6778]">{article.readMinutes} min read</p>
+        <p className="text-sm font-semibold text-[#004c3f]">{article.category}</p>
+        <h3 className="text-pretty text-lg font-bold leading-[1.35] text-[#0e211c]">{article.title}</h3>
+        <p className="text-[0.8125rem] text-[#55635c]">{article.readMinutes} min read</p>
       </div>
     </Link>
   );

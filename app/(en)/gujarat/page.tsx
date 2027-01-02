@@ -141,16 +141,16 @@ const AHD = CITY_PLACE_PHOTOS.ahmedabad;
 const PHOTO = "object-cover";
 
 const EYEBROW =
-  "text-base font-semibold text-[#1872a3]";
+  "text-base font-semibold text-[#004c3f]";
 const EYEBROW_DARK =
-  "text-base font-semibold text-[#7cc8ec]";
+  "text-base font-semibold text-[#b9d87c]";
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const LIFT =
-  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
+  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]";
 
 /** Inline prose link, so contextual links read as links inside body copy. */
-const INLINE_LINK = "font-semibold text-[#1872a3] underline-offset-4 hover:underline";
+const INLINE_LINK = "font-semibold text-[#004c3f] underline-offset-4 hover:underline";
 
 /*
  * Who actually registers each structure. Added 2026-10-22: the Search Console
@@ -221,11 +221,11 @@ function SectionHead({
         <p className={dark ? EYEBROW_DARK : EYEBROW}>
           {eyebrow}
         </p>
-        <h2 id={id} className={dark ? H2.replace("text-[#122640]", "text-white") : H2}><TwoTone text={title} dark={dark} /></h2>
+        <h2 id={id} className={dark ? H2.replace("text-[#0e211c]", "text-white") : H2}><TwoTone text={title} dark={dark} /></h2>
       </div>
       {lead ? (
         <p
-          className={`max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end ${dark ? "text-[#c9d6e3]" : ""}`}
+          className={`max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end ${dark ? "text-[#cfe3dc]" : ""}`}
         >
           {lead}
         </p>
@@ -262,13 +262,13 @@ export default function GujaratPage() {
   }));
 
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd data={graph(breadcrumbSchema(crumbs), faqSchema(GUJARAT_FAQS))} />
 
       {/* Hero. */}
       <section
         aria-labelledby="gj-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
+        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <Image
           src={AHD.environment[0].src}
@@ -281,10 +281,10 @@ export default function GujaratPage() {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.96)_0%,rgba(12,26,45,.88)_50%,rgba(12,26,45,.6)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,46,38,.96)_0%,rgba(0,46,38,.88)_50%,rgba(0,46,38,.6)_100%)]"
         />
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
+          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
@@ -297,9 +297,9 @@ export default function GujaratPage() {
                 className={`${H1} text-white`}
               >
                 Register a company, LLP or partnership firm{" "}
-                <span className="text-[#7cc8ec]">anywhere in Gujarat.</span>
+                <span className="text-[#b9d87c]">anywhere in Gujarat.</span>
               </h1>
-              <p className="max-w-[36.25rem] text-pretty text-base/[1.75] leading-[1.75] text-[#c9d6e3] sm:text-lg/[1.75]">
+              <p className="max-w-[36.25rem] text-pretty text-base/[1.75] leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
                 Raulji Group supports entrepreneurs across Gujarat with Private Limited Company, LLP,
                 Partnership Firm and Proprietorship registration. Companies and LLPs are incorporated
                 centrally online; partnership firms are registered with the Registrar of Firms for
@@ -311,25 +311,25 @@ export default function GujaratPage() {
               <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <a
                   href="#enquiry"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
                 >
                   Start Your Business
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#cities"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#95bf47] hover:text-[#00382e]"
                 >
                   Find Your City
                 </a>
               </div>
             </div>
             <div className="grid min-w-0 grid-cols-2 gap-2.5">
-              <div className="col-span-2 flex items-baseline gap-3.5 rounded-[1.125rem] border border-white/[0.12] bg-[#122640] px-6 py-[1.375rem]">
+              <div className="col-span-2 flex items-baseline gap-3.5 rounded-[1.125rem] border border-white/[0.12] bg-[#004c3f] px-6 py-[1.375rem]">
                 <span className="text-[3.5rem] font-extrabold leading-[0.9] tracking-[-0.04em] sm:text-[5.25rem]">
                   {GUJARAT_DISTRICTS.length}
                 </span>
-                <span className="text-sm/[1.4] leading-[1.4] text-[#c9d6e3]">
+                <span className="text-sm/[1.4] leading-[1.4] text-[#cfe3dc]">
                   districts served,
                   <br />
                   one online process
@@ -362,9 +362,9 @@ export default function GujaratPage() {
                     href={service.path}
                     event="service_card_click"
                     params={{ label: "gujarat_cards", registration_type: service.shortName }}
-                    className={`flex flex-1 flex-col gap-3.5 overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.625rem] pb-[1.875rem] ${LIFT}`}
+                    className={`flex flex-1 flex-col gap-3.5 overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.625rem] pb-[1.875rem] ${LIFT}`}
                   >
-                    <span className="relative -mx-[1.625rem] mb-1 block aspect-video bg-[#e8f5fb]">
+                    <span className="relative -mx-[1.625rem] mb-1 block aspect-video bg-[#e6f1d8]">
                       {photo ? (
                         <Image
                           src={photo.src}
@@ -377,22 +377,22 @@ export default function GujaratPage() {
                       ) : null}
                     </span>
                     <span className="flex items-center justify-between gap-2">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
-                        <Icon className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
+                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e6f1d8]">
+                        <Icon className="h-[1.625rem] w-[1.625rem] text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" />
                       </span>
-                      <span className="rounded-full bg-[#e8f5fb] px-2 py-1 text-xs font-bold text-[#1872a3]">
+                      <span className="rounded-full bg-[#e6f1d8] px-2 py-1 text-xs font-bold text-[#004c3f]">
                         {meta.time}
                       </span>
                     </span>
-                    <h3 className="text-[1.3125rem] font-extrabold text-[#122640]">{service.name}</h3>
+                    <h3 className="text-[1.3125rem] font-extrabold text-[#0e211c]">{service.name}</h3>
                     <p className="flex-1 text-sm/[1.6] leading-[1.6]">{meta.body}</p>
-                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-t border-[#eef2f6] pt-3.5 text-[0.8125rem]">
-                      <dt className="text-[#5b6778]">Liability</dt>
-                      <dd className="font-semibold text-[#122640]">{meta.liability}</dd>
-                      <dt className="text-[#5b6778]">Owners</dt>
-                      <dd className="font-semibold text-[#122640]">{meta.owners}</dd>
+                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-t border-[#e9f0e6] pt-3.5 text-[0.8125rem]">
+                      <dt className="text-[#55635c]">Liability</dt>
+                      <dd className="font-semibold text-[#0e211c]">{meta.liability}</dd>
+                      <dt className="text-[#55635c]">Owners</dt>
+                      <dd className="font-semibold text-[#0e211c]">{meta.owners}</dd>
                     </dl>
-                    <span className="text-sm font-bold text-[#1872a3]">
+                    <span className="text-sm font-bold text-[#004c3f]">
                       Explore {service.shortName} <span aria-hidden="true">→</span>
                     </span>
                   </TrackedLink>
@@ -400,7 +400,7 @@ export default function GujaratPage() {
               );
             })}
           </ul>
-          <p className="text-[0.8125rem] text-[#5b6778]">
+          <p className="text-[0.8125rem] text-[#55635c]">
             Setup times are typical estimates with complete documents and can vary with
             documentation, government processing and other factors outside our control.
           </p>
@@ -408,7 +408,7 @@ export default function GujaratPage() {
       </section>
 
       {/* How we work across the state. */}
-      <section aria-labelledby="st-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="st-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
@@ -447,7 +447,7 @@ export default function GujaratPage() {
               business supplying only goods, ₹20 lakh once it supplies any services. Sending goods to
               another state makes it compulsory from the first sale, whatever the turnover.
             </p>
-            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#e8f5fb]">
+            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#e6f1d8]">
               <Image
                 src={CITY_PAGE_PHOTOS.remote.src}
                 alt={CITY_PAGE_PHOTOS.remote.alt}
@@ -462,12 +462,12 @@ export default function GujaratPage() {
             {STATE_FACTS.map(({ title, body, icon: Icon }) => (
               <li
                 key={title}
-                className={`flex flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-6 py-[1.625rem] ${LIFT}`}
+                className={`flex flex-col gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-white px-6 py-[1.625rem] ${LIFT}`}
               >
-                <span className="flex h-[2.875rem] w-[2.875rem] items-center justify-center rounded-xl bg-[#e8f5fb]">
-                  <Icon className="h-[1.375rem] w-[1.375rem] text-[#1872a3]" strokeWidth={1.7} aria-hidden="true" />
+                <span className="flex h-[2.875rem] w-[2.875rem] items-center justify-center rounded-xl bg-[#e6f1d8]">
+                  <Icon className="h-[1.375rem] w-[1.375rem] text-[#004c3f]" strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <h3 className="text-[1.0625rem] font-bold text-[#122640]">{title}</h3>
+                <h3 className="text-[1.0625rem] font-bold text-[#0e211c]">{title}</h3>
                 <p className="text-sm/[1.65] leading-[1.65]">{body}</p>
               </li>
             ))}
@@ -519,7 +519,7 @@ export default function GujaratPage() {
                 state procedure. That is why a firm registers in the state where it carries on
                 business.
               </p>
-              <h3 className="mt-2 text-[1.1875rem] font-bold text-[#122640]">
+              <h3 className="mt-2 text-[1.1875rem] font-bold text-[#0e211c]">
                 Registration is optional. Section 69 is why firms do it anyway.
               </h3>
               <p className="text-base/[1.75] leading-[1.75]">
@@ -528,7 +528,7 @@ export default function GujaratPage() {
                 not pay, an unregistered firm has no contractual route to court &mdash; a real
                 restriction for firms selling on credit.
               </p>
-              <h3 className="mt-2 text-[1.1875rem] font-bold text-[#122640]">
+              <h3 className="mt-2 text-[1.1875rem] font-bold text-[#0e211c]">
                 Stamp duty on the deed is set by the state
               </h3>
               <p className="text-base/[1.75] leading-[1.75]">
@@ -537,23 +537,23 @@ export default function GujaratPage() {
                 states. The firm also applies for its own PAN, which a bank needs before opening a
                 current account.
               </p>
-              <p className="text-[0.9375rem] leading-[1.7] text-[#5b6778]">
+              <p className="text-[0.9375rem] leading-[1.7] text-[#55635c]">
                 We confirm the current Registrar of Firms procedure and applicable stamp duty before
                 anything is executed.
               </p>
             </div>
-            <div className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-[#eef5fa] p-6 sm:p-8">
-              <h3 className="text-[1.0625rem] font-bold text-[#122640]">
+            <div className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] border border-[#dce6d8] bg-[#f4f8f1] p-6 sm:p-8">
+              <h3 className="text-[1.0625rem] font-bold text-[#0e211c]">
                 Who registers each structure
               </h3>
-              <dl className="flex flex-col divide-y divide-[#dde4ec]">
+              <dl className="flex flex-col divide-y divide-[#d5e0d2]">
                 {WHERE_REGISTERED.map((row) => (
                   <div key={row.structure} className="flex flex-col gap-1.5 py-3.5 first:pt-0 last:pb-0">
                     <dt className="flex flex-wrap items-center gap-2">
                       <Link href={row.href} className={`text-[0.9375rem] ${INLINE_LINK}`}>
                         {row.structure}
                       </Link>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-[#1872a3]">
+                      <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-[#004c3f]">
                         {row.level}
                       </span>
                     </dt>
@@ -563,7 +563,7 @@ export default function GujaratPage() {
               </dl>
               <a
                 href="#enquiry"
-                className="mt-1 inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-[0.9375rem] font-bold text-[#122640] hover:text-[#1872a3] hover:underline"
+                className="mt-1 inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-[0.9375rem] font-bold text-[#0e211c] hover:text-[#004c3f] hover:underline"
               >
                 Not sure which applies to you?
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -574,7 +574,7 @@ export default function GujaratPage() {
       </section>
 
       {/* Local markets. */}
-      <section id="cities" aria-labelledby="ct-h" className={`scroll-mt-28 bg-[#eef5fa] ${SECTION}`}>
+      <section id="cities" aria-labelledby="ct-h" className={`scroll-mt-28 bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-7`}>
           <SectionHead
             eyebrow="Local markets"
@@ -608,7 +608,7 @@ export default function GujaratPage() {
               </TrackedLink>{" "}
               and we will answer directly.
             </p>
-            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
+            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
               <Image
                 src={AHD.cta}
                 alt="Atal Foot Over Bridge lit up at night over the Sabarmati, Ahmedabad"
@@ -619,17 +619,17 @@ export default function GujaratPage() {
               />
             </div>
           </div>
-          <ul className="grid min-w-0 grid-cols-1 gap-x-6 border-t border-[#dde4ec] min-[420px]:grid-cols-2 md:grid-cols-3">
+          <ul className="grid min-w-0 grid-cols-1 gap-x-6 border-t border-[#d5e0d2] min-[420px]:grid-cols-2 md:grid-cols-3">
             {GUJARAT_DISTRICTS.map((district) => {
               const city = CITIES.find((c) => c.district === district);
               return (
-                <li key={district} className="border-b border-[#eef2f6] text-[0.9375rem]">
+                <li key={district} className="border-b border-[#e9f0e6] text-[0.9375rem]">
                   {city ? (
                     <TrackedLink
                       href={`/${city.slug}/`}
                       event="city_page_click"
                       params={{ city: city.name, label: "gujarat_districts" }}
-                      className="flex min-h-[2.875rem] items-center font-semibold text-[#122640] hover:text-[#1872a3] hover:underline"
+                      className="flex min-h-[2.875rem] items-center font-semibold text-[#0e211c] hover:text-[#004c3f] hover:underline"
                     >
                       {district} <span aria-hidden="true">&nbsp;→</span>
                     </TrackedLink>
@@ -638,7 +638,7 @@ export default function GujaratPage() {
                       href={telHref}
                       event="phone_click"
                       params={{ label: `gujarat_district_${district}` }}
-                      className="flex min-h-[2.875rem] items-center text-[#5b6778] hover:text-[#1872a3]"
+                      className="flex min-h-[2.875rem] items-center text-[#55635c] hover:text-[#004c3f]"
                     >
                       {district}
                       <span className="ml-1 text-xs">&middot; call us</span>
@@ -653,7 +653,7 @@ export default function GujaratPage() {
       </section>
 
       {/* Comparison. */}
-      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-8`}>
           <SectionHead
             eyebrow="Side by side"
@@ -664,7 +664,7 @@ export default function GujaratPage() {
           <HighlightComparison structures={structures} />
           <Link
             href="/compare/"
-            className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline"
+            className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-[0.9375rem] font-semibold text-[#004c3f] hover:underline"
           >
             Read the full comparison guide
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -685,8 +685,8 @@ export default function GujaratPage() {
             </p>
             <ul className="mt-2 flex flex-col gap-3">
               {["No obligation", "Fees confirmed in writing", "No travel needed, filed online"].map((item) => (
-                <li key={item} className="flex items-center gap-3 text-[0.9375rem] font-semibold text-[#122640]">
-                  <Check className="h-[1.125rem] w-[1.125rem] text-[#329fd2]" strokeWidth={2.4} aria-hidden="true" />
+                <li key={item} className="flex items-center gap-3 text-[0.9375rem] font-semibold text-[#0e211c]">
+                  <Check className="h-[1.125rem] w-[1.125rem] text-[#95bf47]" strokeWidth={2.4} aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -695,11 +695,11 @@ export default function GujaratPage() {
               href={telHref}
               event="phone_click"
               params={{ label: "gujarat_enquiry" }}
-              className="mt-2 inline-flex min-h-[2.75rem] items-center self-start text-[0.9375rem] font-bold text-[#122640] hover:text-[#1872a3] hover:underline"
+              className="mt-2 inline-flex min-h-[2.75rem] items-center self-start text-[0.9375rem] font-bold text-[#0e211c] hover:text-[#004c3f] hover:underline"
             >
               Prefer to talk? {SITE.phone.display}
             </TrackedLink>
-            <div className="relative mt-2 aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
+            <div className="relative mt-2 aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
               <Image
                 src={CITY_PAGE_PHOTOS.enquiry.src}
                 alt={CITY_PAGE_PHOTOS.enquiry.alt}
@@ -713,13 +713,13 @@ export default function GujaratPage() {
           <LeadForm
             heading="Gujarat business registration enquiry"
             headingLevel="h3"
-            className="rounded-[1.125rem] border-0 shadow-[0_40px_90px_-40px_rgba(12,26,45,0.45),0_0_0_1px_rgba(18,38,64,0.06)]"
+            className="rounded-[1.125rem] border-0 shadow-[0_40px_90px_-40px_rgba(0,46,38,0.45),0_0_0_1px_rgba(0,56,46,0.06)]"
           />
         </div>
       </section>
 
       {/* FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
@@ -728,12 +728,12 @@ export default function GujaratPage() {
             <h2 id="faq-h" className={H2}><TwoTone text="Registering a business in Gujarat: common questions." /></h2>
             <a
               href="#enquiry"
-              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#1872a3] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640]"
+              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e]"
             >
               Send an Enquiry
               <ArrowRight className="h-4 w-4 rotate-90" aria-hidden="true" />
             </a>
-            <div className="relative mt-2 hidden aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#1b3350] lg:block">
+            <div className="relative mt-2 hidden aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#0b5f50] lg:block">
               <Image
                 src={CITY_PAGE_PHOTOS.faqs.src}
                 alt={CITY_PAGE_PHOTOS.faqs.alt}
@@ -765,14 +765,14 @@ export default function GujaratPage() {
               <li key={guide.slug} className="flex">
                 <Link
                   href={`/blog/${guide.slug}/`}
-                  className={`flex flex-1 flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.625rem] py-7 ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.625rem] py-7 ${LIFT}`}
                 >
-                  <span className="text-sm font-semibold text-[#1872a3]">
+                  <span className="text-sm font-semibold text-[#004c3f]">
                     {guide.category}
                   </span>
-                  <span className="text-lg/[1.35] font-bold leading-[1.35] text-[#122640]">{guide.title}</span>
+                  <span className="text-lg/[1.35] font-bold leading-[1.35] text-[#0e211c]">{guide.title}</span>
                   <span className="flex-1 text-sm/[1.6] leading-[1.6]">{guide.excerpt}</span>
-                  <span className="text-sm font-bold text-[#1872a3]">
+                  <span className="text-sm font-bold text-[#004c3f]">
                     Read the guide <span aria-hidden="true">→</span>
                   </span>
                 </Link>
@@ -783,7 +783,7 @@ export default function GujaratPage() {
       </section>
 
       {/* Closing CTA. */}
-      <section aria-labelledby="cta-h" className="relative overflow-hidden bg-[#0c1a2d] text-white">
+      <section aria-labelledby="cta-h" className="relative overflow-hidden bg-[#00382e] text-white">
         <Image
           src={CITY_PAGE_PHOTOS.structures["partnership-registration"].src}
           alt=""
@@ -792,14 +792,14 @@ export default function GujaratPage() {
           placeholder="blur"
           className={PHOTO}
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[rgba(12,26,45,.88)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[rgba(0,46,38,.88)]" />
         <div className={`${CONTAINER} relative flex flex-wrap items-center justify-between gap-x-12 gap-y-7 py-14 md:py-[5.5rem]`}>
           <div className="flex min-w-0 flex-[1_1_32.5rem] flex-col gap-3.5">
             <h2
               id="cta-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.5rem]"
             ><TwoTone text="Still deciding which structure to register?" dark /></h2>
-            <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-[#d5e0ea]">
+            <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-[#d9e9e3]">
               Tell us what the business does, who is involved and whether outside investment is
               likely. That is usually enough to narrow it to one option.
             </p>
@@ -809,7 +809,7 @@ export default function GujaratPage() {
                 href="/contact/"
                 event="primary_cta_click"
                 params={{ label: "gujarat_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
               >
                 Start Your Business
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -821,7 +821,7 @@ export default function GujaratPage() {
                 external
                 event="whatsapp_click"
                 params={{ label: "gujarat_footer_cta" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#95bf47] hover:text-[#00382e]"
               >
                 WhatsApp an Expert
               </TrackedLink>

@@ -24,24 +24,24 @@ import { TwoTone } from "@/components/ui/two-tone";
 export const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 export const SECTION = "py-16 md:py-24";
 export const EYEBROW =
-  "text-base font-semibold text-[#1872a3]";
+  "text-base font-semibold text-[#004c3f]";
 export const EYEBROW_DARK =
-  "text-base font-semibold text-[#7cc8ec]";
+  "text-base font-semibold text-[#b9d87c]";
 export { H2, H2_DARK };
-export const CARD = "rounded-[1.125rem] border border-[#e3e9ef] bg-white";
+export const CARD = "rounded-[1.125rem] border border-[#dce6d8] bg-white";
 export const LIFT =
-  "transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#329fd2] hover:shadow-[0_20px_40px_-26px_rgba(18,38,64,0.4)]";
+  "transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#95bf47] hover:shadow-[0_20px_40px_-26px_rgba(0,56,46,0.4)]";
 
 const BTN =
   "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-6 text-[0.9375rem] transition duration-200";
 /** Primary on a dark band. */
-export const BTN_LIGHT = `${BTN} bg-white font-bold text-[#122640] hover:bg-[#e8f5fb]`;
+export const BTN_LIGHT = `${BTN} bg-white font-bold text-[#0e211c] hover:bg-[#e6f1d8]`;
 /** Secondary on a dark band. */
-export const BTN_GHOST_DARK = `${BTN} border-[1.5px] border-[#329fd2] font-semibold text-white hover:bg-[#329fd2] hover:text-[#0c1a2d]`;
+export const BTN_GHOST_DARK = `${BTN} border-[1.5px] border-[#95bf47] font-semibold text-white hover:bg-[#95bf47] hover:text-[#00382e]`;
 /** Primary on a light band. */
-export const BTN_NAVY = `${BTN} bg-[#1872a3] font-semibold text-white hover:bg-[#122640]`;
+export const BTN_NAVY = `${BTN} bg-[#004c3f] font-semibold text-white hover:bg-[#00382e]`;
 /** Secondary on a light band. */
-export const BTN_OUTLINE = `${BTN} border-[1.5px] border-[#122640] font-semibold text-[#122640] hover:bg-[#122640] hover:text-white`;
+export const BTN_OUTLINE = `${BTN} border-[1.5px] border-[#004c3f] font-semibold text-[#0e211c] hover:bg-[#00382e] hover:text-white`;
 
 
 export function SectionHead({
@@ -71,7 +71,7 @@ export function SectionHead({
         <p
           className={cn(
             "max-w-[32rem] text-base leading-[1.7] lg:justify-self-end",
-            dark ? "text-[#c9d6e3]" : "text-[#4a5668]",
+            dark ? "text-[#cfe3dc]" : "text-[#47554f]",
           )}
         >
           {lead}
@@ -107,10 +107,10 @@ export function ServiceHero({
   return (
     <section
       aria-labelledby="service-h1"
-      className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
+      className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
     >
       <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-20 md:pt-8">
-        <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
+        <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
           <Breadcrumbs crumbs={crumbs} inline />
         </div>
         <div
@@ -129,11 +129,11 @@ export function ServiceHero({
             >
               {title}
             </h1>
-            <p className="max-w-[36rem] text-pretty text-base leading-[1.75] text-[#c9d6e3] sm:text-lg/[1.75]">
+            <p className="max-w-[36rem] text-pretty text-base leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
               {lead}
             </p>
             <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>
-            {footnote ? <div className="text-sm text-[#9fb3c8]">{footnote}</div> : null}
+            {footnote ? <div className="text-sm text-[#a9c6bc]">{footnote}</div> : null}
           </div>
           {media ? <div className="min-w-0">{media}</div> : null}
         </div>
@@ -165,7 +165,7 @@ export function FaqList({
     <div
       className={cn(
         "min-w-0 rounded-[1.25rem] border p-2",
-        dark ? "border-white/[0.12] bg-white/[0.05]" : "border-[#d9e8f2] bg-[#f0f7fb]",
+        dark ? "border-white/[0.12] bg-white/[0.05]" : "border-[#d9e8cc] bg-[#f1f6ea]",
       )}
     >
       {faqs.map((item, i) => (
@@ -174,14 +174,14 @@ export function FaqList({
           id={idPrefix ? `${idPrefix}-${i + 1}` : undefined}
           className={cn(
             "group rounded-xl border-t first:border-t-0 open:border-transparent",
-            dark ? "border-white/[0.12] open:bg-white/[0.08]" : "border-[#d9e8f2] open:bg-white",
+            dark ? "border-white/[0.12] open:bg-white/[0.08]" : "border-[#d9e8cc] open:bg-white",
           )}
         >
-          <summary className="flex min-h-[3rem] cursor-pointer list-none items-center justify-between gap-5 rounded-xl px-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#329fd2] sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-[3rem] cursor-pointer list-none items-center justify-between gap-5 rounded-xl px-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#95bf47] sm:px-6 sm:py-5 [&::-webkit-details-marker]:hidden">
             <h3
               className={cn(
                 "text-[1.0625rem] font-semibold leading-[1.4]",
-                dark ? "text-white" : "text-[#122640]",
+                dark ? "text-white" : "text-[#0e211c]",
               )}
             >
               {item.q}
@@ -191,15 +191,15 @@ export function FaqList({
               className={cn(
                 "flex h-9 w-9 flex-none items-center justify-center rounded-full transition-[transform,background-color,color] duration-200 group-open:rotate-180",
                 dark
-                  ? "bg-white/10 text-[#7cc8ec] group-open:bg-white group-open:text-[#122640]"
-                  : "bg-white text-[#1872a3] group-open:bg-[#122640] group-open:text-white",
+                  ? "bg-white/10 text-[#b9d87c] group-open:bg-white group-open:text-[#0e211c]"
+                  : "bg-white text-[#004c3f] group-open:bg-[#004c3f] group-open:text-white",
               )}
             >
               <ChevronDown className="h-4 w-4" />
             </span>
           </summary>
           <div className="flex flex-col gap-3 px-4 pb-6 sm:px-6 sm:pr-14">
-            <p className={cn("text-[0.9375rem] leading-[1.75]", dark ? "text-[#d5e0ea]" : "text-[#3a4656]")}>
+            <p className={cn("text-[0.9375rem] leading-[1.75]", dark ? "text-[#d9e9e3]" : "text-[#47554f]")}>
               {item.a}
             </p>
             {after?.(i)}
@@ -240,16 +240,16 @@ export function GuideCards({ slugs }: { slugs: string[] }) {
                 />
               ) : null}
               <span className="flex flex-1 flex-col gap-2.5 p-6">
-                <span className="text-sm font-semibold text-[#1872a3]">
+                <span className="text-sm font-semibold text-[#004c3f]">
                   {article.category}
                 </span>
-                <span className="text-lg font-bold leading-[1.35] text-[#122640]">
+                <span className="text-lg font-bold leading-[1.35] text-[#0e211c]">
                   {article.title}
                 </span>
-                <span className="flex-1 text-sm leading-[1.6] text-[#4a5668]">
+                <span className="flex-1 text-sm leading-[1.6] text-[#47554f]">
                   {article.excerpt}
                 </span>
-                <span className="text-sm font-bold text-[#1872a3]">
+                <span className="text-sm font-bold text-[#004c3f]">
                   Read the guide <span aria-hidden="true">→</span>
                 </span>
               </span>

@@ -10,7 +10,7 @@
 
 /** Page title. One per page. */
 export const H1 =
-  "text-balance text-[2.375rem] font-bold leading-[1.06] tracking-[-0.03em] sm:text-5xl/[1.06] xl:text-[4rem]";
+  "text-balance text-[2.375rem] font-medium leading-[1.1] tracking-[-0.04em] sm:text-5xl/[1.06] xl:text-[4rem]";
 
 /**
  * Page title for long headlines, such as blog articles, where the full H1
@@ -21,9 +21,9 @@ export const H1_LONG =
 
 /** Section heading. */
 export const H2 =
-  "text-balance text-[1.875rem] font-bold leading-[1.12] tracking-[-0.03em] text-[#122640] sm:text-4xl/[1.12] lg:text-[2.75rem]";
+  "text-balance text-[1.875rem] font-medium leading-[1.14] tracking-[-0.04em] text-[#0e211c] sm:text-4xl/[1.12] lg:text-[2.75rem]";
 export const H2_DARK =
-  "text-balance text-[1.875rem] font-bold leading-[1.12] tracking-[-0.03em] text-white sm:text-4xl/[1.12] lg:text-[2.75rem]";
+  "text-balance text-[1.875rem] font-medium leading-[1.14] tracking-[-0.04em] text-white sm:text-4xl/[1.12] lg:text-[2.75rem]";
 
 /** Eyebrow above a heading. */
 export const EYEBROW_TEXT = "text-base font-semibold";

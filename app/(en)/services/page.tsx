@@ -236,7 +236,7 @@ function Photo({
 }
 
 const CARD_LIFT =
-  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]";
+  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]";
 
 export default function ServicesPage() {
   const supporting = SUPPORTING_ORDER.map((slug) => SECONDARY_SERVICES.find((s) => s.slug === slug)).filter(
@@ -266,22 +266,22 @@ export default function ServicesPage() {
   };
 
   return (
-    <div id={ROOT_ID} className="bg-white text-[#3a4656]">
+    <div id={ROOT_ID} className="bg-white text-[#47554f]">
       <JsonLd data={graph(breadcrumbSchema(crumbs), itemList, faqSchema(FAQS))} />
       <PageFx rootId={ROOT_ID} />
       <div
         data-progress
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,#1872a3,#329fd2)]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,#004c3f,#95bf47)]"
       />
 
       {/* Hero, with the page index on the right. */}
       <section
         aria-labelledby="service-h1"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
+        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
+          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
@@ -293,9 +293,9 @@ export default function ServicesPage() {
                 id="service-h1"
                 className={`${H1} text-white`}
               >
-                Advice first. <span className="text-[#7cc8ec]">Registration done right.</span>
+                Advice first. <span className="text-[#b9d87c]">Registration done right.</span>
               </h1>
-              <p className="max-w-[36rem] text-pretty text-base leading-[1.75] text-[#c9d6e3] sm:text-lg/[1.75]">
+              <p className="max-w-[36rem] text-pretty text-base leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
                 Two things sit at the centre of what the group does: advising on business decisions,
                 and getting businesses correctly registered. Everything else on this page supports
                 one of those two.
@@ -319,15 +319,15 @@ export default function ServicesPage() {
               </div>
             </div>
             <nav aria-label="Service areas" className="flex min-w-0 flex-col gap-2.5">
-              <p className="text-sm font-semibold text-[#7cc8ec]">On this page</p>
+              <p className="text-sm font-semibold text-[#b9d87c]">On this page</p>
               {AREAS.map((area, k) => (
                 <a
                   key={area.name}
                   href={area.href}
-                  className="group flex items-center gap-4 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#122640]"
+                  className="group flex items-center gap-4 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#0e211c]"
                 >
-                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#329fd2]/20">
-                    <area.icon className="h-5 w-5 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
+                  <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#95bf47]/20">
+                    <area.icon className="h-5 w-5 text-[#b9d87c]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-base font-bold">{area.name}</span>
@@ -357,20 +357,20 @@ export default function ServicesPage() {
               <article
                 key={c.title}
                
-                className={`group flex flex-col overflow-hidden rounded-[1.125rem] border transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(18,38,64,0.5)] ${
-                  c.dark ? "border-[#122640] bg-[#122640] text-[#d5e0ea]" : "border-[#e3e9ef] bg-white text-[#3a4656]"
+                className={`group flex flex-col overflow-hidden rounded-[1.125rem] border transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgba(0,56,46,0.5)] ${
+                  c.dark ? "border-[#004c3f] bg-[#004c3f] text-[#d9e9e3]" : "border-[#dce6d8] bg-white text-[#47554f]"
                 }`}
               >
                 <figure className="relative m-0">
                   <Photo
                     photo={c.photo}
                     sizes="(min-width: 1024px) 38rem, 100vw"
-                    className="aspect-[16/9] bg-[#1b3350]"
+                    className="aspect-[16/9] bg-[#0b5f50]"
                   />
                   <span
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t to-transparent ${
-                      c.dark ? "from-[#122640]" : "from-white"
+                      c.dark ? "from-[#004c3f]" : "from-white"
                     }`}
                   />
                 </figure>
@@ -378,18 +378,18 @@ export default function ServicesPage() {
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={`flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-full border-[3px] ${
-                        c.dark ? "border-[#122640] bg-[#1d3a5c]" : "border-white bg-[#e8f5fb]"
+                        c.dark ? "border-[#004c3f] bg-[#0b5f50]" : "border-white bg-[#e6f1d8]"
                       }`}
                     >
                       <c.icon
-                        className={`h-7 w-7 ${c.dark ? "text-[#7cc8ec]" : "text-[#122640]"}`}
+                        className={`h-7 w-7 ${c.dark ? "text-[#b9d87c]" : "text-[#0e211c]"}`}
                         strokeWidth={1.6}
                         aria-hidden="true"
                       />
                     </span>
                     <span
                       className={`rounded-full border px-2.5 py-1.5 text-xs font-semibold ${
-                        c.dark ? "border-[#7cc8ec] text-[#7cc8ec]" : "border-[#1872a3] text-[#1872a3]"
+                        c.dark ? "border-[#b9d87c] text-[#b9d87c]" : "border-[#004c3f] text-[#004c3f]"
                       }`}
                     >
                       {c.label}
@@ -397,7 +397,7 @@ export default function ServicesPage() {
                   </div>
                   <h3
                     className={`text-[1.625rem] font-extrabold tracking-[-0.02em] sm:text-[2rem] ${
-                      c.dark ? "text-white" : "text-[#122640]"
+                      c.dark ? "text-white" : "text-[#0e211c]"
                     }`}
                   >
                     {c.title}
@@ -405,7 +405,7 @@ export default function ServicesPage() {
                   <p className="text-pretty text-base leading-[1.7]">{c.body}</p>
                   <ul
                     className={`grid flex-1 content-start gap-x-5 gap-y-3 border-t pt-[1.125rem] sm:grid-cols-2 ${
-                      c.dark ? "border-white/[0.14]" : "border-[#eef2f6]"
+                      c.dark ? "border-white/[0.14]" : "border-[#e9f0e6]"
                     }`}
                   >
                     {c.items.map((item) => (
@@ -415,7 +415,7 @@ export default function ServicesPage() {
                           height="16"
                           viewBox="0 0 24 24"
                           fill="none"
-                          stroke="#329fd2"
+                          stroke="#95bf47"
                           strokeWidth="2.4"
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -433,7 +433,7 @@ export default function ServicesPage() {
                     event="service_card_click"
                     params={{ label: "services_core", service: c.title }}
                     className={`mt-1.5 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill px-[1.375rem] text-[0.9375rem] font-bold transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(0,0,0,0.45)] ${
-                      c.dark ? "bg-white text-[#122640]" : "bg-[#1872a3] text-white"
+                      c.dark ? "bg-white text-[#0e211c]" : "bg-[#004c3f] text-white"
                     }`}
                   >
                     {c.cta}
@@ -447,7 +447,7 @@ export default function ServicesPage() {
       </section>
 
       {/* The four structures. */}
-      <section id="structures" aria-labelledby="four-h" className={`scroll-mt-24 bg-[#eef5fa] ${SECTION}`}>
+      <section id="structures" aria-labelledby="four-h" className={`scroll-mt-24 bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <SectionHead
             eyebrow="Register a business"
@@ -459,9 +459,9 @@ export default function ServicesPage() {
             <Photo
               photo="structures"
               sizes="(min-width: 1280px) 1176px, (min-width: 660px) 100vw, 660px"
-              className="aspect-[21/7] min-h-[220px] bg-[#e8f5fb]"
+              className="aspect-[21/7] min-h-[220px] bg-[#e6f1d8]"
             />
-            <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(12,26,45,0.9),rgba(12,26,45,0))] p-5 text-[1.0625rem] font-bold text-white sm:p-8 sm:text-[1.3125rem]">
+            <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-[linear-gradient(0deg,rgba(0,46,38,0.9),rgba(0,46,38,0))] p-5 text-[1.0625rem] font-bold text-white sm:p-8 sm:text-[1.3125rem]">
               Limited or unlimited liability, one owner or many: the structure decides the rest.
             </figcaption>
           </figure>
@@ -478,9 +478,9 @@ export default function ServicesPage() {
                     className={`flex flex-1 flex-col gap-3.5 px-[1.625rem] py-[1.875rem] ${CARD} ${CARD_LIFT}`}
                   >
                     <span className="flex items-center justify-between">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e6f1d8]">
                         {Icon ? (
-                          <Icon className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
+                          <Icon className="h-[1.625rem] w-[1.625rem] text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" />
                         ) : null}
                       </span>
                       {meta ? (
@@ -488,15 +488,15 @@ export default function ServicesPage() {
                           {[1, 2, 3, 4].map((k) => (
                             <span
                               key={k}
-                              className={`h-[18px] w-1.5 rounded-sm ${k <= meta.load ? "bg-[#329fd2]" : "bg-[#dde4ec]"}`}
+                              className={`h-[18px] w-1.5 rounded-sm ${k <= meta.load ? "bg-[#95bf47]" : "bg-[#d5e0d2]"}`}
                             />
                           ))}
                         </span>
                       ) : null}
                     </span>
-                    <span className="text-[1.3125rem] font-extrabold text-[#122640]">{service.shortName}</span>
+                    <span className="text-[1.3125rem] font-extrabold text-[#0e211c]">{service.shortName}</span>
                     <span className="flex-1 text-sm leading-[1.6]">{meta?.body ?? service.cardBlurb}</span>
-                    <span className="text-sm font-bold text-[#1872a3]">
+                    <span className="text-sm font-bold text-[#004c3f]">
                       Explore {service.shortName} <span aria-hidden="true">→</span>
                     </span>
                   </TrackedLink>
@@ -505,8 +505,8 @@ export default function ServicesPage() {
             })}
           </ul>
           <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-4">
-            <p className="text-[0.8125rem] text-[#5b6778]">Bars show annual compliance load.</p>
-            <Link href="/compare/" className="text-[0.9375rem] font-semibold text-[#1872a3] hover:underline">
+            <p className="text-[0.8125rem] text-[#55635c]">Bars show annual compliance load.</p>
+            <Link href="/compare/" className="text-[0.9375rem] font-semibold text-[#004c3f] hover:underline">
               Compare all four side by side <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -524,7 +524,7 @@ export default function ServicesPage() {
        * copy says that, because it is the distinction readers most often get
        * wrong.
        */}
-      <section id="gst" aria-labelledby="gst-h" className={`scroll-mt-24 bg-[#eef5fa] ${SECTION}`}>
+      <section id="gst" aria-labelledby="gst-h" className={`scroll-mt-24 bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-4">
             <SectionHead
@@ -532,14 +532,14 @@ export default function ServicesPage() {
               id="gst-h"
               title="GST registration, and the certificate itself."
             />
-            <p className="text-[1.0625rem] leading-[1.8] text-[#26354a]">
+            <p className="text-[1.0625rem] leading-[1.8] text-[#1c322b]">
               A GSTIN is a tax registration, not a business. It does not create a company or limit
               anyone&rsquo;s liability, and plenty of businesses need it before they need anything
               else: an inter-state consignment of goods requires registration from the first sale,
               whatever the turnover. We register new businesses, amend registrations that no longer
               match reality, and cancel ones that are finished with.
             </p>
-            <p className="text-[0.9375rem] leading-[1.7] text-[#4a5668]">
+            <p className="text-[0.9375rem] leading-[1.7] text-[#47554f]">
               Professional fee {GST_FEE.full}. We do not file monthly returns, and we say which
               obligations start on the day you register.
             </p>
@@ -550,15 +550,15 @@ export default function ServicesPage() {
             params={{ label: "services_gst", service: "GST Registration" }}
             className={`flex flex-col gap-3.5 px-[1.625rem] py-[1.875rem] ${CARD} ${CARD_LIFT}`}
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e8f5fb]">
-              <ReceiptText className="h-[1.625rem] w-[1.625rem] text-[#122640]" strokeWidth={1.6} aria-hidden="true" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e6f1d8]">
+              <ReceiptText className="h-[1.625rem] w-[1.625rem] text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" />
             </span>
-            <span className="text-[1.3125rem] font-extrabold text-[#122640]">GST Registration</span>
+            <span className="text-[1.3125rem] font-extrabold text-[#0e211c]">GST Registration</span>
             <span className="text-sm leading-[1.6]">
               Who has to register, what the certificate in Form GST REG-06 proves, the documents, the
               cost and what begins the day the GSTIN is granted.
             </span>
-            <span className="text-sm font-bold text-[#1872a3]">
+            <span className="text-sm font-bold text-[#004c3f]">
               Explore GST Registration <span aria-hidden="true">→</span>
             </span>
           </TrackedLink>
@@ -593,20 +593,20 @@ export default function ServicesPage() {
                       photo={card.photo}
                       decorative
                       sizes="(min-width: 1024px) 24rem, (min-width: 640px) 45vw, 100vw"
-                      className="aspect-[16/9] bg-[#e8f5fb]"
+                      className="aspect-[16/9] bg-[#e6f1d8]"
                     />
                     <span className="relative -mt-6 flex flex-1 flex-col gap-3 px-[1.625rem] pb-7">
                       <span className="flex items-end justify-between">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl border-[3px] border-white bg-[#122640]">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl border-[3px] border-white bg-[#004c3f]">
                           <Icon className="h-[1.375rem] w-[1.375rem] text-white" strokeWidth={1.6} aria-hidden="true" />
                         </span>
-                        <span className="rounded-full bg-[#e8f5fb] px-2 py-1 text-sm font-semibold text-[#1872a3]">
+                        <span className="rounded-full bg-[#e6f1d8] px-2 py-1 text-sm font-semibold text-[#004c3f]">
                           {service.group}
                         </span>
                       </span>
-                      <span className="text-[1.1875rem] font-bold text-[#122640]">{service.name}</span>
+                      <span className="text-[1.1875rem] font-bold text-[#0e211c]">{service.name}</span>
                       <span className="flex-1 text-sm leading-[1.65]">{card.body}</span>
-                      <span className="text-sm font-bold text-[#1872a3]">
+                      <span className="text-sm font-bold text-[#004c3f]">
                         Learn more <span aria-hidden="true">→</span>
                       </span>
                     </span>
@@ -619,14 +619,14 @@ export default function ServicesPage() {
       </section>
 
       {/* Stage picker. */}
-      <section id="stage" aria-labelledby="stg-h" className={`scroll-mt-24 bg-[#122640] text-white ${SECTION}`}>
+      <section id="stage" aria-labelledby="stg-h" className={`scroll-mt-24 bg-[#004c3f] text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
               Where are you now?
             </p>
             <h2 id="stg-h" className={H2_DARK}><TwoTone text="Not sure which service applies to you?" dark /></h2>
-            <p className="text-base leading-[1.7] text-[#c9d6e3]">
+            <p className="text-base leading-[1.7] text-[#cfe3dc]">
               Pick the stage closest to yours. We will show what is usually relevant, and an
               advisor will tell you what actually is.
             </p>
@@ -634,7 +634,7 @@ export default function ServicesPage() {
               <Photo
                 photo="stage"
                 sizes="(min-width: 1024px) 28rem, 100vw"
-                className="aspect-[4/3] rounded-[1.125rem] bg-[#1b3350]"
+                className="aspect-[4/3] rounded-[1.125rem] bg-[#0b5f50]"
               />
             </figure>
           </div>
@@ -646,7 +646,7 @@ export default function ServicesPage() {
       <section id="tech" aria-labelledby="tech-h" className="scroll-mt-24 px-5 pt-16 sm:px-8 md:pt-24">
         <div
          
-          className="relative mx-auto flex max-w-[1264px] flex-wrap items-center justify-between gap-x-14 gap-y-7 overflow-hidden rounded-[1.125rem] bg-[#0c1a2d] p-8 text-white sm:p-14"
+          className="relative mx-auto flex max-w-[1264px] flex-wrap items-center justify-between gap-x-14 gap-y-7 overflow-hidden rounded-[1.125rem] bg-[#00382e] p-8 text-white sm:p-14"
         >
           <Image
             src={HUB_PHOTOS.technology.src}
@@ -655,13 +655,13 @@ export default function ServicesPage() {
             sizes="(min-width: 1280px) 1176px, 100vw"
             className="object-cover opacity-[0.45]"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#0c1a2d_40%,rgba(12,26,45,0.6))]" />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#00382e_40%,rgba(0,46,38,0.6))]" />
           <div className="relative flex min-w-0 flex-[1_1_28rem] flex-col gap-3.5">
             <p className={EYEBROW_DARK}>
               Separate brand
             </p>
             <h2 id="tech-h" className={H2_DARK}><TwoTone text="Technology, software and AI." dark /></h2>
-            <p className="max-w-[36rem] text-base leading-[1.7] text-[#c9d6e3]">
+            <p className="max-w-[36rem] text-base leading-[1.7] text-[#cfe3dc]">
               Technology and digital work is delivered by Raulji Technologies, the group&rsquo;s
               technology brand. Its full service catalogue lives on its own website.
             </p>
@@ -683,11 +683,11 @@ export default function ServicesPage() {
       <section aria-labelledby="faq-h" className={SECTION}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
-            <p className="text-base font-semibold text-[#1872a3]">
+            <p className="text-base font-semibold text-[#004c3f]">
               Quick answers
             </p>
             <h2 id="faq-h" className={H2}><TwoTone text="Questions about our services." /></h2>
-            <Link href="/faqs/" className="self-start text-[0.9375rem] font-semibold text-[#1872a3] hover:underline">
+            <Link href="/faqs/" className="self-start text-[0.9375rem] font-semibold text-[#004c3f] hover:underline">
               All FAQs <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -699,9 +699,9 @@ export default function ServicesPage() {
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
          
-          className="mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#122640] text-white"
+          className="mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#004c3f] text-white"
         >
-          <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#1b3350]">
+          <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#0b5f50]">
             <Image
               src={HUB_PHOTOS.cta.src}
               alt={HUB_PHOTOS.cta.alt}
@@ -714,7 +714,7 @@ export default function ServicesPage() {
           <div className="flex min-w-0 flex-[1.6_1_28rem] flex-col justify-center gap-6 p-8 sm:p-14">
             <div className="flex flex-col gap-3.5">
               <h2 id="cta-h" className={H2_DARK}><TwoTone text="Tell us what you are trying to decide." dark /></h2>
-              <p className="max-w-[35rem] text-base leading-[1.7] text-[#d5e0ea]">
+              <p className="max-w-[35rem] text-base leading-[1.7] text-[#d9e9e3]">
                 Describe what the business does. We will tell you which of these services is
                 actually relevant, and which are not.
               </p>
@@ -741,7 +741,7 @@ export default function ServicesPage() {
                 WhatsApp an Expert
               </TrackedLink>
             </div>
-            <p className="text-sm text-[#c9d6e3]">
+            <p className="text-sm text-[#cfe3dc]">
               Or call{" "}
               <TrackedLink
                 href={`tel:${SITE.phone.e164}`}
