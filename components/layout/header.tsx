@@ -13,7 +13,7 @@ import { useLocationDrawer } from "@/components/shared/location-drawer";
 import { SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
-import logo from "@/public/raulji-group-logo.png";
+import logo from "@/public/raulji-group-logo-white.png";
 
 export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
   const pathname = usePathname();
@@ -61,7 +61,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
      * surface renders once. The elevation that the blur was standing in for
      * is in `.header-chrome`, which fades a shadow in on scroll for free.
      */
-    <header className="header-chrome fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-card">
+    <header className="header-chrome fixed inset-x-0 top-0 z-50 border-b border-white/[0.14] bg-[#004c3f]">
       {/*
         Contact bar.
 
@@ -77,7 +77,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         here, because `height` is what the keyframes interpolate and `auto`
         gives them nothing to start from. See app/globals.css.
       */}
-      <div className="header-band overflow-hidden bg-secondary text-secondary-foreground">
+      <div className="header-band overflow-hidden bg-[#00382e] text-secondary-foreground">
         <div className="container-wide flex h-full items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-4">
             <a
@@ -154,8 +154,8 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
                 className={cn(
                   "relative block whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
                   isActive(chrome.contactHref)
-                    ? "text-primary-ink after:bg-primary-ink"
-                    : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
+                    ? "text-white after:bg-[#95bf47]"
+                    : "text-white/90 after:bg-transparent hover:text-white hover:after:bg-white/30",
                 )}
               >
                 {chrome.contact}
@@ -182,7 +182,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           <Link
             href={chrome.ctaHref}
             onClick={() => track("primary_cta_click", { label: "header" })}
-            className="btn-pill hidden h-11 items-center gap-2 bg-[#1872a3] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#122640] md:inline-flex lg:px-4 xl:px-5"
+            className="btn-pill hidden h-11 items-center gap-2 bg-white px-5 text-sm font-semibold text-[#004c3f] transition-colors hover:bg-[#e6f1d8] md:inline-flex lg:px-4 xl:px-5"
           >
             {chrome.cta}
             <ArrowRight className="hidden h-4 w-4 xl:block" aria-hidden="true" />
@@ -190,7 +190,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-secondary lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/30 text-white lg:hidden"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((v) => !v)}
@@ -235,8 +235,8 @@ function MegaMenuItem({
           className={cn(
             "block relative whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
             active
-              ? "text-primary-ink after:bg-primary-ink"
-              : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
+              ? "text-white after:bg-[#95bf47]"
+              : "text-white/90 after:bg-transparent hover:text-white hover:after:bg-white/30",
           )}
         >
           {group.name}
@@ -262,8 +262,8 @@ function MegaMenuItem({
         className={cn(
           "flex items-center gap-1 relative whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
           active || open
-            ? "text-primary-ink after:bg-primary-ink"
-            : "text-secondary after:bg-transparent hover:text-primary-ink hover:after:bg-border",
+            ? "text-white after:bg-[#95bf47]"
+            : "text-white/90 after:bg-transparent hover:text-white hover:after:bg-white/30",
         )}
       >
         {group.name}
@@ -361,7 +361,7 @@ function MobileMenu({ chrome, onNavigate }: { chrome: Chrome; onNavigate: () => 
         <Link
           href={chrome.ctaHref}
           onClick={() => track("primary_cta_click", { label: "mobile_menu" })}
-          className="btn-pill mb-4 flex min-h-[3rem] items-center justify-center bg-[#1872a3] px-5 font-semibold text-white transition-colors hover:bg-[#122640]"
+          className="btn-pill mb-4 flex min-h-[3rem] items-center justify-center bg-[#004c3f] px-5 font-semibold text-white transition-colors hover:bg-[#00382e]"
         >
           {chrome.cta}
         </Link>

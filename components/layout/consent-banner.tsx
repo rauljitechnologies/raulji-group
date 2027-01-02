@@ -89,14 +89,14 @@ export function ConsentBanner({ chrome }: { chrome: { consent: Chrome["consent"]
         aria-modal={false}
         aria-labelledby="consent-heading"
         aria-describedby="consent-body"
-        className="fixed inset-x-0 bottom-0 z-[60] border-t border-[#2a3f5c] bg-[#0c1a2d] text-white shadow-[0_-12px_40px_-16px_rgba(0,0,0,0.5)]"
+        className="fixed inset-x-0 bottom-0 z-[60] border-t border-[#0b5f50] bg-[#00382e] text-white shadow-[0_-12px_40px_-16px_rgba(0,0,0,0.5)]"
       >
         <div className="mx-auto flex max-w-[1328px] flex-col gap-4 px-5 py-4 sm:gap-5 sm:px-8 sm:py-5 lg:flex-row lg:items-center lg:gap-10 lg:py-6">
           <div className="flex min-w-0 flex-col gap-1.5">
             <p id="consent-heading" ref={headingRef} className="text-[0.9375rem] font-bold">
               {t.heading}
             </p>
-            <p id="consent-body" className="max-w-[58rem] text-[0.8125rem]/[1.6] leading-[1.6] text-[#c9d6e3]">
+            <p id="consent-body" className="max-w-[58rem] text-[0.8125rem]/[1.6] leading-[1.6] text-[#cfe3dc]">
               {t.body}{" "}
               <Link href={t.privacyHref} className="font-semibold text-white underline underline-offset-2">
                 {t.privacy}
@@ -108,21 +108,21 @@ export function ConsentBanner({ chrome }: { chrome: { consent: Chrome["consent"]
             <button
               type="button"
               onClick={() => decide("denied")}
-              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill border-[1.5px] border-[#5b6f88] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:border-white hover:bg-white/10"
+              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill border-[1.5px] border-[#7fa79a] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:border-white hover:bg-white/10"
             >
               {t.decline}
             </button>
             <button
               type="button"
               onClick={() => decide("analytics_only")}
-              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#329fd2] hover:text-[#0c1a2d]"
+              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-2 text-center text-[0.8125rem] leading-tight font-semibold text-white sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#95bf47] hover:text-[#00382e]"
             >
               {t.analytics}
             </button>
             <button
               type="button"
               onClick={() => decide("granted")}
-              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill bg-white px-2 text-center text-[0.8125rem] leading-tight font-bold text-[#122640] sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#e8f5fb]"
+              className="inline-flex min-h-[2.75rem] items-center justify-center btn-pill bg-white px-2 text-center text-[0.8125rem] leading-tight font-bold text-[#0e211c] sm:px-5 sm:text-[0.875rem] transition duration-200 hover:bg-[#e6f1d8]"
             >
               {t.accept}
             </button>

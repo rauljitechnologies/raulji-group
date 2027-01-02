@@ -71,7 +71,7 @@ function stepIcon(title: string): LucideIcon {
 
 /** Colour of the "who acts" chip: ours, the authority's, or the customer's. */
 function actorTone(by: string) {
-  if (by.startsWith("Raulji") || by.endsWith("we file")) return "bg-[#329fd2] text-[#0c1a2d]";
+  if (by.startsWith("Raulji") || by.endsWith("we file")) return "bg-[#95bf47] text-[#00382e]";
   if (/decides|issues/.test(by)) return "bg-[#f3d9a4] text-[#3d2a05]";
   return "border border-white/30 text-white";
 }
@@ -97,12 +97,12 @@ export function ProcessVisual({
               className="relative flex flex-col gap-4 rounded-[1.125rem] border border-white/[0.12] bg-white/[0.04] p-6"
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#329fd2]/15 ring-1 ring-[#329fd2]/40">
-                  <Icon className="h-6 w-6 text-[#7cc8ec]" strokeWidth={1.6} aria-hidden="true" />
+                <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#95bf47]/15 ring-1 ring-[#95bf47]/40">
+                  <Icon className="h-6 w-6 text-[#b9d87c]" strokeWidth={1.6} aria-hidden="true" />
                 </span>
                 <span
                   aria-hidden="true"
-                  className="text-[2.5rem] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.25px_rgba(124,200,236,0.55)]"
+                  className="text-[2.5rem] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.25px_rgba(230,241,216,0.55)]"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
@@ -111,7 +111,7 @@ export function ProcessVisual({
                 <span className="sr-only">Step {i + 1}: </span>
                 {step.title}
               </h3>
-              <p className="flex-1 text-sm leading-[1.7] text-[#c9d6e3]">{step.body}</p>
+              <p className="flex-1 text-sm leading-[1.7] text-[#cfe3dc]">{step.body}</p>
               {by ? (
                 <p className="self-start">
                   <span className="sr-only">Who acts: </span>
@@ -125,9 +125,9 @@ export function ProcessVisual({
         })}
       </ol>
       {actors ? (
-        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#9fb3c8]" aria-label="Key">
+        <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#a9c6bc]" aria-label="Key">
           <li className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#329fd2]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#95bf47]" aria-hidden="true" />
             Our work
           </li>
           <li className="flex items-center gap-2">
@@ -192,17 +192,17 @@ export function InfoCards({ service }: { service: RegistrationService }) {
   return (
     <ul className="grid content-start gap-4 sm:grid-cols-2">
       {infoGroups(service).map(({ title, icon: Icon, items }) => (
-        <li key={title} className="flex flex-col gap-3 rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
+        <li key={title} className="flex flex-col gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-white p-5">
           <span className="flex items-center gap-3">
-            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#e8f5fb]">
-              <Icon className="h-5 w-5 text-[#122640]" strokeWidth={1.7} aria-hidden="true" />
+            <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#e6f1d8]">
+              <Icon className="h-5 w-5 text-[#0e211c]" strokeWidth={1.7} aria-hidden="true" />
             </span>
-            <h3 className="text-base font-bold leading-[1.3] text-[#122640]">{title}</h3>
+            <h3 className="text-base font-bold leading-[1.3] text-[#0e211c]">{title}</h3>
           </span>
-          <ul className="space-y-2 border-t border-[#eef2f6] pt-3">
+          <ul className="space-y-2 border-t border-[#e9f0e6] pt-3">
             {items.map((item) => (
-              <li key={item} className="flex gap-2 text-sm leading-[1.55] text-[#3a4656]">
-                <span className="mt-2 h-1 w-1 flex-none rounded-full bg-[#329fd2]" aria-hidden="true" />
+              <li key={item} className="flex gap-2 text-sm leading-[1.55] text-[#47554f]">
+                <span className="mt-2 h-1 w-1 flex-none rounded-full bg-[#95bf47]" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -263,14 +263,14 @@ export function VersusComparison({
               slot={side.panel}
               sizes="(min-width: 1024px) 30rem, 45vw"
               aspect="aspect-[16/9]"
-              className="border-[#e3e9ef]"
+              className="border-[#dce6d8]"
             />
-            <p className="text-center text-base font-extrabold text-[#122640] sm:text-xl">{side.name}</p>
+            <p className="text-center text-base font-extrabold text-[#0e211c] sm:text-xl">{side.name}</p>
           </div>
         ))}
         <span
           aria-hidden="true"
-          className="order-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#122640] text-sm font-extrabold text-white sm:h-14 sm:w-14 sm:text-base"
+          className="order-2 flex h-11 w-11 items-center justify-center rounded-full bg-[#004c3f] text-sm font-extrabold text-white sm:h-14 sm:w-14 sm:text-base"
         >
           vs
         </span>
@@ -280,17 +280,17 @@ export function VersusComparison({
         {rows.map((row) => (
           <li
             key={row.label}
-            className="grid gap-2 rounded-[1.125rem] border border-[#e3e9ef] bg-white p-4 md:grid-cols-[1fr_9rem_1fr] md:items-center md:gap-5 md:p-5"
+            className="grid gap-2 rounded-[1.125rem] border border-[#dce6d8] bg-white p-4 md:grid-cols-[1fr_9rem_1fr] md:items-center md:gap-5 md:p-5"
           >
-            <h3 className="text-sm font-semibold text-[#1872a3] md:order-2 md:text-center">
+            <h3 className="text-sm font-semibold text-[#004c3f] md:order-2 md:text-center">
               {row.label}
             </h3>
-            <p className="text-sm leading-[1.6] text-[#26354a] md:order-1 md:text-right">
-              <span className="font-bold text-[#122640] md:sr-only">{a.name}: </span>
+            <p className="text-sm leading-[1.6] text-[#1c322b] md:order-1 md:text-right">
+              <span className="font-bold text-[#0e211c] md:sr-only">{a.name}: </span>
               {row.a}
             </p>
-            <p className="text-sm leading-[1.6] text-[#26354a] md:order-3">
-              <span className="font-bold text-[#122640] md:sr-only">{b.name}: </span>
+            <p className="text-sm leading-[1.6] text-[#1c322b] md:order-3">
+              <span className="font-bold text-[#0e211c] md:sr-only">{b.name}: </span>
               {row.b}
             </p>
           </li>
@@ -319,7 +319,7 @@ export function LeadershipFigure({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="relative aspect-square overflow-hidden rounded-[1.125rem] bg-[#122640]">
+      <div className="relative aspect-square overflow-hidden rounded-[1.125rem] bg-[#004c3f]">
         <Image
           src={chairman.photo}
           alt={`${chairman.name}, ${chairman.roles[0]}`}
@@ -330,8 +330,8 @@ export function LeadershipFigure({ className }: { className?: string }) {
       </div>
       <figcaption className="flex flex-col gap-1.5">
         <span className="text-base font-bold text-white">{chairman.name}</span>
-        <span className="text-sm text-[#7cc8ec]">{chairman.roles[0]}</span>
-        <span className="mt-1 text-sm leading-[1.6] text-[#c9d6e3]">
+        <span className="text-sm text-[#b9d87c]">{chairman.roles[0]}</span>
+        <span className="mt-1 text-sm leading-[1.6] text-[#cfe3dc]">
           You deal with the people doing the work, and the person accountable for it is named here.
         </span>
       </figcaption>

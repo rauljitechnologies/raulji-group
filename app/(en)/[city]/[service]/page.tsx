@@ -46,8 +46,8 @@ import { TwoTone } from "@/components/ui/two-tone";
  * against this becoming a doorway-page system, and it should not be relaxed.
  *
  * Laid out to the "Raulji Vadodara Private Limited" design (claude.ai/design),
- * which shares its design language with the city pages: the #0c1a2d
- * photographic hero, #122640 navy bands, the #329fd2 rule above each eyebrow,
+ * which shares its design language with the city pages: the #00382e
+ * photographic hero, #0e211c navy bands, the #95bf47 rule above each eyebrow,
  * and 4px buttons. The design is one page but this route serves all twenty, so
  * every string below is read from lib/city-services.ts and lib/services.ts
  * rather than written into the markup; the four structures differ enough in
@@ -85,15 +85,15 @@ export async function generateMetadata({
 
 /* The design language, shared with app/[city]/page.tsx. */
 const EYEBROW =
-  "text-base font-semibold text-[#1872a3]";
+  "text-base font-semibold text-[#004c3f]";
 const EYEBROW_DARK =
-  "text-base font-semibold text-[#7cc8ec]";
+  "text-base font-semibold text-[#b9d87c]";
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const BTN_LIGHT =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]";
 const BTN_OUTLINE =
-  "inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#329fd2] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#329fd2] hover:text-[#0c1a2d]";
+  "inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#95bf47] hover:text-[#00382e]";
 const PHOTO = "object-cover";
 
 /**
@@ -155,7 +155,7 @@ function SectionHead({
       {lead ? (
         <p
           className={`max-w-[30rem] text-base/[1.7] lg:justify-self-end ${
-            dark ? "text-[#d5e0ea]" : ""
+            dark ? "text-[#d9e9e3]" : ""
           }`}
         >
           {lead}
@@ -198,7 +198,7 @@ export default async function CityServicePage({
 
   /**
    * The h1 ends in " in <City>" for all twenty pairings, which the design sets
-   * in #7cc8ec on the line below the rest of it.
+   * in #b9d87c on the line below the rest of it.
    */
   const suffix = ` in ${city.name}`;
   const h1Head = entry.h1.endsWith(suffix) ? entry.h1.slice(0, -suffix.length) : entry.h1;
@@ -263,7 +263,7 @@ export default async function CityServicePage({
   ];
 
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd
         data={graph(
           breadcrumbSchema(crumbs),
@@ -280,15 +280,15 @@ export default async function CityServicePage({
       {/* Hero. */}
       <section
         aria-labelledby="hero-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
+        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <Image src={photos.hero} alt="" fill priority sizes="100vw" placeholder="blur" className={PHOTO} />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,26,45,.97)_0%,rgba(12,26,45,.9)_50%,rgba(12,26,45,.6)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,46,38,.97)_0%,rgba(0,46,38,.9)_50%,rgba(0,46,38,.6)_100%)]"
         />
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7d90a8]">
+          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7f9a90]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
           <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
@@ -299,9 +299,9 @@ export default async function CityServicePage({
               </p>
               <h1 id="hero-h" className={`${H1} text-white`}>
                 {h1Head}
-                {h1Tail ? <span className="text-[#7cc8ec]"> {h1Tail}</span> : null}
+                {h1Tail ? <span className="text-[#b9d87c]"> {h1Tail}</span> : null}
               </h1>
-              <p className="max-w-[38.75rem] text-pretty text-base/[1.75] text-[#d5e0ea] sm:text-lg/[1.75]">
+              <p className="max-w-[38.75rem] text-pretty text-base/[1.75] text-[#d9e9e3] sm:text-lg/[1.75]">
                 {entry.localContext[0]}
               </p>
               <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -315,17 +315,17 @@ export default async function CityServicePage({
               </div>
             </div>
 
-            <dl className="flex min-w-0 flex-col rounded-[1.125rem] border border-white/[0.16] bg-[rgba(12,26,45,0.78)] px-[1.625rem] py-6">
-              <p className="mb-2 text-sm font-semibold text-[#7cc8ec]">
+            <dl className="flex min-w-0 flex-col rounded-[1.125rem] border border-white/[0.16] bg-[rgba(0,46,38,0.78)] px-[1.625rem] py-6">
+              <p className="mb-2 text-sm font-semibold text-[#b9d87c]">
                 At a glance
               </p>
               {glance.map(([term, desc]) => (
                 <div key={term} className="flex flex-col gap-[3px] border-t border-white/[0.12] py-3">
-                  <dt className="text-xs text-[#9fb3c8]">{term}</dt>
+                  <dt className="text-xs text-[#a9c6bc]">{term}</dt>
                   <dd className="text-[0.9375rem] font-semibold leading-[1.45]">{desc}</dd>
                 </div>
               ))}
-              <p className="border-t border-white/[0.12] pt-3 text-xs leading-[1.55] text-[#9fb3c8]">
+              <p className="border-t border-white/[0.12] pt-3 text-xs leading-[1.55] text-[#a9c6bc]">
                 {TIMELINE_DISCLAIMER}
               </p>
             </dl>
@@ -349,7 +349,7 @@ export default async function CityServicePage({
               </p>
             ))}
           </div>
-          <div className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
+          <div className="relative aspect-[4/3] min-w-0 overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
             <Image
               src={photos.market.src}
               alt={photos.market.alt}
@@ -366,7 +366,7 @@ export default async function CityServicePage({
       </section>
 
       {/* Who it suits here, with how the structure is put together beside it. */}
-      <section aria-labelledby="who-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="who-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div
           className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-[5.5rem]`}
         >
@@ -375,26 +375,26 @@ export default async function CityServicePage({
               Who it suits here
             </p>
             <h2 id="who-h" className={H2}><TwoTone text={`${service.shortName} in ${city.name}: who it tends to be right for.`} /></h2>
-            <ul className="mt-2 flex flex-col border-t border-[#dde4ec]">
+            <ul className="mt-2 flex flex-col border-t border-[#d5e0d2]">
               {entry.whoLocally.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-4 border-b border-[#dde4ec] py-[1.125rem]"
+                  className="flex items-start gap-4 border-b border-[#d5e0d2] py-[1.125rem]"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-px flex h-[1.625rem] w-[1.625rem] flex-none items-center justify-center rounded-full bg-[#e8f5fb] text-[0.8125rem] font-extrabold text-[#1872a3]"
+                    className="mt-px flex h-[1.625rem] w-[1.625rem] flex-none items-center justify-center rounded-full bg-[#e6f1d8] text-[0.8125rem] font-extrabold text-[#004c3f]"
                   >
                     ✓
                   </span>
-                  <p className="text-base/[1.6] font-medium text-[#122640]">{item}</p>
+                  <p className="text-base/[1.6] font-medium text-[#0e211c]">{item}</p>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="flex min-w-0 flex-col gap-5">
-            <div className="relative aspect-[16/11] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
+            <div className="relative aspect-[16/11] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
               <Image
                 src={photos.suits.src}
                 alt={photos.suits.alt}
@@ -408,25 +408,25 @@ export default async function CityServicePage({
               />
             </div>
             {/* The same facts the structure diagram draws, stated in words. */}
-            <div className="flex flex-col gap-3.5 rounded-[1.125rem] bg-[#122640] p-[1.625rem] text-white">
-              <p className="text-sm font-semibold text-[#7cc8ec]">
+            <div className="flex flex-col gap-3.5 rounded-[1.125rem] bg-[#004c3f] p-[1.625rem] text-white">
+              <p className="text-sm font-semibold text-[#b9d87c]">
                 How the structure works
               </p>
               <ul className="grid grid-cols-2 gap-2.5">
                 {facts.roles.map((role) => (
                   <li key={role.label} className="rounded-xl border border-white/[0.18] p-3.5">
-                    <p className="text-xs text-[#9fb3c8]">{role.label}</p>
+                    <p className="text-xs text-[#a9c6bc]">{role.label}</p>
                     <p className="mt-1 text-[0.9375rem] font-bold">{role.does}</p>
                   </li>
                 ))}
               </ul>
-              <p className="rounded-xl bg-[#329fd2] p-4 text-[#0c1a2d]">
+              <p className="rounded-xl bg-[#95bf47] p-4 text-[#00382e]">
                 <strong className="block text-base font-extrabold">{facts.entity.label}</strong>
                 <span className="mt-1 block text-sm font-semibold">
                   {facts.entity.sub}.{facts.shield ? ` ${facts.shield}.` : ""}
                 </span>
               </p>
-              <p className="text-sm italic leading-[1.6] text-[#d5e0ea]">{facts.caption}</p>
+              <p className="text-sm italic leading-[1.6] text-[#d9e9e3]">{facts.caption}</p>
             </div>
           </div>
         </div>
@@ -449,9 +449,9 @@ export default async function CityServicePage({
               return (
                 <li
                   key={factor.title}
-                  className="flex flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white"
+                  className="flex flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white"
                 >
-                  <div className="relative aspect-[16/9] bg-[#1b3350]">
+                  <div className="relative aspect-[16/9] bg-[#0b5f50]">
                     <Image
                       src={photo.src}
                       alt={photo.alt}
@@ -465,10 +465,10 @@ export default async function CityServicePage({
                     />
                   </div>
                   <div className="flex flex-col gap-3 px-6 pb-7 pt-6">
-                    <p className="text-sm font-extrabold tracking-[0.04em] text-[#329fd2]">
+                    <p className="text-sm font-extrabold tracking-[0.04em] text-[#95bf47]">
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="text-[1.1875rem] font-bold leading-[1.3] text-[#122640]">
+                    <h3 className="text-[1.1875rem] font-bold leading-[1.3] text-[#0e211c]">
                       {factor.title}
                     </h3>
                     <p className="text-[0.9375rem]/[1.7]">{factor.body}</p>
@@ -482,7 +482,7 @@ export default async function CityServicePage({
 
       {/* Documents. Summarised, with the full version one click away, so the
           same lists are not reproduced across five city pages. */}
-      <section aria-labelledby="doc-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="doc-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div
           className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-[5.5rem]`}
         >
@@ -496,7 +496,7 @@ export default async function CityServicePage({
               {city.name}. Address papers that do not match are the most common reason a filing gets
               queried.
             </p>
-            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
+            <div className="relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
               <Image
                 src={photos.documents.src}
                 alt={photos.documents.alt}
@@ -510,19 +510,19 @@ export default async function CityServicePage({
               />
             </div>
           </div>
-          <ol className="flex min-w-0 flex-col rounded-[1.125rem] border border-[#e3e9ef] bg-white">
+          <ol className="flex min-w-0 flex-col rounded-[1.125rem] border border-[#dce6d8] bg-white">
             {service.documents.map((doc, i) => (
               <li
                 key={doc}
-                className="flex items-start gap-4 border-b border-[#eef2f6] px-6 py-[1.125rem] last:border-b-0"
+                className="flex items-start gap-4 border-b border-[#e9f0e6] px-6 py-[1.125rem] last:border-b-0"
               >
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 min-w-6 flex-none text-[0.8125rem] font-extrabold text-[#329fd2]"
+                  className="mt-0.5 min-w-6 flex-none text-[0.8125rem] font-extrabold text-[#95bf47]"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <p className="text-[0.9375rem]/[1.6] text-[#122640]">{doc}</p>
+                <p className="text-[0.9375rem]/[1.6] text-[#0e211c]">{doc}</p>
               </li>
             ))}
           </ol>
@@ -533,7 +533,7 @@ export default async function CityServicePage({
       <section
         id="process"
         aria-labelledby="how-h"
-        className={`scroll-mt-28 bg-[#122640] text-white ${SECTION}`}
+        className={`scroll-mt-28 bg-[#004c3f] text-white ${SECTION}`}
       >
         <div className={`${CONTAINER} flex flex-col gap-12`}>
           <SectionHead
@@ -552,16 +552,16 @@ export default async function CityServicePage({
                 <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#329fd2] text-[0.9375rem] font-extrabold text-[#0c1a2d]"
+                    className="flex h-10 w-10 items-center justify-center rounded-full bg-[#95bf47] text-[0.9375rem] font-extrabold text-[#00382e]"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-sm font-semibold text-[#7cc8ec]">
+                  <span className="text-sm font-semibold text-[#b9d87c]">
                     Step {i + 1}
                   </span>
                 </div>
                 <h3 className="text-[1.1875rem] font-bold leading-[1.3] text-white">{step.title}</h3>
-                <p className="text-[0.9375rem]/[1.7] text-[#d5e0ea]">{step.body}</p>
+                <p className="text-[0.9375rem]/[1.7] text-[#d9e9e3]">{step.body}</p>
               </li>
             ))}
           </ol>
@@ -584,7 +584,7 @@ export default async function CityServicePage({
               More general questions are answered in the{" "}
               <Link
                 href="/faqs/"
-                className="font-bold text-[#1872a3] hover:text-[#122640] hover:underline"
+                className="font-bold text-[#004c3f] hover:text-[#0e211c] hover:underline"
               >
                 full FAQ library
               </Link>
@@ -600,7 +600,7 @@ export default async function CityServicePage({
 
       {/* Internal linking: the other three structures here, then the city and
           the pillar pages (master rule 19). */}
-      <section aria-labelledby="oth-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="oth-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <SectionHead
             eyebrow="Other options"
@@ -615,9 +615,9 @@ export default async function CityServicePage({
                 <li key={sibling.path} className="flex">
                   <Link
                     href={sibling.path}
-                    className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#e3e9ef] bg-white transition-colors hover:border-[#329fd2]"
+                    className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white transition-colors hover:border-[#95bf47]"
                   >
-                    <div className="relative aspect-[16/10] bg-[#1b3350]">
+                    <div className="relative aspect-[16/10] bg-[#0b5f50]">
                       {photo ? (
                         <Image
                           src={photo.src}
@@ -631,18 +631,18 @@ export default async function CityServicePage({
                           className="object-cover photo-zoom"
                         />
                       ) : null}
-                      <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-2.5 py-[5px] text-xs font-bold text-[#122640]">
+                      <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-2.5 py-[5px] text-xs font-bold text-[#0e211c]">
                         {sibling.shortName}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col gap-2.5 px-[1.375rem] pb-6 pt-[1.375rem]">
-                      <h3 className="text-[1.125rem] font-bold leading-[1.3] text-[#122640]">
+                      <h3 className="text-[1.125rem] font-bold leading-[1.3] text-[#0e211c]">
                         {sibling.shortName} in {city.name}
                       </h3>
                       <p className="text-[0.9375rem]/[1.6]">
                         {sibling.localContext[0].split(". ")[0]}.
                       </p>
-                      <p className="mt-auto border-t border-[#eef2f6] pt-3.5 text-sm font-bold text-[#1872a3]">
+                      <p className="mt-auto border-t border-[#e9f0e6] pt-3.5 text-sm font-bold text-[#004c3f]">
                         Read more <span aria-hidden="true">→</span>
                       </p>
                     </div>
@@ -653,13 +653,13 @@ export default async function CityServicePage({
           </ul>
 
           <nav aria-label="Related pages" className="flex flex-col gap-3.5">
-            <h3 className="text-[0.9375rem] font-bold text-[#122640]">Related pages</h3>
+            <h3 className="text-[0.9375rem] font-bold text-[#0e211c]">Related pages</h3>
             <ul className="flex flex-wrap gap-2.5">
               {related.map(([label, href]) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="flex min-h-[2.75rem] items-center rounded-full border border-[#dde4ec] bg-white px-4 text-sm font-semibold text-[#122640] transition-colors hover:border-[#122640] hover:bg-[#122640] hover:text-white"
+                    className="flex min-h-[2.75rem] items-center rounded-full border border-[#d5e0d2] bg-white px-4 text-sm font-semibold text-[#0e211c] transition-colors hover:border-[#004c3f] hover:bg-[#00382e] hover:text-white"
                   >
                     {label}
                   </Link>
@@ -684,7 +684,7 @@ export default async function CityServicePage({
               Tell us what the business does and who is involved. If another structure fits better,
               we will say so rather than process what you asked for.
             </p>
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#1b3350]">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
               <Image
                 src={photos.enquiry.src}
                 alt={photos.enquiry.alt}
@@ -698,17 +698,17 @@ export default async function CityServicePage({
               />
             </div>
 
-            <figure className="m-0 flex items-center gap-[1.125rem] rounded-[1.125rem] border border-[#e3e9ef] bg-white p-5">
+            <figure className="m-0 flex items-center gap-[1.125rem] rounded-[1.125rem] border border-[#dce6d8] bg-white p-5">
               <Image
                 src={LEADERSHIP.chairman.photo}
                 alt=""
                 width={76}
                 height={76}
-                className="h-[4.75rem] w-[4.75rem] flex-none rounded-full border-2 border-[#329fd2] object-cover object-[center_20%]"
+                className="h-[4.75rem] w-[4.75rem] flex-none rounded-full border-2 border-[#95bf47] object-cover object-[center_20%]"
               />
               <figcaption className="flex flex-col gap-1">
-                <p className="text-base font-bold text-[#122640]">{LEADERSHIP.chairman.name}</p>
-                <p className="text-[0.8125rem] text-[#5b6778]">{LEADERSHIP.chairman.roles[0]}</p>
+                <p className="text-base font-bold text-[#0e211c]">{LEADERSHIP.chairman.name}</p>
+                <p className="text-[0.8125rem] text-[#55635c]">{LEADERSHIP.chairman.roles[0]}</p>
                 <p className="mt-1 text-sm leading-[1.55]">
                   {isHome
                     ? `Based in ${SITE.locality}. Meet us in person by appointment.`
@@ -723,7 +723,7 @@ export default async function CityServicePage({
                   href={telHref}
                   event="phone_click"
                   params={{ label: track }}
-                  className="font-bold text-[#122640] hover:text-[#1872a3] hover:underline"
+                  className="font-bold text-[#0e211c] hover:text-[#004c3f] hover:underline"
                 >
                   Call {SITE.phone.display}
                 </TrackedLink>
@@ -734,7 +734,7 @@ export default async function CityServicePage({
                   external
                   event="whatsapp_click"
                   params={{ label: track }}
-                  className="font-bold text-[#122640] hover:text-[#1872a3] hover:underline"
+                  className="font-bold text-[#0e211c] hover:text-[#004c3f] hover:underline"
                 >
                   WhatsApp us
                 </TrackedLink>
@@ -744,14 +744,14 @@ export default async function CityServicePage({
                   href={mailHref}
                   event="email_click"
                   params={{ label: track }}
-                  className="font-bold text-[#122640] hover:text-[#1872a3] hover:underline"
+                  className="font-bold text-[#0e211c] hover:text-[#004c3f] hover:underline"
                 >
                   {SITE.email}
                 </TrackedLink>
               </li>
             </ul>
 
-            <p className="text-sm leading-[1.6] text-[#5b6778]">{AUTHORITY_DISCLAIMER}</p>
+            <p className="text-sm leading-[1.6] text-[#55635c]">{AUTHORITY_DISCLAIMER}</p>
           </div>
 
           <LeadForm
@@ -759,7 +759,7 @@ export default async function CityServicePage({
             defaultCity={city.name}
             heading={`${service.shortName} enquiry, ${city.name}`}
             lead="Your city and the structure are already filled in. Add your details and anything else we should know."
-            className="rounded-[1.125rem] border-0 shadow-[0_30px_70px_-40px_rgba(12,26,45,0.45),0_0_0_1px_rgba(18,38,64,0.08)]"
+            className="rounded-[1.125rem] border-0 shadow-[0_30px_70px_-40px_rgba(0,46,38,0.45),0_0_0_1px_rgba(0,56,46,0.08)]"
           />
         </div>
       </section>
@@ -767,10 +767,10 @@ export default async function CityServicePage({
       {/* Closing CTA. */}
       <section
         aria-labelledby="cta-h"
-        className="relative overflow-hidden bg-[#0c1a2d] text-white"
+        className="relative overflow-hidden bg-[#00382e] text-white"
       >
         <Image src={photos.cta} alt="" fill sizes="100vw" placeholder="blur" className={PHOTO} />
-        <div aria-hidden="true" className="absolute inset-0 bg-[rgba(12,26,45,0.88)]" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[rgba(0,46,38,0.88)]" />
         <div
           className={`relative ${CONTAINER} flex flex-wrap items-center justify-between gap-7 py-14 sm:gap-12 md:py-[5.5rem]`}
         >
@@ -779,7 +779,7 @@ export default async function CityServicePage({
               id="cta-h"
               className="text-balance text-[1.75rem] font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[2.5rem]"
             ><TwoTone text={`Registering ${phrases.registering} in ${city.name}?`} dark /></h2>
-            <p className="text-[1.0625rem]/[1.7] text-[#d5e0ea]">
+            <p className="text-[1.0625rem]/[1.7] text-[#d9e9e3]">
               Tell us what you are setting up and we will confirm whether this is the right
               structure before anything is filed.
             </p>
@@ -805,13 +805,13 @@ export default async function CityServicePage({
                 Talk to an Expert
               </TrackedLink>
             </div>
-            <p className="text-sm text-[#c9d6e3]">
+            <p className="text-sm text-[#cfe3dc]">
               Or call{" "}
               <TrackedLink
                 href={telHref}
                 event="phone_click"
                 params={{ label: `${track}_footer` }}
-                className="font-bold text-white hover:text-[#7cc8ec] hover:underline"
+                className="font-bold text-white hover:text-[#b9d87c] hover:underline"
               >
                 {SITE.phone.display}
               </TrackedLink>

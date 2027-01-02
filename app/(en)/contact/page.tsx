@@ -76,7 +76,7 @@ const FAQS = [
 ];
 
 const EYEBROW =
-  "text-base font-semibold text-[#1872a3]";
+  "text-base font-semibold text-[#004c3f]";
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 
@@ -121,29 +121,29 @@ export default function ContactPage() {
   ];
 
   return (
-    <div className="bg-white text-[#3a4656]">
+    <div className="bg-white text-[#47554f]">
       <JsonLd data={graph(breadcrumbSchema(crumbs), faqSchema(FAQS))} />
 
       {/* Hero. The form below overlaps its lower edge, so it carries extra bottom padding. */}
       <section
         aria-labelledby="ct-h"
-        className="relative overflow-hidden bg-[#0c1a2d] pt-[6.25rem] text-white sm:pt-[6.75rem]"
+        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-7 px-5 pb-[8.75rem] pt-6 sm:px-8 md:gap-11 md:pb-[12.5rem] md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#c9d6e3] [&_li]:text-[#c9d6e3] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#5b6f88]">
+          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
           <div className="flex max-w-[47.5rem] flex-col gap-5">
-            <p className="text-base font-semibold text-[#7cc8ec]">
+            <p className="text-base font-semibold text-[#b9d87c]">
               Start your business
             </p>
             <h1
               id="ct-h"
               className={`${H1} text-white`}
             >
-              Let&rsquo;s talk about <span className="text-[#7cc8ec]">what you&rsquo;re building.</span>
+              Let&rsquo;s talk about <span className="text-[#b9d87c]">what you&rsquo;re building.</span>
             </h1>
-            <p className="max-w-[38.75rem] text-pretty text-base/[1.75] leading-[1.75] text-[#c9d6e3] sm:text-lg/[1.75]">
+            <p className="max-w-[38.75rem] text-pretty text-base/[1.75] leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
               Tell us what you are starting and we will come back to you on which structure fits,
               what documents you need and what it will cost. No obligation, and nothing gets filed
               until you say so.
@@ -151,7 +151,7 @@ export default function ContactPage() {
             <ul className="flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-white">
               {PROMISES.map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-[#329fd2]" strokeWidth={2.4} aria-hidden="true" />
+                  <Check className="h-4 w-4 text-[#95bf47]" strokeWidth={2.4} aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -168,21 +168,21 @@ export default function ContactPage() {
           </div>
 
           <aside className="flex min-w-0 flex-col gap-4">
-            <div className="flex flex-col gap-[1.125rem] rounded-[1.125rem] bg-white p-[1.625rem] shadow-[0_30px_70px_-40px_rgba(12,26,45,0.5),0_0_0_1px_rgba(18,38,64,0.06)]">
+            <div className="flex flex-col gap-[1.125rem] rounded-[1.125rem] bg-white p-[1.625rem] shadow-[0_30px_70px_-40px_rgba(0,46,38,0.5),0_0_0_1px_rgba(0,56,46,0.06)]">
               <div className="flex items-center gap-3.5">
                 <Image
                   src={LEADERSHIP.chairman.photo}
                   alt=""
                   width={60}
                   height={60}
-                  className="h-[3.75rem] w-[3.75rem] rounded-full border-2 border-[#329fd2] object-cover object-[center_20%]"
+                  className="h-[3.75rem] w-[3.75rem] rounded-full border-2 border-[#95bf47] object-cover object-[center_20%]"
                 />
                 <div>
-                  <p className="text-base font-bold text-[#122640]">{LEADERSHIP.chairman.name}</p>
+                  <p className="text-base font-bold text-[#0e211c]">{LEADERSHIP.chairman.name}</p>
                   <p className="text-[0.8125rem]">{LEADERSHIP.chairman.roles[0]}</p>
                 </div>
               </div>
-              <p className="text-[0.9375rem] font-medium leading-[1.6] text-[#122640]">
+              <p className="text-[0.9375rem] font-medium leading-[1.6] text-[#0e211c]">
                 You deal with the people doing the work, and the person accountable for it is named
                 here.
               </p>
@@ -196,21 +196,21 @@ export default function ContactPage() {
                 external={external}
                 event={event}
                 params={{ label: "contact_channels" }}
-                className="flex items-center gap-4 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-[1.375rem] py-5 transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1 hover:border-[#329fd2] hover:shadow-[0_16px_32px_-20px_rgba(18,38,64,0.4)]"
+                className="flex items-center gap-4 rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.375rem] py-5 transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1 hover:border-[#95bf47] hover:shadow-[0_16px_32px_-20px_rgba(0,56,46,0.4)]"
               >
-                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#122640]">
+                <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-[#004c3f]">
                   <Icon className="h-[1.375rem] w-[1.375rem] text-white" strokeWidth={1.7} aria-hidden="true" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="text-sm font-semibold text-[#1872a3]">{key}</span>
-                  <span className="text-base font-bold text-[#122640] [overflow-wrap:anywhere]">{value}</span>
-                  <span className="text-[0.8125rem] text-[#5b6778]">{note}</span>
+                  <span className="text-sm font-semibold text-[#004c3f]">{key}</span>
+                  <span className="text-base font-bold text-[#0e211c] [overflow-wrap:anywhere]">{value}</span>
+                  <span className="text-[0.8125rem] text-[#55635c]">{note}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 flex-none text-[#329fd2]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 flex-none text-[#95bf47]" aria-hidden="true" />
               </TrackedLink>
             ))}
 
-            <p className="rounded-[1.125rem] bg-[#eef5fa] p-5 text-xs/[1.6] leading-[1.6] text-[#5b6778]">
+            <p className="rounded-[1.125rem] bg-[#f4f8f1] p-5 text-xs/[1.6] leading-[1.6] text-[#55635c]">
               {AUTHORITY_DISCLAIMER}
             </p>
           </aside>
@@ -218,7 +218,7 @@ export default function ContactPage() {
       </section>
 
       {/* What happens next. */}
-      <section aria-labelledby="next-h" className={`bg-[#eef5fa] ${SECTION}`}>
+      <section aria-labelledby="next-h" className={`bg-[#f4f8f1] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
             <div className="flex flex-col gap-3.5">
@@ -236,15 +236,15 @@ export default function ContactPage() {
             {JOURNEY.map((item, i) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-3.5 rounded-[1.125rem] border border-[#e3e9ef] bg-white px-6 py-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#329fd2] hover:shadow-[0_24px_48px_-26px_rgba(18,38,64,0.4)]"
+                className="flex flex-col gap-3.5 rounded-[1.125rem] border border-[#dce6d8] bg-white px-6 py-7 transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#122640] text-[0.9375rem] font-extrabold text-white">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#004c3f] text-[0.9375rem] font-extrabold text-white">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="text-xs font-bold text-[#1872a3]">{item.label}</span>
+                  <span className="text-xs font-bold text-[#004c3f]">{item.label}</span>
                 </div>
-                <h3 className="text-lg font-bold text-[#122640]">{item.title}</h3>
+                <h3 className="text-lg font-bold text-[#0e211c]">{item.title}</h3>
                 <p className="text-sm/[1.65] leading-[1.65]">{item.body}</p>
               </li>
             ))}
@@ -265,17 +265,17 @@ export default function ContactPage() {
               in person, call ahead so we can confirm a time.
             </p>
             <dl className="mt-2 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#e3e9ef] px-5 py-[1.125rem]">
-                <dt className="text-sm font-semibold text-[#1872a3]">Business hours</dt>
-                <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-normal text-[#122640]">
+              <div className="rounded-xl border border-[#dce6d8] px-5 py-[1.125rem]">
+                <dt className="text-sm font-semibold text-[#004c3f]">Business hours</dt>
+                <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-normal text-[#0e211c]">
                   {SITE.hours.display}
                   <br />
-                  <span className="font-normal text-[#5b6778]">Sunday closed</span>
+                  <span className="font-normal text-[#55635c]">Sunday closed</span>
                 </dd>
               </div>
-              <div className="rounded-xl border border-[#e3e9ef] px-5 py-[1.125rem]">
-                <dt className="text-sm font-semibold text-[#1872a3]">Based in</dt>
-                <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-normal text-[#122640]">
+              <div className="rounded-xl border border-[#dce6d8] px-5 py-[1.125rem]">
+                <dt className="text-sm font-semibold text-[#004c3f]">Based in</dt>
+                <dd className="mt-1.5 text-[0.9375rem] font-semibold leading-normal text-[#0e211c]">
                   <address className="not-italic">
                     {SITE.locality}, {SITE.region}, India
                   </address>
@@ -284,7 +284,7 @@ export default function ContactPage() {
             </dl>
           </div>
           <div className="flex min-w-0 flex-col gap-4">
-            <p className="text-sm font-semibold text-[#122640]">
+            <p className="text-sm font-semibold text-[#0e211c]">
               Where we work in Gujarat
             </p>
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -294,10 +294,10 @@ export default function ContactPage() {
                     href={`/${city.slug}/`}
                     event="city_page_click"
                     params={{ city: city.name, label: "contact_where" }}
-                    className="group flex flex-1 items-center justify-between gap-2 rounded-xl border border-[#e3e9ef] px-3 py-4 text-sm sm:gap-2.5 sm:px-[1.125rem] sm:text-[0.9375rem] font-semibold text-[#122640] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-[#122640] hover:bg-[#122640] hover:text-white"
+                    className="group flex flex-1 items-center justify-between gap-2 rounded-xl border border-[#dce6d8] px-3 py-4 text-sm sm:gap-2.5 sm:px-[1.125rem] sm:text-[0.9375rem] font-semibold text-[#0e211c] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-[#004c3f] hover:bg-[#00382e] hover:text-white"
                   >
                     <span className="flex items-center gap-2.5">
-                      <MapPin className="h-4 w-4 text-[#329fd2]" strokeWidth={2} aria-hidden="true" />
+                      <MapPin className="h-4 w-4 text-[#95bf47]" strokeWidth={2} aria-hidden="true" />
                       {city.name}
                     </span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -309,7 +309,7 @@ export default function ContactPage() {
               href="/gujarat/"
               event="gujarat_page_click"
               params={{ label: "contact_where" }}
-              className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-sm font-semibold text-[#1872a3] hover:underline"
+              className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-sm font-semibold text-[#004c3f] hover:underline"
             >
               All 33 districts
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -319,10 +319,10 @@ export default function ContactPage() {
       </section>
 
       {/* Quick answers. */}
-      <section aria-labelledby="faq-h" className={`bg-[#0c1a2d] text-white ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-[#00382e] text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
-            <p className="text-base font-semibold text-[#7cc8ec]">
+            <p className="text-base font-semibold text-[#b9d87c]">
               Before you enquire
             </p>
             <h2
@@ -331,7 +331,7 @@ export default function ContactPage() {
             ><TwoTone text="Quick answers." dark /></h2>
             <a
               href="#lead-form"
-              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-white px-[1.375rem] text-[0.9375rem] font-bold text-[#122640] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e8f5fb]"
+              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-white px-[1.375rem] text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8]"
             >
               Start your enquiry
               <ArrowRight className="h-4 w-4 -rotate-90" aria-hidden="true" />

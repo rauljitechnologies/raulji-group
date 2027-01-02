@@ -39,17 +39,17 @@ export function LocalisedThankYou({ locale }: { locale: TranslatedLocale }) {
   const { heading, steps } = CONFIRMATION_STEPS[locale];
 
   return (
-    <div className="bg-white text-[1.0625rem] text-[#3a4656]">
-      <section className="bg-[#0c1a2d] pb-14 pt-36 text-white md:pb-20">
+    <div className="bg-white text-[1.0625rem] text-[#47554f]">
+      <section className="bg-[#00382e] pb-14 pt-36 text-white md:pb-20">
         <div className="mx-auto max-w-[1328px] px-5 sm:px-8">
           <h1 className="max-w-[44rem] text-balance text-[2rem] font-extrabold text-white sm:text-[2.75rem]">
             {copy.confirmHeading}
           </h1>
-          <p className="mt-4 max-w-[38rem] text-lg leading-[1.75] text-[#c9d6e3]">{copy.confirmBody}</p>
+          <p className="mt-4 max-w-[38rem] text-lg leading-[1.75] text-[#cfe3dc]">{copy.confirmBody}</p>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2">
             {copy.urgent}
             <a href={telHref} className="inline-flex items-center gap-2 font-bold hover:underline">
-              <Phone className="h-4 w-4 text-[#7cc8ec]" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-[#b9d87c]" aria-hidden="true" />
               {SITE.phone.display}
             </a>
           </p>
@@ -60,8 +60,8 @@ export function LocalisedThankYou({ locale }: { locale: TranslatedLocale }) {
           <h2 className={H2}>{heading}</h2>
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map((step, i) => (
-              <li key={step.title} className="border-t-2 border-[#329fd2] pt-5">
-                <h3 className="text-xl font-bold text-[#122640]">
+              <li key={step.title} className="border-t-2 border-[#95bf47] pt-5">
+                <h3 className="text-xl font-bold text-[#0e211c]">
                   {i + 1}. {step.title}
                 </h3>
                 <p className="mt-2 leading-[1.75]">{step.body}</p>
@@ -70,7 +70,7 @@ export function LocalisedThankYou({ locale }: { locale: TranslatedLocale }) {
           </ol>
           <Link
             href={localePath("/services/", locale)}
-            className="mt-10 inline-flex min-h-[2.75rem] items-center gap-2 font-semibold text-[#1872a3] hover:underline"
+            className="mt-10 inline-flex min-h-[2.75rem] items-center gap-2 font-semibold text-[#004c3f] hover:underline"
           >
             {chrome.footer.columns[0]?.heading}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

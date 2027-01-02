@@ -99,7 +99,7 @@ export default function NotFound() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-[#1872a3] text-secondary-foreground transition-colors hover:bg-[#122640]"
+                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill px-7 font-semibold bg-[#004c3f] text-secondary-foreground transition-colors hover:bg-[#00382e]"
                 >
                   Go to the homepage
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -183,7 +183,7 @@ export default function NotFound() {
             <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
               <a
                 href={telHref}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#1872a3] px-6 font-semibold text-secondary-foreground hover:bg-[#122640]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#004c3f] px-6 font-semibold text-secondary-foreground hover:bg-[#00382e]"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 {SITE.phone.display}

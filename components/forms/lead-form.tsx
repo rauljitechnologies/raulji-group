@@ -94,8 +94,8 @@ interface LeadFormProps {
  * (mobile check of 23 Oct 2026). 15px from `sm` up, as designed.
  */
 const fieldClass =
-  "h-[3.25rem] w-full rounded-[10px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#122640] transition placeholder:text-[#8795a6] hover:border-[#329fd2] focus:border-[#329fd2] focus:shadow-[0_0_0_4px_rgba(50,159,210,0.16)] focus:outline-none";
-const labelClass = "text-[0.8125rem] font-semibold text-[#122640]";
+  "h-[3.25rem] w-full rounded-[10px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#0e211c] transition placeholder:text-[#6d7c75] hover:border-[#95bf47] focus:border-[#95bf47] focus:shadow-[0_0_0_4px_rgba(149,191,71,0.16)] focus:outline-none";
+const labelClass = "text-[0.8125rem] font-semibold text-[#0e211c]";
 
 /**
  * Form identity for the analytics events. `form_id` is the stable machine name
@@ -323,22 +323,22 @@ export function LeadForm({
         role="status"
         aria-live="polite"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e8f5fb]">
-          <CheckCircle2 className="h-8 w-8 text-[#1872a3]" aria-hidden="true" />
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e6f1d8]">
+          <CheckCircle2 className="h-8 w-8 text-[#004c3f]" aria-hidden="true" />
         </span>
-        <h2 className="text-xl font-extrabold tracking-[-0.01em] text-[#122640] sm:text-2xl">
+        <h2 className="text-xl font-extrabold tracking-[-0.01em] text-[#0e211c] sm:text-2xl">
           {copy.confirmHeading}
         </h2>
-        <p className="max-w-[28rem] text-[0.9375rem] leading-[1.7] text-[#3a4656]">
+        <p className="max-w-[28rem] text-[0.9375rem] leading-[1.7] text-[#47554f]">
           {copy.confirmBody} {copy.urgent}{" "}
-          <a href={telHref} className="font-semibold text-[#1872a3] hover:underline">
+          <a href={telHref} className="font-semibold text-[#004c3f] hover:underline">
             {SITE.phone.display}
           </a>
           .
         </p>
         <Link
           href={thankYouPath}
-          className="inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#1872a3] hover:underline"
+          className="inline-flex items-center gap-2 text-[0.9375rem] font-bold text-[#004c3f] hover:underline"
         >
           {copy.next}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -347,14 +347,14 @@ export function LeadForm({
     );
   }
 
-  const border = (field: keyof FieldErrors) => (fieldErrors[field] ? "border-[#c0392b]" : "border-[#cfd9e3]");
+  const border = (field: keyof FieldErrors) => (fieldErrors[field] ? "border-[#c0392b]" : "border-[#c9d8c6]");
 
   return (
-    <div className={cn("rounded-[1.125rem] border border-[#e3e9ef] bg-white p-6 sm:p-9", className)}>
-      <HeadingTag className="text-[1.375rem] font-extrabold tracking-[-0.01em] text-[#122640] sm:text-[1.625rem]">
+    <div className={cn("rounded-[1.125rem] border border-[#dce6d8] bg-white p-6 sm:p-9", className)}>
+      <HeadingTag className="text-[1.375rem] font-extrabold tracking-[-0.01em] text-[#0e211c] sm:text-[1.625rem]">
         {heading}
       </HeadingTag>
-      <p className="mt-2 text-sm leading-[1.6] text-[#5b6778]">{lead}</p>
+      <p className="mt-2 text-sm leading-[1.6] text-[#55635c]">{lead}</p>
 
       <form
         ref={formRef}
@@ -378,7 +378,7 @@ export function LeadForm({
                   registration_type: e.target.value,
                 });
               }}
-              className={cn(fieldClass, "appearance-none border-[#cfd9e3] pr-11")}
+              className={cn(fieldClass, "appearance-none border-[#c9d8c6] pr-11")}
             >
               <option value="">{copy.needPlaceholder}</option>
               {SERVICE_OPTION_GROUPS.map((group) => (
@@ -392,7 +392,7 @@ export function LeadForm({
               ))}
             </select>
             <ChevronDown
-              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1872a3]"
+              className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#004c3f]"
               aria-hidden="true"
             />
           </div>
@@ -449,7 +449,7 @@ export function LeadForm({
               autoComplete="organization"
               maxLength={120}
               placeholder={copy.businessPlaceholder}
-              className={cn(fieldClass, "border-[#cfd9e3]")}
+              className={cn(fieldClass, "border-[#c9d8c6]")}
             />
           </Field>
           <Field id={`${id}-city`} label={copy.city} className="sm:col-span-2">
@@ -462,7 +462,7 @@ export function LeadForm({
               autoComplete="address-level2"
               maxLength={80}
               placeholder={copy.cityPlaceholder}
-              className={cn(fieldClass, "border-[#cfd9e3]")}
+              className={cn(fieldClass, "border-[#c9d8c6]")}
             />
             <datalist id={`${id}-cities`}>
               {CITY_INDEX.map((city) => (
@@ -479,7 +479,7 @@ export function LeadForm({
             rows={4}
             maxLength={2000}
             placeholder={copy.messagePlaceholder}
-            className={cn(fieldClass, "h-auto resize-y border-[#cfd9e3] py-3.5 leading-[1.6]")}
+            className={cn(fieldClass, "h-auto resize-y border-[#c9d8c6] py-3.5 leading-[1.6]")}
           />
         </Field>
 
@@ -503,7 +503,7 @@ export function LeadForm({
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="mt-1 inline-flex h-[3.375rem] w-full items-center justify-center gap-2.5 btn-pill bg-[#1872a3] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#122640] hover:shadow-[0_12px_24px_-12px_rgba(26,124,176,0.7)] disabled:translate-y-0 disabled:opacity-60"
+          className="mt-1 inline-flex h-[3.375rem] w-full items-center justify-center gap-2.5 btn-pill bg-[#004c3f] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:shadow-[0_12px_24px_-12px_rgba(0,76,63,0.7)] disabled:translate-y-0 disabled:opacity-60"
         >
           {status === "submitting" ? (
             <>
@@ -518,9 +518,9 @@ export function LeadForm({
           )}
         </button>
 
-        <p className="text-center text-xs leading-[1.6] text-[#5b6778]">
+        <p className="text-center text-xs leading-[1.6] text-[#55635c]">
           {copy.privacy}{" "}
-          <a href={telHref} className="font-semibold text-[#1872a3] hover:underline">
+          <a href={telHref} className="font-semibold text-[#004c3f] hover:underline">
             {copy.call} {SITE.phone.display}
           </a>
         </p>

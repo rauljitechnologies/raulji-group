@@ -9,16 +9,16 @@
     --font-sans: var(--font-latin), var(--font-latin-ext), var(--font-indic, sans-serif);
 
     /* Brand Colors */
-    --background: 210 20% 98%;
-    --foreground: 216 48% 18%;
+    --background: 100 20% 98%;
+    --foreground: 170 60% 18%;
 
     --card: 0 0% 100%;
-    --card-foreground: 216 48% 18%;
+    --card-foreground: 170 60% 18%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 216 48% 18%;
+    --popover-foreground: 170 60% 18%;
 
-    --primary: 199 64% 51%;
+    --primary: 81 48% 51%;
     --primary-foreground: 0 0% 100%;
     /*
      * The brand blue as *text*, which is a different requirement from the brand
@@ -32,29 +32,29 @@
      * Re-pointed back to the brand blue inside navy surfaces below, where the
      * light blue reaches 4.88:1 and this darker one would fall to 2.58:1.
      */
-    --primary-ink: 199 64% 35%;
+    --primary-ink: 170 100% 15%;
 
-    --secondary: 216 48% 18%;
+    --secondary: 170 100% 11%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 210 20% 96%;
-    --muted-foreground: 216 20% 46%;
+    --muted: 100 20% 96%;
+    --muted-foreground: 160 12% 36%;
 
-    --accent: 199 64% 95%;
-    --accent-foreground: 199 64% 35%;
+    --accent: 85 47% 92%;
+    --accent-foreground: 170 100% 15%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 210 20% 90%;
-    --input: 210 20% 90%;
-    --ring: 199 64% 51%;
+    --border: 100 20% 90%;
+    --input: 100 20% 90%;
+    --ring: 81 48% 51%;
 
     --radius: 0.75rem;
 
     /* Custom brand tokens */
-    --brand-primary: 199 64% 51%;
-    --brand-secondary: 216 48% 18%;
+    --brand-primary: 81 48% 51%;
+    --brand-secondary: 170 60% 18%;
     /*
      * The light end was the brand blue, which put white text at 2.99:1 on every
      * gradient CTA -- the header button, the mobile action bar, the numbered
@@ -62,43 +62,43 @@
      * 5.67:1 at the lightest point and leaves the blue-to-navy direction of the
      * design intact.
      */
-    --brand-gradient: linear-gradient(135deg, hsl(199 64% 35%) 0%, hsl(216 48% 18%) 100%);
-    --brand-gradient-soft: linear-gradient(135deg, hsl(199 64% 95%) 0%, hsl(210 20% 98%) 100%);
-    --shadow-soft: 0 4px 30px rgba(49, 153, 212, 0.1);
-    --shadow-elevated: 0 20px 60px rgba(25, 42, 66, 0.15);
-    --shadow-card: 0 8px 32px rgba(25, 42, 66, 0.08);
+    --brand-gradient: linear-gradient(135deg, hsl(170 100% 15%) 0%, hsl(170 60% 18%) 100%);
+    --brand-gradient-soft: linear-gradient(135deg, hsl(100 35% 95%) 0%, hsl(100 20% 98%) 100%);
+    --shadow-soft: 0 4px 30px rgba(0,76,63, 0.1);
+    --shadow-elevated: 0 20px 60px rgba(0,56,46, 0.15);
+    --shadow-card: 0 8px 32px rgba(0,56,46, 0.08);
   }
 
   .dark {
-    --background: 216 48% 8%;
-    --foreground: 210 20% 98%;
+    --background: 170 60% 8%;
+    --foreground: 100 20% 98%;
 
-    --card: 216 48% 12%;
-    --card-foreground: 210 20% 98%;
+    --card: 170 60% 12%;
+    --card-foreground: 100 20% 98%;
 
-    --popover: 216 48% 12%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 170 60% 12%;
+    --popover-foreground: 100 20% 98%;
 
-    --primary: 199 64% 51%;
+    --primary: 81 48% 51%;
     --primary-foreground: 0 0% 100%;
     /* The dark theme's surfaces are already dark, so the brand blue stands. */
-    --primary-ink: 199 64% 51%;
+    --primary-ink: 81 48% 51%;
 
-    --secondary: 199 64% 20%;
-    --secondary-foreground: 210 20% 98%;
+    --secondary: 100 35% 20%;
+    --secondary-foreground: 100 20% 98%;
 
-    --muted: 216 48% 15%;
-    --muted-foreground: 210 20% 65%;
+    --muted: 170 60% 15%;
+    --muted-foreground: 100 20% 65%;
 
-    --accent: 199 64% 20%;
-    --accent-foreground: 199 64% 80%;
+    --accent: 100 35% 20%;
+    --accent-foreground: 100 35% 80%;
 
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 216 48% 20%;
-    --input: 216 48% 20%;
-    --ring: 199 64% 51%;
+    --border: 170 60% 20%;
+    --input: 170 60% 20%;
+    --ring: 81 48% 51%;
 
     --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.3);
     --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.4);
@@ -118,7 +118,7 @@
    * header's top band and Section tone="dark".
    */
   .text-secondary-foreground {
-    --primary-ink: 199 64% 51%;
+    --primary-ink: 81 48% 51%;
   }
 }
 
@@ -457,7 +457,7 @@ html:lang(gu) :is(h1, h2, h3) {
 
 @keyframes header-chrome-raise {
   to {
-    box-shadow: 0 6px 24px rgba(25, 42, 66, 0.1);
+    box-shadow: 0 6px 24px rgba(0,56,46, 0.1);
   }
 }
 

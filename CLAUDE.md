@@ -678,6 +678,25 @@ closing section shows the Laxmi Vilas Palace, Vadodara, in place of a Toronto
 skyline. The glow, dot-grid, tilt and cursor-spotlight effects and the About
 page's word marquee were removed (rules 1, 24 and 27).
 
+**Green design, 2027-01-02, by client instruction.** The client asked for the layout
+and colour combination of rauljitechnologies.com/shopify-services/ on raulji.com,
+approved the homepage from a local preview, and asked for the service pages to follow.
+This replaces the colours and the white header of the two notes above, and rule 24's
+colour list.
+
+- Colours: deep green `#004c3f`, darker `#00382e`, lime `#95bf47`, lime on dark
+  `#b9d87c`, tint `#e6f1d8`, mist `#f4f8f1`, ink `#0e211c`.
+- The header is a plain full-width green bar with the white logo, the same at every
+  scroll position. It is still not a floating pill.
+- Heroes are centred over a large framed photograph (`HomeHero`, and `ServiceHero` in
+  `components/pages/service-kit.tsx`). Section headings are centred unless they share a
+  row (`SectionHead`).
+- Shared pieces: `structure-cards.tsx` (photograph cards, timeline bars),
+  `benefit-cards.tsx`, `hero-stage.tsx`. Nothing advances by itself.
+- Not copied: the Shopify page's conversion figures, rating, project counts and client
+  reviews, which are Raulji Technologies' (rule 13), its AI photographs and its dotted
+  ground (rules 1 and 24).
+
 ## 40. Final rule
 
 **Layout language of Raulji Technologies, 2026-12-28, by client instruction.** The

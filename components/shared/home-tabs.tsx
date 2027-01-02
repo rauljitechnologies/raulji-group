@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Tabs for the homepage: the "what do you need" cards and the process steps.
+ * Tabs for the homepage: the two brands and the process stages.
  *
  * Every panel is in the HTML the server sends, hidden rather than absent, so
  * the links and wording inside a closed one are still there for crawlers.
@@ -16,8 +16,8 @@ export function HomeTabs({
   items,
 }: {
   label: string;
-  /** Large cards with an icon, or a row of pills. */
-  variant: "cards" | "pills";
+  /** Two boxes over a green panel, or numbered stages. */
+  variant: "brands" | "phases";
   items: { key: string; tab: React.ReactNode; panel: React.ReactNode }[];
 }) {
   const [active, setActive] = useState(0);
@@ -45,9 +45,9 @@ export function HomeTabs({
         aria-label={label}
         onKeyDown={onKeyDown}
         className={
-          variant === "cards"
-            ? "no-scrollbar -mx-5 flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5 py-1 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0"
-            : "flex flex-wrap gap-2"
+          variant === "brands"
+            ? "flex justify-center gap-3"
+            : "no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:px-1 lg:grid lg:grid-cols-5"
         }
       >
         {items.map((item, i) => (
@@ -64,13 +64,11 @@ export function HomeTabs({
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
             className={cn(
-              "group/tab border transition-colors duration-200",
-              variant === "cards"
-                ? "flex w-[13rem] shrink-0 snap-start flex-col gap-3.5 rounded-[1.125rem] p-5 text-left lg:w-auto"
-                : "min-h-[2.875rem] rounded-full px-5 text-[0.9375rem] font-medium",
-              i === active
-                ? "border-[#1872a3] bg-[#1872a3] text-white"
-                : "border-[#d9e5ed] bg-white text-[#3a4656] hover:border-[#1872a3]",
+              "group/tab transition-colors duration-200",
+              variant === "brands"
+                ? "min-h-[4rem] flex-1 rounded-xl px-4 text-[0.9375rem] font-semibold text-[#0e211c] sm:flex-none sm:px-8"
+                : "flex min-h-[4.5rem] shrink-0 items-center gap-3.5 pr-4 text-left lg:pr-0",
+              variant === "brands" && (i === active ? "bg-white" : "bg-[#d3e3c4] hover:bg-[#e6f1d8]"),
             )}
           >
             {item.tab}

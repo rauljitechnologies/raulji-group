@@ -47,7 +47,7 @@ export function FaqAccordion({
   return (
     <div
       className={cn(
-        "mx-auto max-w-3xl rounded-[1.25rem] border border-[#d9e8f2] bg-[#f0f7fb] p-2",
+        "mx-auto max-w-3xl rounded-[1.25rem] border border-[#d9e8cc] bg-[#f1f6ea] p-2",
         className,
       )}
     >
@@ -56,7 +56,7 @@ export function FaqAccordion({
           key={faq.q}
           // The tint goes on the row, not the header, so an open question and
           // its answer read as one block rather than a grey strip above white.
-          className="group rounded-xl border-t border-[#d9e8f2] first:border-t-0 open:border-transparent open:bg-white"
+          className="group rounded-xl border-t border-[#d9e8cc] first:border-t-0 open:border-transparent open:bg-white"
           id={`${idPrefix}-${i + 1}`}
           name={idPrefix}
         >
