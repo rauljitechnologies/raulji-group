@@ -317,7 +317,7 @@ const COMPANIES = [
     category: "Software, AI and digital",
     icon: Code2,
     body: "The group's technology brand. It builds the software, websites and online stores a business runs on once it is set up, and looks after them as the business grows. It has its own team and its own website, where every service is explained in full.",
-    together: "Registering with us and need a website or software next? We introduce you to the technology team, so you do not have to explain your business twice.",
+    together: "Need a website or software once the business is registered? The technology team is part of the same group.",
     image: "services/it-digital-solutions.webp",
     alt: "Two developers working at their screens",
     work: [
