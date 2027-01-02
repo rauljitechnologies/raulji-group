@@ -6,7 +6,8 @@ import { PROFESSIONAL_FEE } from "@/lib/services";
  *
  * LLP_OFFER is the client's, given on 2027-01-02: Raulji Group's own fee is
  * free on the first LLP registration, and the customer pays the government
- * fees. The struck-through price is the published fee, not an invented one
+ * fees and stamp duty. The digital signatures in the package are at the group's
+ * cost, confirmed by the client on 2027-01-03. The struck-through price is the published fee, not an invented one
  * (master rules 12 and 13). Do not add a deadline or a limit the client has
  * not set.
  */
