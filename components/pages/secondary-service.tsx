@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircleCheck, Info } from "lucide-react";
-import { BrandImage } from "@/components/ui/brand-image";
+import { IMAGES } from "@/lib/images";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Illustration, SERVICE_SCENE } from "@/components/shared/illustrations";
 import { PhotoBand } from "@/components/shared/photo-band";
@@ -123,15 +123,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
             </>
           )
         }
-        media={
-          <BrandImage
-            slot={service.image}
-            sizes="(min-width: 1024px) 36rem, 100vw"
-            aspect="aspect-[16/9]"
-            priority
-            className="border-white/10"
-          />
-        }
+        photo={IMAGES[service.image]}
       />
 
       {/* What it covers. */}

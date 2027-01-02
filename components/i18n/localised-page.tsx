@@ -15,7 +15,7 @@ import owner from "@/public/photos/services-hub/llp-compliance.webp";
 import partners from "@/public/photos/services-hub/registration.webp";
 import meeting from "@/public/photos/services-hub/stage.webp";
 import { LeadForm } from "@/components/forms/lead-form";
-import { FaqList, TRAY } from "@/components/pages/service-kit";
+import { FaqList, HERO_WASH, TRAY } from "@/components/pages/service-kit";
 import { StructureCard } from "@/components/shared/structure-cards";
 import { PhotoBand } from "@/components/shared/photo-band";
 import { PAGE_PHOTOS } from "@/lib/page-photos";
@@ -61,6 +61,14 @@ const PHOTOS: Record<PageImage, StaticImageData> = {
   workspace,
   meeting,
 };
+
+/** The homepage hero cards: consulting, registration, GST, insurance. */
+const HERO_IMAGES = [
+  "services/business-consulting-structure-options.webp",
+  "services-hub/registration.webp",
+  "services/gst-registration-gstin-on-laptop.webp",
+  "services/insurance-advisory.webp",
+];
 
 const STRUCTURE_BAND: Record<string, { file: string }[]> = {
   "/services/": [
@@ -251,7 +259,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
 
   return (
     <div
-      data-theme={isHome ? "blue" : path === "/services/pvt-registration/" ? "wine" : path === "/services/llp-registration/" ? "violet" : undefined}
+      data-theme={path === "/services/pvt-registration/" ? "navy" : path === "/services/llp-registration/" ? "teal" : undefined}
       className="bg-white text-[1.0625rem] text-th-body">
       <JsonLd data={graph(...nodes)} />
 
@@ -275,6 +283,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             body,
             href: localePath(href ?? "/services/", locale),
             icon: [Compass, Layers, FileText, ShieldCheck][i] ?? Layers,
+            image: HERO_IMAGES[i % HERO_IMAGES.length] ?? "home-consulting.webp",
           }))}
         >
           <p className="max-w-[34rem] text-pretty text-lg leading-[1.75]">{page.lead}</p>
@@ -292,31 +301,40 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
           </div>
         </HomeHero>
       ) : (
-        <section aria-labelledby="page-h1" className="overflow-hidden bg-th-deep pt-[7.25rem] text-white sm:pt-32">
-          <div className={cn(CONTAINER, "flex flex-col items-center text-center", !photo && "pb-12 sm:pb-16")}>
+        <section
+          aria-labelledby="page-h1"
+          className={cn(
+            "relative isolate flex flex-col overflow-hidden bg-th-deep pt-[7.25rem] text-white sm:pt-32",
+            photo && "min-h-[80svh] lg:min-h-[100svh]",
+          )}
+        >
+          {photo ? (
+            <>
+              <Image
+                src={photo}
+                alt={page.alt ?? ""}
+                fill
+                priority
+                placeholder="blur"
+                sizes="100vw"
+                className="-z-20 object-cover"
+              />
+              <div aria-hidden="true" className={cn("absolute inset-0 -z-10", HERO_WASH)} />
+            </>
+          ) : null}
+          <div className={cn(CONTAINER, "flex w-full flex-1 flex-col pb-12 sm:pb-16")}>
             <Trail crumbs={crumbs} label={t.breadcrumb} />
-            <p className="mt-5 text-base font-semibold text-th-glow-text">{page.eyebrow}</p>
-            <h1
-              id="page-h1"
-              className="mt-3 max-w-[54rem] text-balance text-[2rem] font-semibold text-white sm:text-[2.625rem] lg:text-[3rem]"
-            >
-              {page.h1}
-            </h1>
-            <p className="mt-4 max-w-[42rem] text-pretty text-lg leading-[1.75] text-th-on">{page.lead}</p>
-            {isLegal ? null : <div className="mt-7 w-full sm:w-auto">{actions}</div>}
-            {photo ? (
-              <div className="relative mt-10 h-56 w-full max-w-[60rem] overflow-hidden rounded-t-[1.375rem] border-[6px] border-b-0 border-th-darkest shadow-[0_-10px_70px_-20px_rgba(0,0,0,0.6)] sm:h-96 sm:border-8 sm:border-b-0">
-                <Image
-                  src={photo}
-                  alt={page.alt ?? ""}
-                  fill
-                  priority
-                  placeholder="blur"
-                  sizes="(min-width: 1024px) 60rem, 100vw"
-                  className="object-cover"
-                />
-              </div>
-            ) : null}
+            <div className="flex max-w-[46rem] flex-1 flex-col items-start justify-center pt-8">
+              <p className="text-base font-semibold text-th-glow-text">{page.eyebrow}</p>
+              <h1
+                id="page-h1"
+                className="mt-3 text-balance text-[2rem] font-semibold text-white sm:text-[2.75rem] lg:text-[3.25rem]"
+              >
+                {page.h1}
+              </h1>
+              <p className="mt-4 max-w-[40rem] text-pretty text-lg leading-[1.75] text-th-on2">{page.lead}</p>
+              {isLegal ? null : <div className="mt-7 w-full sm:w-auto">{actions}</div>}
+            </div>
           </div>
         </section>
       )}
@@ -384,7 +402,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
 function Trail({ crumbs, label }: { crumbs: Crumb[]; label: string }) {
   return (
     <nav aria-label={label} className="pt-3">
-      <ol className="flex flex-wrap items-center justify-center gap-1 text-[0.9375rem] text-th-on">
+      <ol className="flex flex-wrap items-center gap-1 text-[0.9375rem] text-th-on">
         {crumbs.map((crumb, i) => (
           <li key={crumb.path} className="flex items-center gap-1">
             {i > 0 ? <ChevronRight className="h-4 w-4 text-white/40" aria-hidden="true" /> : null}

@@ -7,11 +7,13 @@ import {
   Building2,
   Check,
   ClipboardList,
+  Cloud,
   Code2,
   Compass,
   FileText,
   Handshake,
   Layers,
+  Lightbulb,
   Link2,
   Mail,
   MapPin,
@@ -22,13 +24,13 @@ import {
   Scale,
   Settings2,
   ShieldCheck,
+  ShoppingBag,
   Target,
   TrendingUp,
   User,
   Users,
   type LucideIcon,
 } from "lucide-react";
-import companyConsultingPhoto from "@/public/photos/home-companyConsulting.webp";
 import companyTechPhoto from "@/public/photos/home-companyTech.webp";
 import consultingPhoto from "@/public/photos/home-consulting.webp";
 import ctaPhoto from "@/public/photos/cities/vadodara/palace-domes.webp";
@@ -44,6 +46,11 @@ import partnershipPhoto from "@/public/photos/services/partnership-firm-registra
 import proprietorPhoto from "@/public/photos/services/proprietorship-registration-india.webp";
 import { TimelineBars } from "@/components/shared/structure-cards";
 import { BenefitCards } from "@/components/shared/benefit-cards";
+import { ScrollRow } from "@/components/shared/scroll-row";
+import { ScrollSpy } from "@/components/shared/scroll-spy";
+import { getCity } from "@/lib/cities";
+import { STRUCTURE_META } from "@/lib/structure-meta";
+import { QuestionPicker, type Question } from "@/components/shared/question-picker";
 import { HomeTabs } from "@/components/shared/home-tabs";
 import { HomeHero } from "@/components/shared/home-hero";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
@@ -53,12 +60,14 @@ import { StructureFeeTable } from "@/components/shared/structure-fee-table";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { Testimonials } from "@/components/shared/testimonials";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Illustration } from "@/components/shared/illustrations";
+import { CITY_CARD_PHOTOS } from "@/lib/city-photos";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import { GuideCards } from "@/components/pages/service-kit";
 import { HOME_ANSWERS } from "@/lib/home-faqs";
 import { findCityBySlug } from "@/lib/city-index";
-import { SERVICES } from "@/lib/services";
-import { SITE, LEADERSHIP, telHref, mailHref, whatsappHref } from "@/lib/site";
+import { PROFESSIONAL_FEE, SERVICES } from "@/lib/services";
+import { SITE, LEADERSHIP, telHref, mailHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, graph, homeServiceListSchema } from "@/lib/schema";
 import { H2, H2_DARK } from "@/lib/typography";
@@ -141,10 +150,30 @@ const SECTION = "py-14 md:py-20 lg:py-28";
 
 /** Verified facts only, in the design's key-figures band. */
 const KEY_FACTS = [
-  { value: `${SITE.locality}, ${SITE.region}`, label: "Headquarters", icon: MapPin },
-  { value: "Gujarat & India", label: "Where we work", icon: Route },
-  { value: "Consulting-led", label: "How we approach a business", icon: Compass },
-  { value: "Two brands", label: "Consulting and technology", icon: Layers },
+  {
+    value: `${SITE.locality}, ${SITE.region}`,
+    label: "Headquarters",
+    note: "Gujarat is the market we know best, and we work across India from here.",
+    icon: MapPin,
+  },
+  {
+    value: "Gujarat & India",
+    label: "Where we work",
+    note: "Companies and LLPs are filed online, so founders in any state can register without visiting us.",
+    icon: Route,
+  },
+  {
+    value: "Consulting-led",
+    label: "How we approach a business",
+    note: "We settle the structure and the plan before anything is filed.",
+    icon: Compass,
+  },
+  {
+    value: "Two brands",
+    label: "Consulting and technology",
+    note: "Raulji Consulting Services, and Raulji Technologies on its own website.",
+    icon: Layers,
+  },
 ];
 
 /** The four parts of the group. */
@@ -153,56 +182,152 @@ const HERO_SERVICES = [
     title: "Business Consulting",
     body: "Which structure fits, and what has to be in place before anything is filed.",
     href: "/services/business-consulting/",
+    image: "services/business-consulting-structure-options.webp",
     icon: Compass,
   },
   {
     title: "Business Registration",
     body: "Private Limited, LLP, Partnership or Proprietorship: eligibility, documents, process and cost.",
     href: "/services/business-registration/",
+    image: "services-hub/registration.webp",
     icon: Building2,
   },
   {
     title: "Annual Compliance",
     body: "Annual filings for Private Limited companies and LLPs.",
     href: "/services/pvt-compliance/",
+    image: "services/private-limited-compliance.webp",
     icon: ClipboardList,
   },
   {
     title: "Insurance Services",
     body: "Business and personal cover, arranged with the insurer.",
     href: "/services/insurance/",
+    image: "services/insurance-advisory.webp",
     icon: ShieldCheck,
   },
 ];
 
-/** What a visitor arrives asking, each to the page that answers it. */
-const QUESTIONS = [
-  { who: "Founder", text: "I need to choose the right structure", href: "/services/business-consulting/" },
-  { who: "Co-founders", text: "Private Limited or LLP?", href: "/blog/private-limited-company-vs-llp/" },
-  { who: "Business owner", text: "I need a GST certificate", href: "/services/gst-registration/" },
-  { who: "Founder", text: "I want to register a business", href: "/services/business-registration/" },
-  { who: "Director", text: "I have annual filings due", href: "/services/pvt-compliance/" },
-  { who: "Founder", text: "How do I start a business in Gujarat?", href: "/blog/starting-business-gujarat-registration-guide/" },
-  { who: "Partners", text: "We are starting together under a deed", href: "/services/partnership-registration/" },
-  { who: "Business owner", text: "I need business or personal cover", href: "/services/insurance/" },
-  { who: "Founder", text: "What does each structure cost?", href: "#structure-fees" },
+/**
+ * What a visitor arrives asking. The photograph shows the subject of the
+ * question, and the answer says what the page it links to says.
+ */
+const QUESTIONS: Question[] = [
+  {
+    who: "Founder",
+    text: "I need to choose the right structure",
+    answer: "Ownership, liability and investment plans decide which structure fits. We go through those first, and explain why.",
+    image: "services/business-consulting-structure-options.webp",
+    href: "/services/business-consulting/",
+    cta: "Explore Consulting",
+    icon: <Compass className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Founder",
+    text: "I want to register a business",
+    answer: "Private Limited, LLP, Partnership or Proprietorship. Each has its own page covering eligibility, documents, process and cost.",
+    image: "services/private-limited-company-registration-india.webp",
+    href: "/services/business-registration/",
+    cta: "Explore Registration",
+    icon: <Building2 className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Co-founders",
+    text: "Private Limited or LLP?",
+    answer: "Both limit your liability. A company can issue shares to investors; an LLP cannot, and has lighter annual compliance.",
+    image: "services/llp-partners-business-agreement.webp",
+    href: "/blog/private-limited-company-vs-llp/",
+    cta: "Read the comparison",
+    icon: <Scale className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Partners",
+    text: "We are starting together under a deed",
+    answer: "The partnership deed settles who contributes what, who shares the profit and who decides.",
+    image: "services/partnership-deed-review.webp",
+    href: "/services/partnership-registration/",
+    cta: "Explore Partnership",
+    icon: <Handshake className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Business owner",
+    text: "I need a GST certificate",
+    answer: "GST is a tax registration, separate from registering the business. It is compulsory from the first sale for anyone supplying goods to another state.",
+    image: "services/gst-registration-gstin-on-laptop.webp",
+    href: "/services/gst-registration/",
+    cta: "Explore GST Registration",
+    icon: <ReceiptText className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Director",
+    text: "I have annual filings due",
+    answer: "We prepare and file the annual filings of Private Limited companies and LLPs.",
+    image: "services/private-limited-compliance.webp",
+    href: "/services/pvt-compliance/",
+    cta: "Explore Compliance",
+    icon: <ClipboardList className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Business owner",
+    text: "I need business or personal cover",
+    answer: "Business and personal cover, arranged with the insurer.",
+    image: "services/insurance-advisory.webp",
+    href: "/services/insurance/",
+    cta: "Explore Insurance",
+    icon: <ShieldCheck className="h-5 w-5" strokeWidth={1.7} />,
+  },
+  {
+    who: "Founder",
+    text: "What does each structure cost?",
+    answer: `Our professional fee starts at ${PROFESSIONAL_FEE.llp} for an LLP and ${PROFESSIONAL_FEE.pvt} for a Private Limited Company. Government fees and stamp duty are separate.`,
+    image: "services/proprietorship-business-planning-finances.webp",
+    href: "#structure-fees",
+    cta: "See fees and timelines",
+    icon: <FileText className="h-5 w-5" strokeWidth={1.7} />,
+  },
 ];
 
+/**
+ * The two brands, one to a tab. Each tab lists only its own work: consulting
+ * here, and for technology only what the group already says about its sister
+ * brand (master rule 14: no catalogue).
+ */
 const COMPANIES = [
   {
     name: "Raulji Consulting Services",
-    category: "Business Consulting",
+    category: "Consulting, registration and compliance",
+    icon: Compass,
     body: "The consulting and business-services arm of the group. It works with founders and business owners on the decisions that come before paperwork: which structure fits, what the obligations will be, and what has to be in place before the business can grow.",
-    image: { src: companyConsultingPhoto, alt: "A bright, modern office interior" },
+    together: "Not sure what applies to you? Start with a conversation. The structure is settled first, and the filing follows from it.",
+    image: "services/business-consulting-india.webp",
+    alt: "Two people in conversation across an office table",
+    work: [
+      { label: "Business Consulting", note: "Structure, planning and growth decisions", href: "/services/business-consulting/", icon: Compass },
+      { label: "Business Registration", note: "Private Limited, LLP, Partnership, Proprietorship", href: "/services/business-registration/", icon: Building2 },
+      { label: "GST Registration", note: "New registration, amendment, cancellation", href: "/services/gst-registration/", icon: ReceiptText },
+      { label: "Annual Compliance", note: "Yearly filings for companies and LLPs", href: "/services/pvt-compliance/", icon: ClipboardList },
+      { label: "Insurance Services", note: "Business and personal cover", href: "/services/insurance/", icon: ShieldCheck },
+    ],
     href: "/services/business-consulting/",
     cta: "Explore Consulting",
     external: false,
   },
   {
     name: "Raulji Technologies",
-    category: "Technology & Digital",
-    body: "The group's technology brand, covering software and web application development, AI, cloud and digital transformation. It operates on its own website, where the full technology service catalogue lives.",
-    image: { src: companyTechPhoto, alt: "A laptop glowing in a dark workspace" },
+    category: "Software, AI and digital",
+    icon: Code2,
+    body: "The group's technology brand. It builds the software, websites and online stores a business runs on once it is set up, and looks after them as the business grows. It has its own team and its own website, where every service is explained in full.",
+    together: "Need a website or software once the business is registered? The technology team is part of the same group.",
+    image: "services/it-digital-solutions.webp",
+    alt: "Two developers working at their screens",
+    work: [
+      { label: "Software Development", note: "Systems built around how a business works", icon: Code2 },
+      { label: "Web Applications", note: "Websites and portals that do a job", icon: Layers },
+      { label: "E-commerce", note: "Online stores, including Shopify and Magento", icon: ShoppingBag },
+      { label: "AI and Automation", note: "Repeated manual work, handled by software", icon: Lightbulb },
+      { label: "Cloud", note: "Hosting and running what has been built", icon: Cloud },
+      { label: "Digital Transformation", note: "Moving paper and spreadsheets to one system", icon: TrendingUp },
+    ],
     href: SITE.technologies,
     cta: "Explore Raulji Technologies",
     external: true,
@@ -335,9 +460,10 @@ const STEPS = [
  * reader can hold us to afterwards: no client counts, ratings, awards or
  * "most trusted" (master rule 13).
  */
-const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; lines: [string, string][] }[] = [
+const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; image: string; lines: [string, string][] }[] = [
   {
     title: "Clear guidance",
+    image: "services/business-consulting-registration-explained.webp",
     body: "If a proprietorship is genuinely right for you, we will say so rather than sell you a company.",
     icon: Compass,
     tag: "Structure",
@@ -345,6 +471,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "A structured process",
+    image: "services/business-consulting-growth-planning.webp",
     body: "You know what happens from the first conversation through to filing.",
     icon: ClipboardList,
     tag: "Process",
@@ -352,6 +479,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "Transparent fees",
+    image: "services/proprietorship-business-planning-finances.webp",
     body: "Our fee and the expected government fees are set out before any filing begins.",
     icon: Scale,
     tag: "Written quote",
@@ -359,6 +487,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "Straight about our remit",
+    image: "services/llp-professional-services-partners.webp",
     body: "Where a matter needs an advocate, CA or CS, we say so and coordinate.",
     icon: Check,
     tag: "Remit",
@@ -366,6 +495,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "Long-term relationships",
+    image: "registration/enquiry.webp",
     body: "The same team stays with you after registration, into compliance and growth.",
     icon: Handshake,
     tag: "After filing",
@@ -410,7 +540,7 @@ const HOME_GUIDES = [
 
 export default function HomePage() {
   return (
-    <div data-theme="blue" className="bg-white text-th-body">
+    <div className="bg-white text-th-body">
       <JsonLd data={graph(homeServiceListSchema(), faqSchema(HOME_ANSWERS))} />
 
       {/*
@@ -433,17 +563,10 @@ export default function HomePage() {
         facts={KEY_FACTS}
         services={HERO_SERVICES}
       >
-        <p className="max-w-[41rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
+        <p className="max-w-[36rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
           owners make informed decisions, set up the right structure, and move forward with
           clarity.
-        </p>
-        {/* Gujarat-first, India-wide (client instruction, 2026-12-19). "Filed
-            online" is limited to company and LLP incorporation on purpose. */}
-        <p className="-mt-3 max-w-[41rem] text-pretty text-[0.9375rem] leading-[1.65] text-th-on3">
-          Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
-          and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
-          can register without visiting us.
         </p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <TrackedLink
@@ -464,31 +587,6 @@ export default function HomePage() {
             Explore Our Services
           </TrackedLink>
         </div>
-        <ul className="flex flex-wrap justify-center gap-x-7 gap-y-1 text-sm">
-          <li className="flex min-h-[2.25rem] items-center">
-            <TrackedLink
-              href={telHref}
-              event="phone_click"
-              params={{ label: "home_hero" }}
-              className="underline decoration-white/40 underline-offset-4 hover:text-white"
-            >
-              {SITE.phone.display}
-            </TrackedLink>
-          </li>
-          <li className="flex min-h-[2.25rem] items-center">
-            <TrackedLink
-              href={whatsappHref(
-                "Hi Raulji Group, I would like to book the free 15-minute structure consultation.",
-              )}
-              external
-              event="whatsapp_click"
-              params={{ label: "home_hero_consultation" }}
-              className="underline decoration-white/40 underline-offset-4 hover:text-white"
-            >
-              Free 15-minute structure consultation
-            </TrackedLink>
-          </li>
-        </ul>
       </HomeHero>
 
       {/* 3. Our companies. The two verified brands of the group. */}
@@ -503,55 +601,93 @@ export default function HomePage() {
               part of the group to speak to for a useful answer.
             </p>
           </div>
-          <div className="rounded-[1.125rem] bg-th-panel bg-[linear-gradient(120deg,rgb(var(--th-panel)),rgb(var(--th-panel2)))] p-4 sm:p-8 lg:pb-12">
-            <HomeTabs
-              label="Our companies"
-              variant="brands"
-              items={COMPANIES.map((c) => ({
-                key: c.name,
-                tab: c.name,
-                panel: (
-                  <article className="mx-auto grid max-w-[75rem] gap-6 rounded-[1.125rem] bg-white p-5 sm:p-7 lg:grid-cols-[5fr_6fr] lg:gap-12 lg:pl-10">
-                    <div className="flex flex-col items-start justify-center gap-4 lg:py-4">
-                      <p className="flex items-center gap-2.5 text-sm">
-                        <span aria-hidden="true" className="h-2 w-2 bg-th-panel" />
-                        {c.category}
-                      </p>
-                      <h3 className="text-2xl/[1.25] font-bold tracking-[-0.02em] text-th-ink">{c.name}</h3>
-                      <p className="text-pretty text-base/[1.7]">{c.body}</p>
-                      {c.external ? (
-                        <TrackedLink
-                          href={c.href}
-                          external
-                          event="technology_click"
-                          params={{ label: "home_brand_card" }}
-                          className={`${BTN_DARK} mt-2`}
-                        >
-                          {c.cta}
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </TrackedLink>
-                      ) : (
-                        <Link href={c.href} className={`${BTN_DARK} mt-2`}>
-                          {c.cta}
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
-                    <div className="relative min-h-[15rem] overflow-hidden rounded-xl lg:min-h-[25rem]">
-                      <Image
-                        src={c.image.src}
-                        alt={c.image.alt}
-                        fill
-                        placeholder="blur"
-                        sizes="(min-width: 1024px) 38rem, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  </article>
-                ),
-              }))}
-            />
-          </div>
+          <HomeTabs
+            label="Our companies"
+            variant="brands"
+            items={COMPANIES.map((c) => ({
+              key: c.name,
+              tab: (
+                <>
+                  <span className="hidden h-12 w-12 shrink-0 sm:flex items-center justify-center rounded-xl bg-th-tint text-th-link group-aria-selected/tab:bg-white/15 group-aria-selected/tab:text-white">
+                    <c.icon className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[0.9375rem]/[1.3] font-semibold sm:text-xl/[1.3]">{c.name}</span>
+                    <span className="mt-0.5 hidden text-[0.9375rem] font-normal text-th-muted group-aria-selected/tab:text-th-on sm:block">
+                      {c.category}
+                    </span>
+                  </span>
+                </>
+              ),
+              panel: (
+                <article className="grid overflow-hidden rounded-[1.5rem] border border-th-line bg-th-mist lg:grid-cols-[1.1fr_1fr]">
+                  <div className="flex flex-col items-start gap-5 p-6 sm:p-10 lg:p-12">
+                    <h3 className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em] text-th-ink">{c.name}</h3>
+                    <p className="text-pretty text-base/[1.7]">{c.body}</p>
+                    <ul className="grid w-full gap-2 sm:grid-cols-2">
+                      {c.work.map((item) => {
+                        const cls =
+                          "flex h-full min-h-[4.25rem] items-center gap-3.5 rounded-xl border border-th-line bg-white px-4 py-3";
+                        const inner = (
+                          <>
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-th-tint text-th-link">
+                              <item.icon className="h-5 w-5" strokeWidth={1.7} aria-hidden="true" />
+                            </span>
+                            <span className="min-w-0">
+                              <span className="block text-base/[1.3] font-semibold text-th-ink">{item.label}</span>
+                              <span className="mt-0.5 block text-sm/[1.4] text-th-muted">{item.note}</span>
+                            </span>
+                          </>
+                        );
+                        return (
+                          <li key={item.label} className="sm:last:odd:col-span-2">
+                            {"href" in item ? (
+                              <Link href={item.href} className={`${cls} group transition-colors hover:border-th-deep`}>
+                                {inner}
+                                <ArrowRight
+                                  className="ml-auto h-4 w-4 shrink-0 text-th-link transition-transform group-hover:translate-x-1"
+                                  aria-hidden="true"
+                                />
+                              </Link>
+                            ) : (
+                              <span className={cls}>{inner}</span>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <p className="border-l-[3px] border-th-accent pl-4 text-[0.9375rem]/[1.65] text-th-ink">{c.together}</p>
+                    {c.external ? (
+                      <TrackedLink
+                        href={c.href}
+                        external
+                        event="technology_click"
+                        params={{ label: "home_brand_card" }}
+                        className={BTN_DARK}
+                      >
+                        {c.cta}
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </TrackedLink>
+                    ) : (
+                      <Link href={c.href} className={BTN_DARK}>
+                        {c.cta}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                  <div className="relative order-first min-h-[15rem] sm:min-h-[20rem] lg:order-none">
+                    <Image
+                      src={`/photos/${c.image}`}
+                      alt={c.alt}
+                      fill
+                      sizes="(min-width: 1024px) 40rem, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </article>
+              ),
+            }))}
+          />
         </div>
       </section>
 
@@ -560,39 +696,12 @@ export default function HomePage() {
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="mx-auto flex max-w-[44rem] flex-col items-center gap-4 text-center">
             <h2 id="ask-h" className={H2}>What brings you to us?</h2>
-            <p className="text-pretty text-base/[1.7]">Most first conversations start with a question rather than a service name. Pick the one that sounds like yours.</p>
+            <p className="text-pretty text-base/[1.7]">
+              Most first conversations start with a question rather than a service name. Pick the one
+              that sounds like yours.
+            </p>
           </div>
-          <ul className="mx-auto flex max-w-[70rem] flex-wrap justify-center gap-3 sm:gap-4">
-            {QUESTIONS.map((question, i) => (
-              <li key={question.text} className="flex max-w-full items-end gap-2.5">
-                <Link
-                  href={question.href}
-                  className={`group flex min-w-0 flex-col gap-1 rounded-2xl border px-5 py-3.5 text-[0.9375rem]/[1.4] font-medium text-th-ink transition-colors sm:text-base/[1.4] ${
-                    i % 4 === 1 || i % 4 === 2
-                      ? "rounded-br-[4px] border-th-accent bg-th-accent hover:bg-th-accent"
-                      : "rounded-br-[4px] border-th-line bg-white hover:border-th-deep"
-                  }`}
-                >
-                  <span className={`text-xs font-normal ${i % 4 === 1 || i % 4 === 2 ? "" : "text-th-muted"}`}>
-                    {question.who}
-                  </span>
-                  <span className="flex items-center gap-3">
-                    {question.text}
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </Link>
-                <span
-                  aria-hidden="true"
-                  className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-th-tint2 text-th-link sm:flex"
-                >
-                  <User className="h-4 w-4" />
-                </span>
-              </li>
-            ))}
-          </ul>
+          <QuestionPicker questions={QUESTIONS} />
         </div>
       </section>
 
@@ -647,45 +756,66 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+          {/* From lg the card under the pointer, or holding focus, widens and
+              shows its facts; the first is the wide one at rest. Below lg every
+              card is open and the row slides. */}
+          <ScrollRow label="Business structures" className="fan">
             {SERVICES.map((service) => {
               const summary = STRUCTURE_SUMMARY[service.slug];
+              const meta = STRUCTURE_META[service.slug];
               return (
-                <li key={service.slug}>
+                <li
+                  key={service.slug}
+                  className="w-[82%] shrink-0 snap-start sm:w-[22rem] lg:w-auto"
+                >
                   <TrackedLink
                     href={service.path}
                     event="service_card_click"
                     params={{ label: `home_${service.slug}` }}
-                    className="group relative isolate flex h-[20rem] flex-col justify-end gap-2 overflow-hidden rounded-[1.125rem] bg-th-deeper p-6 text-white lg:h-[28rem]"
+                    className="group relative isolate flex h-[27rem] flex-col justify-end overflow-hidden rounded-[1.5rem] bg-th-deeper p-6 text-white lg:h-[32rem] lg:p-7"
                   >
                     {summary ? (
                       <Image
                         src={summary.image}
                         alt=""
                         fill
-                        sizes="(min-width: 1024px) 32rem, (min-width: 640px) 45vw, 100vw"
+                        placeholder="blur"
+                        sizes="(min-width: 1024px) 40rem, (min-width: 640px) 22rem, 82vw"
                         className="photo-zoom -z-20 object-cover"
                       />
                     ) : null}
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(var(--th-deeper)/.95)_10%,rgb(var(--th-deeper)/.6)_45%,rgb(var(--th-deeper)/0)_80%)]"
+                      className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(var(--th-darkest)/.96)_12%,rgb(var(--th-darkest)/.62)_48%,rgb(var(--th-darkest)/0)_82%)]"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-th-link transition-transform group-hover:translate-x-1"
+                      className="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-th-link transition-colors group-hover:bg-th-accent group-hover:text-th-ink"
                     >
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-5 w-5" />
                     </span>
-                    <h3 className="text-lg/[1.3] font-semibold text-white">{service.name}</h3>
+                    <h3 className="text-xl/[1.25] font-semibold tracking-[-0.02em] text-white lg:text-[1.375rem]/[1.25]">{service.name}</h3>
                     {summary ? (
-                      <p className="text-[0.9375rem] leading-[1.55] text-th-on2">{summary.body}</p>
+                      <p className="mt-2 text-[0.9375rem] leading-[1.55] text-th-on2">{summary.body}</p>
+                    ) : null}
+                    {meta ? (
+                      <span className="fan-more">
+                        <span className="overflow-hidden">
+                          <span className="mt-4 flex flex-wrap gap-2 border-t border-white/25 pt-4 text-sm font-medium">
+                            {[`Owners: ${meta.owners}`, `Liability: ${meta.liability.toLowerCase()}`, meta.time].map((fact) => (
+                              <span key={fact} className="whitespace-nowrap rounded-full bg-white/15 px-3 py-1.5">
+                                {fact}
+                              </span>
+                            ))}
+                          </span>
+                        </span>
+                      </span>
                     ) : null}
                   </TrackedLink>
                 </li>
               );
             })}
-          </ul>
+          </ScrollRow>
           {/*
             GST, as one line rather than a fifth card (client instruction of
             2026-12-16). A card here would read as a fifth business structure,
@@ -695,7 +825,10 @@ export default function HomePage() {
             registering for GST are different things, and plenty of businesses
             need the second before, or without, the first.
           */}
-          <p className="max-w-3xl text-base/[1.7] leading-[1.7]">
+          <div className="grid items-center gap-6 rounded-[1.125rem] bg-th-tint p-4 sm:p-6 md:grid-cols-[1fr_1.3fr] md:gap-10">
+            <Illustration name="truck" className="bg-white" />
+            <div className="px-2 pb-3 md:px-0 md:pb-0">
+          <p className="text-base/[1.75] sm:text-lg/[1.7]">
             Registering a business is not the same as registering for GST.{" "}
             <TrackedLink
               href="/services/gst-registration/"
@@ -708,6 +841,8 @@ export default function HomePage() {
             is a tax registration, handled separately, and it is compulsory from the first sale for
             anyone supplying goods to another state.
           </p>
+            </div>
+          </div>
           <p className="max-w-3xl text-sm/[1.625] leading-relaxed text-th-muted">
             Company and LLP incorporation is filed with the Registrar of Companies under the
             Ministry of Corporate Affairs. Current forms, fees and rules are published at{" "}
@@ -731,7 +866,7 @@ export default function HomePage() {
 
       {/* 7. Everything the group does, in four groups. Consulting leads (master rule 8). */}
       <section id="services" aria-labelledby="svc-h" className={`bg-th-mist ${SECTION}`}>
-        <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-14`}>
+        <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[17rem_1fr] lg:gap-12`}>
           <div className="flex max-w-[42rem] flex-col gap-4 lg:col-start-2">
             <h2 id="svc-h" className={H2}>
               Clearer Decisions. <span className="block">Stronger Business Direction.</span>
@@ -742,37 +877,25 @@ export default function HomePage() {
               technology follow from the decisions made there.
             </p>
           </div>
-          <nav aria-label="Service groups" className="hidden lg:block">
-            <ul className="sticky top-32 flex flex-col border-l border-th-line2">
-              {SERVICE_GROUPS.map((group) => (
-                <li key={group.id}>
-                  <a
-                    href={`#${group.id}`}
-                    className="-ml-px flex min-h-[2.75rem] items-center border-l-2 border-transparent pl-5 text-base font-medium text-th-body transition-colors hover:border-th-deep hover:text-th-ink"
-                  >
-                    {group.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="flex min-w-0 flex-col gap-5">
+          <ScrollSpy label="Service groups" items={SERVICE_GROUPS.map(({ id, title }) => ({ id, title }))} />
+          <div className="flex min-w-0 flex-col gap-6">
             {SERVICE_GROUPS.map((group) => (
               <div
                 key={group.id}
                 id={group.id}
-                className="scroll-mt-32 rounded-[1.125rem] border border-th-tint2 bg-th-tint p-4 sm:p-6"
+                className="rise-in scroll-mt-36 rounded-[1.5rem] border border-th-tint2 bg-th-tint p-4 sm:p-6"
               >
-                <div className="grid items-center gap-5 pb-5 sm:grid-cols-2 sm:gap-8">
+                <div className="grid items-center gap-5 pb-5 sm:grid-cols-[1fr_1.35fr] sm:gap-8">
                   <div className="flex flex-col gap-2 sm:pl-1">
                     <h3 className="text-2xl/[1.25] font-semibold tracking-[-0.025em] text-th-ink">{group.title}</h3>
                     <p className="text-[0.9375rem] leading-[1.6]">{group.body}</p>
                   </div>
-                  <div className="relative h-44 overflow-hidden rounded-xl sm:h-48">
+                  <div className="group relative h-48 overflow-hidden rounded-xl sm:h-60">
                     <Image
                       src={group.image}
                       alt=""
                       fill
+                      placeholder="blur"
                       sizes="(min-width: 1024px) 30rem, (min-width: 640px) 45vw, 100vw"
                       className="object-cover"
                     />
@@ -858,6 +981,7 @@ export default function HomePage() {
                       src={step.image}
                       alt=""
                       fill
+                      placeholder="blur"
                       sizes="(min-width: 1240px) 780px, (min-width: 768px) 60vw, 100vw"
                       className="object-cover"
                     />
@@ -885,7 +1009,7 @@ export default function HomePage() {
       */}
       <section id="structure-fees" aria-labelledby="fees-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
-          <div className="flex max-w-[40rem] flex-col gap-3.5">
+          <div className="mx-auto flex max-w-[44rem] flex-col items-center gap-3.5 text-center">
             <p className={EYEBROW}>Structures at a Glance</p>
             <h2 id="fees-h" className={H2}>
               Timelines and <span className="text-th-link">Starting Fees</span>
@@ -985,28 +1109,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div>
-              <p className="text-sm font-semibold text-th-on">
-                Key Gujarat hubs
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {HOME_HUBS.map((city) => (
-                  <li key={city.slug}>
-                    <TrackedLink
-                      href={`/${city.slug}/`}
-                      event="city_page_click"
-                      params={{ city: city.name, label: "home_presence" }}
-                      className="inline-flex min-h-[2.5rem] items-center btn-pill border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-th-accent hover:text-th-glow-text"
-                    >
-                      {city.name}
-                      {city.slug === "vadodara" ? (
-                        <span className="ml-1.5 text-xs font-semibold text-th-glow-text">HQ</span>
-                      ) : null}
-                    </TrackedLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <TrackedLink
                 href="/gujarat/"
@@ -1046,6 +1148,64 @@ export default function HomePage() {
             />
           </div>
         </div>
+        <div className={`${CONTAINER} mt-12 md:mt-16`}>
+          <div className="flex flex-col items-start justify-between gap-4 border-t border-white/20 pt-12 sm:flex-row sm:items-end">
+            <h3 className="text-[1.75rem] font-medium leading-tight tracking-[-0.035em] text-white sm:text-4xl/[1.15]">
+              Key Gujarat hubs
+            </h3>
+            <p className="max-w-[27rem] text-base/[1.65] text-th-on">
+              Each city has its own page, with its local industries and the questions businesses there
+              ask.
+            </p>
+          </div>
+          <ul className="mt-8 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:grid-cols-4 lg:auto-rows-[16rem] lg:grid-cols-5 lg:gap-4">
+            {HOME_HUBS.map((city, i) => {
+              const photo = CITY_CARD_PHOTOS[city.slug];
+              const sectors = getCity(city.slug)?.sectors.slice(0, 2).join(", ");
+              return (
+                <li key={city.slug} className={i === 0 ? "col-span-2 row-span-2" : ""}>
+                  <TrackedLink
+                    href={`/${city.slug}/`}
+                    event="city_page_click"
+                    params={{ city: city.name, label: "home_presence" }}
+                    className="group relative isolate flex h-full flex-col justify-end overflow-hidden rounded-[1.25rem] bg-th-mid p-4 text-white ring-1 ring-white/15 sm:p-5"
+                  >
+                    {photo ? (
+                      <Image
+                        src={photo.src}
+                        alt=""
+                        fill
+                        placeholder="blur"
+                        sizes={i === 0 ? "(min-width: 1024px) 33rem, 100vw" : "(min-width: 1024px) 17rem, 50vw"}
+                        className="photo-zoom -z-20 object-cover"
+                      />
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(var(--th-darkest)/.9)_0%,rgb(var(--th-darkest)/.35)_45%,rgb(var(--th-darkest)/0)_75%)]"
+                    />
+                    {i === 0 ? (
+                      <span className="absolute left-4 top-4 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-th-link sm:left-5 sm:top-5">
+                        Headquarters
+                      </span>
+                    ) : null}
+                    <span className="flex items-center justify-between gap-2">
+                      <span className={i === 0 ? "text-[2rem] font-medium leading-none tracking-[-0.035em]" : "text-lg font-semibold leading-tight"}>
+                        {city.name}
+                      </span>
+                      <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                    {sectors ? (
+                      <span className={`mt-1 text-th-on2 ${i === 0 ? "text-base" : "line-clamp-2 text-[0.8125rem] leading-snug"}`}>
+                        {sectors}
+                      </span>
+                    ) : null}
+                  </TrackedLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       {/* 12. Insights, with three short answers (the FAQPage schema source). */}
@@ -1078,9 +1238,20 @@ export default function HomePage() {
               screens. The text stays in the HTML, which the FAQPage schema
               requires. */}
           <div className="grid gap-6 border-t border-th-line pt-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
-            <h3 className="text-2xl font-bold tracking-[-0.015em] text-th-ink">
-              Asked before anything is filed
-            </h3>
+            <div className="flex flex-col gap-6">
+              <h3 className="text-2xl font-bold tracking-[-0.015em] text-th-ink">
+                Asked before anything is filed
+              </h3>
+              <div className="relative h-60 overflow-hidden rounded-[1.125rem] bg-th-mid2 lg:h-auto lg:min-h-[18rem] lg:flex-1">
+                <Image
+                  src="/photos/services/business-consulting-strategy-discussion.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 26rem, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
             <FaqAccordion faqs={HOME_ANSWERS} idPrefix="home-faq" className="mx-0 max-w-none" />
           </div>
           <p className="text-sm">
@@ -1102,7 +1273,7 @@ export default function HomePage() {
             alt=""
             fill
             sizes="(min-width: 1240px) 1240px, 100vw"
-            className="object-cover opacity-[0.12]"
+            className="object-cover opacity-25"
           />
           <div className="relative grid items-start gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
             <div className="flex flex-col gap-[1.125rem] pt-2">

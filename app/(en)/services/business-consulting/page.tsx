@@ -3,7 +3,6 @@ import { ArrowRight, CircleCheck, MinusCircle } from "lucide-react";
 import { JsonLd } from "@/components/ui/json-ld";
 import {
   PhotoFigure,
-  ServiceHeroImage,
   resolvePhoto,
 } from "@/components/ui/service-hero-image";
 import { LeadershipFigure, ProcessVisual } from "@/components/pages/service-visuals";
@@ -262,7 +261,7 @@ export default function BusinessConsultingPage() {
             </a>
           </>
         }
-        media={<ServiceHeroImage slug="business-consulting" />}
+        photo={resolvePhoto("business-consulting", "hero") ?? undefined}
       />
 
       {/* Quick answer and the facts at a glance. */}

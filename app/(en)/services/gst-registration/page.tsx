@@ -7,7 +7,6 @@ import { PhotoBand } from "@/components/shared/photo-band";
 import { PAGE_PHOTOS } from "@/lib/page-photos";
 import {
   PhotoFigure,
-  ServiceHeroImage,
   resolvePhoto,
   type ResolvedPhoto,
 } from "@/components/ui/service-hero-image";
@@ -183,8 +182,7 @@ export default function GstRegistrationPage() {
             </a>
           </>
         }
-        media={<ServiceHeroImage slug="gst-registration" />}
-        footnote={`Professional fee ${GST_FEE.full}.`}
+        photo={resolvePhoto("gst-registration", "hero") ?? undefined}
       />
 
       {/* Quick answer and the facts at a glance. */}

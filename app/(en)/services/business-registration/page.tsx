@@ -233,11 +233,7 @@ export default function BusinessRegistrationPage() {
             </TrackedLink>
           </>
         }
-        media={
-          <div className="relative h-56 sm:h-96">
-            <Image src={heroPhoto} alt="Two professionals talking over a laptop" fill priority sizes="(min-width: 1024px) 60rem, 100vw" className="object-cover" />
-          </div>
-        }
+        photo={{ src: heroPhoto, alt: "Two professionals talking over a laptop" }}
         wall={
           <ul className={`${WALL} sm:grid-cols-3`}>
             {["Structure advice first", "Fees confirmed in writing", "Filed online, anywhere in India"].map((item) => (

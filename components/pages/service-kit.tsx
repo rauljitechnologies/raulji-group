@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -82,10 +82,9 @@ export function SectionHead({
 }
 
 /**
- * Service hero: breadcrumb, label, H1, a short value proposition and the
- * actions, centred on deep green, over a large framed photograph. The layout is
- * the homepage's (client instruction, 2027-01-02). `wall` is an optional grid
- * of links on the darker band beneath.
+ * Service hero. The photograph fills the screen behind the copy, which is kept
+ * to a label, the H1, one short paragraph and the actions (client instruction,
+ * 2027-01-02). `aside` sits over the photograph, `wall` on the band beneath.
  */
 export function ServiceHero({
   crumbs,
@@ -93,8 +92,8 @@ export function ServiceHero({
   title,
   lead,
   actions,
-  media,
-  footnote,
+  photo,
+  aside,
   wall,
   id = "service-h1",
 }: {
@@ -103,8 +102,8 @@ export function ServiceHero({
   title: React.ReactNode;
   lead: string;
   actions: React.ReactNode;
-  media?: React.ReactNode;
-  footnote?: React.ReactNode;
+  photo?: { src: string | StaticImageData; alt: string };
+  aside?: React.ReactNode;
   wall?: React.ReactNode;
   id?: string;
 }) {
@@ -112,42 +111,36 @@ export function ServiceHero({
     <>
       <section
         aria-labelledby={id}
-        className="overflow-hidden bg-th-deep pt-[7.25rem] text-th-on sm:pt-32"
+        className="relative isolate flex min-h-[88svh] flex-col overflow-hidden bg-th-deep pt-[7.25rem] text-th-on2 sm:pt-32 lg:min-h-[100svh]"
       >
-        <div
-          className={cn(
-            "mx-auto flex max-w-[1328px] flex-col items-center px-5 text-center sm:px-8",
-            !media && "pb-14 md:pb-20",
-          )}
-        >
-          <div className="[&_a:hover]:text-white [&_a]:text-th-on [&_li]:text-th-on [&_ol]:justify-center [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-th-faint">
+        {photo ? (
+          <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="-z-20 object-cover" />
+        ) : null}
+        <div aria-hidden="true" className={cn("absolute inset-0 -z-10", HERO_WASH)} />
+        <div className="mx-auto flex w-full max-w-[1328px] flex-1 flex-col px-5 pb-12 sm:px-8 md:pb-16">
+          <div className="[&_a:hover]:text-white [&_a]:text-th-on [&_li]:text-th-on [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-th-on3">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
-          <p className={cn(EYEBROW_DARK, "mt-6")}>{eyebrow}</p>
-          <h1
-            id={id}
-            className="mt-4 max-w-[56rem] text-balance text-[2.125rem] font-medium leading-[1.1] tracking-[-0.045em] text-white sm:text-5xl/[1.08] xl:text-[3.625rem]"
-          >
-            {title}
-          </h1>
-          <p className="mt-5 max-w-[42rem] text-pretty text-base leading-[1.7] sm:text-lg/[1.7]">{lead}</p>
-          <div className="mt-7 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
-            {actions}
+          <div className={cn("grid flex-1 items-center gap-10 py-8", aside && "lg:grid-cols-[1.25fr_1fr] lg:gap-16")}>
+            <div className="flex max-w-[44rem] flex-col items-start">
+              <p className={EYEBROW_DARK}>{eyebrow}</p>
+              <h1
+                id={id}
+                className="mt-4 text-balance text-[2.25rem] font-medium leading-[1.08] tracking-[-0.045em] text-white sm:text-[3.25rem] xl:text-[4rem]"
+              >
+                {title}
+              </h1>
+              <p className="mt-5 max-w-[37rem] text-pretty text-base leading-[1.7] sm:text-lg/[1.7]">{lead}</p>
+              <div className="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+                {actions}
+              </div>
+            </div>
+            {aside}
           </div>
-          {footnote ? (
-            <div className="mt-5 flex max-w-[42rem] flex-col gap-1.5 text-[0.8125rem] leading-[1.6] text-th-on3">
-              {footnote}
-            </div>
-          ) : null}
-          {media ? (
-            <div className="mt-10 w-full max-w-[60rem] overflow-hidden rounded-t-[1.375rem] border-[6px] border-b-0 border-th-darkest shadow-[0_-10px_70px_-20px_rgba(0,0,0,0.6)] sm:border-8 sm:border-b-0 [&>*]:rounded-none [&>*]:border-0">
-              {media}
-            </div>
-          ) : null}
         </div>
       </section>
       {wall ? (
-        <div className="border-t border-white/[0.14] bg-th-deeper py-10 text-white md:py-14">
+        <div className="bg-th-deeper py-10 text-white md:py-14">
           <div className={CONTAINER}>{wall}</div>
         </div>
       ) : null}
@@ -155,12 +148,19 @@ export function ServiceHero({
   );
 }
 
+/**
+ * Over a hero photograph: solid enough on the copy's side to read against, and
+ * clear on the other. Phones have no other side, so the wash is even there.
+ */
+export const HERO_WASH =
+  "bg-th-deep/85 lg:bg-transparent lg:bg-[linear-gradient(90deg,rgb(var(--th-deep)/.97)_0%,rgb(var(--th-deep)/.9)_38%,rgb(var(--th-deep)/.42)_72%,rgb(var(--th-deep)/.2)_100%)]";
+
 /** One cell of a hero wall. Use inside WALL. */
 export const WALL = "grid gap-px border border-white/[0.14] bg-white/[0.14]";
 export const WALL_CELL =
   "flex h-full flex-col items-center gap-2.5 bg-th-deeper px-4 py-6 text-center text-white transition-colors hover:bg-th-mid";
 
-/** A lime tray of white tiles, for lists of what a service covers. */
+/** A tinted tray of white tiles, for lists of what a service covers. */
 export const TRAY = "rounded-[1.125rem] border border-th-tint2 bg-th-tint p-4 sm:p-6";
 export const TILES = "flex flex-wrap gap-px overflow-hidden rounded-xl border border-th-line bg-th-line";
 

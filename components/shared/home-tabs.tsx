@@ -16,7 +16,7 @@ export function HomeTabs({
   items,
 }: {
   label: string;
-  /** Two boxes over a green panel, or numbered stages. */
+  /** Two boxes, or numbered stages. */
   variant: "brands" | "phases";
   items: { key: string; tab: React.ReactNode; panel: React.ReactNode }[];
 }) {
@@ -46,7 +46,7 @@ export function HomeTabs({
         onKeyDown={onKeyDown}
         className={
           variant === "brands"
-            ? "flex justify-center gap-3"
+            ? "grid grid-cols-2 gap-3 sm:gap-4"
             : "no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:mx-0 sm:px-1 lg:grid lg:grid-cols-5"
         }
       >
@@ -66,9 +66,11 @@ export function HomeTabs({
             className={cn(
               "group/tab transition-colors duration-200",
               variant === "brands"
-                ? "min-h-[4rem] flex-1 rounded-xl px-4 text-[0.9375rem] font-semibold text-th-ink sm:flex-none sm:px-8"
+                ? "flex min-h-[5rem] items-center gap-3 rounded-[1.125rem] border p-3 text-left sm:min-h-[6rem] sm:gap-5 sm:p-6"
                 : "flex min-h-[4.5rem] shrink-0 items-center gap-3.5 pr-4 text-left lg:pr-0",
-              variant === "brands" && (i === active ? "bg-white" : "bg-th-tint2 hover:bg-th-tint"),
+              variant === "brands" && (i === active
+                  ? "border-th-deep bg-th-deep text-white"
+                  : "border-th-line bg-white text-th-ink hover:border-th-accent"),
             )}
           >
             {item.tab}
