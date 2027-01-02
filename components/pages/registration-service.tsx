@@ -197,8 +197,8 @@ const COST_PHOTO: Record<string, string> = {
   "llp-registration": "services/proprietorship-business-planning-finances.webp",
 };
 
-/** The pages with a colour of their own; the rest are green. */
-const THEME: Record<string, string> = { "pvt-registration": "wine", "llp-registration": "violet" };
+/** The pages with a colour of their own; the rest are brand blue. */
+const THEME: Record<string, string> = { "pvt-registration": "navy", "llp-registration": "teal" };
 
 /** Hover zoom, see `.photo-zoom` in globals.css. The parent carries `group`. */
 const ZOOM = "object-cover photo-zoom";
@@ -350,35 +350,11 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             </TrackedLink>
           </>
         }
-        footnote={
-          <>
-            <p>
-              <strong className="text-white">Typical timeline:</strong> {service.timelineEstimate.charAt(0).toLowerCase()}
-              {service.timelineEstimate.slice(1)}. {TIMELINE_DISCLAIMER}
-            </p>
-            {updatedLabel ? (
-              <p>
-                Last updated <time dateTime={updatedIso}>{updatedLabel}</time>
-              </p>
-            ) : null}
-          </>
-        }
-        media={
-          <div className="relative flex flex-col bg-th-darkest lg:min-h-[37rem]">
-            <div className="relative h-56 sm:h-80 lg:absolute lg:inset-0 lg:h-auto">
-              <Image
-                src={heroOwn?.src ?? PHOTOS.cta.src}
-                alt={heroOwn?.alt ?? PHOTOS.cta.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 60rem, 100vw"
-                className="object-cover lg:object-[20%_50%]"
-              />
-            </div>
-            <div className="p-3 lg:static lg:p-0">
+        photo={heroOwn ?? PHOTOS.cta}
+        aside={
             <aside
               aria-labelledby="pk-h"
-              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-left text-th-body shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] lg:absolute lg:bottom-8 lg:right-8 lg:w-[24rem]"
+              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-left text-th-body shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] lg:ml-auto lg:max-w-[25rem]"
             >
               <div className="flex flex-col gap-2 border-b border-th-line px-7 pb-[1.375rem] pt-[1.625rem]">
                 <p id="pk-h" className="text-sm font-semibold text-th-link">
@@ -429,11 +405,6 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 </TrackedLink>
               </div>
             </aside>
-            </div>
-            <p className="px-5 pb-6 pt-2 text-left text-sm leading-[1.65] text-th-on2 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-[28rem] lg:rounded-xl lg:bg-th-deeper lg:p-5">
-              <strong className="text-white">What it is.</strong> {service.definition}
-            </p>
-          </div>
         }
       />
 
@@ -473,6 +444,11 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               ))}
             </dl>
             <p className="mt-4 text-xs leading-[1.6] text-th-muted">{TIMELINE_DISCLAIMER}</p>
+            {updatedLabel ? (
+              <p className="mt-2 text-xs text-th-muted">
+                Last updated <time dateTime={updatedIso}>{updatedLabel}</time>
+              </p>
+            ) : null}
           </aside>
           </div>
         </div>

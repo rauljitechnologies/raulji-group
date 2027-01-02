@@ -12,7 +12,7 @@ import { SITE, LEADERSHIP, telHref, mailHref, whatsappHref, AUTHORITY_DISCLAIMER
 import { pageMeta } from "@/lib/seo";
 import { breadcrumbSchema, faqSchema, graph, type Crumb } from "@/lib/schema";
 import { H1, H2 } from "@/lib/typography";
-import { FaqList } from "@/components/pages/service-kit";
+import { HERO_WASH, FaqList } from "@/components/pages/service-kit";
 import { TwoTone } from "@/components/ui/two-tone";
 
 /**
@@ -129,8 +129,17 @@ export default function ContactPage() {
       {/* Hero. The form below overlaps its lower edge, so it carries extra bottom padding. */}
       <section
         aria-labelledby="ct-h"
-        className="relative overflow-hidden bg-th-deeper pt-[6.25rem] text-white sm:pt-[6.75rem]"
+        className="relative isolate overflow-hidden bg-th-deep pt-[6.25rem] text-white sm:pt-[6.75rem]"
       >
+        <Image
+          src="/photos/registration/enquiry.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover object-[50%_35%]"
+        />
+        <div aria-hidden="true" className={`absolute inset-0 -z-10 ${HERO_WASH}`} />
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-7 px-5 pb-[8.75rem] pt-6 sm:px-8 md:gap-11 md:pb-[12.5rem] md:pt-8">
           <div className="[&_a:hover]:text-white [&_a]:text-th-on [&_li]:text-th-on [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-th-faint">
             <Breadcrumbs crumbs={crumbs} inline />

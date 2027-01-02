@@ -306,7 +306,7 @@ export default function ServicesPage() {
             </TrackedLink>
           </>
         }
-        media={<Photo photo="structures" sizes="(min-width: 1024px) 60rem, 100vw" className="h-56 sm:h-96" priority />}
+        photo={HUB_PHOTOS.structures}
         wall={
           <nav aria-label="Service areas">
             <ul className={`${WALL} grid-cols-2 md:grid-cols-3 lg:grid-cols-6`}>

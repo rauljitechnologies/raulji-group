@@ -21,7 +21,7 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #00382e 0%, #00382e 100%)",
+          background: "linear-gradient(135deg, #192A42 0%, #0F1B2B 100%)",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
@@ -32,7 +32,7 @@ export async function GET(request: Request) {
               width: 14,
               height: 56,
               borderRadius: 7,
-              background: "linear-gradient(180deg, #95bf47 0%, #004c3f 100%)",
+              background: "linear-gradient(180deg, #3199D4 0%, #1F6FA8 100%)",
               display: "flex",
             }}
           />
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
             <span style={{ color: "#FFFFFF", fontSize: 38, fontWeight: 700, letterSpacing: -0.5 }}>
               Raulji Group
             </span>
-            <span style={{ color: "#a9c6bc", fontSize: 20 }}>raulji.com</span>
+            <span style={{ color: "#8FB6D4", fontSize: 20 }}>raulji.com</span>
           </div>
         </div>
 
@@ -58,7 +58,7 @@ export async function GET(request: Request) {
           {title}
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 20, color: "#a9c6bc", fontSize: 24 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 20, color: "#8FB6D4", fontSize: 24 }}>
           {/*
             Consulting first, then registration. This strap read "Business
             registration across Gujarat", which is the one claim the rest of the
@@ -69,7 +69,7 @@ export async function GET(request: Request) {
             else (brief section 10).
           */}
           <span style={{ display: "flex" }}>Business consulting and business registration</span>
-          <span style={{ display: "flex", color: "#95bf47" }}>|</span>
+          <span style={{ display: "flex", color: "#3199D4" }}>|</span>
           <span style={{ display: "flex" }}>{SITE.phone.display}</span>
         </div>
       </div>

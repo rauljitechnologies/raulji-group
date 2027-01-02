@@ -7,44 +7,44 @@
 
   :root {
     /* Page palette as RGB triplets, read by the `th-*` colours in
-       tailwind.config.ts. Green is the site; the themes below re-colour a page. */
-    --th-deep: 0 76 63;
-    --th-deeper: 0 56 46;
-    --th-darkest: 0 38 31;
-    --th-mid: 0 90 75;
-    --th-mid2: 11 95 80;
-    --th-accent: 149 191 71;
-    --th-glow-text: 185 216 124;
-    --th-tint: 230 241 216;
-    --th-tint2: 217 232 204;
-    --th-mist: 244 248 241;
-    --th-line: 220 230 216;
-    --th-line2: 201 216 198;
-    --th-ink: 14 33 28;
-    --th-body: 71 85 79;
-    --th-muted: 85 99 92;
-    --th-faint: 127 167 154;
-    --th-on: 207 227 220;
-    --th-on2: 217 233 227;
-    --th-on3: 169 198 188;
-    --th-panel: 93 139 60;
-    --th-panel2: 127 174 85;
-    --th-glow: 31 106 61;
-    --th-link: 0 76 63;
+       tailwind.config.ts. Brand blue is the site; the themes below shift it for a page. */
+    --th-deep: 16 92 138;
+    --th-deeper: 10 62 97;
+    --th-darkest: 8 46 73;
+    --th-mid: 27 108 155;
+    --th-mid2: 42 125 173;
+    --th-accent: 50 159 210;
+    --th-glow-text: 160 220 247;
+    --th-tint: 225 241 250;
+    --th-tint2: 200 228 244;
+    --th-mist: 241 248 252;
+    --th-line: 219 230 238;
+    --th-line2: 198 214 226;
+    --th-ink: 18 38 64;
+    --th-body: 58 70 86;
+    --th-muted: 86 99 122;
+    --th-faint: 125 144 168;
+    --th-on: 216 233 244;
+    --th-on2: 226 239 248;
+    --th-on3: 182 212 231;
+    --th-panel: 24 114 163;
+    --th-panel2: 50 159 210;
+    --th-glow: 26 122 176;
+    --th-link: 20 105 153;
 
     --font-sans: var(--font-latin), var(--font-latin-ext), var(--font-indic, sans-serif);
 
     /* Brand Colors */
-    --background: 100 20% 98%;
-    --foreground: 170 60% 18%;
+    --background: 204 56% 96%;
+    --foreground: 214 56% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 170 60% 18%;
+    --card-foreground: 214 56% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 170 60% 18%;
+    --popover-foreground: 214 56% 16%;
 
-    --primary: 81 48% 51%;
+    --primary: 199 64% 51%;
     --primary-foreground: 0 0% 100%;
     /*
      * The brand blue as *text*, which is a different requirement from the brand
@@ -58,29 +58,29 @@
      * Re-pointed back to the brand blue inside navy surfaces below, where the
      * light blue reaches 4.88:1 and this darker one would fall to 2.58:1.
      */
-    --primary-ink: 170 100% 15%;
+    --primary-ink: 202 77% 34%;
 
-    --secondary: 170 100% 11%;
+    --secondary: 207 72% 14%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 100 20% 96%;
-    --muted-foreground: 160 12% 36%;
+    --muted: 204 56% 96%;
+    --muted-foreground: 218 17% 41%;
 
-    --accent: 85 47% 92%;
-    --accent-foreground: 170 100% 15%;
+    --accent: 202 67% 93%;
+    --accent-foreground: 202 77% 34%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 100 20% 90%;
-    --input: 100 20% 90%;
-    --ring: 81 48% 51%;
+    --border: 205 36% 90%;
+    --input: 205 36% 90%;
+    --ring: 199 64% 51%;
 
     --radius: 0.75rem;
 
     /* Custom brand tokens */
-    --brand-primary: 81 48% 51%;
-    --brand-secondary: 170 60% 18%;
+    --brand-primary: 199 64% 51%;
+    --brand-secondary: 203 79% 30%;
     /*
      * The light end was the brand blue, which put white text at 2.99:1 on every
      * gradient CTA -- the header button, the mobile action bar, the numbered
@@ -88,7 +88,7 @@
      * 5.67:1 at the lightest point and leaves the blue-to-navy direction of the
      * design intact.
      */
-    --brand-gradient: linear-gradient(135deg, hsl(170 100% 15%) 0%, hsl(170 60% 18%) 100%);
+    --brand-gradient: linear-gradient(135deg, hsl(201 74% 37%) 0%, hsl(215 58% 11%) 100%);
     --brand-gradient-soft: linear-gradient(135deg, hsl(100 35% 95%) 0%, hsl(100 20% 98%) 100%);
     --shadow-soft: 0 4px 30px rgb(var(--th-deep)/0.1);
     --shadow-elevated: 0 20px 60px rgb(var(--th-deeper)/0.15);
@@ -144,7 +144,7 @@
    * header's top band and Section tone="dark".
    */
   .text-secondary-foreground {
-    --primary-ink: 81 48% 51%;
+    --primary-ink: 197 85% 80%;
   }
 }
 
@@ -499,141 +499,40 @@ html:lang(gu) :is(h1, h2, h3) {
 /* ---------------------------------------------------------------------------
    Page themes
 
-   A page sets `data-theme` on its root. The header and footer sit outside that
-   root, so the palette is put on <html> and they follow the page.
+   Brand blue is the whole site. Private Limited is a deeper navy and LLP a
+   blue-teal: near relatives, so each page is told apart without leaving the
+   brand. The header and footer sit outside the page's root, so the palette is
+   put on <html> and they follow the page.
    --------------------------------------------------------------------------- */
-html:has([data-theme="blue"]) {
-  --th-deep: 16 92 138;
-  --th-deeper: 10 62 97;
-  --th-darkest: 8 46 73;
-  --th-mid: 27 108 155;
-  --th-mid2: 42 125 173;
-  --th-accent: 50 159 210;
-  --th-glow-text: 160 220 247;
-  --th-tint: 225 241 250;
-  --th-tint2: 200 228 244;
-  --th-mist: 241 248 252;
-  --th-line: 219 230 238;
-  --th-line2: 198 214 226;
-  --th-ink: 18 38 64;
-  --th-body: 58 70 86;
-  --th-muted: 86 99 122;
-  --th-faint: 125 144 168;
-  --th-on: 216 233 244;
-  --th-on2: 226 239 248;
-  --th-on3: 182 212 231;
-  --th-panel: 24 114 163;
-  --th-panel2: 50 159 210;
-  --th-glow: 26 122 176;
-  --th-link: 20 105 153;
-  --primary: 199 64% 51%;
-  --ring: 199 64% 51%;
-  --brand-primary: 199 64% 51%;
-  --primary-ink: 202 77% 34%;
-  --accent-foreground: 202 77% 34%;
-  --secondary: 204 81% 21%;
-  --brand-secondary: 203 79% 30%;
-  --foreground: 214 56% 16%;
-  --card-foreground: 214 56% 16%;
-  --popover-foreground: 214 56% 16%;
-  --accent: 202 67% 93%;
-  --muted: 204 56% 96%;
-  --muted-foreground: 218 17% 41%;
-  --border: 205 36% 90%;
-  --input: 205 36% 90%;
-  --background: 204 56% 96%;
-  --brand-gradient: linear-gradient(135deg, hsl(201 74% 37%) 0%, hsl(215 58% 11%) 100%);
+html:has([data-theme="navy"]) {
+  --th-deep: 24 54 104;
+  --th-deeper: 16 36 72;
+  --th-darkest: 10 24 50;
+  --th-mid: 37 74 134;
+  --th-mid2: 52 93 156;
+  --th-glow: 34 92 158;
+  --th-link: 30 78 145;
+  --th-panel: 34 92 158;
+  --primary-ink: 215 66% 34%;
+  --accent-foreground: 215 66% 34%;
+  --secondary: 219 64% 17%;
+  --brand-secondary: 218 62% 25%;
+  --brand-gradient: linear-gradient(135deg, hsl(215 66% 34%) 0%, hsl(219 64% 17%) 100%);
 }
-html:has([data-theme="blue"]) .text-secondary-foreground {
-  --primary-ink: 199 75% 71%;
-}
-html:has([data-theme="wine"]) {
-  --th-deep: 116 39 54;
-  --th-deeper: 88 28 40;
-  --th-darkest: 63 19 27;
-  --th-mid: 135 47 64;
-  --th-mid2: 141 52 69;
-  --th-accent: 222 171 77;
-  --th-glow-text: 244 193 103;
-  --th-tint: 246 234 222;
-  --th-tint2: 240 221 202;
-  --th-mist: 251 247 242;
-  --th-line: 234 223 213;
-  --th-line2: 220 205 193;
-  --th-ink: 37 25 26;
-  --th-body: 92 77 78;
-  --th-muted: 106 91 92;
-  --th-faint: 169 152 154;
-  --th-on: 235 217 218;
-  --th-on2: 241 224 225;
-  --th-on3: 203 185 187;
-  --th-panel: 163 73 88;
-  --th-panel2: 201 106 120;
-  --th-glow: 141 61 59;
-  --th-link: 119 42 57;
-  --primary: 39 69% 59%;
-  --ring: 39 69% 59%;
-  --brand-primary: 39 69% 59%;
-  --primary-ink: 348 48% 32%;
-  --accent-foreground: 348 48% 32%;
-  --secondary: 348 52% 23%;
-  --brand-secondary: 348 50% 30%;
-  --foreground: 355 19% 12%;
-  --card-foreground: 355 19% 12%;
-  --popover-foreground: 355 19% 12%;
-  --accent: 30 57% 92%;
-  --muted: 33 53% 97%;
-  --muted-foreground: 356 8% 39%;
-  --border: 29 33% 88%;
-  --input: 29 33% 88%;
-  --background: 33 53% 97%;
-  --brand-gradient: linear-gradient(135deg, hsl(348 48% 32%) 0%, hsl(348 52% 23%) 100%);
-}
-html:has([data-theme="wine"]) .text-secondary-foreground {
-  --primary-ink: 38 87% 68%;
-}
-html:has([data-theme="violet"]) {
-  --th-deep: 76 53 125;
-  --th-deeper: 57 39 95;
-  --th-darkest: 39 26 68;
-  --th-mid: 89 62 146;
-  --th-mid2: 94 68 151;
-  --th-accent: 205 157 240;
-  --th-glow-text: 223 183 254;
-  --th-tint: 237 233 253;
-  --th-tint2: 227 222 245;
-  --th-mist: 247 245 253;
-  --th-line: 227 224 239;
-  --th-line2: 211 209 223;
-  --th-ink: 29 27 37;
-  --th-body: 82 79 91;
-  --th-muted: 96 93 106;
-  --th-faint: 157 155 168;
-  --th-on: 222 219 234;
-  --th-on2: 229 226 240;
-  --th-on3: 191 188 202;
-  --th-panel: 112 90 168;
-  --th-panel2: 145 123 204;
-  --th-glow: 106 71 137;
-  --th-link: 78 55 128;
-  --primary: 275 73% 78%;
-  --ring: 275 73% 78%;
-  --brand-primary: 275 73% 78%;
-  --primary-ink: 259 40% 36%;
-  --accent-foreground: 259 40% 36%;
-  --secondary: 259 42% 26%;
-  --brand-secondary: 259 40% 35%;
-  --foreground: 252 16% 13%;
-  --card-foreground: 252 16% 13%;
-  --popover-foreground: 252 16% 13%;
-  --accent: 252 83% 95%;
-  --muted: 255 67% 98%;
-  --muted-foreground: 254 7% 39%;
-  --border: 252 32% 91%;
-  --input: 252 32% 91%;
-  --background: 255 67% 98%;
-  --brand-gradient: linear-gradient(135deg, hsl(259 40% 36%) 0%, hsl(259 42% 26%) 100%);
-}
-html:has([data-theme="violet"]) .text-secondary-foreground {
-  --primary-ink: 274 97% 86%;
+html:has([data-theme="teal"]) {
+  --th-deep: 11 92 112;
+  --th-deeper: 7 62 78;
+  --th-darkest: 5 44 56;
+  --th-mid: 22 112 133;
+  --th-mid2: 38 130 150;
+  --th-glow: 18 122 142;
+  --th-link: 12 100 121;
+  --th-panel: 18 122 142;
+  --th-accent: 45 170 190;
+  --th-panel2: 45 170 190;
+  --primary-ink: 192 82% 26%;
+  --accent-foreground: 192 82% 26%;
+  --secondary: 194 84% 17%;
+  --brand-secondary: 192 82% 24%;
+  --brand-gradient: linear-gradient(135deg, hsl(192 82% 26%) 0%, hsl(194 84% 17%) 100%);
 }

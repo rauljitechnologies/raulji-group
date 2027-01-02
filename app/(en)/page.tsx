@@ -60,7 +60,7 @@ import { GuideCards } from "@/components/pages/service-kit";
 import { HOME_ANSWERS } from "@/lib/home-faqs";
 import { findCityBySlug } from "@/lib/city-index";
 import { SERVICES } from "@/lib/services";
-import { SITE, LEADERSHIP, telHref, mailHref, whatsappHref } from "@/lib/site";
+import { SITE, LEADERSHIP, telHref, mailHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, graph, homeServiceListSchema } from "@/lib/schema";
 import { H2, H2_DARK } from "@/lib/typography";
@@ -421,7 +421,7 @@ const HOME_GUIDES = [
 
 export default function HomePage() {
   return (
-    <div data-theme="blue" className="bg-white text-th-body">
+    <div className="bg-white text-th-body">
       <JsonLd data={graph(homeServiceListSchema(), faqSchema(HOME_ANSWERS))} />
 
       {/*
@@ -444,17 +444,10 @@ export default function HomePage() {
         facts={KEY_FACTS}
         services={HERO_SERVICES}
       >
-        <p className="max-w-[41rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
+        <p className="max-w-[36rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
           owners make informed decisions, set up the right structure, and move forward with
           clarity.
-        </p>
-        {/* Gujarat-first, India-wide (client instruction, 2026-12-19). "Filed
-            online" is limited to company and LLP incorporation on purpose. */}
-        <p className="-mt-3 max-w-[41rem] text-pretty text-[0.9375rem] leading-[1.65] text-th-on3">
-          Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
-          and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
-          can register without visiting us.
         </p>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
           <TrackedLink
@@ -475,31 +468,6 @@ export default function HomePage() {
             Explore Our Services
           </TrackedLink>
         </div>
-        <ul className="flex flex-wrap gap-x-7 gap-y-1 text-sm">
-          <li className="flex min-h-[2.25rem] items-center">
-            <TrackedLink
-              href={telHref}
-              event="phone_click"
-              params={{ label: "home_hero" }}
-              className="underline decoration-white/40 underline-offset-4 hover:text-white"
-            >
-              {SITE.phone.display}
-            </TrackedLink>
-          </li>
-          <li className="flex min-h-[2.25rem] items-center">
-            <TrackedLink
-              href={whatsappHref(
-                "Hi Raulji Group, I would like to book the free 15-minute structure consultation.",
-              )}
-              external
-              event="whatsapp_click"
-              params={{ label: "home_hero_consultation" }}
-              className="underline decoration-white/40 underline-offset-4 hover:text-white"
-            >
-              Free 15-minute structure consultation
-            </TrackedLink>
-          </li>
-        </ul>
       </HomeHero>
 
       {/* 3. Our companies. The two verified brands of the group. */}
