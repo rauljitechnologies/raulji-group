@@ -701,9 +701,10 @@ colour list.
 same day.** Colours are `th-*` tokens: the palettes are in `app/globals.css`, and a page
 picks one with `data-theme` on its root. Never write a hex colour into a page.
 
-- Homepage: `blue`, the brand navy and blue. Private Limited: `wine`. LLP: `violet`.
+- Homepage: `blue`, brand blue rather than navy since the client's second round. Private Limited: `wine`. LLP: `violet`.
   Every other page is green. The Hindi and Gujarati versions match.
-- The homepage hero has no photographs, at the client's request.
+- The homepage hero has a collage of three photographs and a photograph on each service
+  card. The client had them removed and then asked for them back the same day.
 - `PhotoBand` and `lib/page-photos.ts` add photographs to the pages that had few. They
   are licensed photographs already on the site. Captions name a subject and never claim
   that the people shown are the group's team or clients (rule 13).

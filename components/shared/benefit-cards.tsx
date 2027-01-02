@@ -1,11 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * "Why Raulji Group": drawn cards on green. From xl one is open, white and
+ * "Why Raulji Group": photograph cards. From xl one is open, white and
  * wide, and pressing another opens it. Below xl they are a swipeable row with
  * every card open. The wording of each is always in the HTML.
  */
@@ -14,7 +15,7 @@ export function BenefitCards({
   cards,
 }: {
   label: string;
-  cards: { title: string; body: string; tag: string; icon: React.ReactNode; lines: [string, string][] }[];
+  cards: { title: string; body: string; tag: string; icon: React.ReactNode; lines: [string, string][]; image: string }[];
 }) {
   const [active, setActive] = useState(0);
   return (
@@ -36,15 +37,28 @@ export function BenefitCards({
           >
             <div
               aria-hidden="true"
-              className={cn("flex flex-1 flex-col rounded-xl p-4", open ? "bg-th-tint" : "bg-th-darkest")}
+              className="relative isolate flex flex-1 flex-col overflow-hidden rounded-xl bg-th-darkest p-4 text-white"
             >
+              <Image
+                src={`/photos/${card.image}`}
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 30rem, 18rem"
+                className="-z-20 object-cover"
+              />
+              <span
+                className={cn(
+                  "absolute inset-0 -z-10",
+                  open ? "bg-[linear-gradient(0deg,rgb(var(--th-deeper)/.72),rgb(var(--th-deeper)/.3))]" : "bg-th-deeper/70",
+                )}
+              />
               <span className="flex items-center gap-3 text-[0.8125rem]">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-th-tint2 text-th-link">
                   {card.icon}
                 </span>
                 {card.tag}
               </span>
-              <span className="m-auto flex w-full max-w-[23rem] flex-col gap-2 pt-4">
+              <span className="mx-auto mt-auto flex w-full max-w-[23rem] flex-col gap-2 pt-4">
                 {card.lines.map(([name, state]) => (
                   <span
                     key={name}

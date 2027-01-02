@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
+import { Illustration } from "@/components/shared/illustrations";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { PROFESSIONAL_FEE, SERVICES } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
@@ -86,11 +87,14 @@ export function StructureFeeTable() {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.slug} className="border-t border-th-line align-top">
+              <tr key={row.slug} className="border-t border-th-line align-middle">
                 <th scope="row" className="px-5 py-5 text-left font-bold text-th-ink">
-                  <Link href={row.path} className="hover:text-th-link hover:underline">
-                    {row.name}
-                  </Link>
+                  <span className="flex items-center gap-4">
+                    <Illustration name={row.slug} className="hidden w-28 shrink-0 rounded-lg lg:block" />
+                    <Link href={row.path} className="hover:text-th-link hover:underline">
+                      {row.name}
+                    </Link>
+                  </span>
                 </th>
                 <td className="px-5 py-5 leading-[1.6]">{row.bestFor}</td>
                 <td className="whitespace-nowrap px-5 py-5">{row.time}</td>
@@ -107,7 +111,8 @@ export function StructureFeeTable() {
       {/* Mobile: one card per structure, same data, no horizontal scroll. */}
       <ul className="flex flex-col gap-4 md:hidden">
         {rows.map((row) => (
-          <li key={row.slug} className="rounded-[1.125rem] border border-th-line bg-white p-5">
+          <li key={row.slug} className="overflow-hidden rounded-[1.125rem] border border-th-line bg-white p-5 pt-0">
+            <Illustration name={row.slug} className="-mx-5 mb-5 w-[calc(100%+2.5rem)] rounded-none" />
             <h3 className="text-lg font-bold text-th-ink">
               <Link href={row.path} className="hover:text-th-link hover:underline">
                 {row.name}

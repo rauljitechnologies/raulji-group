@@ -62,6 +62,14 @@ const PHOTOS: Record<PageImage, StaticImageData> = {
   meeting,
 };
 
+/** The homepage hero cards: consulting, registration, GST, insurance. */
+const HERO_IMAGES = [
+  "services/business-consulting-structure-options.webp",
+  "services-hub/registration.webp",
+  "services/gst-registration-gstin-on-laptop.webp",
+  "services/insurance-advisory.webp",
+];
+
 const STRUCTURE_BAND: Record<string, { file: string }[]> = {
   "/services/": [
     { file: "services/business-consulting-strategy-discussion.webp" },
@@ -275,6 +283,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             body,
             href: localePath(href ?? "/services/", locale),
             icon: [Compass, Layers, FileText, ShieldCheck][i] ?? Layers,
+            image: HERO_IMAGES[i % HERO_IMAGES.length] ?? "home-consulting.webp",
           }))}
         >
           <p className="max-w-[34rem] text-pretty text-lg leading-[1.75]">{page.lead}</p>

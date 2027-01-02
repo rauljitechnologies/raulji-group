@@ -53,6 +53,8 @@ import { StructureFeeTable } from "@/components/shared/structure-fee-table";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { Testimonials } from "@/components/shared/testimonials";
 import { JsonLd } from "@/components/ui/json-ld";
+import { Illustration } from "@/components/shared/illustrations";
+import { CITY_CARD_PHOTOS } from "@/lib/city-photos";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import { GuideCards } from "@/components/pages/service-kit";
 import { HOME_ANSWERS } from "@/lib/home-faqs";
@@ -153,24 +155,28 @@ const HERO_SERVICES = [
     title: "Business Consulting",
     body: "Which structure fits, and what has to be in place before anything is filed.",
     href: "/services/business-consulting/",
+    image: "services/business-consulting-structure-options.webp",
     icon: Compass,
   },
   {
     title: "Business Registration",
     body: "Private Limited, LLP, Partnership or Proprietorship: eligibility, documents, process and cost.",
     href: "/services/business-registration/",
+    image: "services-hub/registration.webp",
     icon: Building2,
   },
   {
     title: "Annual Compliance",
     body: "Annual filings for Private Limited companies and LLPs.",
     href: "/services/pvt-compliance/",
+    image: "services/private-limited-compliance.webp",
     icon: ClipboardList,
   },
   {
     title: "Insurance Services",
     body: "Business and personal cover, arranged with the insurer.",
     href: "/services/insurance/",
+    image: "services/insurance-advisory.webp",
     icon: ShieldCheck,
   },
 ];
@@ -335,9 +341,10 @@ const STEPS = [
  * reader can hold us to afterwards: no client counts, ratings, awards or
  * "most trusted" (master rule 13).
  */
-const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; lines: [string, string][] }[] = [
+const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; image: string; lines: [string, string][] }[] = [
   {
     title: "Clear guidance",
+    image: "services/business-consulting-registration-explained.webp",
     body: "If a proprietorship is genuinely right for you, we will say so rather than sell you a company.",
     icon: Compass,
     tag: "Structure",
@@ -345,6 +352,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "A structured process",
+    image: "services/business-consulting-growth-planning.webp",
     body: "You know what happens from the first conversation through to filing.",
     icon: ClipboardList,
     tag: "Process",
@@ -352,6 +360,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "Transparent fees",
+    image: "services/proprietorship-business-planning-finances.webp",
     body: "Our fee and the expected government fees are set out before any filing begins.",
     icon: Scale,
     tag: "Written quote",
@@ -359,6 +368,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "Straight about our remit",
+    image: "services/llp-professional-services-partners.webp",
     body: "Where a matter needs an advocate, CA or CS, we say so and coordinate.",
     icon: Check,
     tag: "Remit",
@@ -366,6 +376,7 @@ const WHY_US: { title: string; body: string; icon: LucideIcon; tag: string; line
   },
   {
     title: "Long-term relationships",
+    image: "registration/enquiry.webp",
     body: "The same team stays with you after registration, into compliance and growth.",
     icon: Handshake,
     tag: "After filing",
@@ -464,7 +475,7 @@ export default function HomePage() {
             Explore Our Services
           </TrackedLink>
         </div>
-        <ul className="flex flex-wrap justify-center gap-x-7 gap-y-1 text-sm">
+        <ul className="flex flex-wrap gap-x-7 gap-y-1 text-sm">
           <li className="flex min-h-[2.25rem] items-center">
             <TrackedLink
               href={telHref}
@@ -558,9 +569,15 @@ export default function HomePage() {
       {/* 4. What people arrive asking, each to the page that answers it. */}
       <section aria-labelledby="ask-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
-          <div className="mx-auto flex max-w-[44rem] flex-col items-center gap-4 text-center">
-            <h2 id="ask-h" className={H2}>What brings you to us?</h2>
-            <p className="text-pretty text-base/[1.7]">Most first conversations start with a question rather than a service name. Pick the one that sounds like yours.</p>
+          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <div className="flex max-w-[36rem] flex-col gap-4">
+              <h2 id="ask-h" className={H2}>What brings you to us?</h2>
+              <p className="text-pretty text-base/[1.7]">
+                Most first conversations start with a question rather than a service name. Pick the
+                one that sounds like yours.
+              </p>
+            </div>
+            <Illustration name="questions" />
           </div>
           <ul className="mx-auto flex max-w-[70rem] flex-wrap justify-center gap-3 sm:gap-4">
             {QUESTIONS.map((question, i) => (
@@ -695,7 +712,10 @@ export default function HomePage() {
             registering for GST are different things, and plenty of businesses
             need the second before, or without, the first.
           */}
-          <p className="max-w-3xl text-base/[1.7] leading-[1.7]">
+          <div className="grid items-center gap-6 rounded-[1.125rem] bg-th-tint p-4 sm:p-6 md:grid-cols-[1fr_1.3fr] md:gap-10">
+            <Illustration name="truck" className="bg-white" />
+            <div className="px-2 pb-3 md:px-0 md:pb-0">
+          <p className="text-base/[1.75] sm:text-lg/[1.7]">
             Registering a business is not the same as registering for GST.{" "}
             <TrackedLink
               href="/services/gst-registration/"
@@ -708,6 +728,8 @@ export default function HomePage() {
             is a tax registration, handled separately, and it is compulsory from the first sale for
             anyone supplying goods to another state.
           </p>
+            </div>
+          </div>
           <p className="max-w-3xl text-sm/[1.625] leading-relaxed text-th-muted">
             Company and LLP incorporation is filed with the Registrar of Companies under the
             Ministry of Corporate Affairs. Current forms, fees and rules are published at{" "}
@@ -763,12 +785,12 @@ export default function HomePage() {
                 id={group.id}
                 className="scroll-mt-32 rounded-[1.125rem] border border-th-tint2 bg-th-tint p-4 sm:p-6"
               >
-                <div className="grid items-center gap-5 pb-5 sm:grid-cols-2 sm:gap-8">
+                <div className="grid items-center gap-5 pb-5 sm:grid-cols-[1fr_1.35fr] sm:gap-8">
                   <div className="flex flex-col gap-2 sm:pl-1">
                     <h3 className="text-2xl/[1.25] font-semibold tracking-[-0.025em] text-th-ink">{group.title}</h3>
                     <p className="text-[0.9375rem] leading-[1.6]">{group.body}</p>
                   </div>
-                  <div className="relative h-44 overflow-hidden rounded-xl sm:h-48">
+                  <div className="group relative h-48 overflow-hidden rounded-xl sm:h-60">
                     <Image
                       src={group.image}
                       alt=""
@@ -985,28 +1007,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <div>
-              <p className="text-sm font-semibold text-th-on">
-                Key Gujarat hubs
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {HOME_HUBS.map((city) => (
-                  <li key={city.slug}>
-                    <TrackedLink
-                      href={`/${city.slug}/`}
-                      event="city_page_click"
-                      params={{ city: city.name, label: "home_presence" }}
-                      className="inline-flex min-h-[2.5rem] items-center btn-pill border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-th-accent hover:text-th-glow-text"
-                    >
-                      {city.name}
-                      {city.slug === "vadodara" ? (
-                        <span className="ml-1.5 text-xs font-semibold text-th-glow-text">HQ</span>
-                      ) : null}
-                    </TrackedLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <TrackedLink
                 href="/gujarat/"
@@ -1046,6 +1046,44 @@ export default function HomePage() {
             />
           </div>
         </div>
+        <div className={`${CONTAINER} mt-12 md:mt-16`}>
+          <h3 className="text-lg font-semibold text-white">Key Gujarat hubs</h3>
+          <ul className="no-scrollbar -mx-5 mt-5 flex snap-x gap-3 overflow-x-auto scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-7 lg:px-0">
+            {HOME_HUBS.map((city) => {
+              const photo = CITY_CARD_PHOTOS[city.slug];
+              return (
+                <li key={city.slug} className="w-[10.5rem] shrink-0 snap-start lg:w-auto">
+                  <TrackedLink
+                    href={`/${city.slug}/`}
+                    event="city_page_click"
+                    params={{ city: city.name, label: "home_presence" }}
+                    className="group relative isolate flex h-56 items-end overflow-hidden rounded-[1.125rem] bg-th-deep p-4 font-semibold text-white"
+                  >
+                    {photo ? (
+                      <Image
+                        src={photo.src}
+                        alt=""
+                        fill
+                        sizes="12rem"
+                        className="photo-zoom -z-20 object-cover"
+                      />
+                    ) : null}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(var(--th-deeper)/.94)_8%,rgb(var(--th-deeper)/0)_65%)]"
+                    />
+                    <span>
+                      {city.name}
+                      {city.slug === "vadodara" ? (
+                        <span className="block text-xs font-semibold text-th-glow-text">Headquarters</span>
+                      ) : null}
+                    </span>
+                  </TrackedLink>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </section>
 
       {/* 12. Insights, with three short answers (the FAQPage schema source). */}
@@ -1078,9 +1116,20 @@ export default function HomePage() {
               screens. The text stays in the HTML, which the FAQPage schema
               requires. */}
           <div className="grid gap-6 border-t border-th-line pt-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
-            <h3 className="text-2xl font-bold tracking-[-0.015em] text-th-ink">
-              Asked before anything is filed
-            </h3>
+            <div className="flex flex-col gap-6">
+              <h3 className="text-2xl font-bold tracking-[-0.015em] text-th-ink">
+                Asked before anything is filed
+              </h3>
+              <div className="relative h-60 overflow-hidden rounded-[1.125rem] bg-th-mid2 lg:h-auto lg:min-h-[18rem] lg:flex-1">
+                <Image
+                  src="/photos/services/business-consulting-strategy-discussion.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 26rem, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
             <FaqAccordion faqs={HOME_ANSWERS} idPrefix="home-faq" className="mx-0 max-w-none" />
           </div>
           <p className="text-sm">
@@ -1102,7 +1151,7 @@ export default function HomePage() {
             alt=""
             fill
             sizes="(min-width: 1240px) 1240px, 100vw"
-            className="object-cover opacity-[0.12]"
+            className="object-cover opacity-25"
           />
           <div className="relative grid items-start gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
             <div className="flex flex-col gap-[1.125rem] pt-2">
