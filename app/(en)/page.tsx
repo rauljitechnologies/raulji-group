@@ -3,8 +3,8 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpen,
   Briefcase,
+  Building2,
   Check,
   ClipboardList,
   Code2,
@@ -33,8 +33,6 @@ import companyTechPhoto from "@/public/photos/home-companyTech.webp";
 import consultingPhoto from "@/public/photos/home-consulting.webp";
 import ctaPhoto from "@/public/photos/cities/vadodara/palace-domes.webp";
 import structuresPhoto from "@/public/photos/services-hub/structures.webp";
-import compliancePhoto from "@/public/photos/services-hub/llp-compliance.webp";
-import insurancePhoto from "@/public/photos/registration/enquiry.webp";
 import understandPhoto from "@/public/photos/services-hub/registration.webp";
 import advisePhoto from "@/public/photos/services-hub/consulting.webp";
 import preparePhoto from "@/public/photos/city-services/documents.webp";
@@ -56,7 +54,7 @@ import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { Testimonials } from "@/components/shared/testimonials";
 import { JsonLd } from "@/components/ui/json-ld";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
-import { getArticle } from "@/lib/blog";
+import { GuideCards } from "@/components/pages/service-kit";
 import { HOME_ANSWERS } from "@/lib/home-faqs";
 import { findCityBySlug } from "@/lib/city-index";
 import { SERVICES } from "@/lib/services";
@@ -133,11 +131,11 @@ export const metadata = pageMeta({
  */
 
 /* Colours from the design, all inside the brand palette (master rule 24). */
-const EYEBROW = "text-base font-semibold text-[#004c3f]";
+const EYEBROW = "text-base font-semibold text-th-link";
 const BTN_DARK =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#004c3f] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#00382e]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-th-deep px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-th-deeper";
 const BTN_WHITE =
-  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#0e211c] transition-colors hover:bg-[#e6f1d8]";
+  "inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-th-ink transition-colors hover:bg-th-tint";
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-14 md:py-20 lg:py-28";
 
@@ -149,39 +147,31 @@ const KEY_FACTS = [
   { value: "Two brands", label: "Consulting and technology", icon: Layers },
 ];
 
-/** The four parts of the group, over the hero photograph. */
-const STAGE = [
+/** The four parts of the group. */
+const HERO_SERVICES = [
   {
-    tab: "Consulting",
-    title: "Decide before you file",
+    title: "Business Consulting",
     body: "Which structure fits, and what has to be in place before anything is filed.",
-    image: advisePhoto,
     href: "/services/business-consulting/",
-    cta: "Explore Consulting",
+    icon: Compass,
   },
   {
-    tab: "Registration",
-    title: "Four structures, explained",
+    title: "Business Registration",
     body: "Private Limited, LLP, Partnership or Proprietorship: eligibility, documents, process and cost.",
-    image: understandPhoto,
     href: "/services/business-registration/",
-    cta: "Explore Registration",
+    icon: Building2,
   },
   {
-    tab: "Compliance",
-    title: "Annual filings, prepared and filed",
+    title: "Annual Compliance",
     body: "Annual filings for Private Limited companies and LLPs.",
-    image: compliancePhoto,
     href: "/services/pvt-compliance/",
-    cta: "Explore Compliance",
+    icon: ClipboardList,
   },
   {
-    tab: "Insurance",
-    title: "Cover arranged with the insurer",
+    title: "Insurance Services",
     body: "Business and personal cover, arranged with the insurer.",
-    image: insurancePhoto,
     href: "/services/insurance/",
-    cta: "Explore Insurance",
+    icon: ShieldCheck,
   },
 ];
 
@@ -416,13 +406,11 @@ const HOME_GUIDES = [
   "how-to-choose-business-structure-india",
   "private-limited-company-vs-llp",
   "starting-business-gujarat-registration-guide",
-]
-  .map((slug) => getArticle(slug))
-  .filter((article): article is NonNullable<typeof article> => article !== null);
+];
 
 export default function HomePage() {
   return (
-    <div className="bg-white text-[#47554f]">
+    <div data-theme="blue" className="bg-white text-th-body">
       <JsonLd data={graph(homeServiceListSchema(), faqSchema(HOME_ANSWERS))} />
 
       {/*
@@ -438,13 +426,12 @@ export default function HomePage() {
         heading="Business Consulting & Registration Services for Entrepreneurs in India"
         brandLine={
           <>
-            {SITE.taglineParts[0]} <span className="text-[#b9d87c]">{SITE.taglineParts[1]}</span>
+            {SITE.taglineParts[0]} <span className="text-th-glow-text">{SITE.taglineParts[1]}</span>
           </>
         }
-        photoAlt="Glass corporate office towers seen from street level against the sky"
         factsLabel="Key facts"
         facts={KEY_FACTS}
-        stage={{ label: "Parts of the group", items: STAGE }}
+        services={HERO_SERVICES}
       >
         <p className="max-w-[41rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
@@ -453,7 +440,7 @@ export default function HomePage() {
         </p>
         {/* Gujarat-first, India-wide (client instruction, 2026-12-19). "Filed
             online" is limited to company and LLP incorporation on purpose. */}
-        <p className="-mt-3 max-w-[41rem] text-pretty text-[0.9375rem] leading-[1.65] text-[#a9c6bc]">
+        <p className="-mt-3 max-w-[41rem] text-pretty text-[0.9375rem] leading-[1.65] text-th-on3">
           Based in Vadodara and working across Gujarat, from Ahmedabad, Surat and Rajkot to Anand
           and Godhra. Company and LLP incorporation is filed online, so founders in any Indian state
           can register without visiting us.
@@ -516,7 +503,7 @@ export default function HomePage() {
               part of the group to speak to for a useful answer.
             </p>
           </div>
-          <div className="rounded-[1.125rem] bg-[#6f9f48] bg-[linear-gradient(120deg,#5d8b3c,#7fae55)] p-4 sm:p-8 lg:pb-12">
+          <div className="rounded-[1.125rem] bg-th-panel bg-[linear-gradient(120deg,rgb(var(--th-panel)),rgb(var(--th-panel2)))] p-4 sm:p-8 lg:pb-12">
             <HomeTabs
               label="Our companies"
               variant="brands"
@@ -527,10 +514,10 @@ export default function HomePage() {
                   <article className="mx-auto grid max-w-[75rem] gap-6 rounded-[1.125rem] bg-white p-5 sm:p-7 lg:grid-cols-[5fr_6fr] lg:gap-12 lg:pl-10">
                     <div className="flex flex-col items-start justify-center gap-4 lg:py-4">
                       <p className="flex items-center gap-2.5 text-sm">
-                        <span aria-hidden="true" className="h-2 w-2 bg-[#6f9f48]" />
+                        <span aria-hidden="true" className="h-2 w-2 bg-th-panel" />
                         {c.category}
                       </p>
-                      <h3 className="text-2xl/[1.25] font-bold tracking-[-0.02em] text-[#0e211c]">{c.name}</h3>
+                      <h3 className="text-2xl/[1.25] font-bold tracking-[-0.02em] text-th-ink">{c.name}</h3>
                       <p className="text-pretty text-base/[1.7]">{c.body}</p>
                       {c.external ? (
                         <TrackedLink
@@ -569,7 +556,7 @@ export default function HomePage() {
       </section>
 
       {/* 4. What people arrive asking, each to the page that answers it. */}
-      <section aria-labelledby="ask-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="ask-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <div className="mx-auto flex max-w-[44rem] flex-col items-center gap-4 text-center">
             <h2 id="ask-h" className={H2}>What brings you to us?</h2>
@@ -580,13 +567,13 @@ export default function HomePage() {
               <li key={question.text} className="flex max-w-full items-end gap-2.5">
                 <Link
                   href={question.href}
-                  className={`group flex min-w-0 flex-col gap-1 rounded-2xl border px-5 py-3.5 text-[0.9375rem]/[1.4] font-medium text-[#0e211c] transition-colors sm:text-base/[1.4] ${
+                  className={`group flex min-w-0 flex-col gap-1 rounded-2xl border px-5 py-3.5 text-[0.9375rem]/[1.4] font-medium text-th-ink transition-colors sm:text-base/[1.4] ${
                     i % 4 === 1 || i % 4 === 2
-                      ? "rounded-br-[4px] border-[#95bf47] bg-[#95bf47] hover:bg-[#a6cc5c]"
-                      : "rounded-br-[4px] border-[#dce6d8] bg-white hover:border-[#004c3f]"
+                      ? "rounded-br-[4px] border-th-accent bg-th-accent hover:bg-th-accent"
+                      : "rounded-br-[4px] border-th-line bg-white hover:border-th-deep"
                   }`}
                 >
-                  <span className={`text-xs font-normal ${i % 4 === 1 || i % 4 === 2 ? "" : "text-[#55635c]"}`}>
+                  <span className={`text-xs font-normal ${i % 4 === 1 || i % 4 === 2 ? "" : "text-th-muted"}`}>
                     {question.who}
                   </span>
                   <span className="flex items-center gap-3">
@@ -599,7 +586,7 @@ export default function HomePage() {
                 </Link>
                 <span
                   aria-hidden="true"
-                  className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#d9e8cc] text-[#004c3f] sm:flex"
+                  className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-th-tint2 text-th-link sm:flex"
                 >
                   <User className="h-4 w-4" />
                 </span>
@@ -610,7 +597,7 @@ export default function HomePage() {
       </section>
 
       {/* 5. Why Raulji Group. */}
-      <section id="why" aria-labelledby="why-h" className={`overflow-hidden bg-[linear-gradient(60deg,#004c3f_60%,#1f6a3d)] text-[#cfe3dc] ${SECTION}`}>
+      <section id="why" aria-labelledby="why-h" className={`overflow-hidden bg-[linear-gradient(60deg,rgb(var(--th-deep))_60%,rgb(var(--th-glow)))] text-th-on ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <div className="flex max-w-[40rem] flex-col gap-4">
@@ -669,7 +656,7 @@ export default function HomePage() {
                     href={service.path}
                     event="service_card_click"
                     params={{ label: `home_${service.slug}` }}
-                    className="group relative isolate flex h-[20rem] flex-col justify-end gap-2 overflow-hidden rounded-[1.125rem] bg-[#00382e] p-6 text-white lg:h-[28rem]"
+                    className="group relative isolate flex h-[20rem] flex-col justify-end gap-2 overflow-hidden rounded-[1.125rem] bg-th-deeper p-6 text-white lg:h-[28rem]"
                   >
                     {summary ? (
                       <Image
@@ -682,17 +669,17 @@ export default function HomePage() {
                     ) : null}
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(0,40,32,.95)_10%,rgba(0,40,32,.6)_45%,rgba(0,40,32,0)_80%)]"
+                      className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgb(var(--th-deeper)/.95)_10%,rgb(var(--th-deeper)/.6)_45%,rgb(var(--th-deeper)/0)_80%)]"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#004c3f] transition-transform group-hover:translate-x-1"
+                      className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-th-link transition-transform group-hover:translate-x-1"
                     >
                       <ArrowRight className="h-4 w-4" />
                     </span>
                     <h3 className="text-lg/[1.3] font-semibold text-white">{service.name}</h3>
                     {summary ? (
-                      <p className="text-[0.9375rem] leading-[1.55] text-[#d9e9e3]">{summary.body}</p>
+                      <p className="text-[0.9375rem] leading-[1.55] text-th-on2">{summary.body}</p>
                     ) : null}
                   </TrackedLink>
                 </li>
@@ -714,27 +701,27 @@ export default function HomePage() {
               href="/services/gst-registration/"
               event="service_card_click"
               params={{ label: "home_gst_registration" }}
-              className="font-semibold text-[#004c3f] hover:underline"
+              className="font-semibold text-th-link hover:underline"
             >
               GST registration and the GST certificate
             </TrackedLink>{" "}
             is a tax registration, handled separately, and it is compulsory from the first sale for
             anyone supplying goods to another state.
           </p>
-          <p className="max-w-3xl text-sm/[1.625] leading-relaxed text-[#55635c]">
+          <p className="max-w-3xl text-sm/[1.625] leading-relaxed text-th-muted">
             Company and LLP incorporation is filed with the Registrar of Companies under the
             Ministry of Corporate Affairs. Current forms, fees and rules are published at{" "}
             <a
               href="https://www.mca.gov.in/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#004c3f] hover:underline"
+              className="font-semibold text-th-link hover:underline"
             >
               mca.gov.in
             </a>
             . Raulji Group prepares and files these applications on your behalf and is not a
             government body.{" "}
-            <Link href="/compare/" className="font-semibold text-[#004c3f] hover:underline">
+            <Link href="/compare/" className="font-semibold text-th-link hover:underline">
               Compare all four structures
             </Link>
             .
@@ -743,7 +730,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. Everything the group does, in four groups. Consulting leads (master rule 8). */}
-      <section id="services" aria-labelledby="svc-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section id="services" aria-labelledby="svc-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-14`}>
           <div className="flex max-w-[42rem] flex-col gap-4 lg:col-start-2">
             <h2 id="svc-h" className={H2}>
@@ -756,12 +743,12 @@ export default function HomePage() {
             </p>
           </div>
           <nav aria-label="Service groups" className="hidden lg:block">
-            <ul className="sticky top-32 flex flex-col border-l border-[#c9d8c6]">
+            <ul className="sticky top-32 flex flex-col border-l border-th-line2">
               {SERVICE_GROUPS.map((group) => (
                 <li key={group.id}>
                   <a
                     href={`#${group.id}`}
-                    className="-ml-px flex min-h-[2.75rem] items-center border-l-2 border-transparent pl-5 text-base font-medium text-[#47554f] transition-colors hover:border-[#004c3f] hover:text-[#0e211c]"
+                    className="-ml-px flex min-h-[2.75rem] items-center border-l-2 border-transparent pl-5 text-base font-medium text-th-body transition-colors hover:border-th-deep hover:text-th-ink"
                   >
                     {group.title}
                   </a>
@@ -774,11 +761,11 @@ export default function HomePage() {
               <div
                 key={group.id}
                 id={group.id}
-                className="scroll-mt-32 rounded-[1.125rem] border border-[#d9e8cc] bg-[#e6f1d8] p-4 sm:p-6"
+                className="scroll-mt-32 rounded-[1.125rem] border border-th-tint2 bg-th-tint p-4 sm:p-6"
               >
                 <div className="grid items-center gap-5 pb-5 sm:grid-cols-2 sm:gap-8">
                   <div className="flex flex-col gap-2 sm:pl-1">
-                    <h3 className="text-2xl/[1.25] font-semibold tracking-[-0.025em] text-[#0e211c]">{group.title}</h3>
+                    <h3 className="text-2xl/[1.25] font-semibold tracking-[-0.025em] text-th-ink">{group.title}</h3>
                     <p className="text-[0.9375rem] leading-[1.6]">{group.body}</p>
                   </div>
                   <div className="relative h-44 overflow-hidden rounded-xl sm:h-48">
@@ -791,27 +778,27 @@ export default function HomePage() {
                     />
                   </div>
                 </div>
-                <ul className="flex flex-wrap gap-px overflow-hidden rounded-xl border border-[#dce6d8] bg-[#dce6d8]">
+                <ul className="flex flex-wrap gap-px overflow-hidden rounded-xl border border-th-line bg-th-line">
                   {group.items.map(({ label, body, href, icon: Icon, external }) => {
                     const inner = (
                       <>
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-[#d9e8cc] text-[#004c3f]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-th-tint2 text-th-link">
                           <Icon className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.7} aria-hidden="true" />
                         </span>
                         <span className="flex min-w-0 flex-1 flex-col gap-1">
-                          <span className="flex items-start justify-between gap-2 text-base/[1.35] font-medium text-[#0e211c]">
+                          <span className="flex items-start justify-between gap-2 text-base/[1.35] font-medium text-th-ink">
                             {label}
                             {external ? (
-                              <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#004c3f]" aria-hidden="true" />
+                              <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-th-link" aria-hidden="true" />
                             ) : (
-                              <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-[#004c3f]" aria-hidden="true" />
+                              <ArrowRight className="mt-0.5 h-4 w-4 shrink-0 text-th-link" aria-hidden="true" />
                             )}
                           </span>
                           {body ? <span className="text-sm/[1.55]">{body}</span> : null}
                         </span>
                       </>
                     );
-                    const cls = "flex h-full gap-3.5 p-5 transition-colors hover:bg-[#f7faf3]";
+                    const cls = "flex h-full gap-3.5 p-5 transition-colors hover:bg-th-mist";
                     return (
                       <li key={label} className="min-w-full flex-1 bg-white sm:min-w-[40%] xl:min-w-[30%]">
                         {external ? (
@@ -847,20 +834,20 @@ export default function HomePage() {
               key: step.tab,
               tab: (
                 <>
-                  <span className="flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full border border-[#d9e8cc] bg-[#e6f1d8] text-lg font-medium text-[#0e211c] group-aria-selected/tab:border-[#004c3f] group-aria-selected/tab:bg-[#004c3f] group-aria-selected/tab:text-white">
+                  <span className="flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full border border-th-tint2 bg-th-tint text-lg font-medium text-th-ink group-aria-selected/tab:border-th-deep group-aria-selected/tab:bg-th-deep group-aria-selected/tab:text-white">
                     0{i + 1}
                   </span>
-                  <span className="text-base/[1.3] font-semibold text-[#0e211c]">{step.tab}</span>
+                  <span className="text-base/[1.3] font-semibold text-th-ink">{step.tab}</span>
                 </>
               ),
               panel: (
                 <div className="grid gap-4 md:grid-cols-[5fr_8fr]">
-                  <div className="flex flex-col justify-between gap-10 rounded-[1.125rem] bg-[#004c3f] p-7 text-[#cfe3dc] sm:p-10">
+                  <div className="flex flex-col justify-between gap-10 rounded-[1.125rem] bg-th-deep p-7 text-th-on sm:p-10">
                     <h3 className="text-balance text-2xl/[1.25] font-semibold tracking-[-0.025em] text-white">
                       {step.title}
                     </h3>
                     <div className="border-t border-white/[0.16] pt-5">
-                      <p className="text-sm font-semibold text-[#b9d87c]">
+                      <p className="text-sm font-semibold text-th-glow-text">
                         Step {i + 1} of {STEPS.length}
                       </p>
                       <p className="mt-2 text-base/[1.7]">{step.body}</p>
@@ -882,7 +869,7 @@ export default function HomePage() {
           {/* Only the two structures with a published range in working days get a bar. */}
           <div className="flex flex-col gap-3">
             <TimelineBars slugs={["pvt-registration", "llp-registration"]} />
-            <p className="text-sm text-[#55635c]">
+            <p className="text-sm text-th-muted">
               Estimates from receipt of complete documents, not a commitment. The authority decides
               when an application is approved.
             </p>
@@ -896,12 +883,12 @@ export default function HomePage() {
         (CLAUDE.md rule 12). Compact by design; the detail stays on each
         service page and on /compare/.
       */}
-      <section id="structure-fees" aria-labelledby="fees-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section id="structure-fees" aria-labelledby="fees-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>Structures at a Glance</p>
             <h2 id="fees-h" className={H2}>
-              Timelines and <span className="text-[#004c3f]">Starting Fees</span>
+              Timelines and <span className="text-th-link">Starting Fees</span>
             </h2>
             <p className="text-pretty text-base/[1.7] leading-[1.7]">
               A quick view of who each structure suits, how long it usually takes and where our
@@ -920,7 +907,7 @@ export default function HomePage() {
       <section aria-labelledby="lead-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
         <div className="mx-auto grid max-w-[1328px] items-center gap-10 pt-14 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16 md:pt-20">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[25rem]">
-            <div className="relative h-full w-full overflow-hidden rounded-[1.125rem] bg-[#004c3f]">
+            <div className="relative h-full w-full overflow-hidden rounded-[1.125rem] bg-th-deep">
               <Image
                 src={LEADERSHIP.chairman.photo}
                 alt={`${LEADERSHIP.chairman.name}, ${LEADERSHIP.chairman.roles[0]}`}
@@ -934,27 +921,27 @@ export default function HomePage() {
             <p className={EYEBROW}>Leadership</p>
             <h2
               id="lead-h"
-              className="text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.045em] text-[#0e211c] sm:text-[2.75rem] lg:text-[3.25rem]"
+              className="text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.045em] text-th-ink sm:text-[2.75rem] lg:text-[3.25rem]"
             >
               Leadership Built on Relationships.{" "}
-              <span className="text-[#004c3f]">Trust Built for the Long Term.</span>
+              <span className="text-th-link">Trust Built for the Long Term.</span>
             </h2>
             <p className="max-w-[37.5rem] text-pretty text-[1.0625rem] leading-[1.75]">
               Every engagement starts with understanding the person behind the business. Raulji
               Group is built to stay with a business beyond its first registration, into compliance
               and each stage of growth that follows.
             </p>
-            <div className="flex max-w-[37.5rem] items-center gap-4 border-t border-[#dce6d8] pt-5">
-              <span className="h-0.5 w-10 shrink-0 bg-[#95bf47]" aria-hidden="true" />
+            <div className="flex max-w-[37.5rem] items-center gap-4 border-t border-th-line pt-5">
+              <span className="h-0.5 w-10 shrink-0 bg-th-accent" aria-hidden="true" />
               <p className="text-[0.9375rem]">
-                <strong className="block text-[1.0625rem] font-bold text-[#0e211c]">
+                <strong className="block text-[1.0625rem] font-bold text-th-ink">
                   {LEADERSHIP.chairman.name}
                 </strong>
                 {LEADERSHIP.chairman.roles[0]}
               </p>
               <Link
                 href="/about/"
-                className="ml-auto inline-flex min-h-[2.75rem] items-center gap-1.5 text-sm font-semibold text-[#0e211c] hover:text-[#004c3f]"
+                className="ml-auto inline-flex min-h-[2.75rem] items-center gap-1.5 text-sm font-semibold text-th-ink hover:text-th-link"
               >
                 About Us
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -969,10 +956,10 @@ export default function HomePage() {
       <Testimonials sectionClass={SECTION} containerClass={CONTAINER} eyebrowClass={EYEBROW} />
 
       {/* 11. Presence. Gujarat as the home market, India-wide positioning. */}
-      <section aria-labelledby="pres-h" className={`overflow-hidden bg-[#00382e] text-white ${SECTION}`}>
+      <section aria-labelledby="pres-h" className={`overflow-hidden bg-th-deeper text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-2 lg:gap-16`}>
           <div className="flex flex-col gap-5">
-            <p className="text-base font-semibold text-[#b9d87c]">
+            <p className="text-base font-semibold text-th-glow-text">
               Where We Work
             </p>
             <h2
@@ -980,9 +967,9 @@ export default function HomePage() {
               className="text-[1.875rem] text-white font-medium leading-[1.14] tracking-[-0.04em] sm:text-4xl/[1.12] lg:text-[2.75rem]"
             >
               Serving Businesses{" "}
-              <span className="block text-[#b9d87c]">Across Gujarat &amp; India.</span>
+              <span className="block text-th-glow-text">Across Gujarat &amp; India.</span>
             </h2>
-            <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-[#cfe3dc]">
+            <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] text-th-on">
               Company and LLP incorporation is filed online, so founders in any Indian state can
               register without visiting us. Gujarat is the market we know best, and we work with
               businesses across India from our base in {SITE.locality}.
@@ -993,13 +980,13 @@ export default function HomePage() {
                   key={label}
                   className="flex items-center gap-3.5 border-b border-white/[0.12] py-4 text-[0.9375rem] font-medium"
                 >
-                  <Icon className="h-5 w-5 shrink-0 text-[#95bf47]" strokeWidth={1.6} aria-hidden="true" />
+                  <Icon className="h-5 w-5 shrink-0 text-th-accent" strokeWidth={1.6} aria-hidden="true" />
                   {label}
                 </li>
               ))}
             </ul>
             <div>
-              <p className="text-sm font-semibold text-[#cfe3dc]">
+              <p className="text-sm font-semibold text-th-on">
                 Key Gujarat hubs
               </p>
               <ul className="mt-3 flex flex-wrap gap-2">
@@ -1009,11 +996,11 @@ export default function HomePage() {
                       href={`/${city.slug}/`}
                       event="city_page_click"
                       params={{ city: city.name, label: "home_presence" }}
-                      className="inline-flex min-h-[2.5rem] items-center btn-pill border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-[#95bf47] hover:text-[#b9d87c]"
+                      className="inline-flex min-h-[2.5rem] items-center btn-pill border border-white/20 px-3.5 text-sm font-medium text-white transition-colors hover:border-th-accent hover:text-th-glow-text"
                     >
                       {city.name}
                       {city.slug === "vadodara" ? (
-                        <span className="ml-1.5 text-xs font-semibold text-[#b9d87c]">HQ</span>
+                        <span className="ml-1.5 text-xs font-semibold text-th-glow-text">HQ</span>
                       ) : null}
                     </TrackedLink>
                   </li>
@@ -1025,7 +1012,7 @@ export default function HomePage() {
                 href="/gujarat/"
                 event="gujarat_page_click"
                 params={{ label: "home_presence" }}
-                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-[#0e211c] transition-colors hover:bg-[#e6f1d8]"
+                className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-semibold text-th-ink transition-colors hover:bg-th-tint"
               >
                 Business Support in Gujarat
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1049,7 +1036,7 @@ export default function HomePage() {
                 loads, lazy loading, and real alt text. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/maps/india-headquarters-green.svg"
+              src="/maps/india-headquarters.svg"
               alt={`Map of India marking the Raulji Group headquarters in ${SITE.locality}, ${SITE.region}`}
               width={600}
               height={640}
@@ -1069,7 +1056,7 @@ export default function HomePage() {
               <p className={EYEBROW}>Insights</p>
               <h2 id="ins-h" className={H2}>
                 Guides for People{" "}
-                <span className="block text-[#004c3f]">Deciding What to Register.</span>
+                <span className="block text-th-link">Deciding What to Register.</span>
               </h2>
             </div>
             <div className="flex flex-col items-start gap-4">
@@ -1079,45 +1066,26 @@ export default function HomePage() {
               </p>
               <Link
                 href="/blog/"
-                className="inline-flex min-h-[2.75rem] items-center gap-2 text-[0.9375rem] font-semibold text-[#0e211c] hover:text-[#004c3f]"
+                className="inline-flex min-h-[2.75rem] items-center gap-2 text-[0.9375rem] font-semibold text-th-ink hover:text-th-link"
               >
                 All Business Guides
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
-          <ul className="grid gap-5 md:grid-cols-3">
-            {HOME_GUIDES.map((guide) => (
-              <li key={guide.slug}>
-                <Link
-                  href={`/blog/${guide.slug}/`}
-                  className="flex h-full flex-col gap-3.5 rounded-[1.125rem] border border-[#dce6d8] bg-white px-7 py-8 transition duration-300 hover:-translate-y-[3px] hover:border-[#95bf47] hover:shadow-[0_16px_36px_-20px_rgba(0,56,46,0.35)]"
-                >
-                  <span className="flex items-center gap-2 text-sm font-semibold text-[#004c3f]">
-                    <BookOpen className="h-4 w-4" aria-hidden="true" />
-                    {guide.category}
-                  </span>
-                  <h3 className="text-lg/[1.3] font-bold leading-[1.3] text-[#0e211c]">{guide.title}</h3>
-                  <p className="flex-1 text-[0.9375rem] leading-[1.6]">{guide.excerpt}</p>
-                  <span className="pt-2 text-[0.8125rem] font-semibold text-[#004c3f]">
-                    Read the guide <span aria-hidden="true">→</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <GuideCards slugs={HOME_GUIDES} />
           {/* Collapsed, so six full answers no longer add several phone
               screens. The text stays in the HTML, which the FAQPage schema
               requires. */}
-          <div className="grid gap-6 border-t border-[#dce6d8] pt-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
-            <h3 className="text-2xl font-bold tracking-[-0.015em] text-[#0e211c]">
+          <div className="grid gap-6 border-t border-th-line pt-10 lg:grid-cols-[1fr_1.9fr] lg:gap-16">
+            <h3 className="text-2xl font-bold tracking-[-0.015em] text-th-ink">
               Asked before anything is filed
             </h3>
             <FaqAccordion faqs={HOME_ANSWERS} idPrefix="home-faq" className="mx-0 max-w-none" />
           </div>
           <p className="text-sm">
             More questions are answered in the{" "}
-            <Link href="/faqs/" className="font-semibold text-[#004c3f] hover:underline">
+            <Link href="/faqs/" className="font-semibold text-th-link hover:underline">
               full FAQ library
             </Link>
             .
@@ -1128,7 +1096,7 @@ export default function HomePage() {
 
       {/* 13. Final CTA with the consultation form (master rule 23). */}
       <section id="enquiry" aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-20 lg:pb-24">
-        <div className="relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.375rem] bg-[linear-gradient(160deg,#004c3f,#0e211c)] text-white">
+        <div className="relative mx-auto max-w-[1328px] overflow-hidden rounded-[1.375rem] bg-[linear-gradient(160deg,rgb(var(--th-deep)),rgb(var(--th-ink)))] text-white">
           <Image
             src={ctaPhoto}
             alt=""
@@ -1138,7 +1106,7 @@ export default function HomePage() {
           />
           <div className="relative grid items-start gap-10 p-6 sm:p-10 lg:grid-cols-2 lg:gap-16 lg:p-16">
             <div className="flex flex-col gap-[1.125rem] pt-2">
-              <p className="text-base font-semibold text-[#d8eab4]">
+              <p className="text-base font-semibold text-th-glow-text">
                 Talk to an Expert
               </p>
               <h2
@@ -1146,9 +1114,9 @@ export default function HomePage() {
                 className="text-balance text-white text-[1.875rem] font-medium leading-[1.1] tracking-[-0.04em] sm:text-4xl/[1.1] lg:text-5xl/[1.1]"
               >
                 Let&rsquo;s Build Your{" "}
-                <span className="block text-[#cfe6a3]">Future Together.</span>
+                <span className="block text-th-glow-text">Future Together.</span>
               </h2>
-              <p className="max-w-[30rem] text-pretty text-base/[1.7] leading-[1.7] text-[#d9e9e3]">
+              <p className="max-w-[30rem] text-pretty text-base/[1.7] leading-[1.7] text-th-on2">
                 Whether you are starting a new business, choosing a structure or planning the next
                 stage, a short description of your situation is enough to start.
               </p>
@@ -1158,11 +1126,11 @@ export default function HomePage() {
                   <li key={step.title} className="flex gap-4 sm:flex-col sm:gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-[#0e211c]"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-sm font-bold text-th-ink"
                     >
                       {i + 1}
                     </span>
-                    <span className="text-[0.9375rem] leading-[1.5] text-[#d9e9e3]">
+                    <span className="text-[0.9375rem] leading-[1.5] text-th-on2">
                       <strong className="block font-semibold text-white">{step.title}</strong>
                       {step.body}
                     </span>
@@ -1174,27 +1142,27 @@ export default function HomePage() {
                   href={telHref}
                   event="phone_click"
                   params={{ label: "home_cta" }}
-                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-[#d8eab4]"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-th-glow-text"
                 >
-                  <Phone className="h-[1.125rem] w-[1.125rem] text-[#cfe6a3]" strokeWidth={1.6} aria-hidden="true" />
+                  <Phone className="h-[1.125rem] w-[1.125rem] text-th-glow-text" strokeWidth={1.6} aria-hidden="true" />
                   {SITE.phone.display}
                 </TrackedLink>
                 <TrackedLink
                   href={mailHref}
                   event="email_click"
                   params={{ label: "home_cta" }}
-                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-[#d8eab4]"
+                  className="inline-flex min-h-[2.75rem] items-center gap-2.5 text-[0.9375rem] font-semibold text-white hover:text-th-glow-text"
                 >
-                  <Mail className="h-[1.125rem] w-[1.125rem] text-[#cfe6a3]" strokeWidth={1.6} aria-hidden="true" />
+                  <Mail className="h-[1.125rem] w-[1.125rem] text-th-glow-text" strokeWidth={1.6} aria-hidden="true" />
                   {SITE.email}
                 </TrackedLink>
               </div>
-              <p className="text-sm text-[#d9e9e3]">{SITE.hours.display}</p>
+              <p className="text-sm text-th-on2">{SITE.hours.display}</p>
             </div>
             <LeadForm
               heading="Get Business Guidance"
               lead="Send us the details and a member of the Raulji Group team will get back to you."
-              className="rounded-[1.125rem] border-0 text-[#47554f] shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]"
+              className="rounded-[1.125rem] border-0 text-th-body shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]"
             />
           </div>
         </div>

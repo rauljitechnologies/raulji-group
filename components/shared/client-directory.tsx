@@ -50,13 +50,13 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce6d8] bg-[#f4f8f1] p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-th-line bg-th-mist p-4">
         <div className="relative max-w-[26.25rem] flex-[1_1_17.5rem]">
           <label htmlFor="client-search" className="sr-only">
             Search clients
           </label>
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-[1.125rem] w-[1.125rem] -translate-y-1/2 text-[#004c3f]"
+            className="pointer-events-none absolute left-3.5 top-1/2 h-[1.125rem] w-[1.125rem] -translate-y-1/2 text-th-link"
             strokeWidth={2}
             aria-hidden="true"
           />
@@ -66,13 +66,13 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search a business name"
-            className="h-12 w-full rounded-[10px] border border-[#c9d8c6] bg-white pl-[2.625rem] pr-3.5 text-[0.9375rem] text-[#0e211c] transition hover:border-[#95bf47] focus:border-[#95bf47] focus:shadow-[0_0_0_3px_rgba(149,191,71,0.18)] focus:outline-none"
+            className="h-12 w-full rounded-[10px] border border-th-line2 bg-white pl-[2.625rem] pr-3.5 text-[0.9375rem] text-th-ink transition hover:border-th-accent focus:border-th-accent focus:shadow-[0_0_0_3px_rgb(var(--th-accent)/0.18)] focus:outline-none"
           />
         </div>
         <div
           role="group"
           aria-label="View"
-          className="flex rounded-[4px] border border-[#c9d8c6] bg-white p-[3px]"
+          className="flex rounded-[4px] border border-th-line2 bg-white p-[3px]"
         >
           {(
             [
@@ -87,7 +87,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
               onClick={() => setView(key)}
               className={cn(
                 "min-h-[2.5rem] rounded-full px-4 text-sm font-semibold transition-colors",
-                view === key ? "bg-[#004c3f] text-white" : "text-[#0e211c] hover:bg-[#f4f8f1]",
+                view === key ? "bg-th-deep text-white" : "text-th-ink hover:bg-th-mist",
               )}
             >
               {text}
@@ -96,20 +96,20 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
         </div>
       </div>
 
-      <p aria-live="polite" className="text-sm font-semibold text-[#0e211c]">
+      <p aria-live="polite" className="text-sm font-semibold text-th-ink">
         {label}
       </p>
 
       {shown.length === 0 ? (
-        <div className="rounded-[1.125rem] border border-dashed border-[#c9d8c6] p-10 text-center">
-          <p className="text-base font-semibold text-[#0e211c]">No client matches that name.</p>
+        <div className="rounded-[1.125rem] border border-dashed border-th-line2 p-10 text-center">
+          <p className="text-base font-semibold text-th-ink">No client matches that name.</p>
         </div>
       ) : view === "grid" ? (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
           {shown.map((client) => (
             <li
               key={client.slug}
-              className="group flex flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[5px] hover:border-[#95bf47] hover:shadow-[0_20px_40px_-22px_rgba(0,56,46,0.4)]"
+              className="group flex flex-col overflow-hidden rounded-[1.125rem] border border-th-line bg-white transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[5px] hover:border-th-accent hover:shadow-[0_20px_40px_-22px_rgb(var(--th-deeper)/0.4)]"
             >
               <div className="flex h-[6.875rem] items-center justify-center px-[1.375rem] py-5">
                 <Image
@@ -119,9 +119,9 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
                   className="max-h-full w-auto max-w-full object-contain"
                 />
               </div>
-              <p className="flex justify-between gap-2 border-t border-[#e9f0e6] px-4 py-3 text-[0.8125rem] font-semibold text-[#0e211c]">
+              <p className="flex justify-between gap-2 border-t border-th-line px-4 py-3 text-[0.8125rem] font-semibold text-th-ink">
                 <span>{client.name}</span>
-                <span className="text-[#8b9a93]" aria-hidden="true">
+                <span className="text-th-faint" aria-hidden="true">
                   {letterOf(client.name)}
                 </span>
               </p>
@@ -134,7 +134,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
             <div key={letter} className="flex items-start gap-[1.125rem]">
               <span
                 aria-hidden="true"
-                className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-[#004c3f] text-[1.0625rem] font-extrabold text-white"
+                className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-th-deep text-[1.0625rem] font-extrabold text-white"
               >
                 {letter}
               </span>
@@ -142,7 +142,7 @@ export function ClientDirectory({ clients }: { clients: DirectoryClient[] }) {
                 {names.map((name) => (
                   <li
                     key={name}
-                    className="text-base font-semibold text-[#0e211c] transition duration-200 hover:translate-x-1 hover:text-[#004c3f]"
+                    className="text-base font-semibold text-th-ink transition duration-200 hover:translate-x-1 hover:text-th-link"
                   >
                     {name}
                   </li>

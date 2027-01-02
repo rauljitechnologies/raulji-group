@@ -32,6 +32,8 @@ import {
   ServiceHero,
 } from "@/components/pages/service-kit";
 import { TimelineBars } from "@/components/shared/structure-cards";
+import { AFTER_PHOTOS, STEP_PHOTOS } from "@/lib/page-photos";
+import type { SceneName } from "@/components/shared/illustrations";
 import { PageFx } from "@/components/shared/page-fx";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { DocChecklist, ProcessTabs } from "@/components/shared/registration-interactive";
@@ -39,7 +41,6 @@ import type { ComparisonRow } from "@/lib/comparison";
 import { CITY_SERVICES, CITY_SERVICE_SLUGS } from "@/lib/city-services";
 import { getCity } from "@/lib/cities";
 import manifest from "@/lib/generated/sitemap-manifest.json";
-import type { ImageSlot } from "@/lib/images";
 import { SERVICES, STEP_ACTOR, getService, type RegistrationService } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import {
@@ -96,14 +97,6 @@ const COMPARISON_KEY: Record<string, keyof Omit<ComparisonRow, "feature">> = {
   "llp-registration": "llp",
   "partnership-registration": "partnership",
   "proprietorship-registration": "proprietorship",
-};
-
-/** The drawn panel for each structure, for the comparison header. */
-const PANEL: Record<string, ImageSlot> = {
-  "pvt-registration": "pvtStructure",
-  "llp-registration": "llpStructure",
-  "partnership-registration": "partnershipStructure",
-  "proprietorship-registration": "proprietorshipStructure",
 };
 
 /** Where the annual compliance that follows registration is covered, where we offer it. */
@@ -198,20 +191,29 @@ const PHOTOS: Record<"benefits" | "process" | "enquiry" | "cta", { src: StaticIm
   cta: { src: ctaPhoto, alt: "A presenter speaking to a group seated around a boardroom table" },
 };
 
+/** Beside the cost. None is used elsewhere on the same page. */
+const COST_PHOTO: Record<string, string> = {
+  "pvt-registration": "services/proprietorship-business-planning-finances.webp",
+  "llp-registration": "services/proprietorship-business-planning-finances.webp",
+};
+
+/** The pages with a colour of their own; the rest are green. */
+const THEME: Record<string, string> = { "pvt-registration": "wine", "llp-registration": "violet" };
+
 /** Hover zoom, see `.photo-zoom` in globals.css. The parent carries `group`. */
 const ZOOM = "object-cover photo-zoom";
 /** `sizes` for a photograph in one column, and for one across the page. */
 const HALF = "(min-width: 1240px) 530px, (min-width: 1024px) 45vw, 100vw";
 const WIDE = "(min-width: 1240px) 1176px, 100vw";
 const CARD_LIFT =
-  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]";
+  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-th-accent hover:shadow-[0_24px_48px_-26px_rgb(var(--th-deeper)/0.4)]";
 const CHECK = (
   <svg
     width="18"
     height="18"
     viewBox="0 0 24 24"
     fill="none"
-    stroke="#95bf47"
+    stroke="rgb(var(--th-accent))"
     strokeWidth="2.4"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -292,7 +294,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
   ];
 
   return (
-    <div id={rootId} className="bg-white text-[#47554f]">
+    <div id={rootId} data-theme={THEME[service.slug]} className="bg-white text-th-body">
       <JsonLd
         data={graph(
           webPageSchema({ path: service.path, name: service.title, dateModified: updatedIso }),
@@ -305,7 +307,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <div
         data-progress
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,#004c3f,#95bf47)]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,rgb(var(--th-deep)),rgb(var(--th-accent)))]"
       />
 
       {/* 1. Hero, with the package card over the photograph. */}
@@ -314,7 +316,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         eyebrow={service.eyebrow}
         title={
           <>
-            {service.h1} <span className="text-[#b9d87c]">in India</span>
+            {service.h1} <span className="text-th-glow-text">in India</span>
           </>
         }
         lead={service.heroSub}
@@ -342,7 +344,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               external
               event="whatsapp_click"
               params={{ label: "service_hero", ...trackParams }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center px-2 text-[0.9375rem] font-semibold text-white hover:text-[#b9d87c] hover:underline"
+              className="inline-flex min-h-[3.25rem] items-center justify-center px-2 text-[0.9375rem] font-semibold text-white hover:text-th-glow-text hover:underline"
             >
               WhatsApp
             </TrackedLink>
@@ -362,7 +364,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           </>
         }
         media={
-          <div className="relative flex flex-col bg-[#00261f] lg:min-h-[37rem]">
+          <div className="relative flex flex-col bg-th-darkest lg:min-h-[37rem]">
             <div className="relative h-56 sm:h-80 lg:absolute lg:inset-0 lg:h-auto">
               <Image
                 src={heroOwn?.src ?? PHOTOS.cta.src}
@@ -376,30 +378,30 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             <div className="p-3 lg:static lg:p-0">
             <aside
               aria-labelledby="pk-h"
-              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-left text-[#47554f] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] lg:absolute lg:bottom-8 lg:right-8 lg:w-[24rem]"
+              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-left text-th-body shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] lg:absolute lg:bottom-8 lg:right-8 lg:w-[24rem]"
             >
-              <div className="flex flex-col gap-2 border-b border-[#e9f0e6] px-7 pb-[1.375rem] pt-[1.625rem]">
-                <p id="pk-h" className="text-sm font-semibold text-[#004c3f]">
+              <div className="flex flex-col gap-2 border-b border-th-line px-7 pb-[1.375rem] pt-[1.625rem]">
+                <p id="pk-h" className="text-sm font-semibold text-th-link">
                   {service.shortName} package
                 </p>
                 {service.pricing ? (
                   <>
                     <p className="flex items-baseline gap-2.5">
-                      <span className="text-5xl font-extrabold leading-none tracking-[-0.03em] text-[#0e211c]">
+                      <span className="text-5xl font-extrabold leading-none tracking-[-0.03em] text-th-ink">
                         {service.pricing.amount}
                       </span>
-                      <span className="text-[0.8125rem] text-[#55635c]">one-time professional fee</span>
+                      <span className="text-[0.8125rem] text-th-muted">one-time professional fee</span>
                     </p>
-                    <p className="text-[0.8125rem] leading-[1.55] text-[#55635c]">
+                    <p className="text-[0.8125rem] leading-[1.55] text-th-muted">
                       {service.pricing.note.replace(/^One-time professional fee\.\s*/, "")}
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-[#0e211c]">
+                    <p className="text-[1.75rem] font-extrabold leading-tight tracking-[-0.02em] text-th-ink">
                       Quoted for your business
                     </p>
-                    <p className="text-[0.8125rem] leading-[1.55] text-[#55635c]">
+                    <p className="text-[0.8125rem] leading-[1.55] text-th-muted">
                       The registrations a {service.shortName.toLowerCase()} needs depend on its activity,
                       so we confirm the professional fee and the expected government charges in
                       writing before anything is filed.
@@ -409,7 +411,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </div>
               <ul className="flex flex-col gap-2 px-7 py-4">
                 {(service.pricing?.includes ?? service.whatWeHandle).map((item) => (
-                  <li key={item} className="flex gap-2.5 text-sm font-medium leading-[1.45] text-[#0e211c]">
+                  <li key={item} className="flex gap-2.5 text-sm font-medium leading-[1.45] text-th-ink">
                     {CHECK}
                     {item}
                   </li>
@@ -420,7 +422,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   href="#enquiry"
                   event="primary_cta_click"
                   params={{ label: "service_package", ...trackParams }}
-                  className="flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:shadow-[0_10px_22px_-10px_rgba(0,76,63,0.6)]"
+                  className="flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-th-deep px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper hover:shadow-[0_10px_22px_-10px_rgb(var(--th-deep)/0.6)]"
                 >
                   {service.pricing ? "Get started" : "Ask for a quote"}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -428,7 +430,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </div>
             </aside>
             </div>
-            <p className="px-5 pb-6 pt-2 text-left text-sm leading-[1.65] text-[#d9e9e3] lg:absolute lg:bottom-8 lg:left-8 lg:max-w-[28rem] lg:rounded-xl lg:bg-[#00382e] lg:p-5">
+            <p className="px-5 pb-6 pt-2 text-left text-sm leading-[1.65] text-th-on2 lg:absolute lg:bottom-8 lg:left-8 lg:max-w-[28rem] lg:rounded-xl lg:bg-th-deeper lg:p-5">
               <strong className="text-white">What it is.</strong> {service.definition}
             </p>
           </div>
@@ -443,13 +445,13 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               Quick answer
             </p>
             <h2 id="what-h" className={H2}><TwoTone text={`What is ${noun}?`} /></h2>
-            <p className="text-[1.0625rem] leading-[1.8] text-[#1c322b]">{service.quickAnswer}</p>
-            <div className="mt-2 rounded-[1.125rem] bg-[#edf5e3] p-6">
-              <h3 className="text-sm font-semibold text-[#0e211c]">Key takeaways</h3>
+            <p className="text-[1.0625rem] leading-[1.8] text-th-ink">{service.quickAnswer}</p>
+            <div className="mt-2 rounded-[1.125rem] bg-th-tint p-6">
+              <h3 className="text-sm font-semibold text-th-ink">Key takeaways</h3>
               <ul className="mt-4 space-y-3">
                 {service.takeaways.map((item) => (
                   <li key={item} className="flex gap-3 leading-[1.6]">
-                    <CircleCheck className="mt-0.5 h-5 w-5 flex-none text-[#004c3f]" aria-hidden="true" />
+                    <CircleCheck className="mt-0.5 h-5 w-5 flex-none text-th-link" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -459,18 +461,18 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <div className="flex min-w-0 flex-col gap-5">
             {introOwn ? <PhotoFigure photo={introOwn} sizes={HALF} aspect="aspect-[16/10]" /> : null}
           <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
-            <h3 id="glance-h" className="text-sm font-semibold text-[#0e211c]">
+            <h3 id="glance-h" className="text-sm font-semibold text-th-ink">
               {service.shortName} at a glance
             </h3>
-            <dl className="mt-5 divide-y divide-[#e9f0e6]">
+            <dl className="mt-5 divide-y divide-th-line">
               {glance.map(([term, value]) => (
                 <div key={term} className="grid gap-1 py-3.5 sm:grid-cols-[9rem_1fr] sm:gap-4">
-                  <dt className="text-sm text-[#55635c]">{term}</dt>
-                  <dd className="text-[0.9375rem] font-semibold leading-[1.5] text-[#0e211c]">{value}</dd>
+                  <dt className="text-sm text-th-muted">{term}</dt>
+                  <dd className="text-[0.9375rem] font-semibold leading-[1.5] text-th-ink">{value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 text-xs leading-[1.6] text-[#55635c]">{TIMELINE_DISCLAIMER}</p>
+            <p className="mt-4 text-xs leading-[1.6] text-th-muted">{TIMELINE_DISCLAIMER}</p>
           </aside>
           </div>
         </div>
@@ -478,7 +480,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
 
       {/* 3. How it is structured. */}
       {view ? (
-        <section aria-labelledby="st-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+        <section aria-labelledby="st-h" className={`bg-th-mist ${SECTION}`}>
           <div className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
             <div className="flex min-w-0 flex-col gap-[1.125rem]">
               <p className={EYEBROW}>
@@ -486,7 +488,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </p>
               <h2 id="st-h" className={H2}><TwoTone text={view.heading} /></h2>
               <p className="text-base leading-[1.75]">{view.intro}</p>
-              <p className="border-t border-[#d5e0d2] pt-4 text-[1.0625rem] font-bold text-[#0e211c]">
+              <p className="border-t border-th-line pt-4 text-[1.0625rem] font-bold text-th-ink">
                 {view.tagline}
               </p>
             </div>
@@ -497,37 +499,37 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               }; the ${view.entity} below. ${view.identity}. ${view.liability}.`}
               className="m-0 flex min-w-0 flex-col gap-3.5 rounded-[1.125rem] bg-white p-6 sm:p-10"
             >
-              <p className="text-center text-sm font-semibold text-[#55635c]">
+              <p className="text-center text-sm font-semibold text-th-muted">
                 {view.owners}
               </p>
               <div className="flex justify-center gap-3 sm:gap-[1.125rem]">
                 {Array.from({ length: view.count }, (_, k) => (
                   <span
                     key={k}
-                    className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-[#c9d8c6] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#95bf47] sm:h-[3.75rem] sm:w-[3.75rem]"
+                    className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-th-line2 bg-white transition duration-300 hover:-translate-y-1 hover:border-th-accent sm:h-[3.75rem] sm:w-[3.75rem]"
                   >
-                    <Users className="h-[1.375rem] w-[1.375rem] text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" />
+                    <Users className="h-[1.375rem] w-[1.375rem] text-th-ink" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                 ))}
               </div>
               <div aria-hidden="true" className="flex h-[22px] justify-center gap-10 sm:gap-[4.375rem]">
                 {Array.from({ length: Math.min(view.count, 3) }, (_, k) => (
-                  <span key={k} className="w-[1.5px] bg-[#c9d8c6]" />
+                  <span key={k} className="w-[1.5px] bg-th-line2" />
                 ))}
               </div>
               {view.shield ? (
-                <div className="rounded-[1.125rem] bg-[linear-gradient(90deg,#95bf47,#004c3f)] p-3 text-center text-sm font-semibold text-white shadow-[0_12px_24px_-14px_rgba(0,76,63,0.8)]">
+                <div className="rounded-[1.125rem] bg-[linear-gradient(90deg,rgb(var(--th-accent)),rgb(var(--th-deep)))] p-3 text-center text-sm font-semibold text-white shadow-[0_12px_24px_-14px_rgb(var(--th-deep)/0.8)]">
                   Liability shield
                 </div>
               ) : (
-                <div className="rounded-[1.125rem] border-[1.5px] border-dashed border-[#c9d8c6] p-3 text-center text-sm font-semibold text-[#6d7c75]">
+                <div className="rounded-[1.125rem] border-[1.5px] border-dashed border-th-line2 p-3 text-center text-sm font-semibold text-th-muted">
                   NO Liability shield
                 </div>
               )}
-              <div className="mt-1.5 flex flex-col gap-1.5 rounded-[1.125rem] bg-[#004c3f] p-6 text-center text-white">
+              <div className="mt-1.5 flex flex-col gap-1.5 rounded-[1.125rem] bg-th-deep p-6 text-center text-white">
                 <p className="text-xl font-extrabold">{view.entity}</p>
-                <p className="text-sm font-semibold text-[#b9d87c]">{view.identity}</p>
-                <p className="text-[0.8125rem] text-[#cfe3dc]">{view.liability}</p>
+                <p className="text-sm font-semibold text-th-glow-text">{view.identity}</p>
+                <p className="text-[0.8125rem] text-th-on">{view.liability}</p>
               </div>
             </figure>
           </div>
@@ -548,9 +550,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           ) : null}
           <div className="grid gap-5 lg:grid-cols-2">
             <article className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
-              <p className="flex items-center gap-3 text-lg font-bold text-[#0e211c]">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e6f1d8]">
-                  <CircleCheck className="h-[1.125rem] w-[1.125rem] text-[#004c3f]" aria-hidden="true" />
+              <p className="flex items-center gap-3 text-lg font-bold text-th-ink">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-th-tint">
+                  <CircleCheck className="h-[1.125rem] w-[1.125rem] text-th-link" aria-hidden="true" />
                 </span>
                 A good fit for
               </p>
@@ -564,7 +566,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </ul>
             </article>
             <article className={`${CARD} flex flex-col gap-5 p-7 sm:p-9`}>
-              <p className="flex items-center gap-3 text-lg font-bold text-[#0e211c]">
+              <p className="flex items-center gap-3 text-lg font-bold text-th-ink">
                 <span
                   aria-hidden="true"
                   className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fdf3e7] text-base font-extrabold text-[#b36b12]"
@@ -581,7 +583,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   </li>
                 ))}
               </ul>
-              <Link href="/compare/" className="self-start text-sm font-bold text-[#004c3f] hover:underline">
+              <Link href="/compare/" className="self-start text-sm font-bold text-th-link hover:underline">
                 Compare with the other structures <span aria-hidden="true">→</span>
               </Link>
             </article>
@@ -590,23 +592,23 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 5. Benefits, with a photograph tile. */}
-      <section aria-labelledby="bn-h" className={`bg-[linear-gradient(60deg,#004c3f_60%,#1f6a3d)] text-[#cfe3dc] ${SECTION}`}>
+      <section aria-labelledby="bn-h" className={`bg-[linear-gradient(60deg,rgb(var(--th-deep))_60%,rgb(var(--th-glow)))] text-th-on ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
           <SectionHead dark eyebrow="Benefits" id="bn-h" title={`Why do founders choose ${noun}?`} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.benefits.map((benefit, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
-                <li key={benefit.title} className={`flex flex-col gap-3.5 rounded-[1.125rem] border border-white/[0.14] bg-[#005a4b] p-7`}>
-                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#d9e8cc]">
-                    <Icon className="h-6 w-6 text-[#004c3f]" strokeWidth={1.6} aria-hidden="true" />
+                <li key={benefit.title} className={`flex flex-col gap-3.5 rounded-[1.125rem] border border-white/[0.14] bg-th-mid p-7`}>
+                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-th-tint2">
+                    <Icon className="h-6 w-6 text-th-link" strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
                   <p className="text-[0.9375rem] leading-[1.7]">{benefit.body}</p>
                 </li>
               );
             })}
-            <li className="group relative min-h-[16rem] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
+            <li className="group relative min-h-[16rem] overflow-hidden rounded-[1.125rem] bg-th-mid2">
               <Image
                 src={benefitsOwn?.src ?? PHOTOS.benefits.src}
                 alt={benefitsOwn?.alt ?? PHOTOS.benefits.alt}
@@ -623,7 +625,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section
         id="documents"
         aria-labelledby="el-h"
-        className={`scroll-mt-24 bg-[#f4f8f1] ${SECTION}`}
+        className={`scroll-mt-24 bg-th-mist ${SECTION}`}
       >
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-6">
@@ -631,18 +633,18 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               Eligibility
             </p>
             <h2 id="el-h" className={H2}><TwoTone text={`Who can register ${noun}?`} /></h2>
-            <p className="text-base leading-[1.75] text-[#47554f]">{service.answers.qualify}</p>
+            <p className="text-base leading-[1.75] text-th-body">{service.answers.qualify}</p>
             <ol className="flex flex-col">
               {service.eligibility.map((item, k) => (
-                <li key={item} className="flex gap-4 border-t border-[#d5e0d2] py-4 text-[0.9375rem] leading-[1.65] text-[#47554f]">
-                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#d9e8cc] text-xs font-bold text-[#004c3f]">
+                <li key={item} className="flex gap-4 border-t border-th-line py-4 text-[0.9375rem] leading-[1.65] text-th-body">
+                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-th-tint2 text-xs font-bold text-th-link">
                     {k + 1}
                   </span>
                   {item}
                 </li>
               ))}
             </ol>
-            <p className="text-[0.8125rem] leading-[1.6] text-[#55635c]">
+            <p className="text-[0.8125rem] leading-[1.6] text-th-muted">
               Requirements vary with the people involved and the premises. We confirm the exact
               list before anything is prepared.
             </p>
@@ -662,40 +664,30 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           />
           <ProcessTabs
             steps={service.process.map((s) => ({ ...s, actor: STEP_ACTOR[s.title] }))}
-            media={
-              <div className="group relative min-h-[16rem] overflow-hidden rounded-[1.125rem] bg-[#0b5f50] md:min-h-[26rem]">
-                <Image
-                  src={PHOTOS.process.src}
-                  alt={PHOTOS.process.alt}
-                  fill
-                  sizes="(min-width: 1024px) 44rem, 100vw"
-                  className={ZOOM}
-                />
-              </div>
-            }
+            photos={STEP_PHOTOS}
           />
         </div>
       </section>
 
       {/* 8. Timeline, split into our part and the authority's (brief section 29). */}
-      <section aria-labelledby="time-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="time-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16`}>
           <div className="flex flex-col gap-4">
             <p className={EYEBROW}>
               Timeline
             </p>
             <h2 id="time-h" className={H2}><TwoTone text="How long does registration take?" /></h2>
-            <p className="text-lg font-semibold leading-[1.5] text-[#0e211c]">{service.timelineEstimate}.</p>
+            <p className="text-lg font-semibold leading-[1.5] text-th-ink">{service.timelineEstimate}.</p>
             <p className="leading-[1.75]">{service.answers.timeline}</p>
             <p className="text-sm leading-[1.7]">An estimate, not a commitment. {TIMELINE_DISCLAIMER}</p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div className={`${CARD} p-6`}>
-              <h3 className="text-sm font-semibold text-[#004c3f]">Our part</h3>
+              <h3 className="text-sm font-semibold text-th-link">Our part</h3>
               <p className="mt-3 leading-[1.7]">{service.timeline.ours}</p>
             </div>
             <div className={`${CARD} p-6`}>
-              <h3 className="text-sm font-semibold text-[#55635c]">
+              <h3 className="text-sm font-semibold text-th-muted">
                 The authority&rsquo;s part
               </h3>
               <p className="mt-3 leading-[1.7]">{service.timeline.authority}</p>
@@ -717,19 +709,19 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
             <h2 id="hd-h" className={H2}><TwoTone text="What does Raulji Group handle?" /></h2>
             <ul className="grid gap-x-6 gap-y-3.5 sm:grid-cols-2">
               {service.whatWeHandle.map((item) => (
-                <li key={item} className="flex gap-3 text-[0.9375rem] font-medium leading-[1.55] text-[#0e211c]">
+                <li key={item} className="flex gap-3 text-[0.9375rem] font-medium leading-[1.55] text-th-ink">
                   {CHECK}
                   {item}
                 </li>
               ))}
             </ul>
             {service.customerProvides.length ? (
-              <div className="mt-2 rounded-[1.125rem] border border-[#dce6d8] p-6">
-                <h3 className="text-sm font-semibold text-[#0e211c]">What you provide</h3>
+              <div className="mt-2 rounded-[1.125rem] border border-th-line p-6">
+                <h3 className="text-sm font-semibold text-th-ink">What you provide</h3>
                 <ul className="mt-4 space-y-2.5">
                   {service.customerProvides.map((item) => (
                     <li key={item} className="flex gap-3 text-[0.9375rem] leading-[1.6]">
-                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#95bf47]" />
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-th-accent" />
                       {item}
                     </li>
                   ))}
@@ -739,11 +731,11 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           </div>
           <div className="flex min-w-0 flex-col gap-5">
             {documentsOwn ? <PhotoFigure photo={documentsOwn} sizes={HALF} aspect="aspect-[16/10]" /> : null}
-          <aside className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] bg-[#004c3f] p-7 text-[#cfe3dc] sm:p-9">
+          <aside className="flex min-w-0 flex-col gap-4 rounded-[1.125rem] bg-th-deep p-7 text-th-on sm:p-9">
             <h3 className="text-xl font-bold text-white">How the government process works</h3>
-            <p className="text-sm font-semibold text-[#b9d87c]">{service.authority}</p>
+            <p className="text-sm font-semibold text-th-glow-text">{service.authority}</p>
             <p className="text-[0.9375rem] leading-[1.7]">{service.governmentProcess}</p>
-            <p className="border-t border-white/[0.14] pt-4 text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
+            <p className="border-t border-white/[0.14] pt-4 text-[0.8125rem] leading-[1.6] text-th-on3">
               {AUTHORITY_DISCLAIMER}
             </p>
           </aside>
@@ -752,27 +744,38 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 10. Cost (brief section 28, master rule 12). */}
-      <section aria-labelledby="cost-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="cost-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Pricing"
             id="cost-h"
             title={`How much does it cost to register ${noun}?`}
           />
-          <p className="max-w-3xl text-base leading-[1.75]">{service.answers.total}</p>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
+            <div className="group relative h-60 overflow-hidden rounded-[1.125rem] bg-th-mid2 sm:h-80">
+              <Image
+                src={`/photos/${COST_PHOTO[service.slug] ?? "city-services/documents.webp"}`}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 34rem, 100vw"
+                className={ZOOM}
+              />
+            </div>
+            <p className="text-base leading-[1.8]">{service.answers.total}</p>
+          </div>
           <div className={`${CARD} overflow-hidden`}>
-            <dl className="divide-y divide-[#e9f0e6]">
+            <dl className="divide-y divide-th-line">
               {service.costs.map((line) => (
                 <div key={line.item} className="grid gap-1 px-6 py-5 sm:grid-cols-[16rem_1fr] sm:gap-8 sm:px-8">
                   <dt>
-                    <span className="block font-semibold text-[#0e211c]">{line.item}</span>
-                    <span className="block text-xs text-[#55635c]">Set by {line.setBy}</span>
+                    <span className="block font-semibold text-th-ink">{line.item}</span>
+                    <span className="block text-xs text-th-muted">Set by {line.setBy}</span>
                   </dt>
                   <dd className="text-[0.9375rem] leading-[1.6]">{line.detail}</dd>
                 </div>
               ))}
             </dl>
-            <p className="border-t border-[#dce6d8] bg-[#fafcf8] px-6 py-4 text-sm leading-[1.6] text-[#55635c] sm:px-8">
+            <p className="border-t border-th-line bg-th-mist px-6 py-4 text-sm leading-[1.6] text-th-muted sm:px-8">
               We confirm the full expected amount, split this way, in writing before any filing begins.
             </p>
           </div>
@@ -790,9 +793,18 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           />
           <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {service.afterRegistration.map((step, i) => (
-              <li key={step.title} className={`${CARD} ${CARD_LIFT} flex flex-col gap-3 p-6`}>
-                <span className="text-xs font-semibold text-[#004c3f]">STEP {i + 1}</span>
-                <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-[#0e211c]">{step.title}</h3>
+              <li key={step.title} className={`${CARD} ${CARD_LIFT} group flex flex-col gap-3 overflow-hidden p-6 pt-0`}>
+                <span className="relative -mx-6 mb-2 block aspect-[16/10] overflow-hidden bg-th-mid2">
+                  <Image
+                    src={`/photos/${AFTER_PHOTOS[i % AFTER_PHOTOS.length]}`}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 20rem, (min-width: 640px) 45vw, 100vw"
+                    className={ZOOM}
+                  />
+                </span>
+                <span className="text-sm font-semibold text-th-link">Step {i + 1}</span>
+                <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-th-ink">{step.title}</h3>
                 <p className="text-sm leading-[1.7]">{step.body}</p>
               </li>
             ))}
@@ -800,7 +812,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           {compliance ? (
             <Link
               href={compliance.href}
-              className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start font-semibold text-[#004c3f] hover:underline"
+              className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start font-semibold text-th-link hover:underline"
             >
               See {compliance.label} support
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -810,7 +822,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 12. Common mistakes and considerations. */}
-      <section aria-labelledby="mist-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="mist-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Important considerations"
@@ -828,7 +840,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   <TriangleAlert className="h-5 w-5 text-[#b36b12]" strokeWidth={1.8} aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-[1.0625rem] font-bold text-[#0e211c]">{item.title}</h3>
+                  <h3 className="text-[1.0625rem] font-bold text-th-ink">{item.title}</h3>
                   <p className="mt-1.5 text-[0.9375rem] leading-[1.7]">{item.body}</p>
                 </div>
               </li>
@@ -848,8 +860,8 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               lead={service.compareNote}
             />
             <VersusComparison
-              a={{ key: ownKey, name: service.shortName, panel: PANEL[service.slug] }}
-              b={{ key: otherKey, name: other.shortName, panel: PANEL[other.slug] }}
+              a={{ key: ownKey, name: service.shortName, scene: service.slug as SceneName }}
+              b={{ key: otherKey, name: other.shortName, scene: other.slug as SceneName }}
             />
           </div>
         </section>
@@ -859,7 +871,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section
         id="enquiry"
         aria-labelledby="eq-h"
-        className={`scroll-mt-24 bg-[#f4f8f1] ${SECTION}`}
+        className={`scroll-mt-24 bg-th-mist ${SECTION}`}
       >
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
@@ -872,32 +884,32 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               what it will cost, and how long it is likely to take.
             </p>
             <dl className="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[5rem_1fr]">
-              <dt className="font-semibold text-[#0e211c]">Phone</dt>
+              <dt className="font-semibold text-th-ink">Phone</dt>
               <dd>
                 <TrackedLink
                   href={telHref}
                   event="phone_click"
                   params={{ label: "service_enquiry", ...trackParams }}
-                  className="font-semibold text-[#004c3f] hover:underline"
+                  className="font-semibold text-th-link hover:underline"
                 >
                   {SITE.phone.display}
                 </TrackedLink>
               </dd>
-              <dt className="font-semibold text-[#0e211c]">Email</dt>
+              <dt className="font-semibold text-th-ink">Email</dt>
               <dd>
                 <TrackedLink
                   href={mailHref}
                   event="email_click"
                   params={{ label: "service_enquiry", ...trackParams }}
-                  className="font-semibold text-[#004c3f] hover:underline"
+                  className="font-semibold text-th-link hover:underline"
                 >
                   {SITE.email}
                 </TrackedLink>
               </dd>
-              <dt className="font-semibold text-[#0e211c]">Hours</dt>
+              <dt className="font-semibold text-th-ink">Hours</dt>
               <dd>{SITE.hours.display}</dd>
             </dl>
-            <div className="group relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-[#0b5f50]">
+            <div className="group relative mt-2 aspect-[16/10] overflow-hidden rounded-[1.125rem] bg-th-mid2">
               <Image
                 src={PHOTOS.enquiry.src}
                 alt={PHOTOS.enquiry.alt}
@@ -907,7 +919,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               />
             </div>
           </div>
-          <div className="rounded-[1.125rem] bg-white shadow-[0_30px_60px_-36px_rgba(0,56,46,0.45)]">
+          <div className="rounded-[1.125rem] bg-white shadow-[0_30px_60px_-36px_rgb(var(--th-deeper)/0.45)]">
             <LeadForm
               defaultRegistrationType={service.shortName}
               heading={`${service.name} enquiry`}
@@ -926,7 +938,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               FAQs
             </p>
             <h2 id="faq-h" className={H2}><TwoTone text={`${service.shortName} questions, answered.`} /></h2>
-            <Link href="/faqs/" className="self-start text-[0.9375rem] font-semibold text-[#004c3f] hover:underline">
+            <Link href="/faqs/" className="self-start text-[0.9375rem] font-semibold text-th-link hover:underline">
               All FAQs <span aria-hidden="true">→</span>
             </Link>
           </div>
@@ -936,7 +948,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 16. By location, and the other structures (brief sections 34 and 35). */}
-      <section aria-labelledby="ct-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="ct-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-16`}>
           {localPages.length ? (
             <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
@@ -944,14 +956,14 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 <p className={EYEBROW}>
                   By location
                 </p>
-                <h2 id="ct-h" className="text-balance text-2xl font-bold leading-[1.2] text-[#0e211c] sm:text-[2rem]"><TwoTone text={`${service.shortName} registration in Gujarat, city by city.`} /></h2>
+                <h2 id="ct-h" className="text-balance text-2xl font-bold leading-[1.2] text-th-ink sm:text-[2rem]"><TwoTone text={`${service.shortName} registration in Gujarat, city by city.`} /></h2>
                 <p className="leading-[1.7]">
                   Not listed?{" "}
                   <TrackedLink
                     href="/gujarat/"
                     event="gujarat_page_click"
                     params={{ label: "service_local", ...trackParams }}
-                    className="font-semibold text-[#004c3f] hover:underline"
+                    className="font-semibold text-th-link hover:underline"
                   >
                     We work across Gujarat
                   </TrackedLink>
@@ -965,13 +977,13 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                       href={page.path}
                       event="city_page_click"
                       params={{ city: page.name, label: "service_local", ...trackParams }}
-                      className="flex min-h-[3.5rem] flex-1 items-center justify-between gap-3 rounded-xl border border-[#dce6d8] bg-white px-5 transition duration-200 hover:translate-x-1 hover:border-[#004c3f]"
+                      className="flex min-h-[3.5rem] flex-1 items-center justify-between gap-3 rounded-xl border border-th-line bg-white px-5 transition duration-200 hover:translate-x-1 hover:border-th-deep"
                     >
                       <span className="flex flex-col">
-                        <span className="font-bold text-[#0e211c]">{page.name}</span>
-                        <span className="text-xs text-[#55635c]">{page.name} district</span>
+                        <span className="font-bold text-th-ink">{page.name}</span>
+                        <span className="text-xs text-th-muted">{page.name} district</span>
                       </span>
-                      <span aria-hidden="true" className="text-[#004c3f]">
+                      <span aria-hidden="true" className="text-th-link">
                         →
                       </span>
                     </TrackedLink>
@@ -986,17 +998,17 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <div className="flex flex-col gap-8">
             <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
               <div className="flex flex-col gap-2">
-                <h2 className="text-2xl font-bold text-[#0e211c] sm:text-[1.75rem]"><TwoTone text="Considering other structures?" /></h2>
+                <h2 className="text-2xl font-bold text-th-ink sm:text-[1.75rem]"><TwoTone text="Considering other structures?" /></h2>
                 <p className="leading-[1.7]">
                   If this one does not look like the right fit, these are the alternatives. For a
                   decision that is still open, start with{" "}
-                  <Link href="/services/business-consulting/" className="font-semibold text-[#004c3f] hover:underline">
+                  <Link href="/services/business-consulting/" className="font-semibold text-th-link hover:underline">
                     business consulting
                   </Link>
                   .
                 </p>
               </div>
-              <Link href="/compare/" className="text-[0.9375rem] font-semibold text-[#004c3f] hover:underline">
+              <Link href="/compare/" className="text-[0.9375rem] font-semibold text-th-link hover:underline">
                 Compare all four side by side <span aria-hidden="true">→</span>
               </Link>
             </div>
@@ -1012,12 +1024,12 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                       params={{ label: "service_related", registration_type: item.shortName }}
                       className={`flex flex-1 flex-col gap-3 p-7 ${CARD} ${CARD_LIFT}`}
                     >
-                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#e6f1d8]">
-                        {Icon ? <Icon className="h-6 w-6 text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" /> : null}
+                      <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-th-tint">
+                        {Icon ? <Icon className="h-6 w-6 text-th-ink" strokeWidth={1.6} aria-hidden="true" /> : null}
                       </span>
-                      <span className="text-lg font-bold text-[#0e211c]">{item.shortName}</span>
+                      <span className="text-lg font-bold text-th-ink">{item.shortName}</span>
                       <span className="flex-1 text-sm leading-[1.6]">{m?.body ?? item.cardBlurb}</span>
-                      <span className="text-sm font-bold text-[#004c3f]">
+                      <span className="text-sm font-bold text-th-link">
                         Explore {item.shortName} Registration <span aria-hidden="true">→</span>
                       </span>
                     </TrackedLink>
@@ -1034,13 +1046,13 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               GST registration, and a company, LLP or firm applies for one
               separately once it has its PAN.
             */}
-            <p className="rounded-[1.125rem] border border-[#dce6d8] bg-[#f4f8f1] px-6 py-5 text-[0.9375rem] leading-[1.7]">
+            <p className="rounded-[1.125rem] border border-th-line bg-th-mist px-6 py-5 text-[0.9375rem] leading-[1.7]">
               Whichever structure you register, the tax registration is a separate application.{" "}
               <TrackedLink
                 href="/services/gst-registration/"
                 event="service_card_click"
                 params={{ label: "service_related", service: "GST Registration" }}
-                className="font-semibold text-[#004c3f] hover:underline"
+                className="font-semibold text-th-link hover:underline"
               >
                 GST registration
               </TrackedLink>{" "}
@@ -1068,9 +1080,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section aria-labelledby="cta-h" className="px-5 pb-14 sm:px-8 md:pb-24">
         <div
          
-          className="mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#004c3f] text-white"
+          className="mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-th-deep text-white"
         >
-          <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-[#0b5f50]">
+          <figure className="group relative m-0 min-h-[260px] flex-[1_1_20rem] bg-th-mid2">
             <Image
               src={PHOTOS.cta.src}
               alt={PHOTOS.cta.alt}
@@ -1082,7 +1094,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <div className="flex min-w-0 flex-[1.6_1_28rem] flex-col justify-center gap-6 p-8 sm:p-14">
             <div className="flex flex-col gap-3.5">
               <h2 id="cta-h" className={H2_DARK}><TwoTone text={`Start your ${service.shortName} registration.`} dark /></h2>
-              <p className="max-w-[35rem] text-base leading-[1.7] text-[#d9e9e3]">
+              <p className="max-w-[35rem] text-base leading-[1.7] text-th-on2">
                 Tell us about the business and we will confirm the structure, the documents and the
                 cost before anything is filed.
               </p>
@@ -1107,7 +1119,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 Talk to an Expert
               </TrackedLink>
             </div>
-            <p className="text-sm text-[#cfe3dc]">
+            <p className="text-sm text-th-on">
               Or call{" "}
               <TrackedLink
                 href={telHref}

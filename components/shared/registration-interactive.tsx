@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { track } from "@/lib/analytics";
@@ -24,19 +25,19 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
     (missing.length ? `. Still missing: ${missing.join("; ")}.` : ".");
 
   return (
-    <div className="flex min-w-0 flex-col gap-5 rounded-[1.125rem] bg-white p-6 text-[#47554f] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9">
+    <div className="flex min-w-0 flex-col gap-5 rounded-[1.125rem] bg-white p-6 text-th-body shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-9">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <p className="text-sm font-semibold text-[#004c3f]">Document checklist</p>
-          <h3 className="text-xl font-extrabold text-[#0e211c]">Tick what you already have</h3>
+          <p className="text-sm font-semibold text-th-link">Document checklist</p>
+          <h3 className="text-xl font-extrabold text-th-ink">Tick what you already have</h3>
         </div>
-        <p aria-live="polite" className="text-sm font-bold text-[#0e211c]">
+        <p aria-live="polite" className="text-sm font-bold text-th-ink">
           {ready} of {docs.length} ready
         </p>
       </div>
-      <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-[#e9f0e6]">
+      <div aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-th-line">
         <div
-          className="h-full rounded-full bg-[linear-gradient(90deg,#004c3f,#95bf47)] transition-[width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
+          className="h-full rounded-full bg-[linear-gradient(90deg,rgb(var(--th-deep)),rgb(var(--th-accent)))] transition-[width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
           style={{ width: `${Math.round((ready / docs.length) * 100)}%` }}
         />
       </div>
@@ -51,20 +52,20 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
                 aria-checked={on}
                 onClick={() => setHave((h) => ({ ...h, [k]: !on }))}
                 className={cn(
-                  "flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-[0.9375rem] leading-[1.5] transition-colors duration-200 hover:border-[#95bf47]",
-                  on ? "border-[#d3e6b6] bg-[#f7faf3]" : "border-[#e9f0e6] bg-white",
+                  "flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-[0.9375rem] leading-[1.5] transition-colors duration-200 hover:border-th-accent",
+                  on ? "border-th-tint2 bg-th-mist" : "border-th-line bg-white",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
                     "mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-[4px] border-[1.5px] text-xs font-bold text-white transition-colors duration-200",
-                    on ? "border-[#004c3f] bg-[#004c3f]" : "border-[#c9d8c6] bg-white",
+                    on ? "border-th-deep bg-th-deep" : "border-th-line2 bg-white",
                   )}
                 >
                   {on ? "✓" : ""}
                 </span>
-                <span className={cn("text-[#0e211c]", on && "line-through opacity-60")}>{doc}</span>
+                <span className={cn("text-th-ink", on && "line-through opacity-60")}>{doc}</span>
               </button>
             </li>
           );
@@ -75,7 +76,7 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => track("whatsapp_click", { label: "doc_checklist", registration_type: structure })}
-        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e]"
+        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 self-start btn-pill bg-th-deep px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper"
       >
         Send my checklist on WhatsApp <span aria-hidden="true">→</span>
       </a>
@@ -85,10 +86,11 @@ export function DocChecklist({ docs, structure }: { docs: string[]; structure: s
 
 export function ProcessTabs({
   steps,
-  media,
+  photos,
 }: {
   steps: { title: string; body: string; actor?: string }[];
-  media: React.ReactNode;
+  /** One per step, by path. Decorative: the step says what happens. */
+  photos: string[];
 }) {
   const [current, setCurrent] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -136,14 +138,14 @@ export function ProcessTabs({
                     go(last);
                   }
                 }}
-                className="group/step flex w-full items-start gap-3 rounded-xl py-1.5 pr-2 text-left text-[#0e211c]"
+                className="group/step flex w-full items-start gap-3 rounded-xl py-1.5 pr-2 text-left text-th-ink"
               >
                 <span
                   className={cn(
                     "flex h-12 w-12 flex-none items-center justify-center rounded-full border text-base font-medium transition-colors",
                     on
-                      ? "border-[#004c3f] bg-[#004c3f] text-white"
-                      : "border-[#d9e8cc] bg-[#e6f1d8] group-hover/step:bg-[#d9e8cc]",
+                      ? "border-th-deep bg-th-deep text-white"
+                      : "border-th-tint2 bg-th-tint group-hover/step:bg-th-tint2",
                   )}
                 >
                   {k + 1}
@@ -151,7 +153,7 @@ export function ProcessTabs({
                 <span className="min-w-0 flex-1 pt-1">
                   <span className="block text-[0.9375rem] font-semibold leading-[1.3]">{s.title}</span>
                 {s.actor ? (
-                  <span className="mt-1 block text-xs text-[#55635c]">{s.actor}</span>
+                  <span className="mt-1 block text-xs text-th-muted">{s.actor}</span>
                 ) : null}
                 </span>
               </button>
@@ -161,7 +163,7 @@ export function ProcessTabs({
       </ol>
 
       <div className="grid gap-4 md:grid-cols-[5fr_7fr]">
-      <div className="flex min-w-0 flex-col justify-between rounded-[1.125rem] bg-[#004c3f] text-[#cfe3dc]">
+      <div className="flex min-w-0 flex-col justify-between rounded-[1.125rem] bg-th-deep text-th-on">
         {steps.map((s, k) => (
           <div
             key={s.title}
@@ -171,7 +173,7 @@ export function ProcessTabs({
             hidden={k !== current}
             className="flex flex-col gap-3.5 p-6 sm:p-9 [&[hidden]]:!hidden"
           >
-            <p className="text-sm font-semibold text-[#b9d87c]">
+            <p className="text-sm font-semibold text-th-glow-text">
               Step {k + 1} of {steps.length}
               {s.actor ? ` · ${s.actor}` : ""}
             </p>
@@ -192,13 +194,25 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.min(last, k + 1))}
             disabled={current === last}
-            className="min-h-12 btn-pill bg-white px-[1.125rem] text-sm font-semibold text-[#004c3f] transition duration-200 hover:bg-[#e6f1d8] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill bg-white px-[1.125rem] text-sm font-semibold text-th-link transition duration-200 hover:bg-th-tint disabled:cursor-not-allowed disabled:opacity-35"
           >
             Next step →
           </button>
         </div>
       </div>
-      {media}
+      <div className="relative min-h-[16rem] overflow-hidden rounded-[1.125rem] bg-th-mid2 md:min-h-[27rem]">
+        {steps.map((s, k) => (
+          <Image
+            key={s.title}
+            src={`/photos/${photos[k % photos.length]}`}
+            alt=""
+            fill
+            hidden={k !== current}
+            sizes="(min-width: 1024px) 44rem, 100vw"
+            className="object-cover"
+          />
+        ))}
+      </div>
       </div>
     </div>
   );

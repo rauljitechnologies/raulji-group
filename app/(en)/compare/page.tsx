@@ -3,6 +3,8 @@ import { Section, SectionHeading } from "@/components/ui/section";
 import { PageHeader } from "@/components/ui/page-header";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { JsonLd } from "@/components/ui/json-ld";
+import { PhotoBand } from "@/components/shared/photo-band";
+import { PAGE_PHOTOS } from "@/lib/page-photos";
 import { ComparisonTable } from "@/components/shared/comparison-table";
 import { StructureFigure } from "@/components/shared/structure-diagram";
 import { CtaBanner } from "@/components/shared/cta-banner";
@@ -109,6 +111,10 @@ export default function ComparePage() {
           ))}
         </ul>
       </Section>
+
+      <div className="container-wide pb-14 md:pb-20">
+        <PhotoBand photos={PAGE_PHOTOS["/compare/"] ?? []} />
+      </div>
 
       <Section tone="muted">
         <SectionHeading

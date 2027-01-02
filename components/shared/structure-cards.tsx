@@ -43,7 +43,7 @@ export function StructureCard({
       event="service_card_click"
       params={{ label, registration_type: slug }}
       className={cn(
-        "group relative isolate flex flex-col justify-end gap-2 overflow-hidden rounded-[1.125rem] bg-[#00382e] p-6 text-white",
+        "group relative isolate flex flex-col justify-end gap-2 overflow-hidden rounded-[1.125rem] bg-th-deeper p-6 text-white",
         tall ? "min-h-[26rem] h-full lg:min-h-[30rem]" : "h-full min-h-[20rem] lg:min-h-[28rem]",
       )}
     >
@@ -61,18 +61,18 @@ export function StructureCard({
         className={cn(
           "absolute inset-0 -z-10",
           tall
-            ? "bg-[linear-gradient(0deg,rgba(0,40,32,.97)_35%,rgba(0,40,32,.72)_62%,rgba(0,40,32,.05)_92%)]"
-            : "bg-[linear-gradient(0deg,rgba(0,40,32,.95)_10%,rgba(0,40,32,.6)_45%,rgba(0,40,32,0)_80%)]",
+            ? "bg-[linear-gradient(0deg,rgb(var(--th-deeper)/.97)_35%,rgb(var(--th-deeper)/.72)_62%,rgb(var(--th-deeper)/.05)_92%)]"
+            : "bg-[linear-gradient(0deg,rgb(var(--th-deeper)/.95)_10%,rgb(var(--th-deeper)/.6)_45%,rgb(var(--th-deeper)/0)_80%)]",
         )}
       />
       <span
         aria-hidden="true"
-        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#004c3f] transition-transform group-hover:translate-x-1"
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-th-link transition-transform group-hover:translate-x-1"
       >
         <ArrowRight className="h-4 w-4" />
       </span>
       <h3 className="text-lg/[1.3] font-semibold text-white">{title}</h3>
-      <p className="text-[0.9375rem] leading-[1.55] text-[#d9e9e3]">{body}</p>
+      <p className="text-[0.9375rem] leading-[1.55] text-th-on2">{body}</p>
       {children}
     </TrackedLink>
   );
@@ -95,7 +95,7 @@ export function StructurePhotoCards({ label, detailed = false }: { label: string
               tall={detailed}
             >
               {detailed && meta ? (
-                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-white/[0.18] pt-3.5 text-[0.8125rem] text-[#cfe3dc] [&_dd]:text-right [&_dd]:font-semibold [&_dd]:text-white">
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-white/[0.18] pt-3.5 text-[0.8125rem] text-th-on [&_dd]:text-right [&_dd]:font-semibold [&_dd]:text-white">
                   <dt>Typical time</dt>
                   <dd>{meta.time}</dd>
                   <dt>Liability</dt>
@@ -140,17 +140,17 @@ export function TimelineBars({ slugs, tone = "mist" }: { slugs: string[]; tone?:
           key={row.name}
           className={cn(
             "grid items-center gap-x-6 gap-y-3 rounded-xl px-5 py-4 sm:grid-cols-[15rem_1fr_auto]",
-            tone === "mist" ? "bg-[#f4f8f1]" : "bg-white",
+            tone === "mist" ? "bg-th-mist" : "bg-white",
           )}
         >
-          <p className="text-[0.9375rem] font-medium text-[#0e211c]">{row.name}</p>
-          <span aria-hidden="true" className="relative h-5 rounded-md bg-[#e6f1d8]">
+          <p className="text-[0.9375rem] font-medium text-th-ink">{row.name}</p>
+          <span aria-hidden="true" className="relative h-5 rounded-md bg-th-tint">
             <span
-              className="absolute inset-y-0 rounded-md bg-[linear-gradient(90deg,#5d8b3c,#004c3f)]"
+              className="absolute inset-y-0 rounded-md bg-[linear-gradient(90deg,rgb(var(--th-panel)),rgb(var(--th-deep)))]"
               style={{ left: `${((row.from - 1) / 14) * 100}%`, right: `${100 - (row.to / 14) * 100}%` }}
             />
           </span>
-          <p className="text-base font-semibold text-[#0e211c] sm:min-w-[10.5rem] sm:text-right">{row.time}</p>
+          <p className="text-base font-semibold text-th-ink sm:min-w-[10.5rem] sm:text-right">{row.time}</p>
         </div>
       ))}
     </div>

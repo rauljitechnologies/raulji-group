@@ -71,7 +71,7 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
         */}
         <label
           htmlFor="city-search"
-          className="flex max-w-[26.25rem] flex-[1_1_17.5rem] flex-col gap-1.5 text-[0.8125rem] font-semibold text-[#0e211c]"
+          className="flex max-w-[26.25rem] flex-[1_1_17.5rem] flex-col gap-1.5 text-[0.8125rem] font-semibold text-th-ink"
         >
           Search city or district
           <input
@@ -80,7 +80,7 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="e.g. Surat, Kutch"
-            className="rounded-[10px] border border-[#c9d8c6] bg-white px-3.5 py-[0.8125rem] text-base font-normal text-[#0e211c] transition hover:border-[#95bf47] focus:border-[#95bf47] focus:shadow-[0_0_0_3px_rgba(149,191,71,0.18)] focus:outline-none sm:text-[0.9375rem]"
+            className="rounded-[10px] border border-th-line2 bg-white px-3.5 py-[0.8125rem] text-base font-normal text-th-ink transition hover:border-th-accent focus:border-th-accent focus:shadow-[0_0_0_3px_rgb(var(--th-accent)/0.18)] focus:outline-none sm:text-[0.9375rem]"
           />
         </label>
         <div role="group" aria-label="Filter by region" className="flex flex-wrap gap-2">
@@ -94,8 +94,8 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
                 aria-pressed={on}
                 onClick={() => setRegion(item)}
                 className={cn(
-                  "flex min-h-[2.625rem] items-center gap-2 rounded-full border-[1.5px] px-4 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-[#95bf47]",
-                  on ? "border-[#004c3f] bg-[#004c3f] text-white" : "border-[#c9d8c6] bg-white text-[#0e211c]",
+                  "flex min-h-[2.625rem] items-center gap-2 rounded-full border-[1.5px] px-4 text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-th-accent",
+                  on ? "border-th-deep bg-th-deep text-white" : "border-th-line2 bg-white text-th-ink",
                 )}
               >
                 {item}
@@ -106,19 +106,19 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
         </div>
       </div>
 
-      <p aria-live="polite" className="text-sm font-semibold text-[#0e211c]">
+      <p aria-live="polite" className="text-sm font-semibold text-th-ink">
         {label}
       </p>
 
       {shown.length === 0 ? (
-        <div className="flex flex-col items-center gap-2.5 rounded-[1.125rem] border border-dashed border-[#c9d8c6] p-8 text-center">
-          <p className="text-base font-semibold text-[#0e211c]">
+        <div className="flex flex-col items-center gap-2.5 rounded-[1.125rem] border border-dashed border-th-line2 p-8 text-center">
+          <p className="text-base font-semibold text-th-ink">
             No city page matches that search. Call us and we will answer directly.
           </p>
           <a
             href={telHref}
             onClick={() => track("phone_click", { label: "gujarat_city_finder_empty" })}
-            className="text-[0.9375rem] font-semibold text-[#004c3f] hover:underline"
+            className="text-[0.9375rem] font-semibold text-th-link hover:underline"
           >
             Call {SITE.phone.display}
           </a>
@@ -151,9 +151,9 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
               <Link
                 href={`/${city.slug}/`}
                 onClick={() => track("city_page_click", { city: city.name, label: "gujarat_city_finder" })}
-                className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-[#95bf47] hover:shadow-[0_18px_36px_-22px_rgba(0,56,46,0.4)]"
+                className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-th-line bg-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1 hover:border-th-accent hover:shadow-[0_18px_36px_-22px_rgb(var(--th-deeper)/0.4)]"
               >
-                <span className="relative block aspect-[16/10] overflow-hidden bg-[#0b5f50]">
+                <span className="relative block aspect-[16/10] overflow-hidden bg-th-mid2">
                   {city.photo ? (
                     <Image
                       src={city.photo}
@@ -178,8 +178,8 @@ export function GujaratCityFinder({ cities }: { cities: FinderCity[] }) {
                   ) : null}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col gap-[0.1875rem] px-4 pb-4 pt-3.5">
-                  <h3 className="text-base font-bold text-[#0e211c]">{city.name}</h3>
-                  <span className="text-[0.8125rem] text-[#55635c]">
+                  <h3 className="text-base font-bold text-th-ink">{city.name}</h3>
+                  <span className="text-[0.8125rem] text-th-muted">
                     {city.district} district · {regionLabel(city.region)}
                   </span>
                 </span>
@@ -209,7 +209,7 @@ export function RegionCards({ counts }: { counts: RegionSummary[] }) {
             window.dispatchEvent(new CustomEvent(REGION_EVENT, { detail: region }));
             document.getElementById("cities")?.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
-          className="flex flex-col gap-1 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-left text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-white hover:bg-white hover:text-[#0e211c]"
+          className="flex flex-col gap-1 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-left text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-white hover:bg-white hover:text-th-ink"
         >
           <span className="text-[1.375rem] font-extrabold">
             {districts}

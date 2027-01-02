@@ -147,7 +147,7 @@ export function BlogIndex({
   return (
     <>
       {/* Hero. */}
-      <section aria-labelledby="blog-h" className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]">
+      <section aria-labelledby="blog-h" className="relative overflow-hidden bg-th-deeper pt-[6.25rem] text-white sm:pt-[6.75rem]">
         <Image
           src={heroPhoto}
           alt=""
@@ -159,25 +159,25 @@ export function BlogIndex({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,46,38,.97)_0%,rgba(0,46,38,.9)_50%,rgba(0,46,38,.6)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(var(--th-deeper)/.97)_0%,rgb(var(--th-deeper)/.9)_50%,rgb(var(--th-deeper)/.6)_100%)]"
         />
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
-          <div className="text-[0.8125rem] [&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7f9a90]">
+          <div className="text-[0.8125rem] [&_a:hover]:text-white [&_a]:text-th-on [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-th-faint">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
 
           <div className="flex flex-wrap items-end gap-x-20 gap-y-10">
             <div className="flex min-w-0 flex-[1.3_1_28.75rem] flex-col gap-[1.375rem]">
-              <p className="text-base font-semibold text-[#b9d87c]">
+              <p className="text-base font-semibold text-th-glow-text">
                 Raulji Business Guides · 2026 Series
               </p>
               <h1
                 id="blog-h"
                 className="text-balance text-[2.375rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-white sm:text-5xl lg:text-[4rem]"
               >
-                Know what to file <span className="text-[#b9d87c]">before you file it.</span>
+                Know what to file <span className="text-th-glow-text">before you file it.</span>
               </h1>
-              <p className="max-w-[36.25rem] text-pretty text-base leading-[1.75] text-[#d9e9e3] md:text-lg/[1.75]">
+              <p className="max-w-[36.25rem] text-pretty text-base leading-[1.75] text-th-on2 md:text-lg/[1.75]">
                 Plain-language guides on choosing a business structure, registering it and staying compliant in
                 India and Gujarat, plus health insurance guides for Panchmahal. Written by the people who handle the
                 filings.
@@ -194,7 +194,7 @@ export function BlogIndex({
             {featured ? (
               <Link
                 href={`/blog/${featured.slug}/`}
-                className="group flex min-w-0 max-w-[28.75rem] flex-[1_1_21.25rem] flex-col overflow-hidden rounded-[1.125rem] bg-white text-[#0e211c] transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]"
+                className="group flex min-w-0 max-w-[28.75rem] flex-[1_1_21.25rem] flex-col overflow-hidden rounded-[1.125rem] bg-white text-th-ink transition-shadow duration-300 hover:shadow-[0_24px_48px_-24px_rgba(0,0,0,0.6)]"
               >
                 {featured.image ? (
                   <Image
@@ -202,16 +202,16 @@ export function BlogIndex({
                     alt={featured.image.alt}
                     sizes="(min-width: 768px) 28.75rem, 100vw"
                     placeholder="blur"
-                    className="aspect-[16/9] w-full bg-[#0b5f50] object-cover"
+                    className="aspect-[16/9] w-full bg-th-mid2 object-cover"
                   />
                 ) : null}
                 <div className="flex flex-col gap-2.5 px-[1.375rem] pb-[1.375rem] pt-5">
-                  <p className="text-sm font-semibold text-[#004c3f]">
+                  <p className="text-sm font-semibold text-th-link">
                     Start here{featured.seriesMonth ? " · Part 1" : ""}
                   </p>
                   <p className="text-pretty text-xl font-bold leading-[1.3]">{featured.title}</p>
-                  <p className="line-clamp-2 text-sm leading-[1.6] text-[#47554f]">{featured.excerpt}</p>
-                  <p className="mt-1 text-sm font-bold text-[#004c3f]">
+                  <p className="line-clamp-2 text-sm leading-[1.6] text-th-body">{featured.excerpt}</p>
+                  <p className="mt-1 text-sm font-bold text-th-link">
                     Read the guide{" "}
                     <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
                       →
@@ -235,7 +235,7 @@ export function BlogIndex({
             The label changes with the filter, so it also tells a reader what
             the grid currently shows.
           */}
-          <h2 id="guides-h" className="text-[1.5rem] font-bold leading-[1.2] text-[#0e211c] md:text-[1.75rem]">
+          <h2 id="guides-h" className="text-[1.5rem] font-bold leading-[1.2] text-th-ink md:text-[1.75rem]">
             {category === ALL ? "All guides" : category}
           </h2>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -251,8 +251,8 @@ export function BlogIndex({
                     className={cn(
                       "min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors duration-200",
                       on
-                        ? "border-[#004c3f] bg-[#004c3f] text-white"
-                        : "border-[#c9d8c6] bg-white text-[#0e211c] hover:border-[#95bf47]",
+                        ? "border-th-deep bg-th-deep text-white"
+                        : "border-th-line2 bg-white text-th-ink hover:border-th-accent",
                     )}
                   >
                     {label}
@@ -260,8 +260,8 @@ export function BlogIndex({
                 );
               })}
             </div>
-            <div className="flex h-11 w-full items-center gap-2 rounded-full border border-[#c9d8c6] bg-white pl-4 pr-1.5 focus-within:border-[#95bf47] lg:max-w-[17.5rem]">
-              <Search className="h-4 w-4 flex-none text-[#004c3f]" aria-hidden="true" />
+            <div className="flex h-11 w-full items-center gap-2 rounded-full border border-th-line2 bg-white pl-4 pr-1.5 focus-within:border-th-accent lg:max-w-[17.5rem]">
+              <Search className="h-4 w-4 flex-none text-th-link" aria-hidden="true" />
               <label htmlFor="guide-search" className="sr-only">
                 Search the guides
               </label>
@@ -271,14 +271,14 @@ export function BlogIndex({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search guides"
-                className="h-full min-w-0 flex-1 border-0 bg-transparent text-base sm:text-sm text-[#0e211c] outline-none placeholder:text-[#5f6e67] [&::-webkit-search-cancel-button]:appearance-none"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent text-base sm:text-sm text-th-ink outline-none placeholder:text-th-muted [&::-webkit-search-cancel-button]:appearance-none"
               />
               {query ? (
                 <button
                   type="button"
                   aria-label="Clear search"
                   onClick={() => setQuery("")}
-                  className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-[#47554f] hover:bg-[#e9f0e6]"
+                  className="flex h-8 w-8 flex-none items-center justify-center rounded-full text-th-body hover:bg-th-line"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -287,11 +287,11 @@ export function BlogIndex({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p aria-live="polite" className="text-sm text-[#55635c]">
+            <p aria-live="polite" className="text-sm text-th-muted">
               Showing {countLabel}
             </p>
             {filtered ? (
-              <button type="button" onClick={viewAll} className="text-sm font-bold text-[#004c3f] hover:text-[#0e211c]">
+              <button type="button" onClick={viewAll} className="text-sm font-bold text-th-link hover:text-th-ink">
                 View all guides <span aria-hidden="true">→</span>
               </button>
             ) : null}
@@ -312,7 +312,7 @@ export function BlogIndex({
                   <button
                     type="button"
                     onClick={loadMore}
-                    className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-[#004c3f] bg-white px-7 text-[0.9375rem] font-semibold text-[#0e211c] transition-colors duration-200 hover:bg-[#00382e] hover:text-white"
+                    className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill border-[1.5px] border-th-deep bg-white px-7 text-[0.9375rem] font-semibold text-th-ink transition-colors duration-200 hover:bg-th-deeper hover:text-white"
                   >
                     Load more guides
                     <span className="text-sm font-medium opacity-70">({more} more)</span>
@@ -321,9 +321,9 @@ export function BlogIndex({
               ) : null}
             </>
           ) : (
-            <div className="flex flex-col items-center gap-3 rounded-[1.125rem] border border-dashed border-[#c9d8c6] px-6 py-14 text-center">
-              <p className="text-lg font-bold text-[#0e211c]">No guide matches that yet.</p>
-              <button type="button" onClick={viewAll} className="text-sm font-bold text-[#004c3f] hover:underline">
+            <div className="flex flex-col items-center gap-3 rounded-[1.125rem] border border-dashed border-th-line2 px-6 py-14 text-center">
+              <p className="text-lg font-bold text-th-ink">No guide matches that yet.</p>
+              <button type="button" onClick={viewAll} className="text-sm font-bold text-th-link hover:underline">
                 View all guides →
               </button>
             </div>
@@ -338,9 +338,9 @@ function GuideCard({ card }: { card: BlogCard }) {
   return (
     <Link
       href={`/blog/${card.slug}/`}
-      className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white transition-[border-color,box-shadow] duration-300 hover:border-[#95bf47] hover:shadow-[0_18px_36px_-28px_rgba(0,56,46,0.45)]"
+      className="group flex flex-1 flex-col overflow-hidden rounded-[1.125rem] border border-th-line bg-white transition-[border-color,box-shadow] duration-300 hover:border-th-accent hover:shadow-[0_18px_36px_-28px_rgb(var(--th-deeper)/0.45)]"
     >
-      <div className="aspect-[16/9] bg-[#0b5f50]">
+      <div className="aspect-[16/9] bg-th-mid2">
         {card.image ? (
           <Image
             src={card.image.src}
@@ -352,14 +352,14 @@ function GuideCard({ card }: { card: BlogCard }) {
         ) : null}
       </div>
       <div className="flex flex-1 flex-col gap-2.5 px-[1.375rem] pb-6 pt-5">
-        <p className="text-sm font-semibold text-[#004c3f]">{card.category}</p>
-        <h3 className="text-pretty text-[1.1875rem] font-bold leading-[1.35] text-[#0e211c]">{card.title}</h3>
-        <p className="line-clamp-3 text-[0.9375rem] leading-[1.65] text-[#47554f]">{card.excerpt}</p>
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-[#e9f0e6] pt-3.5">
-          <span className="text-[0.8125rem] text-[#55635c]">
+        <p className="text-sm font-semibold text-th-link">{card.category}</p>
+        <h3 className="text-pretty text-[1.1875rem] font-bold leading-[1.35] text-th-ink">{card.title}</h3>
+        <p className="line-clamp-3 text-[0.9375rem] leading-[1.65] text-th-body">{card.excerpt}</p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-th-line pt-3.5">
+          <span className="text-[0.8125rem] text-th-muted">
             <time dateTime={card.published}>{card.publishedLabel}</time> · {card.readLabel}
           </span>
-          <span className="text-sm font-bold text-[#004c3f]">
+          <span className="text-sm font-bold text-th-link">
             Read guide{" "}
             <span aria-hidden="true" className="inline-block transition-transform duration-200 group-hover:translate-x-0.5">
               →

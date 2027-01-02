@@ -19,7 +19,7 @@ const buttonVariants = cva(
         // gradient with a glow and a scale-up on hover -- the look master
         // rules 1 and 24 ask us to stay away from. Currently unused, and left
         // defined so that reaching for it lands on the right thing.
-        hero: "bg-secondary text-secondary-foreground transition-colors hover:bg-[#00382e]",
+        hero: "bg-secondary text-secondary-foreground transition-colors hover:bg-th-deeper",
         heroOutline: "border-2 border-primary-foreground bg-transparent text-primary-foreground hover:bg-primary-foreground/10 backdrop-blur-sm",
       },
       size: {

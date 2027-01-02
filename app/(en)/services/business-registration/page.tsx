@@ -10,6 +10,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { JsonLd } from "@/components/ui/json-ld";
+import { PhotoBand } from "@/components/shared/photo-band";
+import { PAGE_PHOTOS } from "@/lib/page-photos";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { HighlightComparison, StructureFinder } from "@/components/shared/registration-tools";
 import { getArticle } from "@/lib/blog";
@@ -171,13 +173,13 @@ const GUIDES = [
   .filter((article): article is NonNullable<typeof article> => article !== null);
 
 const EYEBROW =
-  "text-base font-semibold text-[#004c3f]";
+  "text-base font-semibold text-th-link";
 const EYEBROW_DARK =
-  "text-base font-semibold text-[#b9d87c]";
+  "text-base font-semibold text-th-glow-text";
 const CONTAINER = "mx-auto max-w-[1328px] px-5 sm:px-8";
 const SECTION = "py-16 md:py-24 lg:py-28";
 const LIFT =
-  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]";
+  "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-th-accent hover:shadow-[0_24px_48px_-26px_rgb(var(--th-deeper)/0.4)]";
 
 
 export default function BusinessRegistrationPage() {
@@ -188,7 +190,7 @@ export default function BusinessRegistrationPage() {
   }));
 
   return (
-    <div className="bg-white text-[#47554f]">
+    <div className="bg-white text-th-body">
       <JsonLd
         data={graph(
           breadcrumbSchema(crumbs),
@@ -211,7 +213,7 @@ export default function BusinessRegistrationPage() {
         eyebrow="Business Registration"
         title={
           <>
-            Register the right business structure, <span className="text-[#b9d87c]">the first time.</span>
+            Register the right business structure, <span className="text-th-glow-text">the first time.</span>
           </>
         }
         lead="A business in India can be registered in four main forms. They differ in who carries the liability, how much annual compliance they attract, and whether the business can raise equity. We help you choose, then handle the filing end to end."
@@ -239,8 +241,8 @@ export default function BusinessRegistrationPage() {
         wall={
           <ul className={`${WALL} sm:grid-cols-3`}>
             {["Structure advice first", "Fees confirmed in writing", "Filed online, anywhere in India"].map((item) => (
-              <li key={item} className="flex items-center justify-center gap-2.5 bg-[#00382e] px-4 py-6 font-medium">
-                <CircleCheck className="h-5 w-5 flex-none text-[#95bf47]" strokeWidth={2} aria-hidden="true" />
+              <li key={item} className="flex items-center justify-center gap-2.5 bg-th-deeper px-4 py-6 font-medium">
+                <CircleCheck className="h-5 w-5 flex-none text-th-accent" strokeWidth={2} aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -258,29 +260,33 @@ export default function BusinessRegistrationPage() {
             lead="Each page covers eligibility, documents, the filing process and cost."
           />
           <StructurePhotoCards label="registration_cards" detailed />
-          <p className="text-[0.8125rem] text-[#55635c]">
+          <p className="text-[0.8125rem] text-th-muted">
             Setup times are typical estimates with complete documents. {TIMELINE_DISCLAIMER}
           </p>
         </div>
       </section>
 
+      <div className={`${CONTAINER} pb-16 md:pb-24`}>
+        <PhotoBand photos={PAGE_PHOTOS["/services/business-registration/"] ?? []} />
+      </div>
+
       {/* Structure finder. */}
-      <section id="finder" aria-labelledby="fd-h" className={`scroll-mt-28 bg-[#004c3f] text-white ${SECTION}`}>
+      <section id="finder" aria-labelledby="fd-h" className={`scroll-mt-28 bg-th-deep text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
               Structure finder
             </p>
             <h2 id="fd-h" className={H2_DARK}><TwoTone text="Three questions. One likely answer." dark /></h2>
-            <p className="text-base/[1.7] leading-[1.7] text-[#cfe3dc]">
+            <p className="text-base/[1.7] leading-[1.7] text-th-on">
               A quick starting point based on the factors that decide most structures. An advisor
               confirms it with you before anything is filed.
             </p>
-            <p className="mt-2 border-t border-white/[0.14] pt-5 text-sm/[1.6] leading-[1.6] text-[#cfe3dc]">
+            <p className="mt-2 border-t border-white/[0.14] pt-5 text-sm/[1.6] leading-[1.6] text-th-on">
               Not sure about an answer? That is a{" "}
               <Link
                 href="/services/business-consulting/"
-                className="font-semibold text-[#b9d87c] hover:text-white hover:underline"
+                className="font-semibold text-th-glow-text hover:text-white hover:underline"
               >
                 business consulting
               </Link>{" "}
@@ -300,19 +306,19 @@ export default function BusinessRegistrationPage() {
             title="Four things that decide it."
             lead="Most structure decisions come down to these, in this order. If the first two point the same way, the choice is usually already made."
           />
-          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-[#dce6d8] md:grid-cols-2 lg:grid-cols-4">
+          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-th-line bg-th-line md:grid-cols-2 lg:grid-cols-4">
             {DECIDING_FACTORS.map((item, i) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-3.5 bg-white px-7 py-8 transition-colors duration-300 hover:bg-[#f7faf3]"
+                className="flex flex-col gap-3.5 bg-white px-7 py-8 transition-colors duration-300 hover:bg-th-mist"
               >
                 <span
                   aria-hidden="true"
-                  className="text-[2.75rem] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_#95bf47]"
+                  className="text-[2.75rem] font-extrabold leading-none text-transparent [-webkit-text-stroke:1.5px_rgb(var(--th-accent))]"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-[1.1875rem] font-bold text-[#0e211c]">{item.title}</h3>
+                <h3 className="text-[1.1875rem] font-bold text-th-ink">{item.title}</h3>
                 <p className="text-sm/[1.7] leading-[1.7]">{item.body}</p>
               </li>
             ))}
@@ -321,7 +327,7 @@ export default function BusinessRegistrationPage() {
       </section>
 
       {/* Side by side. */}
-      <section id="compare" aria-labelledby="cmp-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section id="compare" aria-labelledby="cmp-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-8`}>
           <SectionHead
             eyebrow="Side by side"
@@ -332,7 +338,7 @@ export default function BusinessRegistrationPage() {
           <HighlightComparison structures={structures} />
           <Link
             href="/compare/"
-            className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-[0.9375rem] font-semibold text-[#004c3f] hover:underline"
+            className="inline-flex min-h-[2.75rem] items-center gap-1.5 self-start text-[0.9375rem] font-semibold text-th-link hover:underline"
           >
             Read the full comparison guide
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -353,32 +359,32 @@ export default function BusinessRegistrationPage() {
             {STAGES.map(({ key, title, body, icon: Icon }, i) => (
               <li key={key} className="flex flex-col gap-3">
                 <span aria-hidden="true" className="flex items-center gap-4">
-                  <span className="flex h-[3.25rem] w-[3.25rem] flex-none items-center justify-center rounded-full border border-[#d9e8cc] bg-[#e6f1d8] text-lg font-medium text-[#0e211c]">
+                  <span className="flex h-[3.25rem] w-[3.25rem] flex-none items-center justify-center rounded-full border border-th-tint2 bg-th-tint text-lg font-medium text-th-ink">
                     0{i + 1}
                   </span>
-                  <span className="h-px flex-1 bg-[#dce6d8]" />
-                  <Icon className="h-5 w-5 flex-none text-[#004c3f]" strokeWidth={1.6} />
+                  <span className="h-px flex-1 bg-th-line" />
+                  <Icon className="h-5 w-5 flex-none text-th-link" strokeWidth={1.6} />
                 </span>
-                <p className="mt-1 text-sm font-semibold text-[#004c3f]">{key}</p>
-                <h3 className="text-[1.0625rem] font-semibold leading-[1.35] text-[#0e211c]">{title}</h3>
+                <p className="mt-1 text-sm font-semibold text-th-link">{key}</p>
+                <h3 className="text-[1.0625rem] font-semibold leading-[1.35] text-th-ink">{title}</h3>
                 <p className="text-[0.9375rem] leading-[1.65]">{body}</p>
               </li>
             ))}
           </ol>
           <TimelineBars slugs={["pvt-registration", "llp-registration"]} />
-          <p className="text-[0.8125rem] text-[#55635c]">{TIMELINE_DISCLAIMER}</p>
+          <p className="text-[0.8125rem] text-th-muted">{TIMELINE_DISCLAIMER}</p>
         </div>
       </section>
 
       {/* What we handle. */}
-      <section aria-labelledby="hdl-h" className={`bg-[#00382e] text-white ${SECTION}`}>
+      <section aria-labelledby="hdl-h" className={`bg-th-deeper text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW_DARK}>
               What we handle
             </p>
             <h2 id="hdl-h" className={H2_DARK}><TwoTone text="Every filing that can go wrong, handled." dark /></h2>
-            <p className="text-base/[1.7] leading-[1.7] text-[#cfe3dc]">
+            <p className="text-base/[1.7] leading-[1.7] text-th-on">
               Registration involves a sequence of filings, each of which can be rejected for a
               formatting or documentation reason. This is the part we take on.
             </p>
@@ -390,18 +396,18 @@ export default function BusinessRegistrationPage() {
               of this page could not say this, because GST was not a service
               then.
             */}
-            <p className="text-base/[1.7] leading-[1.7] text-[#cfe3dc]">
+            <p className="text-base/[1.7] leading-[1.7] text-th-on">
               Incorporation does not include your tax registration.{" "}
               <Link
                 href="/services/gst-registration/"
-                className="font-semibold text-[#b9d87c] hover:underline"
+                className="font-semibold text-th-glow-text hover:underline"
               >
                 GST registration
               </Link>{" "}
               is a separate application to a different authority, and for most new businesses it
               follows immediately once the PAN is issued.
             </p>
-            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-th-on3">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
@@ -409,9 +415,9 @@ export default function BusinessRegistrationPage() {
             {WHAT_WE_HANDLE.map((item, i) => (
               <li
                 key={item}
-                className="flex items-center gap-[1.125rem] rounded-[4px] border-b border-white/[0.14] py-[1.125rem] text-base font-medium transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-[#95bf47]/[0.08] hover:pl-3.5"
+                className="flex items-center gap-[1.125rem] rounded-[4px] border-b border-white/[0.14] py-[1.125rem] text-base font-medium transition-[padding,background-color] duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:bg-th-accent/[0.08] hover:pl-3.5"
               >
-                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border-[1.5px] border-[#95bf47] text-xs font-bold text-[#b9d87c]">
+                <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full border-[1.5px] border-th-accent text-xs font-bold text-th-glow-text">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {item}
@@ -438,7 +444,7 @@ export default function BusinessRegistrationPage() {
               href="/gujarat/"
               event="gujarat_page_click"
               params={{ label: "registration_where" }}
-              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:shadow-[0_10px_22px_-10px_rgba(0,76,63,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-th-deep px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper hover:shadow-[0_10px_22px_-10px_rgb(var(--th-deep)/0.6)]"
             >
               Gujarat Coverage
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -451,7 +457,7 @@ export default function BusinessRegistrationPage() {
                   href={`/${city.slug}/`}
                   event="city_page_click"
                   params={{ city: city.name, label: "registration_where" }}
-                  className="flex flex-1 items-center justify-between gap-2 rounded-xl border border-[#dce6d8] px-3 py-4 text-sm sm:gap-2.5 sm:px-[1.125rem] sm:text-[0.9375rem] font-semibold text-[#0e211c] transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-[#004c3f] hover:bg-[#00382e] hover:text-white"
+                  className="flex flex-1 items-center justify-between gap-2 rounded-xl border border-th-line px-3 py-4 text-sm sm:gap-2.5 sm:px-[1.125rem] sm:text-[0.9375rem] font-semibold text-th-ink transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-[3px] hover:border-th-deep hover:bg-th-deeper hover:text-white"
                 >
                   <span>{city.name}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -463,7 +469,7 @@ export default function BusinessRegistrationPage() {
       </section>
 
       {/* FAQs. */}
-      <section aria-labelledby="faq-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="faq-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-[5.5rem]`}>
           <div className="flex min-w-0 flex-col gap-[1.125rem]">
             <p className={EYEBROW}>
@@ -472,7 +478,7 @@ export default function BusinessRegistrationPage() {
             <h2 id="faq-h" className={H2}><TwoTone text="Business registration questions." /></h2>
             <a
               href="#finder"
-              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e]"
+              className="mt-2 inline-flex min-h-[3.25rem] items-center gap-2 self-start btn-pill bg-th-deep px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper"
             >
               Try the Structure Finder
               <ArrowRight className="h-4 w-4 -rotate-90" aria-hidden="true" />
@@ -499,14 +505,14 @@ export default function BusinessRegistrationPage() {
               <li key={guide.slug} className="flex">
                 <Link
                   href={`/blog/${guide.slug}/`}
-                  className={`flex flex-1 flex-col gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.625rem] py-7 ${LIFT}`}
+                  className={`flex flex-1 flex-col gap-3 rounded-[1.125rem] border border-th-line bg-white px-[1.625rem] py-7 ${LIFT}`}
                 >
-                  <span className="text-sm font-semibold text-[#004c3f]">
+                  <span className="text-sm font-semibold text-th-link">
                     {guide.category}
                   </span>
-                  <span className="text-lg/[1.35] font-bold leading-[1.35] text-[#0e211c]">{guide.title}</span>
+                  <span className="text-lg/[1.35] font-bold leading-[1.35] text-th-ink">{guide.title}</span>
                   <span className="flex-1 text-sm/[1.6] leading-[1.6]">{guide.excerpt}</span>
-                  <span className="text-sm font-bold text-[#004c3f]">
+                  <span className="text-sm font-bold text-th-link">
                     Read the guide <span aria-hidden="true">→</span>
                   </span>
                 </Link>
@@ -518,8 +524,8 @@ export default function BusinessRegistrationPage() {
 
       {/* Closing CTA. */}
       <section aria-labelledby="cta-h" className="px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="mx-auto flex max-w-[1328px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#004c3f] text-white">
-          <div className="relative min-h-[15rem] flex-[1_1_100%] bg-[#00382e] sm:flex-[0_1_16.25rem]">
+        <div className="mx-auto flex max-w-[1328px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-th-deep text-white">
+          <div className="relative min-h-[15rem] flex-[1_1_100%] bg-th-deeper sm:flex-[0_1_16.25rem]">
             <Image
               src={LEADERSHIP.chairman.photo}
               alt=""
@@ -533,7 +539,7 @@ export default function BusinessRegistrationPage() {
             id="cta-h"
             className="text-balance text-[1.75rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.5rem]"
           ><TwoTone text="Still deciding which structure to register?" dark /></h2>
-          <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-[#d9e9e3]">
+          <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-th-on2">
             Tell us what the business does, who is involved and whether outside investment is
             likely. That is usually enough to narrow it to one option.
           </p>
@@ -542,7 +548,7 @@ export default function BusinessRegistrationPage() {
               href="/contact/"
               event="primary_cta_click"
               params={{ label: "registration_footer_cta" }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-th-ink transition duration-200 hover:-translate-y-0.5 hover:bg-th-tint hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
             >
               Start Your Business
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -554,7 +560,7 @@ export default function BusinessRegistrationPage() {
               external
               event="whatsapp_click"
               params={{ label: "registration_footer_cta" }}
-              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#95bf47] hover:text-[#00382e]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-th-accent px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-accent hover:text-th-deeper"
             >
               WhatsApp an Expert
             </TrackedLink>

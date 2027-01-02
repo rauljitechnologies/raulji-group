@@ -6,6 +6,32 @@
 @layer base {
 
   :root {
+    /* Page palette as RGB triplets, read by the `th-*` colours in
+       tailwind.config.ts. Green is the site; the themes below re-colour a page. */
+    --th-deep: 0 76 63;
+    --th-deeper: 0 56 46;
+    --th-darkest: 0 38 31;
+    --th-mid: 0 90 75;
+    --th-mid2: 11 95 80;
+    --th-accent: 149 191 71;
+    --th-glow-text: 185 216 124;
+    --th-tint: 230 241 216;
+    --th-tint2: 217 232 204;
+    --th-mist: 244 248 241;
+    --th-line: 220 230 216;
+    --th-line2: 201 216 198;
+    --th-ink: 14 33 28;
+    --th-body: 71 85 79;
+    --th-muted: 85 99 92;
+    --th-faint: 127 167 154;
+    --th-on: 207 227 220;
+    --th-on2: 217 233 227;
+    --th-on3: 169 198 188;
+    --th-panel: 93 139 60;
+    --th-panel2: 127 174 85;
+    --th-glow: 31 106 61;
+    --th-link: 0 76 63;
+
     --font-sans: var(--font-latin), var(--font-latin-ext), var(--font-indic, sans-serif);
 
     /* Brand Colors */
@@ -64,9 +90,9 @@
      */
     --brand-gradient: linear-gradient(135deg, hsl(170 100% 15%) 0%, hsl(170 60% 18%) 100%);
     --brand-gradient-soft: linear-gradient(135deg, hsl(100 35% 95%) 0%, hsl(100 20% 98%) 100%);
-    --shadow-soft: 0 4px 30px rgba(0,76,63, 0.1);
-    --shadow-elevated: 0 20px 60px rgba(0,56,46, 0.15);
-    --shadow-card: 0 8px 32px rgba(0,56,46, 0.08);
+    --shadow-soft: 0 4px 30px rgb(var(--th-deep)/0.1);
+    --shadow-elevated: 0 20px 60px rgb(var(--th-deeper)/0.15);
+    --shadow-card: 0 8px 32px rgb(var(--th-deeper)/0.08);
   }
 
   .dark {
@@ -457,7 +483,7 @@ html:lang(gu) :is(h1, h2, h3) {
 
 @keyframes header-chrome-raise {
   to {
-    box-shadow: 0 6px 24px rgba(0,56,46, 0.1);
+    box-shadow: 0 6px 24px rgb(var(--th-deeper)/0.1);
   }
 }
 
@@ -468,4 +494,146 @@ html:lang(gu) :is(h1, h2, h3) {
   to {
     opacity: 1;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Page themes
+
+   A page sets `data-theme` on its root. The header and footer sit outside that
+   root, so the palette is put on <html> and they follow the page.
+   --------------------------------------------------------------------------- */
+html:has([data-theme="blue"]) {
+  --th-deep: 18 38 64;
+  --th-deeper: 12 26 45;
+  --th-darkest: 8 19 34;
+  --th-mid: 27 51 80;
+  --th-mid2: 36 70 107;
+  --th-accent: 50 159 210;
+  --th-glow-text: 124 200 236;
+  --th-tint: 225 240 249;
+  --th-tint2: 207 230 243;
+  --th-mist: 241 247 251;
+  --th-line: 219 230 238;
+  --th-line2: 198 214 226;
+  --th-ink: 18 38 64;
+  --th-body: 58 70 86;
+  --th-muted: 86 99 122;
+  --th-faint: 125 144 168;
+  --th-on: 201 214 227;
+  --th-on2: 213 224 234;
+  --th-on3: 163 182 202;
+  --th-panel: 24 114 163;
+  --th-panel2: 50 159 210;
+  --th-glow: 20 92 134;
+  --th-link: 24 114 163;
+  --primary: 199 64% 51%;
+  --ring: 199 64% 51%;
+  --brand-primary: 199 64% 51%;
+  --primary-ink: 201 74% 37%;
+  --accent-foreground: 201 74% 37%;
+  --secondary: 215 58% 11%;
+  --brand-secondary: 214 56% 16%;
+  --foreground: 214 56% 16%;
+  --card-foreground: 214 56% 16%;
+  --popover-foreground: 214 56% 16%;
+  --accent: 202 67% 93%;
+  --muted: 204 56% 96%;
+  --muted-foreground: 218 17% 41%;
+  --border: 205 36% 90%;
+  --input: 205 36% 90%;
+  --background: 204 56% 96%;
+  --brand-gradient: linear-gradient(135deg, hsl(201 74% 37%) 0%, hsl(215 58% 11%) 100%);
+}
+html:has([data-theme="blue"]) .text-secondary-foreground {
+  --primary-ink: 199 75% 71%;
+}
+html:has([data-theme="wine"]) {
+  --th-deep: 116 39 54;
+  --th-deeper: 88 28 40;
+  --th-darkest: 63 19 27;
+  --th-mid: 135 47 64;
+  --th-mid2: 141 52 69;
+  --th-accent: 222 171 77;
+  --th-glow-text: 244 193 103;
+  --th-tint: 246 234 222;
+  --th-tint2: 240 221 202;
+  --th-mist: 251 247 242;
+  --th-line: 234 223 213;
+  --th-line2: 220 205 193;
+  --th-ink: 37 25 26;
+  --th-body: 92 77 78;
+  --th-muted: 106 91 92;
+  --th-faint: 169 152 154;
+  --th-on: 235 217 218;
+  --th-on2: 241 224 225;
+  --th-on3: 203 185 187;
+  --th-panel: 163 73 88;
+  --th-panel2: 201 106 120;
+  --th-glow: 141 61 59;
+  --th-link: 119 42 57;
+  --primary: 39 69% 59%;
+  --ring: 39 69% 59%;
+  --brand-primary: 39 69% 59%;
+  --primary-ink: 348 48% 32%;
+  --accent-foreground: 348 48% 32%;
+  --secondary: 348 52% 23%;
+  --brand-secondary: 348 50% 30%;
+  --foreground: 355 19% 12%;
+  --card-foreground: 355 19% 12%;
+  --popover-foreground: 355 19% 12%;
+  --accent: 30 57% 92%;
+  --muted: 33 53% 97%;
+  --muted-foreground: 356 8% 39%;
+  --border: 29 33% 88%;
+  --input: 29 33% 88%;
+  --background: 33 53% 97%;
+  --brand-gradient: linear-gradient(135deg, hsl(348 48% 32%) 0%, hsl(348 52% 23%) 100%);
+}
+html:has([data-theme="wine"]) .text-secondary-foreground {
+  --primary-ink: 38 87% 68%;
+}
+html:has([data-theme="violet"]) {
+  --th-deep: 76 53 125;
+  --th-deeper: 57 39 95;
+  --th-darkest: 39 26 68;
+  --th-mid: 89 62 146;
+  --th-mid2: 94 68 151;
+  --th-accent: 205 157 240;
+  --th-glow-text: 223 183 254;
+  --th-tint: 237 233 253;
+  --th-tint2: 227 222 245;
+  --th-mist: 247 245 253;
+  --th-line: 227 224 239;
+  --th-line2: 211 209 223;
+  --th-ink: 29 27 37;
+  --th-body: 82 79 91;
+  --th-muted: 96 93 106;
+  --th-faint: 157 155 168;
+  --th-on: 222 219 234;
+  --th-on2: 229 226 240;
+  --th-on3: 191 188 202;
+  --th-panel: 112 90 168;
+  --th-panel2: 145 123 204;
+  --th-glow: 106 71 137;
+  --th-link: 78 55 128;
+  --primary: 275 73% 78%;
+  --ring: 275 73% 78%;
+  --brand-primary: 275 73% 78%;
+  --primary-ink: 259 40% 36%;
+  --accent-foreground: 259 40% 36%;
+  --secondary: 259 42% 26%;
+  --brand-secondary: 259 40% 35%;
+  --foreground: 252 16% 13%;
+  --card-foreground: 252 16% 13%;
+  --popover-foreground: 252 16% 13%;
+  --accent: 252 83% 95%;
+  --muted: 255 67% 98%;
+  --muted-foreground: 254 7% 39%;
+  --border: 252 32% 91%;
+  --input: 252 32% 91%;
+  --background: 255 67% 98%;
+  --brand-gradient: linear-gradient(135deg, hsl(259 40% 36%) 0%, hsl(259 42% 26%) 100%);
+}
+html:has([data-theme="violet"]) .text-secondary-foreground {
+  --primary-ink: 274 97% 86%;
 }
