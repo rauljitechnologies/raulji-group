@@ -12,7 +12,6 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { PhotoFigure, resolvePhoto } from "@/components/ui/service-hero-image";
 import { VersusComparison } from "@/components/pages/service-visuals";
@@ -24,14 +23,15 @@ import {
   CARD,
   CONTAINER,
   EYEBROW,
-  EYEBROW_DARK,
   FaqList,
   GuideCards,
   H2,
   H2_DARK,
   SECTION,
   SectionHead,
+  ServiceHero,
 } from "@/components/pages/service-kit";
+import { TimelineBars } from "@/components/shared/structure-cards";
 import { PageFx } from "@/components/shared/page-fx";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { DocChecklist, ProcessTabs } from "@/components/shared/registration-interactive";
@@ -56,7 +56,6 @@ import benefitsPhoto from "@/public/photos/registration/benefits.webp";
 import enquiryPhoto from "@/public/photos/registration/enquiry.webp";
 import processPhoto from "@/public/photos/services-hub/registration.webp";
 import ctaPhoto from "@/public/photos/services-hub/consulting.webp";
-import { H1 } from "@/lib/typography";
 import { TwoTone } from "@/components/ui/two-tone";
 
 /**
@@ -309,85 +308,75 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
         className="pointer-events-none fixed inset-x-0 top-0 z-[200] h-[3px] origin-left scale-x-0 bg-[linear-gradient(90deg,#004c3f,#95bf47)]"
       />
 
-      {/* 1. Hero, with the package card. */}
-      <section
-        aria-labelledby="service-h1"
-        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
-      >
-        {heroOwn ? (
+      {/* 1. Hero, with the package card over the photograph. */}
+      <ServiceHero
+        crumbs={crumbs}
+        eyebrow={service.eyebrow}
+        title={
           <>
-            <Image src={heroOwn.src} alt={heroOwn.alt} fill priority sizes="100vw" className="object-cover" />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,46,38,.97)_0%,rgba(0,46,38,.92)_50%,rgba(0,46,38,.6)_100%)]"
-            />
+            {service.h1} <span className="text-[#b9d87c]">in India</span>
           </>
-        ) : null}
-        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-12 md:pb-24 md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
-            <Breadcrumbs crumbs={crumbs} inline />
-          </div>
-          <div className="grid items-center gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
-            <div className="flex min-w-0 flex-col gap-5">
-              <p className={EYEBROW_DARK}>
-                {service.eyebrow}
+        }
+        lead={service.heroSub}
+        actions={
+          <>
+            <TrackedLink
+              href="#enquiry"
+              event="primary_cta_click"
+              params={{ label: "service_hero", ...trackParams }}
+              className={BTN_LIGHT}
+            >
+              Start Your Business
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </TrackedLink>
+            <TrackedLink
+              href={telHref}
+              event="phone_click"
+              params={{ label: "service_hero", ...trackParams }}
+              className={BTN_GHOST_DARK}
+            >
+              Call {SITE.phone.display}
+            </TrackedLink>
+            <TrackedLink
+              href={whatsappHref(`Hello Raulji Group, I would like to know more about ${service.name}.`)}
+              external
+              event="whatsapp_click"
+              params={{ label: "service_hero", ...trackParams }}
+              className="inline-flex min-h-[3.25rem] items-center justify-center px-2 text-[0.9375rem] font-semibold text-white hover:text-[#b9d87c] hover:underline"
+            >
+              WhatsApp
+            </TrackedLink>
+          </>
+        }
+        footnote={
+          <>
+            <p>
+              <strong className="text-white">Typical timeline:</strong> {service.timelineEstimate.charAt(0).toLowerCase()}
+              {service.timelineEstimate.slice(1)}. {TIMELINE_DISCLAIMER}
+            </p>
+            {updatedLabel ? (
+              <p>
+                Last updated <time dateTime={updatedIso}>{updatedLabel}</time>
               </p>
-              <h1
-                id="service-h1"
-                className={`${H1} text-white`}
-              >
-                {service.h1} <span className="text-[#b9d87c]">in India</span>
-              </h1>
-              <p className="max-w-[36rem] text-pretty text-base leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
-                {service.heroSub}
-              </p>
-              <div className="max-w-[36rem] rounded-xl bg-white/[0.07] px-[1.125rem] py-4">
-                <p className="text-sm leading-[1.65] text-[#d9e9e3]">
-                  <strong className="text-white">What it is.</strong> {service.definition}
-                </p>
-              </div>
-              <div className="mt-1 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <TrackedLink
-                  href="#enquiry"
-                  event="primary_cta_click"
-                  params={{ label: "service_hero", ...trackParams }}
-                  className={`${BTN_LIGHT} hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]`}
-                >
-                  Start Your Business
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </TrackedLink>
-                <TrackedLink
-                  href={telHref}
-                  event="phone_click"
-                  params={{ label: "service_hero", ...trackParams }}
-                  className={`${BTN_GHOST_DARK} hover:-translate-y-0.5`}
-                >
-                  Call {SITE.phone.display}
-                </TrackedLink>
-                <TrackedLink
-                  href={whatsappHref(`Hello Raulji Group, I would like to know more about ${service.name}.`)}
-                  external
-                  event="whatsapp_click"
-                  params={{ label: "service_hero", ...trackParams }}
-                  className="inline-flex min-h-[3.25rem] items-center px-2 text-[0.9375rem] font-semibold text-white hover:text-[#b9d87c] hover:underline"
-                >
-                  WhatsApp
-                </TrackedLink>
-              </div>
-              <p className="max-w-[36rem] text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
-                <strong className="text-white">Typical timeline:</strong> {service.timelineEstimate.charAt(0).toLowerCase()}
-                {service.timelineEstimate.slice(1)}. {TIMELINE_DISCLAIMER}
-              </p>
-              {updatedLabel ? (
-                <p className="text-[0.8125rem] text-[#a9c6bc]">
-                  Last updated <time dateTime={updatedIso}>{updatedLabel}</time>
-                </p>
-              ) : null}
+            ) : null}
+          </>
+        }
+        media={
+          <div className="relative flex flex-col bg-[#00261f] lg:min-h-[37rem]">
+            <div className="relative h-56 sm:h-80 lg:absolute lg:inset-0 lg:h-auto">
+              <Image
+                src={heroOwn?.src ?? PHOTOS.cta.src}
+                alt={heroOwn?.alt ?? PHOTOS.cta.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 60rem, 100vw"
+                className="object-cover lg:object-[20%_50%]"
+              />
             </div>
-
+            <div className="p-3 lg:static lg:p-0">
             <aside
               aria-labelledby="pk-h"
-              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-[#47554f] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]"
+              className="min-w-0 overflow-hidden rounded-[1.125rem] bg-white text-left text-[#47554f] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] lg:absolute lg:bottom-8 lg:right-8 lg:w-[24rem]"
             >
               <div className="flex flex-col gap-2 border-b border-[#e9f0e6] px-7 pb-[1.375rem] pt-[1.625rem]">
                 <p id="pk-h" className="text-sm font-semibold text-[#004c3f]">
@@ -418,7 +407,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                   </>
                 )}
               </div>
-              <ul className="flex flex-col gap-[0.6875rem] px-7 py-5">
+              <ul className="flex flex-col gap-2 px-7 py-4">
                 {(service.pricing?.includes ?? service.whatWeHandle).map((item) => (
                   <li key={item} className="flex gap-2.5 text-sm font-medium leading-[1.45] text-[#0e211c]">
                     {CHECK}
@@ -438,9 +427,13 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                 </TrackedLink>
               </div>
             </aside>
+            </div>
+            <p className="px-5 pb-6 pt-2 text-left text-sm leading-[1.65] text-[#d9e9e3] lg:absolute lg:bottom-8 lg:left-8 lg:max-w-[28rem] lg:rounded-xl lg:bg-[#00382e] lg:p-5">
+              <strong className="text-white">What it is.</strong> {service.definition}
+            </p>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 2. Quick answer and the facts at a glance (brief sections 17, 19, 20). */}
       <section aria-labelledby="what-h" className={SECTION}>
@@ -597,18 +590,18 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       </section>
 
       {/* 5. Benefits, with a photograph tile. */}
-      <section aria-labelledby="bn-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="bn-h" className={`bg-[linear-gradient(60deg,#004c3f_60%,#1f6a3d)] text-[#cfe3dc] ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-11`}>
-          <SectionHead eyebrow="Benefits" id="bn-h" title={`Why do founders choose ${noun}?`} />
+          <SectionHead dark eyebrow="Benefits" id="bn-h" title={`Why do founders choose ${noun}?`} />
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {service.benefits.map((benefit, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
               return (
-                <li key={benefit.title} className={`${CARD} ${CARD_LIFT} flex flex-col gap-3.5 p-7`}>
-                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#004c3f]">
-                    <Icon className="h-6 w-6 text-[#b9d87c]" strokeWidth={1.6} aria-hidden="true" />
+                <li key={benefit.title} className={`flex flex-col gap-3.5 rounded-[1.125rem] border border-white/[0.14] bg-[#005a4b] p-7`}>
+                  <span className="flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-xl bg-[#d9e8cc]">
+                    <Icon className="h-6 w-6 text-[#004c3f]" strokeWidth={1.6} aria-hidden="true" />
                   </span>
-                  <h3 className="text-lg font-bold text-[#0e211c]">{benefit.title}</h3>
+                  <h3 className="text-lg font-semibold text-white">{benefit.title}</h3>
                   <p className="text-[0.9375rem] leading-[1.7]">{benefit.body}</p>
                 </li>
               );
@@ -630,26 +623,26 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
       <section
         id="documents"
         aria-labelledby="el-h"
-        className={`scroll-mt-24 bg-[#00382e] text-white ${SECTION}`}
+        className={`scroll-mt-24 bg-[#f4f8f1] ${SECTION}`}
       >
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-6">
-            <p className={EYEBROW_DARK}>
+            <p className={EYEBROW}>
               Eligibility
             </p>
-            <h2 id="el-h" className={H2_DARK}><TwoTone text={`Who can register ${noun}?`} dark /></h2>
-            <p className="text-base leading-[1.75] text-[#d9e9e3]">{service.answers.qualify}</p>
+            <h2 id="el-h" className={H2}><TwoTone text={`Who can register ${noun}?`} /></h2>
+            <p className="text-base leading-[1.75] text-[#47554f]">{service.answers.qualify}</p>
             <ol className="flex flex-col">
               {service.eligibility.map((item, k) => (
-                <li key={item} className="flex gap-4 border-t border-white/[0.12] py-4 text-[0.9375rem] leading-[1.65] text-[#d9e9e3]">
-                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#95bf47]/20 text-xs font-bold text-[#b9d87c]">
+                <li key={item} className="flex gap-4 border-t border-[#d5e0d2] py-4 text-[0.9375rem] leading-[1.65] text-[#47554f]">
+                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#d9e8cc] text-xs font-bold text-[#004c3f]">
                     {k + 1}
                   </span>
                   {item}
                 </li>
               ))}
             </ol>
-            <p className="text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
+            <p className="text-[0.8125rem] leading-[1.6] text-[#55635c]">
               Requirements vary with the people involved and the premises. We confirm the exact
               list before anything is prepared.
             </p>
@@ -670,17 +663,13 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
           <ProcessTabs
             steps={service.process.map((s) => ({ ...s, actor: STEP_ACTOR[s.title] }))}
             media={
-              <div className="group relative aspect-[16/7] overflow-hidden bg-[#0b5f50]">
+              <div className="group relative min-h-[16rem] overflow-hidden rounded-[1.125rem] bg-[#0b5f50] md:min-h-[26rem]">
                 <Image
                   src={PHOTOS.process.src}
                   alt={PHOTOS.process.alt}
                   fill
                   sizes="(min-width: 1024px) 44rem, 100vw"
                   className={ZOOM}
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent"
                 />
               </div>
             }
@@ -711,6 +700,9 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
               </h3>
               <p className="mt-3 leading-[1.7]">{service.timeline.authority}</p>
             </div>
+          </div>
+          <div className="lg:col-span-2">
+            <TimelineBars slugs={[service.slug]} tone="white" />
           </div>
         </div>
       </section>

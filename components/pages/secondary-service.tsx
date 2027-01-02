@@ -3,11 +3,11 @@ import { ArrowRight, ArrowUpRight, CircleCheck, Info } from "lucide-react";
 import { BrandImage } from "@/components/ui/brand-image";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
+import { StructurePhotoCards } from "@/components/shared/structure-cards";
 import { LeadForm } from "@/components/forms/lead-form";
 import {
   BTN_GHOST_DARK,
   BTN_LIGHT,
-  CARD,
   CONTAINER,
   EYEBROW,
   EYEBROW_DARK,
@@ -15,14 +15,13 @@ import {
   GuideCards,
   H2,
   H2_DARK,
-  LIFT,
   SECTION,
   SectionHead,
   ServiceHero,
+  TILES,
+  TRAY,
 } from "@/components/pages/service-kit";
 import type { SecondaryService } from "@/lib/secondary-services";
-import { SERVICES } from "@/lib/services";
-import { STRUCTURE_META } from "@/lib/structure-meta";
 import { AUTHORITY_DISCLAIMER, SITE, telHref } from "@/lib/site";
 import { breadcrumbSchema, faqSchema, graph, pillarServiceSchema, type Crumb } from "@/lib/schema";
 import { TwoTone } from "@/components/ui/two-tone";
@@ -125,7 +124,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
           <BrandImage
             slot={service.image}
             sizes="(min-width: 1024px) 36rem, 100vw"
-            aspect="aspect-[3/2]"
+            aspect="aspect-[16/9]"
             priority
             className="border-white/10"
           />
@@ -154,14 +153,16 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               </p>
             ) : null}
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <div className={`${TRAY} self-start`}>
+          <ul className={TILES}>
             {service.includes.map((item) => (
-              <li key={item} className={`${CARD} flex gap-3 p-5`}>
+              <li key={item} className="flex min-w-full flex-1 gap-3 bg-white p-5 sm:min-w-[40%]">
                 <CircleCheck className="mt-0.5 h-5 w-5 flex-none text-[#004c3f]" aria-hidden="true" />
                 <span className="leading-[1.6] text-[#1c322b]">{item}</span>
               </li>
             ))}
           </ul>
+          </div>
         </div>
       </section>
 
@@ -198,26 +199,7 @@ export function SecondaryServicePage({ service }: { service: SecondaryService })
               </>
             }
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((item) => (
-              <li key={item.slug} className="flex">
-                <TrackedLink
-                  href={item.path}
-                  event="service_card_click"
-                  params={{ label: "secondary_structures", registration_type: item.shortName }}
-                  className={`flex flex-1 flex-col gap-2 p-6 ${CARD} ${LIFT}`}
-                >
-                  <span className="text-lg font-bold text-[#0e211c]">{item.shortName}</span>
-                  <span className="flex-1 text-sm leading-[1.6]">
-                    {STRUCTURE_META[item.slug]?.body ?? item.cardBlurb}
-                  </span>
-                  <span className="mt-2 text-sm font-bold text-[#004c3f]">
-                    Explore Service <span aria-hidden="true">→</span>
-                  </span>
-                </TrackedLink>
-              </li>
-            ))}
-          </ul>
+          <StructurePhotoCards label="secondary_structures" />
         </div>
       </section>
 

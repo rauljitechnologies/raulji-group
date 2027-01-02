@@ -44,6 +44,7 @@ import pvtPhoto from "@/public/photos/services/private-limited-company-registrat
 import llpPhoto from "@/public/photos/services/llp-registration-india.webp";
 import partnershipPhoto from "@/public/photos/services/partnership-firm-registration-india.webp";
 import proprietorPhoto from "@/public/photos/services/proprietorship-registration-india.webp";
+import { TimelineBars } from "@/components/shared/structure-cards";
 import { BenefitCards } from "@/components/shared/benefit-cards";
 import { HomeTabs } from "@/components/shared/home-tabs";
 import { HomeHero } from "@/components/shared/home-hero";
@@ -63,7 +64,6 @@ import { SITE, LEADERSHIP, telHref, mailHref, whatsappHref } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import { faqSchema, graph, homeServiceListSchema } from "@/lib/schema";
 import { H2, H2_DARK } from "@/lib/typography";
-import { STRUCTURE_META } from "@/lib/structure-meta";
 
 export const metadata = pageMeta({
   /*
@@ -286,16 +286,6 @@ const SERVICE_GROUPS: {
     ],
   },
 ];
-
-/** Ranges read from STRUCTURE_META so a changed estimate moves the bar too. */
-const TIMELINES = [
-  { slug: "pvt-registration", name: "Private Limited Company" },
-  { slug: "llp-registration", name: "Limited Liability Partnership" },
-].flatMap(({ slug, name }) => {
-  const time = STRUCTURE_META[slug]?.time ?? "";
-  const range = time.match(/(\d+)–(\d+)/);
-  return range ? [{ name, time, from: Number(range[1]), to: Number(range[2]) }] : [];
-});
 
 /** One line per structure, drawn from the verified FAQ answers. */
 const STRUCTURE_SUMMARY: Record<string, { body: string; image: typeof pvtPhoto }> = {
@@ -891,21 +881,7 @@ export default function HomePage() {
           />
           {/* Only the two structures with a published range in working days get a bar. */}
           <div className="flex flex-col gap-3">
-            {TIMELINES.map((row) => (
-              <div
-                key={row.name}
-                className="grid items-center gap-x-6 gap-y-3 rounded-xl bg-[#f4f8f1] px-5 py-4 sm:grid-cols-[15rem_1fr_auto]"
-              >
-                <p className="text-[0.9375rem] font-medium text-[#0e211c]">{row.name}</p>
-                <span aria-hidden="true" className="relative h-5 rounded-md bg-[#e6f1d8]">
-                  <span
-                    className="absolute inset-y-0 rounded-md bg-[linear-gradient(90deg,#5d8b3c,#004c3f)]"
-                    style={{ left: `${((row.from - 1) / 14) * 100}%`, right: `${100 - (row.to / 14) * 100}%` }}
-                  />
-                </span>
-                <p className="text-base font-semibold text-[#0e211c] sm:min-w-[10.5rem] sm:text-right">{row.time}</p>
-              </div>
-            ))}
+            <TimelineBars slugs={["pvt-registration", "llp-registration"]} />
             <p className="text-sm text-[#55635c]">
               Estimates from receipt of complete documents, not a commitment. The authority decides
               when an application is approved.

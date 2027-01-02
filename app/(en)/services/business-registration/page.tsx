@@ -9,7 +9,6 @@ import {
   TrendingUp,
   type LucideIcon,
 } from "lucide-react";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { HighlightComparison, StructureFinder } from "@/components/shared/registration-tools";
@@ -17,7 +16,6 @@ import { getArticle } from "@/lib/blog";
 import { POPULAR_CITIES } from "@/lib/city-index";
 import { SERVICES, type FAQ } from "@/lib/services";
 import { AUTHORITY_DISCLAIMER, LEADERSHIP, TIMELINE_DISCLAIMER, whatsappHref } from "@/lib/site";
-import { STRUCTURE_META } from "@/lib/structure-meta";
 import { pageMeta } from "@/lib/seo";
 import {
   breadcrumbSchema,
@@ -26,9 +24,11 @@ import {
   pillarServiceSchema,
   type Crumb,
 } from "@/lib/schema";
-import { H1, H2, H2_DARK } from "@/lib/typography";
+import { H2, H2_DARK } from "@/lib/typography";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
-import { FaqList } from "@/components/pages/service-kit";
+import { BTN_GHOST_DARK, BTN_LIGHT, FaqList, SectionHead, ServiceHero, WALL } from "@/components/pages/service-kit";
+import { StructurePhotoCards, TimelineBars } from "@/components/shared/structure-cards";
+import heroPhoto from "@/public/photos/services-hub/registration.webp";
 import { TwoTone } from "@/components/ui/two-tone";
 
 /**
@@ -180,30 +180,6 @@ const LIFT =
   "transition duration-[400ms] ease-[cubic-bezier(.2,.7,.2,1)] hover:-translate-y-1.5 hover:border-[#95bf47] hover:shadow-[0_24px_48px_-26px_rgba(0,56,46,0.4)]";
 
 
-function SectionHead({
-  eyebrow,
-  title,
-  id,
-  lead,
-}: {
-  eyebrow: string;
-  title: string;
-  id: string;
-  lead?: string;
-}) {
-  return (
-    <div className="grid items-end gap-x-16 gap-y-5 lg:grid-cols-2">
-      <div className="flex flex-col gap-3.5">
-        <p className={EYEBROW}>
-          {eyebrow}
-        </p>
-        <h2 id={id} className={H2}><TwoTone text={title} /></h2>
-      </div>
-      {lead ? <p className="max-w-[30rem] text-base/[1.7] leading-[1.7] lg:justify-self-end">{lead}</p> : null}
-    </div>
-  );
-}
-
 export default function BusinessRegistrationPage() {
   const structures = SERVICES.map((service) => ({
     slug: service.slug,
@@ -229,103 +205,48 @@ export default function BusinessRegistrationPage() {
       />
 
       {/* Hero. */}
-      <section
-        aria-labelledby="br-h"
-        className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]"
-      >
-        <div className="relative mx-auto flex max-w-[1328px] flex-col gap-8 px-5 pb-14 pt-6 sm:px-8 md:gap-14 md:pb-24 md:pt-8">
-          <div className="[&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
-            <Breadcrumbs crumbs={crumbs} inline />
+      <ServiceHero
+        id="br-h"
+        crumbs={crumbs}
+        eyebrow="Business Registration"
+        title={
+          <>
+            Register the right business structure, <span className="text-[#b9d87c]">the first time.</span>
+          </>
+        }
+        lead="A business in India can be registered in four main forms. They differ in who carries the liability, how much annual compliance they attract, and whether the business can raise equity. We help you choose, then handle the filing end to end."
+        actions={
+          <>
+            <a href="#finder" className={BTN_LIGHT}>
+              Find My Structure
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <TrackedLink
+              href="/contact/"
+              event="primary_cta_click"
+              params={{ label: "registration_hero" }}
+              className={BTN_GHOST_DARK}
+            >
+              Talk to an Expert
+            </TrackedLink>
+          </>
+        }
+        media={
+          <div className="relative h-56 sm:h-96">
+            <Image src={heroPhoto} alt="Two professionals talking over a laptop" fill priority sizes="(min-width: 1024px) 60rem, 100vw" className="object-cover" />
           </div>
-          <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-            <div className="flex min-w-0 flex-col gap-[1.375rem]">
-              <p className={EYEBROW_DARK}>
-                Business Registration
-              </p>
-              <h1
-                id="br-h"
-                className={`${H1} text-white`}
-              >
-                Register the right business structure,{" "}
-                <span className="text-[#b9d87c]">the first time.</span>
-              </h1>
-              <p className="max-w-[36.25rem] text-pretty text-base/[1.75] leading-[1.75] text-[#cfe3dc] sm:text-lg/[1.75]">
-                A business in India can be registered in four main forms. They differ in who carries
-                the liability, how much annual compliance they attract, and whether the business can
-                raise equity. We help you choose, then handle the filing end to end.
-              </p>
-              <div className="mt-1.5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  href="#finder"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-white px-6 text-[0.9375rem] font-bold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#e6f1d8] hover:shadow-[0_14px_28px_-12px_rgba(0,0,0,0.5)]"
-                >
-                  Find My Structure
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <TrackedLink
-                  href="/contact/"
-                  event="primary_cta_click"
-                  params={{ label: "registration_hero" }}
-                  className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#95bf47] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#95bf47] hover:text-[#00382e]"
-                >
-                  Talk to an Expert
-                </TrackedLink>
-              </div>
-              <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-2.5 text-sm font-medium text-white">
-                {["Structure advice first", "Fees confirmed in writing", "Filed online, anywhere in India"].map(
-                  (item) => (
-                    <li key={item} className="flex items-center gap-2">
-                      <CircleCheck className="h-4 w-4 text-[#95bf47]" strokeWidth={2.2} aria-hidden="true" />
-                      {item}
-                    </li>
-                  ),
-                )}
-              </ul>
-            </div>
-
-            <div className="flex min-w-0 flex-col gap-2.5">
-              <p className="flex justify-between text-sm font-semibold text-[#b9d87c]">
-                <span>More control &amp; scale</span>
-                <span>Simpler</span>
-              </p>
-              {SERVICES.map((service) => {
-                const meta = STRUCTURE_META[service.slug];
-                const Icon = meta.icon;
-                return (
-                  <TrackedLink
-                    key={service.slug}
-                    href={service.path}
-                    event="service_card_click"
-                    params={{ label: "registration_hero", registration_type: service.shortName }}
-                    className="group flex items-center gap-4 rounded-xl border border-white/[0.12] bg-white/[0.04] px-[1.125rem] py-4 text-white transition duration-300 ease-[cubic-bezier(.2,.7,.2,1)] hover:translate-x-1.5 hover:border-white hover:bg-white hover:text-[#0e211c]"
-                  >
-                    <span className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-[#95bf47]/20">
-                      <Icon className="h-5 w-5 text-[#b9d87c]" strokeWidth={1.6} aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-bold">{service.shortName}</span>
-                      <span className="block text-xs opacity-75">{meta.tag}</span>
-                    </span>
-                    <span className="flex gap-[3px]" role="img" aria-label={`Annual compliance ${meta.load} of 4`}>
-                      {[1, 2, 3, 4].map((k) => (
-                        <span
-                          key={k}
-                          className={
-                            k <= meta.load
-                              ? "h-[18px] w-1.5 rounded-sm bg-[#95bf47]"
-                              : "h-[18px] w-1.5 rounded-sm bg-white/[0.18] group-hover:bg-[#00382e]/15"
-                          }
-                        />
-                      ))}
-                    </span>
-                  </TrackedLink>
-                );
-              })}
-              <p className="text-xs text-[#cfe3dc]">Bars show annual compliance load.</p>
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+        wall={
+          <ul className={`${WALL} sm:grid-cols-3`}>
+            {["Structure advice first", "Fees confirmed in writing", "Filed online, anywhere in India"].map((item) => (
+              <li key={item} className="flex items-center justify-center gap-2.5 bg-[#00382e] px-4 py-6 font-medium">
+                <CircleCheck className="h-5 w-5 flex-none text-[#95bf47]" strokeWidth={2} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        }
+      />
 
       {/* The four structures, straight away. */}
       <section aria-labelledby="four-h" className={SECTION}>
@@ -336,42 +257,7 @@ export default function BusinessRegistrationPage() {
             title="Already know what you need? Go straight to it."
             lead="Each page covers eligibility, documents, the filing process and cost."
           />
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SERVICES.map((service) => {
-              const meta = STRUCTURE_META[service.slug];
-              const Icon = meta.icon;
-              return (
-                <li key={service.slug} className="flex">
-                  <TrackedLink
-                    href={service.path}
-                    event="service_card_click"
-                    params={{ label: "registration_cards", registration_type: service.shortName }}
-                    className={`flex flex-1 flex-col gap-3.5 rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.625rem] py-[1.875rem] ${LIFT}`}
-                  >
-                    <span className="flex items-center justify-between gap-2">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#e6f1d8]">
-                        <Icon className="h-[1.625rem] w-[1.625rem] text-[#0e211c]" strokeWidth={1.6} aria-hidden="true" />
-                      </span>
-                      <span className="rounded-full bg-[#e6f1d8] px-2 py-1 text-xs font-bold text-[#004c3f]">
-                        {meta.time}
-                      </span>
-                    </span>
-                    <h3 className="text-[1.3125rem] font-extrabold text-[#0e211c]">{service.name}</h3>
-                    <p className="flex-1 text-sm/[1.6] leading-[1.6]">{meta.body}</p>
-                    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 border-t border-[#e9f0e6] pt-3.5 text-[0.8125rem]">
-                      <dt className="text-[#55635c]">Liability</dt>
-                      <dd className="font-semibold text-[#0e211c]">{meta.liability}</dd>
-                      <dt className="text-[#55635c]">Owners</dt>
-                      <dd className="font-semibold text-[#0e211c]">{meta.owners}</dd>
-                    </dl>
-                    <span className="text-sm font-bold text-[#004c3f]">
-                      Explore {service.shortName} <span aria-hidden="true">→</span>
-                    </span>
-                  </TrackedLink>
-                </li>
-              );
-            })}
-          </ul>
+          <StructurePhotoCards label="registration_cards" detailed />
           <p className="text-[0.8125rem] text-[#55635c]">
             Setup times are typical estimates with complete documents. {TIMELINE_DISCLAIMER}
           </p>
@@ -463,24 +349,23 @@ export default function BusinessRegistrationPage() {
             title="From the first conversation to a registered business."
             lead="The same five stages apply whichever structure you choose. What changes is the filing in the middle."
           />
-          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-5">
             {STAGES.map(({ key, title, body, icon: Icon }, i) => (
-              <li
-                key={key}
-                className={`flex flex-col gap-3 rounded-[1.125rem] border border-[#dce6d8] bg-white px-[1.375rem] py-[1.625rem] ${LIFT}`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#004c3f]">STEP {i + 1}</span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#004c3f]">
-                    <Icon className="h-[1.125rem] w-[1.125rem] text-white" strokeWidth={1.6} aria-hidden="true" />
+              <li key={key} className="flex flex-col gap-3">
+                <span aria-hidden="true" className="flex items-center gap-4">
+                  <span className="flex h-[3.25rem] w-[3.25rem] flex-none items-center justify-center rounded-full border border-[#d9e8cc] bg-[#e6f1d8] text-lg font-medium text-[#0e211c]">
+                    0{i + 1}
                   </span>
-                </div>
-                <p className="text-sm font-semibold text-[#95bf47]">{key}</p>
-                <h3 className="text-[1.0625rem] font-bold leading-[1.35] text-[#0e211c]">{title}</h3>
-                <p className="text-sm/[1.65] leading-[1.65]">{body}</p>
+                  <span className="h-px flex-1 bg-[#dce6d8]" />
+                  <Icon className="h-5 w-5 flex-none text-[#004c3f]" strokeWidth={1.6} />
+                </span>
+                <p className="mt-1 text-sm font-semibold text-[#004c3f]">{key}</p>
+                <h3 className="text-[1.0625rem] font-semibold leading-[1.35] text-[#0e211c]">{title}</h3>
+                <p className="text-[0.9375rem] leading-[1.65]">{body}</p>
               </li>
             ))}
           </ol>
+          <TimelineBars slugs={["pvt-registration", "llp-registration"]} />
           <p className="text-[0.8125rem] text-[#55635c]">{TIMELINE_DISCLAIMER}</p>
         </div>
       </section>

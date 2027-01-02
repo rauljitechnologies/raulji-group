@@ -100,12 +100,16 @@ export function ProcessTabs({
   };
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-10">
-      <ol role="tablist" aria-label="Registration steps" aria-orientation="vertical" className="flex flex-col gap-2">
+    <div className="flex flex-col gap-6">
+      <ol
+        role="tablist"
+        aria-label="Registration steps"
+        className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 py-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:gap-4 lg:px-1"
+      >
         {steps.map((s, k) => {
           const on = current === k;
           return (
-            <li key={s.title} role="presentation">
+            <li key={s.title} role="presentation" className="w-[12.5rem] shrink-0 lg:w-auto">
               <button
                 ref={(el) => {
                   tabs.current[k] = el;
@@ -132,33 +136,32 @@ export function ProcessTabs({
                     go(last);
                   }
                 }}
-                className={cn(
-                  "flex w-full items-center gap-3.5 rounded-xl border px-4 py-3.5 text-left transition duration-200 hover:border-[#95bf47]",
-                  on ? "border-[#004c3f] bg-[#004c3f] text-white" : "border-[#dce6d8] bg-white text-[#0e211c]",
-                )}
+                className="group/step flex w-full items-start gap-3 rounded-xl py-1.5 pr-2 text-left text-[#0e211c]"
               >
                 <span
                   className={cn(
-                    "flex h-8 w-8 flex-none items-center justify-center rounded-full text-[0.8125rem] font-bold",
-                    on ? "bg-[#95bf47] text-white" : "bg-[#e6f1d8] text-[#004c3f]",
+                    "flex h-12 w-12 flex-none items-center justify-center rounded-full border text-base font-medium transition-colors",
+                    on
+                      ? "border-[#004c3f] bg-[#004c3f] text-white"
+                      : "border-[#d9e8cc] bg-[#e6f1d8] group-hover/step:bg-[#d9e8cc]",
                   )}
                 >
                   {k + 1}
                 </span>
-                <span className="min-w-0 flex-1 text-[0.9375rem] font-bold leading-[1.35]">{s.title}</span>
+                <span className="min-w-0 flex-1 pt-1">
+                  <span className="block text-[0.9375rem] font-semibold leading-[1.3]">{s.title}</span>
                 {s.actor ? (
-                  <span className={cn("hidden text-xs sm:block", on ? "text-[#c3de8c]" : "text-[#55635c]")}>
-                    {s.actor}
-                  </span>
+                  <span className="mt-1 block text-xs text-[#55635c]">{s.actor}</span>
                 ) : null}
+                </span>
               </button>
             </li>
           );
         })}
       </ol>
 
-      <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-white">
-        {media}
+      <div className="grid gap-4 md:grid-cols-[5fr_7fr]">
+      <div className="flex min-w-0 flex-col justify-between rounded-[1.125rem] bg-[#004c3f] text-[#cfe3dc]">
         {steps.map((s, k) => (
           <div
             key={s.title}
@@ -168,11 +171,11 @@ export function ProcessTabs({
             hidden={k !== current}
             className="flex flex-col gap-3.5 p-6 sm:p-9 [&[hidden]]:!hidden"
           >
-            <p className="text-sm font-semibold text-[#004c3f]">
+            <p className="text-sm font-semibold text-[#b9d87c]">
               Step {k + 1} of {steps.length}
               {s.actor ? ` · ${s.actor}` : ""}
             </p>
-            <h3 className="text-2xl font-extrabold tracking-[-0.01em] text-[#0e211c]">{s.title}</h3>
+            <h3 className="text-2xl font-semibold tracking-[-0.025em] text-white">{s.title}</h3>
             <p className="text-pretty text-base leading-[1.75]">{s.body}</p>
           </div>
         ))}
@@ -181,7 +184,7 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.max(0, k - 1))}
             disabled={current === 0}
-            className="min-h-12 btn-pill border-[1.5px] border-[#c9d8c6] px-[1.125rem] text-sm font-semibold text-[#0e211c] transition duration-200 hover:border-[#004c3f] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill border-[1.5px] border-white/40 px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:border-white disabled:cursor-not-allowed disabled:opacity-35"
           >
             ← Previous
           </button>
@@ -189,11 +192,13 @@ export function ProcessTabs({
             type="button"
             onClick={() => setCurrent((k) => Math.min(last, k + 1))}
             disabled={current === last}
-            className="min-h-12 btn-pill bg-[#004c3f] px-[1.125rem] text-sm font-semibold text-white transition duration-200 hover:bg-[#00382e] disabled:cursor-not-allowed disabled:opacity-35"
+            className="min-h-12 btn-pill bg-white px-[1.125rem] text-sm font-semibold text-[#004c3f] transition duration-200 hover:bg-[#e6f1d8] disabled:cursor-not-allowed disabled:opacity-35"
           >
             Next step →
           </button>
         </div>
+      </div>
+      {media}
       </div>
     </div>
   );

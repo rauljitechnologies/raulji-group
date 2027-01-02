@@ -24,6 +24,7 @@ import {
   SECTION,
   SectionHead,
   ServiceHero,
+  TRAY,
 } from "@/components/pages/service-kit";
 import { SERVICES } from "@/lib/services";
 import { AUTHORITY_DISCLAIMER, SITE } from "@/lib/site";
@@ -314,10 +315,11 @@ export default function BusinessConsultingPage() {
               aspect="aspect-[16/9] md:aspect-[21/9]"
             />
           ) : null}
-          <ol className="grid gap-px overflow-hidden rounded-[1.125rem] border border-[#dce6d8] bg-[#dce6d8] md:grid-cols-2 lg:grid-cols-3">
+          <div className={TRAY}>
+          <ol className="grid gap-px overflow-hidden rounded-xl border border-[#dce6d8] bg-[#dce6d8] md:grid-cols-2 lg:grid-cols-3">
             {AREAS.map((area, i) => (
               <li key={area.title} className="flex flex-col gap-3 bg-white p-7">
-                <span aria-hidden="true" className="text-sm font-bold text-[#95bf47]">
+                <span aria-hidden="true" className="text-sm font-bold text-[#004c3f]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-lg font-bold text-[#0e211c]">{area.title}</h3>
@@ -328,6 +330,7 @@ export default function BusinessConsultingPage() {
               </li>
             ))}
           </ol>
+          </div>
         </div>
       </section>
 

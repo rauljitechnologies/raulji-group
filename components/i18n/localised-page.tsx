@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, Compass, Layers, MapPin, MessageCircle, Phone, Plus, Route, X } from "lucide-react";
+import { ArrowRight, Check, ChevronRight, Compass, Layers, MapPin, MessageCircle, Phone, Route, X } from "lucide-react";
 import aerial from "@/public/photos/cities/rajkot/city-aerial.webp";
 import giftCity from "@/public/photos/cities/gandhinagar/gift-city.webp";
 import industry from "@/public/photos/city-services/hero-industry.webp";
@@ -14,6 +14,8 @@ import owner from "@/public/photos/services-hub/llp-compliance.webp";
 import partners from "@/public/photos/services-hub/registration.webp";
 import meeting from "@/public/photos/services-hub/stage.webp";
 import { LeadForm } from "@/components/forms/lead-form";
+import { FaqList, TRAY } from "@/components/pages/service-kit";
+import { StructureCard } from "@/components/shared/structure-cards";
 import { HomeHero } from "@/components/shared/home-hero";
 import { JsonLd } from "@/components/ui/json-ld";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -30,7 +32,7 @@ import type { Block, Item, PageContent, PageImage } from "@/lib/i18n/types";
 import { ORG_ID, abs, articleSchema, breadcrumbSchema, faqSchema, graph, personSchema, webPageSchema, type Crumb } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 import { LEADERSHIP, SITE, mailHref, whatsappHref } from "@/lib/site";
-import { H2 } from "@/lib/typography";
+import { H2, H2_DARK } from "@/lib/typography";
 import { cn } from "@/lib/utils";
 
 /**
@@ -56,6 +58,9 @@ const PHOTOS: Record<PageImage, StaticImageData> = {
   workspace,
   meeting,
 };
+
+/** Behind the homepage tabs: consulting, registration, GST, insurance. */
+const STAGE_PHOTOS = [consulting, partners, documents, boardroom];
 
 /**
  * Text on the generated share card stays English. The card renderer has no
@@ -185,6 +190,11 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
   }
   if (page.faqs?.length) nodes.push(faqSchema(page.faqs.map(([q, a]) => ({ q, a }))));
 
+  // On the homepage the first set of cards is the hero's tabs, not a section.
+  const first = page.blocks[0];
+  const stage = isHome && first?.t === "cards" ? first : undefined;
+  const blocks = stage ? page.blocks.slice(1) : page.blocks;
+
   const actions = (
     <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <a href="#enquiry" className={BTN_LIGHT}>
@@ -223,6 +233,21 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             value,
             icon: [MapPin, Route, Compass, Layers][i] ?? Layers,
           }))}
+          stage={
+            stage
+              ? {
+                  label: stage.h,
+                  items: stage.items.map(([title, body, href], i) => ({
+                    tab: title,
+                    title,
+                    body,
+                    image: STAGE_PHOTOS[i % STAGE_PHOTOS.length] ?? consulting,
+                    href: localePath(href ?? "/services/", locale),
+                    cta: t.learn,
+                  })),
+                }
+              : undefined
+          }
         >
           <p className="max-w-[34rem] text-pretty text-lg leading-[1.75]">{page.lead}</p>
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -239,40 +264,31 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
           </div>
         </HomeHero>
       ) : (
-        <section aria-labelledby="page-h1" className="bg-[#00382e] pt-[6.75rem] text-white sm:pt-28">
-          <div className={CONTAINER}>
+        <section aria-labelledby="page-h1" className="overflow-hidden bg-[#004c3f] pt-[7.25rem] text-white sm:pt-32">
+          <div className={cn(CONTAINER, "flex flex-col items-center text-center", !photo && "pb-12 sm:pb-16")}>
             <Trail crumbs={crumbs} label={t.breadcrumb} />
-            <div
-              className={cn(
-                "grid items-center gap-10 pb-12 pt-6 sm:pb-16",
-                photo && "lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-20",
-              )}
+            <p className="mt-5 text-base font-semibold text-[#b9d87c]">{page.eyebrow}</p>
+            <h1
+              id="page-h1"
+              className="mt-3 max-w-[54rem] text-balance text-[2rem] font-semibold text-white sm:text-[2.625rem] lg:text-[3rem]"
             >
-              <div className="flex min-w-0 flex-col gap-5">
-                <p className="text-base font-semibold text-[#b9d87c]">{page.eyebrow}</p>
-                <h1
-                  id="page-h1"
-                  className="text-balance text-[2rem] font-extrabold text-white sm:text-[2.625rem] lg:text-[2.875rem]"
-                >
-                  {page.h1}
-                </h1>
-                <p className="max-w-[38rem] text-pretty text-lg leading-[1.75] text-[#cfe3dc]">{page.lead}</p>
-                {isLegal ? null : <div className="mt-2">{actions}</div>}
+              {page.h1}
+            </h1>
+            <p className="mt-4 max-w-[42rem] text-pretty text-lg leading-[1.75] text-[#cfe3dc]">{page.lead}</p>
+            {isLegal ? null : <div className="mt-7 w-full sm:w-auto">{actions}</div>}
+            {photo ? (
+              <div className="relative mt-10 h-56 w-full max-w-[60rem] overflow-hidden rounded-t-[1.375rem] border-[6px] border-b-0 border-[#00261f] shadow-[0_-10px_70px_-20px_rgba(0,0,0,0.6)] sm:h-96 sm:border-8 sm:border-b-0">
+                <Image
+                  src={photo}
+                  alt={page.alt ?? ""}
+                  fill
+                  priority
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 60rem, 100vw"
+                  className="object-cover"
+                />
               </div>
-              {photo ? (
-                <div className="relative aspect-[4/3] overflow-hidden rounded-[1.125rem] bg-[#004c3f]">
-                  <Image
-                    src={photo}
-                    alt={page.alt ?? ""}
-                    fill
-                    priority
-                    placeholder="blur"
-                    sizes="(min-width: 1024px) 34rem, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              ) : null}
-            </div>
+            ) : null}
           </div>
         </section>
       )}
@@ -294,8 +310,8 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
 
       {isContact ? <Enquiry locale={locale} page={page} path={path} phone={phone} /> : null}
 
-      {page.blocks.map((block, i) => (
-        <BlockSection key={block.h} block={block} index={i} locale={locale} learn={t.learn} />
+      {blocks.map((block, i) => (
+        <BlockSection key={block.h} block={block} index={i} onGreen={isHome && block.t === "cards" && !block.items.some((item) => item[2])} locale={locale} learn={t.learn} />
       ))}
 
       {path === "/about/" || path === "/team/" ? <Leadership locale={locale} /> : null}
@@ -309,20 +325,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             <h2 id="faq-h" className={H2}>
               {t.faq}
             </h2>
-            <div className="border-t border-[#cbd8c8]">
-              {page.faqs.map(([q, a]) => (
-                <details key={q} className="group border-b border-[#cbd8c8]">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-lg font-semibold leading-[1.6] text-[#0e211c] marker:hidden [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-lg font-semibold">{q}</h3>
-                    <Plus
-                      className="mt-1.5 h-5 w-5 shrink-0 text-[#004c3f] transition-transform group-open:rotate-45"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="max-w-[44rem] pb-6 leading-[1.8]">{a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqList faqs={page.faqs.map(([q, a]) => ({ q, a }))} />
           </div>
         </section>
       ) : null}
@@ -346,7 +349,7 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
 function Trail({ crumbs, label }: { crumbs: Crumb[]; label: string }) {
   return (
     <nav aria-label={label} className="pt-3">
-      <ol className="flex flex-wrap items-center gap-1 text-[0.9375rem] text-[#cfe3dc]">
+      <ol className="flex flex-wrap items-center justify-center gap-1 text-[0.9375rem] text-[#cfe3dc]">
         {crumbs.map((crumb, i) => (
           <li key={crumb.path} className="flex items-center gap-1">
             {i > 0 ? <ChevronRight className="h-4 w-4 text-white/40" aria-hidden="true" /> : null}
@@ -371,37 +374,55 @@ function BlockSection({
   index,
   locale,
   learn,
+  onGreen,
 }: {
   block: Block;
   index: number;
+  /** White on green, for the homepage's reasons to choose the group. */
+  onGreen: boolean;
   locale: TranslatedLocale;
   learn: string;
 }) {
   const id = `s${index + 1}`;
   const lead = "lead" in block ? block.lead : undefined;
-  // Prose, lists and steps read as heading beside content; cards, tables and
-  // the two-column fit block need the full measure.
-  const split = block.t === "prose" || block.t === "list" || block.t === "steps";
+  // Prose and lists read as heading beside content; everything else needs the
+  // full measure, under a centred heading.
+  const split = block.t === "prose" || block.t === "list";
 
   return (
     <section
       aria-labelledby={id}
-      className={cn("py-14 md:py-20", index % 2 ? "bg-[#f4f8f1]" : "bg-white")}
+      className={cn("py-14 md:py-20", onGreen ? "bg-[linear-gradient(60deg,#004c3f_60%,#1f6a3d)] text-[#cfe3dc]" : index % 2 ? "bg-[#f4f8f1]" : "bg-white")}
     >
-      <div className={cn(CONTAINER, "grid gap-8", split && "lg:grid-cols-[1fr_1.35fr] lg:gap-16")}>
-        <div className="flex max-w-[40rem] flex-col gap-4">
-          <h2 id={id} className={H2}>
+      <div className={cn(CONTAINER, "grid gap-8", split ? "lg:grid-cols-[1fr_1.35fr] lg:gap-16" : "gap-10")}>
+        <div className={cn("flex max-w-[44rem] flex-col gap-4", !split && "mx-auto items-center text-center")}>
+          <h2 id={id} className={onGreen ? H2_DARK : H2}>
             {block.h}
           </h2>
           {lead ? <p className="text-pretty leading-[1.8]">{lead}</p> : null}
         </div>
-        <BlockBody block={block} locale={locale} learn={learn} />
+        <BlockBody block={block} locale={locale} learn={learn} onGreen={onGreen} />
       </div>
     </section>
   );
 }
 
-function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedLocale; learn: string }) {
+/** The registration structure a card links to, if it is one of the four. */
+function structureSlug(href?: string) {
+  return href?.match(/^\/services\/((?:pvt|llp|partnership|proprietorship)-registration)\/$/)?.[1];
+}
+
+function BlockBody({
+  block,
+  locale,
+  learn,
+  onGreen,
+}: {
+  block: Block;
+  locale: TranslatedLocale;
+  learn: string;
+  onGreen: boolean;
+}) {
   switch (block.t) {
     case "prose":
       return (
@@ -426,42 +447,74 @@ function BlockBody({ block, locale, learn }: { block: Block; locale: TranslatedL
 
     case "steps":
       return (
-        <ol className="flex flex-col">
+        <ol
+          className={cn(
+            "grid gap-x-6 gap-y-9 sm:grid-cols-2",
+            block.items.length % 5 === 0 ? "lg:grid-cols-5" : block.items.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3",
+          )}
+        >
           {block.items.map(([title, body], i) => (
-            <li key={title} className="relative flex gap-5 pb-8 last:pb-0">
-              {i < block.items.length - 1 ? (
-                <span className="absolute bottom-0 left-5 top-10 w-px bg-[#cfe3dc]" aria-hidden="true" />
-              ) : null}
-              <span
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#004c3f] text-[0.9375rem] font-bold text-white"
-                aria-hidden="true"
-              >
-                {i + 1}
+            <li key={title} className="flex flex-col gap-3">
+              <span aria-hidden="true" className="flex items-center gap-4">
+                <span className="flex h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center rounded-full border border-[#d9e8cc] bg-[#e6f1d8] text-lg font-medium text-[#0e211c]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="h-px flex-1 bg-[#dce6d8]" />
               </span>
-              <div className="pt-1">
-                <h3 className="text-lg font-bold text-[#0e211c]">{title}</h3>
-                <p className="mt-1 leading-[1.75]">{body}</p>
-              </div>
+              <h3 className="text-lg font-semibold text-[#0e211c]">{title}</h3>
+              <p className="leading-[1.75]">{body}</p>
             </li>
           ))}
         </ol>
       );
 
     case "cards":
+      if (onGreen) {
+        return (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {block.items.map(([title, body]) => (
+              <li key={title} className="flex flex-col gap-3 rounded-[1.125rem] border border-white/[0.14] bg-[#005a4b] p-6">
+                <Check className="h-6 w-6 text-[#b9d87c]" aria-hidden="true" />
+                <h3 className="text-xl font-semibold text-white">{title}</h3>
+                <p className="leading-[1.75]">{body}</p>
+              </li>
+            ))}
+          </ul>
+        );
+      }
+      if (block.items.length === 4 && block.items.every((item) => structureSlug(item[2]))) {
+        return (
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
+            {block.items.map(([title, body, href]) => (
+              <li key={title}>
+                <StructureCard
+                  slug={structureSlug(href) ?? ""}
+                  href={localePath(href ?? "/services/", locale)}
+                  title={title}
+                  body={body}
+                  label={`${locale}_structures`}
+                />
+              </li>
+            ))}
+          </ul>
+        );
+      }
       return (
-        <ul
-          className={cn(
-            "grid gap-px overflow-hidden rounded-[1.125rem] border border-[#d5e0d2] bg-[#d5e0d2] sm:grid-cols-2",
-            block.items.length % 3 === 0 && "lg:grid-cols-3",
-            block.items.length === 4 && "lg:grid-cols-4",
-          )}
-        >
-          {block.items.map((item) => (
-            <li key={item[0]} className="bg-white last:odd:sm:col-span-2 lg:last:odd:col-auto">
-              <Card item={item} locale={locale} learn={learn} />
-            </li>
-          ))}
-        </ul>
+        <div className={TRAY}>
+          <ul
+            className={cn(
+              "grid gap-px overflow-hidden rounded-xl border border-[#d5e0d2] bg-[#d5e0d2] sm:grid-cols-2",
+              block.items.length % 3 === 0 && "lg:grid-cols-3",
+              block.items.length === 4 && "lg:grid-cols-4",
+            )}
+          >
+            {block.items.map((item) => (
+              <li key={item[0]} className="bg-white last:odd:sm:col-span-2 lg:last:odd:col-auto">
+                <Card item={item} locale={locale} learn={learn} />
+              </li>
+            ))}
+          </ul>
+        </div>
       );
 
     case "fit":
