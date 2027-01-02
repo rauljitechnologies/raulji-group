@@ -9,11 +9,11 @@ import { pageMeta } from "@/lib/seo";
  * No refund timeline is stated, because the client has not set one.
  */
 export const metadata = pageMeta({
-  title: "Refund Policy | Raulji Group",
+  title: "Refund and Cancellation Policy | Raulji Group",
   description:
     "When Raulji Group refunds its professional fee, why government fees cannot be refunded once paid, and how to ask for a refund.",
   path: "/refund-policy/",
-  ogHeadline: "Refund Policy",
+  ogHeadline: "Refund and Cancellation Policy",
 });
 
 const crumbs: Crumb[] = [
@@ -72,5 +72,5 @@ const SECTIONS: LegalSection[] = [
 ];
 
 export default function RefundPolicyPage() {
-  return <LegalPage title="Refund Policy" updated="January 2027" sections={SECTIONS} crumbs={crumbs} />;
+  return <LegalPage title="Refund and Cancellation Policy" updated="January 2027" sections={SECTIONS} crumbs={crumbs} />;
 }
