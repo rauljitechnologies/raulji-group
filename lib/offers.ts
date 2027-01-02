@@ -45,7 +45,7 @@ export interface Offer {
 const LLP: Offer = {
   slug: "first-llp",
   tag: "LLP offer",
-  title: "Your first LLP registration, with our fee free",
+  title: "Register your first LLP with zero professional fee",
   now: "₹0",
   was: PROFESSIONAL_FEE.llp,
   unit: "our professional fee",
@@ -69,7 +69,7 @@ const LLP: Offer = {
 const CONSULTATION: Offer = {
   slug: "structure-consultation",
   tag: "Free, no obligation",
-  title: "Free 15-minute structure consultation",
+  title: "Talk to us free for 15 minutes before you register",
   now: "Free",
   body: "Tell us what you are building. Before you pay for anything, we will talk through your options.",
   points: ["Which of the four structures fits", "The documents you will need", "What it costs and how long it takes"],

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { H2 } from "@/lib/typography";
 import { isOver, type Offer } from "@/lib/offers";
 
 /** Offers that have run, and nothing until one has. */
@@ -13,7 +14,7 @@ export function PastOffers({ offers }: { offers: Pick<Offer, "slug" | "title" | 
   return (
     <section aria-labelledby="past-h" className="bg-th-mist py-16 md:py-24">
       <div className="mx-auto max-w-[1328px] px-5 sm:px-8">
-        <h2 id="past-h" className="text-[1.875rem] font-medium tracking-[-0.04em] text-th-ink sm:text-4xl">
+        <h2 id="past-h" className={H2}>
           Past offers
         </h2>
         <p className="mt-3 text-base/[1.7]">These have ended and can no longer be claimed.</p>

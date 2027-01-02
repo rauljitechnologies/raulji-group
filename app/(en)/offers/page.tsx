@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Check, MessageCircle } from "lucide-react";
-import { CONTAINER, SECTION, ServiceHero, BTN_GHOST_DARK, BTN_LIGHT } from "@/components/pages/service-kit";
+import { BTN_GHOST_DARK, BTN_LIGHT, CONTAINER, H2, H2_DARK, SECTION, ServiceHero } from "@/components/pages/service-kit";
 import { CouponCode } from "@/components/shared/coupon-code";
 import { PastOffers } from "@/components/shared/past-offers";
 import { Until } from "@/components/shared/until";
@@ -27,9 +27,9 @@ const crumbs: Crumb[] = [
 ];
 
 const STEPS = [
-  { title: "Copy the code", body: "Each dated offer has its own code." },
-  { title: "Send it to us", body: "On WhatsApp, or read it out when you call." },
-  { title: "Get the amount in writing", body: "We confirm what you pay before anything is filed." },
+  { title: "Pick your offer", body: "Check its last date and terms, then copy the code if it has one." },
+  { title: "Send us the code", body: "On WhatsApp, or read it out when you call." },
+  { title: "See the amount in writing", body: "We confirm exactly what you pay before anything is filed." },
 ];
 
 export default function OffersPage() {
@@ -38,13 +38,13 @@ export default function OffersPage() {
       <JsonLd data={graph(breadcrumbSchema(crumbs))} />
       <ServiceHero
         crumbs={crumbs}
-        eyebrow="Raulji Group"
+        eyebrow="Current offers"
         title={
           <>
-            Our offers, <span className="text-th-glow-text">with the terms in plain sight.</span>
+            Start your business <span className="text-th-glow-text">for less.</span>
           </>
         }
-        lead="What is open now, the code to quote, and the day it ends."
+        lead="Every Raulji Group offer in one place, with its coupon code, its last date and its full terms."
         actions={
           <>
             <a href="#current" className={BTN_LIGHT}>
@@ -61,9 +61,12 @@ export default function OffersPage() {
 
       <section id="current" aria-labelledby="current-h" className={`scroll-mt-24 ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-8`}>
-          <h2 id="current-h" className="text-[1.875rem] font-medium tracking-[-0.04em] text-th-ink sm:text-[2.75rem]">
-            Open now
-          </h2>
+          <div className="flex max-w-[44rem] flex-col gap-3.5">
+            <h2 id="current-h" className={H2}>
+              Offers you can <span className="text-th-link">claim today</span>
+            </h2>
+            <p className="text-base/[1.7]">Copy the code, or press the WhatsApp button and it is filled in for you.</p>
+          </div>
           {OFFERS.filter((offer) => !isOver(offer)).map((offer) => (
             <Until key={offer.slug} ends={offer.ends}>
               <article
@@ -142,8 +145,8 @@ export default function OffersPage() {
 
       <section aria-labelledby="use-h" className={`bg-th-deep text-white ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
-          <h2 id="use-h" className="text-[1.875rem] font-medium tracking-[-0.04em] text-white sm:text-[2.75rem]">
-            How to use an offer
+          <h2 id="use-h" className={H2_DARK}>
+            Claim your offer <span className="text-th-glow-text">in three steps</span>
           </h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {STEPS.map((step, i) => (
