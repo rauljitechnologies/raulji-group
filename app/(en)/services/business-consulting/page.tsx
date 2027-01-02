@@ -225,7 +225,7 @@ export default function BusinessConsultingPage() {
   const split = "(min-width: 1024px) 30rem, 100vw";
 
   return (
-    <div className="bg-white text-[#47554f]">
+    <div className="bg-white text-th-body">
       <JsonLd
         data={graph(
           breadcrumbSchema(crumbs),
@@ -273,7 +273,7 @@ export default function BusinessConsultingPage() {
               Quick answer
             </p>
             <h2 id="what-h" className={H2}><TwoTone text="What does business consulting involve?" /></h2>
-            <p className="text-[1.0625rem] leading-[1.8] text-[#1c322b]">{QUICK_ANSWER}</p>
+            <p className="text-[1.0625rem] leading-[1.8] text-th-ink">{QUICK_ANSWER}</p>
             <p className="leading-[1.7]">
               Consulting is the primary focus of Raulji Group. The answer usually depends on details
               a generic answer cannot account for, which is why it starts with a conversation rather
@@ -283,14 +283,14 @@ export default function BusinessConsultingPage() {
           <div className="flex min-w-0 flex-col gap-6">
           {photo.planning ? <PhotoFigure photo={photo.planning} sizes={split} /> : null}
           <aside aria-labelledby="glance-h" className={`${CARD} h-fit p-7`}>
-            <h3 id="glance-h" className="text-sm font-semibold text-[#0e211c]">
+            <h3 id="glance-h" className="text-sm font-semibold text-th-ink">
               At a glance
             </h3>
-            <dl className="mt-5 divide-y divide-[#e9f0e6]">
+            <dl className="mt-5 divide-y divide-th-line">
               {glance.map(([term, value]) => (
                 <div key={term} className="grid gap-1 py-3.5 sm:grid-cols-[10rem_1fr] sm:gap-4">
-                  <dt className="text-sm text-[#55635c]">{term}</dt>
-                  <dd className="text-[0.9375rem] font-semibold leading-[1.5] text-[#0e211c]">{value}</dd>
+                  <dt className="text-sm text-th-muted">{term}</dt>
+                  <dd className="text-[0.9375rem] font-semibold leading-[1.5] text-th-ink">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -300,7 +300,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* What we advise on. */}
-      <section aria-labelledby="areas-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="areas-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="What we advise on"
@@ -316,15 +316,15 @@ export default function BusinessConsultingPage() {
             />
           ) : null}
           <div className={TRAY}>
-          <ol className="grid gap-px overflow-hidden rounded-xl border border-[#dce6d8] bg-[#dce6d8] md:grid-cols-2 lg:grid-cols-3">
+          <ol className="grid gap-px overflow-hidden rounded-xl border border-th-line bg-th-line md:grid-cols-2 lg:grid-cols-3">
             {AREAS.map((area, i) => (
               <li key={area.title} className="flex flex-col gap-3 bg-white p-7">
-                <span aria-hidden="true" className="text-sm font-bold text-[#004c3f]">
+                <span aria-hidden="true" className="text-sm font-bold text-th-link">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="text-lg font-bold text-[#0e211c]">{area.title}</h3>
+                <h3 className="text-lg font-bold text-th-ink">{area.title}</h3>
                 <p className="flex-1 text-[0.9375rem] leading-[1.7]">{area.body}</p>
-                <p className="border-l-2 border-[#95bf47] pl-3 text-sm italic text-[#0e211c]">
+                <p className="border-l-2 border-th-accent pl-3 text-sm italic text-th-ink">
                   &ldquo;{area.question}&rdquo;
                 </p>
               </li>
@@ -351,8 +351,8 @@ export default function BusinessConsultingPage() {
           {photo.growth ? <PhotoFigure photo={photo.growth} sizes={split} aspect="aspect-[4/5]" /> : null}
           <ul className={`grid gap-5 sm:grid-cols-2 ${photo.growth ? "" : "lg:grid-cols-4"}`}>
             {WHO_ITS_FOR.map((item) => (
-              <li key={item.title} className={`${CARD} flex flex-col gap-2.5 border-t-4 border-t-[#95bf47] p-6`}>
-                <h3 className="text-lg font-bold text-[#0e211c]">{item.title}</h3>
+              <li key={item.title} className={`${CARD} flex flex-col gap-2.5 border-t-4 border-t-th-accent p-6`}>
+                <h3 className="text-lg font-bold text-th-ink">{item.title}</h3>
                 <p className="text-[0.9375rem] leading-[1.7]">{item.body}</p>
               </li>
             ))}
@@ -362,7 +362,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* How an engagement runs. */}
-      <section id="how" aria-labelledby="how-h" className={`scroll-mt-24 bg-[#00382e] text-white ${SECTION}`}>
+      <section id="how" aria-labelledby="how-h" className={`scroll-mt-24 bg-th-deeper text-white ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-12`}>
           <SectionHead
             dark
@@ -390,10 +390,10 @@ export default function BusinessConsultingPage() {
             </p>
             {photo.decision ? <PhotoFigure photo={photo.decision} sizes={split} className="mt-4" /> : null}
           </div>
-          <ul className="flex flex-col border-t border-[#dce6d8]">
+          <ul className="flex flex-col border-t border-th-line">
             {NOT_OUR_REMIT.map((item) => (
-              <li key={item} className="flex gap-3 border-b border-[#dce6d8] py-4 leading-[1.7]">
-                <MinusCircle className="mt-1 h-4 w-4 flex-none text-[#55635c]" aria-hidden="true" />
+              <li key={item} className="flex gap-3 border-b border-th-line py-4 leading-[1.7]">
+                <MinusCircle className="mt-1 h-4 w-4 flex-none text-th-muted" aria-hidden="true" />
                 <span>{item}</span>
               </li>
             ))}
@@ -402,7 +402,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* Where consulting leads (master rule 19). */}
-      <section aria-labelledby="rel-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="rel-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Related services"
@@ -411,11 +411,11 @@ export default function BusinessConsultingPage() {
             lead={
               <>
                 Most engagements end in one of these structures. See the{" "}
-                <Link href="/services/business-registration/" className="font-semibold text-[#004c3f] hover:underline">
+                <Link href="/services/business-registration/" className="font-semibold text-th-link hover:underline">
                   business registration overview
                 </Link>{" "}
                 or{" "}
-                <Link href="/compare/" className="font-semibold text-[#004c3f] hover:underline">
+                <Link href="/compare/" className="font-semibold text-th-link hover:underline">
                   compare all four
                 </Link>
                 .
@@ -425,7 +425,7 @@ export default function BusinessConsultingPage() {
           {photo.registration ? (
             <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
               <PhotoFigure photo={photo.registration} sizes={split} />
-              <p className="text-lg leading-[1.75] text-[#1c322b]">
+              <p className="text-lg leading-[1.75] text-th-ink">
                 When a conversation ends in a registration, the filing is handled by the same team
                 that gave the advice, so the structure you agreed is the structure that gets filed.
               </p>
@@ -448,9 +448,9 @@ export default function BusinessConsultingPage() {
                     />
                   ) : null}
                   <span className="flex flex-1 flex-col gap-2 p-6">
-                    <span className="text-lg font-bold leading-[1.3] text-[#0e211c]">{service.name}</span>
+                    <span className="text-lg font-bold leading-[1.3] text-th-ink">{service.name}</span>
                     <span className="flex-1 text-sm leading-[1.6]">{service.cardBlurb}</span>
-                    <span className="mt-2 text-sm font-bold text-[#004c3f]">
+                    <span className="mt-2 text-sm font-bold text-th-link">
                       Explore Service <span aria-hidden="true">→</span>
                     </span>
                   </span>
@@ -459,13 +459,13 @@ export default function BusinessConsultingPage() {
             ))}
           </ul>
           <p className="text-[0.9375rem]">
-            <CircleCheck className="mr-2 inline h-4 w-4 text-[#004c3f]" aria-hidden="true" />
+            <CircleCheck className="mr-2 inline h-4 w-4 text-th-link" aria-hidden="true" />
             Consulting work across Gujarat:{" "}
             <TrackedLink
               href="/gujarat/"
               event="gujarat_page_click"
               params={{ label: "consulting_related" }}
-              className="font-semibold text-[#004c3f] hover:underline"
+              className="font-semibold text-th-link hover:underline"
             >
               business registration support in Gujarat
             </TrackedLink>
@@ -488,7 +488,7 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* Guides. */}
-      <section aria-labelledby="gd-h" className={`bg-[#f4f8f1] ${SECTION}`}>
+      <section aria-labelledby="gd-h" className={`bg-th-mist ${SECTION}`}>
         <div className={`${CONTAINER} flex flex-col gap-10`}>
           <SectionHead
             eyebrow="Related guides"
@@ -501,23 +501,23 @@ export default function BusinessConsultingPage() {
       </section>
 
       {/* Enquiry. */}
-      <section id="enquiry" aria-labelledby="enq-h" className={`scroll-mt-24 bg-[#00382e] text-white ${SECTION}`}>
+      <section id="enquiry" aria-labelledby="enq-h" className={`scroll-mt-24 bg-th-deeper text-white ${SECTION}`}>
         <div className={`${CONTAINER} grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
           <div className="flex min-w-0 flex-col gap-5">
             <p className={EYEBROW_DARK}>
               Talk to our team
             </p>
             <h2 id="enq-h" className={H2_DARK}><TwoTone text="Start with the question you actually have" dark /></h2>
-            <p className="text-lg leading-[1.7] text-[#cfe3dc]">
+            <p className="text-lg leading-[1.7] text-th-on">
               Describe the situation in a few lines. If consulting is not what you need, we will
               point you to the page that is.
             </p>
             <LeadershipFigure className="mt-2" />
-            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-[#a9c6bc]">
+            <p className="rounded-xl border border-white/[0.12] px-4 py-3.5 text-[0.8125rem] leading-[1.6] text-th-on3">
               {AUTHORITY_DISCLAIMER}
             </p>
           </div>
-          <div className="text-[#47554f]">
+          <div className="text-th-body">
             <LeadForm
               defaultRegistrationType="Business Consulting"
               heading="Get business guidance"

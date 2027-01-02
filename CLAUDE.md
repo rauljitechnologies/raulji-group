@@ -697,6 +697,17 @@ colour list.
   reviews, which are Raulji Technologies' (rule 13), its AI photographs and its dotted
   ground (rules 1 and 24).
 
+**Page colours and photographs, 2027-01-02, by client instruction (preview, not yet
+approved).** Colours are `th-*` tokens: the palettes are in `app/globals.css`, and a page
+picks one with `data-theme` on its root. Never write a hex colour into a page.
+
+- Homepage: `blue`, the brand navy and blue. Private Limited: `wine`. LLP: `violet`.
+  Every other page is green. The Hindi and Gujarati versions match.
+- The homepage hero has no photographs, at the client's request.
+- `PhotoBand` and `lib/page-photos.ts` add photographs to the pages that had few. They
+  are licensed photographs already on the site. Captions name a subject and never claim
+  that the people shown are the group's team or clients (rule 13).
+
 ## 40. Final rule
 
 **Layout language of Raulji Technologies, 2026-12-28, by client instruction.** The

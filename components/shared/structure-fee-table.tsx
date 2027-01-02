@@ -69,13 +69,13 @@ export function StructureFeeTable() {
   return (
     <div className="flex flex-col gap-6">
       {/* Desktop and tablet: a real table (master rule 25). */}
-      <div className="hidden overflow-hidden rounded-[1.125rem] border border-[#dce6d8] md:block">
+      <div className="hidden overflow-hidden rounded-[1.125rem] border border-th-line md:block">
         <table className="w-full border-collapse bg-white text-[0.9375rem]">
           <caption className="sr-only">
             Business structures compared by who they suit, typical timeline, Raulji Group&apos;s
             starting professional fee and compliance level
           </caption>
-          <thead className="bg-[#004c3f]">
+          <thead className="bg-th-deep">
             <tr>
               <th scope="col" className={TH}>Business Structure</th>
               <th scope="col" className={TH}>Best For</th>
@@ -86,15 +86,15 @@ export function StructureFeeTable() {
           </thead>
           <tbody>
             {rows.map((row) => (
-              <tr key={row.slug} className="border-t border-[#dce6d8] align-top">
-                <th scope="row" className="px-5 py-5 text-left font-bold text-[#0e211c]">
-                  <Link href={row.path} className="hover:text-[#004c3f] hover:underline">
+              <tr key={row.slug} className="border-t border-th-line align-top">
+                <th scope="row" className="px-5 py-5 text-left font-bold text-th-ink">
+                  <Link href={row.path} className="hover:text-th-link hover:underline">
                     {row.name}
                   </Link>
                 </th>
                 <td className="px-5 py-5 leading-[1.6]">{row.bestFor}</td>
                 <td className="whitespace-nowrap px-5 py-5">{row.time}</td>
-                <td className="whitespace-nowrap px-5 py-5 font-semibold text-[#0e211c]">
+                <td className="whitespace-nowrap px-5 py-5 font-semibold text-th-ink">
                   {row.fee}
                 </td>
                 <td className="px-5 py-5">{row.compliance}</td>
@@ -107,37 +107,37 @@ export function StructureFeeTable() {
       {/* Mobile: one card per structure, same data, no horizontal scroll. */}
       <ul className="flex flex-col gap-4 md:hidden">
         {rows.map((row) => (
-          <li key={row.slug} className="rounded-[1.125rem] border border-[#dce6d8] bg-white p-5">
-            <h3 className="text-lg font-bold text-[#0e211c]">
-              <Link href={row.path} className="hover:text-[#004c3f] hover:underline">
+          <li key={row.slug} className="rounded-[1.125rem] border border-th-line bg-white p-5">
+            <h3 className="text-lg font-bold text-th-ink">
+              <Link href={row.path} className="hover:text-th-link hover:underline">
                 {row.name}
               </Link>
             </h3>
             <p className="mt-1.5 text-[0.9375rem] leading-[1.6]">{row.bestFor}</p>
-            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-[#dce6d8] pt-4 text-sm">
-              <dt className="text-[#55635c]">Typical timeline</dt>
-              <dd className="font-medium text-[#0e211c]">{row.time}</dd>
-              <dt className="text-[#55635c]">Starting fee</dt>
-              <dd className="font-semibold text-[#0e211c]">{row.fee}</dd>
-              <dt className="text-[#55635c]">Compliance</dt>
-              <dd className="font-medium text-[#0e211c]">{row.compliance}</dd>
+            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-t border-th-line pt-4 text-sm">
+              <dt className="text-th-muted">Typical timeline</dt>
+              <dd className="font-medium text-th-ink">{row.time}</dd>
+              <dt className="text-th-muted">Starting fee</dt>
+              <dd className="font-semibold text-th-ink">{row.fee}</dd>
+              <dt className="text-th-muted">Compliance</dt>
+              <dd className="font-medium text-th-ink">{row.compliance}</dd>
             </dl>
           </li>
         ))}
       </ul>
 
-      <p className="max-w-3xl text-sm leading-relaxed text-[#55635c]">
+      <p className="max-w-3xl text-sm leading-relaxed text-th-muted">
         *Fees shown are Raulji Group&apos;s professional fee. Government fees, DSC, and stamp duty
         as applicable at actuals. Exact fee quote shared before filing begins. Timelines are
         estimates and depend on the authority.{" "}
-        <Link href="/compare/" className="font-semibold text-[#004c3f] hover:underline">
+        <Link href="/compare/" className="font-semibold text-th-link hover:underline">
           Full comparison of all four structures
         </Link>
         .
       </p>
 
-      <div className="flex flex-col items-start gap-4 rounded-[1.125rem] border border-[#dce6d8] bg-[#f4f8f1] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-        <p className="text-lg font-bold leading-snug text-[#0e211c]">
+      <div className="flex flex-col items-start gap-4 rounded-[1.125rem] border border-th-line bg-th-mist p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <p className="text-lg font-bold leading-snug text-th-ink">
           Confused which structure is right for you?
         </p>
         <TrackedLink
@@ -145,7 +145,7 @@ export function StructureFeeTable() {
           external
           event="whatsapp_click"
           params={{ label: "home_structure_consultation" }}
-          className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#004c3f] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#00382e]"
+          className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-th-deep px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-th-deeper"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           Book a Free 15-Minute Structure Consultation

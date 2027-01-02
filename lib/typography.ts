@@ -21,7 +21,7 @@ export const H1_LONG =
 
 /** Section heading. */
 export const H2 =
-  "text-balance text-[1.875rem] font-medium leading-[1.14] tracking-[-0.04em] text-[#0e211c] sm:text-4xl/[1.12] lg:text-[2.75rem]";
+  "text-balance text-[1.875rem] font-medium leading-[1.14] tracking-[-0.04em] text-th-ink sm:text-4xl/[1.12] lg:text-[2.75rem]";
 export const H2_DARK =
   "text-balance text-[1.875rem] font-medium leading-[1.14] tracking-[-0.04em] text-white sm:text-4xl/[1.12] lg:text-[2.75rem]";
 

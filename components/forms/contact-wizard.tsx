@@ -102,7 +102,7 @@ type Errors = Partial<Record<"need" | "name" | "phone" | "email", string>>;
 
 /** text-base below `sm` so iOS does not zoom on focus; see lead-form.tsx. */
 const inputClass =
-  "h-[3.25rem] w-full rounded-[10px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-[#0e211c] transition hover:border-[#95bf47] focus:border-[#95bf47] focus:shadow-[0_0_0_4px_rgba(149,191,71,0.16)] focus:outline-none";
+  "h-[3.25rem] w-full rounded-[10px] border bg-white px-4 text-base sm:text-[0.9375rem] font-normal text-th-ink transition hover:border-th-accent focus:border-th-accent focus:shadow-[0_0_0_4px_rgb(var(--th-accent)/0.16)] focus:outline-none";
 
 export function ContactWizard() {
   const pathname = usePathname();
@@ -337,26 +337,26 @@ export function ContactWizard() {
         id="lead-form"
         role="status"
         aria-live="polite"
-        className="flex scroll-mt-28 flex-col items-start gap-[1.375rem] rounded-[1.125rem] bg-white p-7 shadow-[0_40px_90px_-40px_rgba(0,46,38,0.55),0_0_0_1px_rgba(0,56,46,0.06)] sm:p-[3.25rem]"
+        className="flex scroll-mt-28 flex-col items-start gap-[1.375rem] rounded-[1.125rem] bg-white p-7 shadow-[0_40px_90px_-40px_rgb(var(--th-deeper)/0.55),0_0_0_1px_rgb(var(--th-deeper)/0.06)] sm:p-[3.25rem]"
       >
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#e6f1d8]">
-          <Check className="h-[1.875rem] w-[1.875rem] text-[#004c3f]" strokeWidth={2.2} aria-hidden="true" />
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-th-tint">
+          <Check className="h-[1.875rem] w-[1.875rem] text-th-link" strokeWidth={2.2} aria-hidden="true" />
         </span>
-        <h2 className="text-2xl font-extrabold tracking-[-0.01em] text-[#0e211c] sm:text-[2rem]">
+        <h2 className="text-2xl font-extrabold tracking-[-0.01em] text-th-ink sm:text-[2rem]">
           {CONFIRMATION_HEADING}
         </h2>
-        <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-[#47554f]">
+        <p className="max-w-[35rem] text-base/[1.7] leading-[1.7] text-th-body">
           {CONFIRMATION_BODY}
           {needLabel ? (
             <>
               {" "}
-              We have it down as <strong className="text-[#0e211c]">{needLabel}</strong>.
+              We have it down as <strong className="text-th-ink">{needLabel}</strong>.
             </>
           ) : null}
         </p>
         <Link
           href={THANK_YOU_PATH}
-          className="inline-flex min-h-[3.375rem] items-center justify-center gap-2 btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e]"
+          className="inline-flex min-h-[3.375rem] items-center justify-center gap-2 btn-pill bg-th-deep px-[1.375rem] text-[0.9375rem] font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper"
         >
           See what happens next
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -379,19 +379,19 @@ export function ContactWizard() {
     <div
       ref={rootRef}
       id="lead-form"
-      className="scroll-mt-28 overflow-hidden rounded-[1.125rem] bg-white shadow-[0_40px_90px_-40px_rgba(0,46,38,0.55),0_0_0_1px_rgba(0,56,46,0.06)]"
+      className="scroll-mt-28 overflow-hidden rounded-[1.125rem] bg-white shadow-[0_40px_90px_-40px_rgb(var(--th-deeper)/0.55),0_0_0_1px_rgb(var(--th-deeper)/0.06)]"
     >
       <div className="flex flex-col gap-5 px-6 pt-7 sm:px-11 sm:pt-10">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1.5">
-            <h2 className="text-[1.375rem] font-extrabold tracking-[-0.01em] text-[#0e211c] sm:text-[1.75rem]">
+            <h2 className="text-[1.375rem] font-extrabold tracking-[-0.01em] text-th-ink sm:text-[1.75rem]">
               Get business guidance
             </h2>
-            <p className="text-sm text-[#47554f]">
+            <p className="text-sm text-th-body">
               Three short steps. Nothing is filed until you say so.
             </p>
           </div>
-          <p className="text-[0.8125rem] font-bold text-[#004c3f]">Step {step} of 3</p>
+          <p className="text-[0.8125rem] font-bold text-th-link">Step {step} of 3</p>
         </div>
         <ol aria-label="Progress" className="grid grid-cols-3 gap-2">
           {STEP_LABELS.map((label, k) => (
@@ -400,15 +400,15 @@ export function ContactWizard() {
               aria-current={step === k + 1 ? "step" : undefined}
               className="flex flex-col gap-2"
             >
-              <span className="block h-1 overflow-hidden rounded-sm bg-[#dce6d8]">
+              <span className="block h-1 overflow-hidden rounded-sm bg-th-line">
                 <span
-                  className="block h-full bg-[#95bf47] transition-[width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
+                  className="block h-full bg-th-accent transition-[width] duration-500 ease-[cubic-bezier(.2,.7,.2,1)]"
                   style={{ width: step > k ? "100%" : "0%" }}
                 />
               </span>
               {/* Upcoming steps in the site's secondary text colour (5.9:1 on
-                  white); #8b9a93 measured 2.45:1 (audit of 23 Oct 2026). */}
-              <span className={cn("text-xs font-semibold", step > k ? "text-[#0e211c]" : "text-[#55635c]")}>
+                  white); rgb(var(--th-faint)) measured 2.45:1 (audit of 23 Oct 2026). */}
+              <span className={cn("text-xs font-semibold", step > k ? "text-th-ink" : "text-th-muted")}>
                 {label}
               </span>
             </li>
@@ -423,7 +423,7 @@ export function ContactWizard() {
       >
         {step === 1 ? (
           <fieldset className="flex flex-col gap-3.5">
-            <legend className="mb-3.5 text-[1.0625rem] font-bold text-[#0e211c]">
+            <legend className="mb-3.5 text-[1.0625rem] font-bold text-th-ink">
               What do you need help with?
             </legend>
             <div className="grid gap-2.5 sm:grid-cols-2">
@@ -451,26 +451,26 @@ export function ContactWizard() {
                       });
                     }}
                     className={cn(
-                      "flex min-h-[4.75rem] items-center gap-3 rounded-xl border-[1.5px] px-4 py-3.5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-[#95bf47] hover:shadow-[0_10px_20px_-14px_rgba(0,56,46,0.4)]",
-                      on ? "border-[#004c3f] bg-[#f7faf3]" : "border-[#dce6d8] bg-white",
+                      "flex min-h-[4.75rem] items-center gap-3 rounded-xl border-[1.5px] px-4 py-3.5 text-left transition duration-200 hover:-translate-y-0.5 hover:border-th-accent hover:shadow-[0_10px_20px_-14px_rgb(var(--th-deeper)/0.4)]",
+                      on ? "border-th-deep bg-th-mist" : "border-th-line bg-white",
                       spanLast && "sm:col-span-2",
                     )}
                   >
                     <span
                       className={cn(
                         "flex h-[2.375rem] w-[2.375rem] flex-none items-center justify-center rounded-full",
-                        on ? "bg-[#004c3f]" : "bg-[#e6f1d8]",
+                        on ? "bg-th-deep" : "bg-th-tint",
                       )}
                     >
                       <Icon
-                        className={cn("h-[1.125rem] w-[1.125rem]", on ? "text-white" : "text-[#004c3f]")}
+                        className={cn("h-[1.125rem] w-[1.125rem]", on ? "text-white" : "text-th-link")}
                         strokeWidth={1.8}
                         aria-hidden="true"
                       />
                     </span>
                     <span className="flex flex-col gap-0.5">
-                      <span className="text-sm/[1.25] font-bold leading-tight text-[#0e211c]">{item.label}</span>
-                      <span className="text-xs text-[#55635c]">{item.group}</span>
+                      <span className="text-sm/[1.25] font-bold leading-tight text-th-ink">{item.label}</span>
+                      <span className="text-xs text-th-muted">{item.group}</span>
                     </span>
                   </button>
                 );
@@ -482,7 +482,7 @@ export function ContactWizard() {
               </span>
             ) : null}
             <div className="mt-1.5 flex flex-col gap-2.5">
-              <p className="text-[0.8125rem] font-semibold text-[#0e211c]">
+              <p className="text-[0.8125rem] font-semibold text-th-ink">
                 When are you planning to start?
               </p>
               <div className="flex flex-wrap gap-2">
@@ -495,8 +495,8 @@ export function ContactWizard() {
                       aria-pressed={on}
                       onClick={() => setWhen(on ? "" : label)}
                       className={cn(
-                        "min-h-[2.625rem] rounded-full border px-4 text-[0.8125rem] font-semibold transition hover:border-[#95bf47]",
-                        on ? "border-[#004c3f] bg-[#004c3f] text-white" : "border-[#c9d8c6] bg-white text-[#0e211c]",
+                        "min-h-[2.625rem] rounded-full border px-4 text-[0.8125rem] font-semibold transition hover:border-th-accent",
+                        on ? "border-th-deep bg-th-deep text-white" : "border-th-line2 bg-white text-th-ink",
                       )}
                     >
                       {label}
@@ -510,7 +510,7 @@ export function ContactWizard() {
 
         {step === 2 ? (
           <div className="flex flex-col gap-[1.125rem]">
-            <p className="text-[1.0625rem] font-bold text-[#0e211c]">How can we reach you?</p>
+            <p className="text-[1.0625rem] font-bold text-th-ink">How can we reach you?</p>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field id={`${id}-name`} label="Your name" required error={errors.name}>
                 <input
@@ -522,7 +522,7 @@ export function ContactWizard() {
                   placeholder="Full name"
                   maxLength={100}
                   aria-invalid={Boolean(errors.name)}
-                  className={cn(inputClass, errors.name ? "border-[#c0392b]" : "border-[#c9d8c6]")}
+                  className={cn(inputClass, errors.name ? "border-[#c0392b]" : "border-th-line2")}
                 />
               </Field>
               <Field id={`${id}-phone`} label="Phone / WhatsApp" required error={errors.phone}>
@@ -536,7 +536,7 @@ export function ContactWizard() {
                   autoComplete="tel"
                   placeholder="10-digit mobile number"
                   aria-invalid={Boolean(errors.phone)}
-                  className={cn(inputClass, errors.phone ? "border-[#c0392b]" : "border-[#c9d8c6]")}
+                  className={cn(inputClass, errors.phone ? "border-[#c0392b]" : "border-th-line2")}
                 />
               </Field>
               <Field id={`${id}-email`} label="Email" error={errors.email}>
@@ -550,7 +550,7 @@ export function ContactWizard() {
                   autoComplete="email"
                   placeholder="you@company.com"
                   aria-invalid={Boolean(errors.email)}
-                  className={cn(inputClass, errors.email ? "border-[#c0392b]" : "border-[#c9d8c6]")}
+                  className={cn(inputClass, errors.email ? "border-[#c0392b]" : "border-th-line2")}
                 />
               </Field>
               <Field id={`${id}-business`} label="Business / company name">
@@ -562,7 +562,7 @@ export function ContactWizard() {
                   autoComplete="organization"
                   placeholder="Registered or proposed name"
                   maxLength={120}
-                  className={cn(inputClass, "border-[#c9d8c6]")}
+                  className={cn(inputClass, "border-th-line2")}
                 />
               </Field>
               <Field id={`${id}-city`} label="City" className="sm:col-span-2">
@@ -575,7 +575,7 @@ export function ContactWizard() {
                   autoComplete="address-level2"
                   placeholder="e.g. Vadodara"
                   maxLength={80}
-                  className={cn(inputClass, "border-[#c9d8c6]")}
+                  className={cn(inputClass, "border-th-line2")}
                 />
                 <datalist id={`${id}-cities`}>
                   {CITY_INDEX.map((city) => (
@@ -593,7 +593,7 @@ export function ContactWizard() {
                 value={fields.message}
                 onChange={(e) => setField("message", e.target.value)}
                 placeholder="Number of partners, business activity, any deadline..."
-                className="w-full resize-y rounded-[10px] border border-[#c9d8c6] px-4 py-3.5 text-[0.9375rem] font-normal text-[#0e211c] transition hover:border-[#95bf47] focus:border-[#95bf47] focus:shadow-[0_0_0_4px_rgba(149,191,71,0.16)] focus:outline-none"
+                className="w-full resize-y rounded-[10px] border border-th-line2 px-4 py-3.5 text-[0.9375rem] font-normal text-th-ink transition hover:border-th-accent focus:border-th-accent focus:shadow-[0_0_0_4px_rgb(var(--th-accent)/0.16)] focus:outline-none"
               />
             </Field>
             {/* Honeypot. Hidden from users and from assistive technology. */}
@@ -614,21 +614,21 @@ export function ContactWizard() {
 
         {step === 3 ? (
           <div className="flex flex-col gap-4">
-            <p className="text-[1.0625rem] font-bold text-[#0e211c]">Check your details</p>
-            <dl className="overflow-hidden rounded-[1.125rem] border border-[#dce6d8]">
+            <p className="text-[1.0625rem] font-bold text-th-ink">Check your details</p>
+            <dl className="overflow-hidden rounded-[1.125rem] border border-th-line">
               {review.map(([term, value, target]) => (
                 <div
                   key={term}
-                  className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-[#e9f0e6] px-[1.125rem] py-3.5 transition-colors last:border-b-0 hover:bg-[#f7faf3] sm:grid-cols-[8.75rem_minmax(0,1fr)_auto]"
+                  className="grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-th-line px-[1.125rem] py-3.5 transition-colors last:border-b-0 hover:bg-th-mist sm:grid-cols-[8.75rem_minmax(0,1fr)_auto]"
                 >
-                  <dt className="text-[0.8125rem] text-[#55635c]">{term}</dt>
-                  <dd className="text-[0.9375rem] font-semibold text-[#0e211c] [overflow-wrap:anywhere]">
+                  <dt className="text-[0.8125rem] text-th-muted">{term}</dt>
+                  <dd className="text-[0.9375rem] font-semibold text-th-ink [overflow-wrap:anywhere]">
                     {value}
                   </dd>
                   <button
                     type="button"
                     onClick={() => setStep(target)}
-                    className="min-h-[2.25rem] text-[0.8125rem] font-semibold text-[#004c3f] hover:underline"
+                    className="min-h-[2.25rem] text-[0.8125rem] font-semibold text-th-link hover:underline"
                   >
                     Edit<span className="sr-only"> {term.toLowerCase()}</span>
                   </button>
@@ -648,7 +648,7 @@ export function ContactWizard() {
           </p>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e9f0e6] pt-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-th-line pt-5">
           {step > 1 ? (
             <button
               type="button"
@@ -656,7 +656,7 @@ export function ContactWizard() {
                 setStep(step - 1);
                 setErrors({});
               }}
-              className="inline-flex h-[3.375rem] items-center gap-2 btn-pill border-[1.5px] border-[#c9d8c6] bg-white px-[1.375rem] text-[0.9375rem] font-semibold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:border-[#004c3f]"
+              className="inline-flex h-[3.375rem] items-center gap-2 btn-pill border-[1.5px] border-th-line2 bg-white px-[1.375rem] text-[0.9375rem] font-semibold text-th-ink transition duration-200 hover:-translate-y-0.5 hover:border-th-deep"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
@@ -665,7 +665,7 @@ export function ContactWizard() {
             <a
               href={telHref}
               onClick={() => track("phone_click", { label: "contact_wizard" })}
-              className="text-sm font-semibold text-[#0e211c] hover:text-[#004c3f] hover:underline"
+              className="text-sm font-semibold text-th-ink hover:text-th-link hover:underline"
             >
               Prefer to talk? Call {SITE.phone.display}
             </a>
@@ -673,7 +673,7 @@ export function ContactWizard() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="ml-auto inline-flex h-[3.375rem] items-center gap-2.5 btn-pill bg-[#004c3f] px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:shadow-[0_12px_24px_-12px_rgba(0,76,63,0.7)] disabled:opacity-60"
+            className="ml-auto inline-flex h-[3.375rem] items-center gap-2.5 btn-pill bg-th-deep px-7 text-base font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper hover:shadow-[0_12px_24px_-12px_rgb(var(--th-deep)/0.7)] disabled:opacity-60"
           >
             {status === "submitting" ? (
               <>
@@ -688,7 +688,7 @@ export function ContactWizard() {
             )}
           </button>
         </div>
-        <p className="text-xs/[1.6] leading-[1.6] text-[#55635c]">
+        <p className="text-xs/[1.6] leading-[1.6] text-th-muted">
           We use your details only to respond to this enquiry. Raulji Group is a private
           business-services firm, not a government department.
         </p>
@@ -714,7 +714,7 @@ function Field({
 }) {
   return (
     <div className={cn("flex flex-col gap-2", className)}>
-      <label htmlFor={id} className="text-[0.8125rem] font-semibold text-[#0e211c]">
+      <label htmlFor={id} className="text-[0.8125rem] font-semibold text-th-ink">
         {label}
         {required ? <span className="text-[#c0392b]"> *</span> : null}
       </label>
@@ -752,7 +752,7 @@ export function OpenStatus() {
   }, []);
 
   if (open === null) {
-    return <p className="text-[0.8125rem] font-bold text-[#55635c]">{SITE.hours.display}</p>;
+    return <p className="text-[0.8125rem] font-bold text-th-muted">{SITE.hours.display}</p>;
   }
 
   return (

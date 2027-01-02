@@ -36,9 +36,9 @@ export const STRUCTURE_GUIDE_SLUGS = new Set([
 export function StructureCallCta({ source, className = "" }: { source: string; className?: string }) {
   return (
     <div
-      className={`flex flex-col items-start gap-4 rounded-[1.125rem] border border-[#dce6d8] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 ${className}`}
+      className={`flex flex-col items-start gap-4 rounded-[1.125rem] border border-th-line bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7 ${className}`}
     >
-      <p className="text-lg font-bold leading-snug text-[#0e211c]">
+      <p className="text-lg font-bold leading-snug text-th-ink">
         Confused about the right structure?
       </p>
       <TrackedLink
@@ -46,7 +46,7 @@ export function StructureCallCta({ source, className = "" }: { source: string; c
         external
         event="whatsapp_click"
         params={{ label: `structure_call_${source}` }}
-        className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-[#004c3f] px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-[#00382e]"
+        className="inline-flex min-h-[3.25rem] shrink-0 items-center justify-center gap-2 btn-pill bg-th-deep px-6 text-[0.9375rem] font-semibold text-white transition-colors hover:bg-th-deeper"
       >
         <MessageCircle className="h-4 w-4" aria-hidden="true" />
         Book a Free 15-Min Call

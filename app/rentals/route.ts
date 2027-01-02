@@ -16,14 +16,14 @@ const BODY = `<!doctype html>
 <meta name="robots" content="noindex">
 <title>This service is no longer offered | Raulji Group</title>
 <style>
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8fbf5;color:#00382e;
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:rgb(var(--th-mist));color:rgb(var(--th-deeper));
        display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1.5rem}
   main{max-width:34rem;text-align:center}
   h1{font-size:1.6rem;line-height:1.25;margin:0 0 1rem}
-  p{line-height:1.6;color:#47554f;margin:0 0 1rem}
+  p{line-height:1.6;color:rgb(var(--th-body));margin:0 0 1rem}
   a.btn{display:inline-block;margin-top:.75rem;padding:.85rem 1.75rem;border-radius:.75rem;
-        background:linear-gradient(135deg,#95bf47,#00382e);color:#fff;text-decoration:none;font-weight:600}
-  a{color:#95bf47}
+        background:linear-gradient(135deg,rgb(var(--th-accent)),rgb(var(--th-deeper)));color:#fff;text-decoration:none;font-weight:600}
+  a{color:rgb(var(--th-accent))}
 </style>
 </head>
 <body>

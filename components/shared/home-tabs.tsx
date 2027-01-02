@@ -66,9 +66,9 @@ export function HomeTabs({
             className={cn(
               "group/tab transition-colors duration-200",
               variant === "brands"
-                ? "min-h-[4rem] flex-1 rounded-xl px-4 text-[0.9375rem] font-semibold text-[#0e211c] sm:flex-none sm:px-8"
+                ? "min-h-[4rem] flex-1 rounded-xl px-4 text-[0.9375rem] font-semibold text-th-ink sm:flex-none sm:px-8"
                 : "flex min-h-[4.5rem] shrink-0 items-center gap-3.5 pr-4 text-left lg:pr-0",
-              variant === "brands" && (i === active ? "bg-white" : "bg-[#d3e3c4] hover:bg-[#e6f1d8]"),
+              variant === "brands" && (i === active ? "bg-white" : "bg-th-tint2 hover:bg-th-tint"),
             )}
           >
             {item.tab}

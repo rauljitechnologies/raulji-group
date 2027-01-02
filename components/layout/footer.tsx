@@ -19,7 +19,7 @@ function TileIcon({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       aria-hidden="true"
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#b9d87c]"
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-th-glow-text"
     >
       <Icon className="h-[1.375rem] w-[1.375rem]" strokeWidth={1.6} />
     </span>
@@ -39,7 +39,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
   const t = chrome.footer;
 
   return (
-    <footer className="bg-[#00382e] text-secondary-foreground" aria-labelledby="footer-heading">
+    <footer className="bg-th-deeper text-secondary-foreground" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Raulji Group
       </h2>
@@ -57,7 +57,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         <Link
           href={chrome.contactHref}
           onClick={() => track("primary_cta_click", { label: "footer" })}
-          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 justify-self-start btn-pill bg-white px-7 text-[0.9375rem] font-bold text-[#0e211c] transition-colors hover:bg-[#e6f1d8]"
+          className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 justify-self-start btn-pill bg-white px-7 text-[0.9375rem] font-bold text-th-ink transition-colors hover:bg-th-tint"
         >
           {t.cta}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -69,7 +69,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         <a
           href={telHref}
           onClick={() => track("phone_click", { label: "footer" })}
-          className={`${TILE} transition-colors hover:border-[#b9d87c]/60 hover:bg-white/[0.09]`}
+          className={`${TILE} transition-colors hover:border-th-glow-text/60 hover:bg-white/[0.09]`}
         >
           <TileIcon icon={Phone} />
           <span className="font-semibold">{SITE.phone.display}</span>
@@ -77,7 +77,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         <a
           href={mailHref}
           onClick={() => track("email_click", { label: "footer" })}
-          className={`${TILE} transition-colors hover:border-[#b9d87c]/60 hover:bg-white/[0.09]`}
+          className={`${TILE} transition-colors hover:border-th-glow-text/60 hover:bg-white/[0.09]`}
         >
           <TileIcon icon={Mail} />
           <span className="font-semibold">{SITE.email}</span>
@@ -94,7 +94,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
       {/* 3. The site. */}
       <div className="container-wide grid gap-x-10 gap-y-8 py-12 md:grid-cols-3 lg:grid-cols-[1.5fr_1.15fr_1fr_1fr] lg:py-16">
         <div className="md:col-span-3 lg:col-span-1">
-          <p className="max-w-[20rem] text-lg/[1.4] font-bold text-[#b9d87c]">{t.tagline}</p>
+          <p className="max-w-[20rem] text-lg/[1.4] font-bold text-th-glow-text">{t.tagline}</p>
           <p className="mt-4 max-w-[24rem] text-[0.9375rem] leading-relaxed text-white/75">{t.about}</p>
         </div>
 
@@ -112,7 +112,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
                 source="footer"
                 className="inline-flex min-h-[2.75rem] items-center gap-2 self-start btn-pill border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
               >
-                <MapPin className="h-4 w-4 text-[#b9d87c]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-th-glow-text" aria-hidden="true" />
                 {t.locations}
               </LocationDrawerTrigger>
             ) : (
@@ -120,7 +120,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
                 href={`/${locale}/gujarat/#cities`}
                 className="inline-flex min-h-[2.75rem] items-center gap-2 self-start btn-pill border border-white/30 px-5 text-sm font-semibold hover:border-white hover:bg-white/5"
               >
-                <MapPin className="h-4 w-4 text-[#b9d87c]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-th-glow-text" aria-hidden="true" />
                 {t.locations}
               </Link>
             )}
@@ -173,7 +173,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
           {column.heading}
           <span
             aria-hidden="true"
-            className="text-lg leading-none text-[#b9d87c] transition-transform group-open:rotate-45 md:hidden"
+            className="text-lg leading-none text-th-glow-text transition-transform group-open:rotate-45 md:hidden"
           >
             +
           </span>

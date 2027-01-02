@@ -162,14 +162,14 @@ export function FaqExplorer({
 
   return (
     <>
-      <section aria-labelledby="faq-h1" className="relative overflow-hidden bg-[#00382e] pt-[6.25rem] text-white sm:pt-[6.75rem]">
+      <section aria-labelledby="faq-h1" className="relative overflow-hidden bg-th-deeper pt-[6.25rem] text-white sm:pt-[6.75rem]">
         <div className="relative mx-auto flex max-w-[1328px] flex-col gap-7 px-5 pb-10 pt-6 sm:px-8 md:gap-10 md:pb-14 md:pt-8">
           {breadcrumbs}
           <div className="flex max-w-[51.25rem] flex-col gap-5">{heroCopy}</div>
 
           <div className="faq-rise flex max-w-[42rem] flex-col gap-4 [--d:240ms]" role="search">
-            <div className="flex h-14 items-center gap-3 rounded-xl bg-white pl-4 pr-2 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.7)] focus-within:ring-[3px] focus-within:ring-[#b9d87c] sm:h-[3.75rem] sm:pl-[1.125rem]">
-              <Search className="h-5 w-5 flex-none text-[#004c3f]" strokeWidth={2} aria-hidden="true" />
+            <div className="flex h-14 items-center gap-3 rounded-xl bg-white pl-4 pr-2 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.7)] focus-within:ring-[3px] focus-within:ring-th-glow-text sm:h-[3.75rem] sm:pl-[1.125rem]">
+              <Search className="h-5 w-5 flex-none text-th-link" strokeWidth={2} aria-hidden="true" />
               <label htmlFor="faq-search" className="sr-only">
                 Search the FAQs
               </label>
@@ -187,21 +187,21 @@ export function FaqExplorer({
                 placeholder="Search documents, GST, directors, registration..."
                 autoComplete="off"
                 enterKeyHint="search"
-                className="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-[#0e211c] outline-none placeholder:text-[#5f6e67] focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+                className="h-full min-w-0 flex-1 border-0 bg-transparent text-base text-th-ink outline-none placeholder:text-th-muted focus-visible:outline-none [&::-webkit-search-cancel-button]:appearance-none"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => search("", true)}
                   aria-label="Clear search"
-                  className="flex h-10 w-10 flex-none items-center justify-center rounded-[4px] text-[#47554f] transition-colors duration-200 hover:bg-[#e6f1d8] hover:text-[#0e211c]"
+                  className="flex h-10 w-10 flex-none items-center justify-center rounded-[4px] text-th-body transition-colors duration-200 hover:bg-th-tint hover:text-th-ink"
                 >
                   <X className="h-[1.125rem] w-[1.125rem]" aria-hidden="true" />
                 </button>
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 text-[0.8125rem] text-[#cfe3dc]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 text-[0.8125rem] text-th-on">
               <span className="mr-1 font-semibold">Popular searches</span>
               {POPULAR_SEARCHES.map((label) => {
                 const on = query.trim().toLowerCase() === label.toLowerCase();
@@ -217,7 +217,7 @@ export function FaqExplorer({
                     className={cn(
                       "min-h-9 rounded-full border px-3.5 text-[0.8125rem] font-semibold transition-colors duration-200",
                       on
-                        ? "border-white bg-white text-[#0e211c]"
+                        ? "border-white bg-white text-th-ink"
                         : "border-white/25 bg-white/[0.04] text-white hover:border-white/60 hover:bg-white/10",
                     )}
                   >
@@ -233,7 +233,7 @@ export function FaqExplorer({
       </section>
 
       <section id="faqs" aria-label="Frequently asked questions" className="scroll-mt-24">
-        <div className="border-b border-[#dce6d8] bg-white">
+        <div className="border-b border-th-line bg-white">
           <div className="faq-fade mx-auto max-w-[1328px] px-5 sm:px-8 [--d:200ms]">
             <div
               role="group"
@@ -252,15 +252,15 @@ export function FaqExplorer({
                       "relative flex min-h-14 flex-none items-center gap-2 whitespace-nowrap px-3.5 text-[0.9375rem] font-semibold transition-colors duration-200 focus-visible:outline-offset-[-3px]",
                       "after:absolute after:inset-x-3.5 after:bottom-0 after:h-[3px] after:rounded-t-sm after:transition-colors after:duration-200",
                       on
-                        ? "text-[#0e211c] after:bg-[#004c3f]"
-                        : "text-[#47554f] after:bg-transparent hover:text-[#0e211c] hover:after:bg-[#c9d8c6]",
+                        ? "text-th-ink after:bg-th-deep"
+                        : "text-th-body after:bg-transparent hover:text-th-ink hover:after:bg-th-line2",
                     )}
                   >
                     {t.title}
                     <span
                       className={cn(
                         "min-w-6 rounded-full px-1.5 py-0.5 text-center text-xs font-bold tabular-nums",
-                        on ? "bg-[#004c3f] text-white" : "bg-[#e9f0e6] text-[#47554f]",
+                        on ? "bg-th-deep text-white" : "bg-th-line text-th-body",
                       )}
                     >
                       <span className="sr-only">, </span>
@@ -277,14 +277,14 @@ export function FaqExplorer({
         <div ref={listRef} className="mx-auto max-w-[1328px] px-5 pb-16 pt-8 sm:px-8 md:pb-24 md:pt-10">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
             <div className="flex flex-wrap items-center gap-x-3 text-sm">
-              <p aria-live="polite" className="font-semibold text-[#0e211c]">
+              <p aria-live="polite" className="font-semibold text-th-ink">
                 {resultLabel}
               </p>
               {searching ? (
                 <button
                   type="button"
                   onClick={() => search("", true)}
-                  className="link-target font-semibold text-[#004c3f] underline-offset-4 hover:underline"
+                  className="link-target font-semibold text-th-link underline-offset-4 hover:underline"
                 >
                   Clear search
                 </button>
@@ -294,7 +294,7 @@ export function FaqExplorer({
               <button
                 type="button"
                 onClick={() => setOverrides(Object.fromEntries(visibleKeys.map((k) => [k, !allOpen])))}
-                className="min-h-11 btn-pill border-[1.5px] border-[#c9d8c6] bg-white px-4 text-sm font-semibold text-[#0e211c] transition-colors duration-200 hover:border-[#004c3f]"
+                className="min-h-11 btn-pill border-[1.5px] border-th-line2 bg-white px-4 text-sm font-semibold text-th-ink transition-colors duration-200 hover:border-th-deep"
               >
                 {allOpen ? "Collapse all" : "Expand all"}
               </button>
@@ -302,8 +302,8 @@ export function FaqExplorer({
           </div>
 
           {n === 0 ? (
-            <div className="mt-6 flex flex-col items-center gap-3 rounded-[1.125rem] border border-dashed border-[#c9d8c6] px-6 py-12 text-center">
-              <p className="text-xl font-bold text-[#0e211c]">
+            <div className="mt-6 flex flex-col items-center gap-3 rounded-[1.125rem] border border-dashed border-th-line2 px-6 py-12 text-center">
+              <p className="text-xl font-bold text-th-ink">
                 {searching ? <>No answer matches “{query.trim()}”.</> : "No questions in this topic."}
               </p>
               <p className="max-w-[27.5rem] text-[0.9375rem] leading-[1.6]">
@@ -313,7 +313,7 @@ export function FaqExplorer({
                 <button
                   type="button"
                   onClick={() => search("", true)}
-                  className="min-h-12 btn-pill border-[1.5px] border-[#004c3f] bg-white px-[1.125rem] text-sm font-semibold text-[#0e211c] transition-colors duration-200 hover:bg-[#00382e] hover:text-white"
+                  className="min-h-12 btn-pill border-[1.5px] border-th-deep bg-white px-[1.125rem] text-sm font-semibold text-th-ink transition-colors duration-200 hover:bg-th-deeper hover:text-white"
                 >
                   Clear search
                 </button>
@@ -322,7 +322,7 @@ export function FaqExplorer({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => track("whatsapp_click", { label: "faqs_no_results" })}
-                  className="inline-flex min-h-12 items-center btn-pill bg-[#004c3f] px-[1.125rem] text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#00382e]"
+                  className="inline-flex min-h-12 items-center btn-pill bg-th-deep px-[1.125rem] text-sm font-semibold text-white transition-colors duration-200 hover:bg-th-deeper"
                 >
                   Ask on WhatsApp <span aria-hidden="true">&nbsp;→</span>
                 </a>
@@ -340,23 +340,23 @@ export function FaqExplorer({
                 id={g.id}
                 aria-labelledby={`${g.id}-h`}
                 hidden={!shown}
-                className="grid scroll-mt-28 gap-6 border-t border-[#dce6d8] py-10 md:py-14 lg:grid-cols-[18rem_1fr] lg:gap-16 [&[hidden]]:!hidden"
+                className="grid scroll-mt-28 gap-6 border-t border-th-line py-10 md:py-14 lg:grid-cols-[18rem_1fr] lg:gap-16 [&[hidden]]:!hidden"
               >
                 <header className="flex flex-col gap-3 lg:sticky lg:top-32 lg:self-start">
-                  <p className="flex items-center gap-2.5 text-base font-semibold text-[#004c3f]">
-                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-[#e6f1d8]">
-                      <Icon className="h-4 w-4 text-[#004c3f]" strokeWidth={2} aria-hidden="true" />
+                  <p className="flex items-center gap-2.5 text-base font-semibold text-th-link">
+                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-th-tint">
+                      <Icon className="h-4 w-4 text-th-link" strokeWidth={2} aria-hidden="true" />
                     </span>
                     {g.sub}
                   </p>
                   <h2
                     id={`${g.id}-h`}
-                    className="text-balance text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-[#0e211c] sm:text-[1.875rem]"
+                    className="text-balance text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-th-ink sm:text-[1.875rem]"
                   >
                     {g.title}
                   </h2>
-                  <p className="max-w-[34rem] text-[0.9375rem] leading-[1.65] text-[#47554f]">{g.blurb}</p>
-                  <p className="text-sm font-semibold text-[#0e211c]">
+                  <p className="max-w-[34rem] text-[0.9375rem] leading-[1.65] text-th-body">{g.blurb}</p>
+                  <p className="text-sm font-semibold text-th-ink">
                     {searching
                       ? `${plural(counts[g.id]!, "match", "matches")} of ${g.faqs.length}`
                       : plural(g.faqs.length, "question", "questions")}
@@ -364,7 +364,7 @@ export function FaqExplorer({
                   {g.href ? (
                     <Link
                       href={g.href}
-                      className="group/link inline-block self-start py-1 text-sm font-bold text-[#004c3f] hover:text-[#0e211c]"
+                      className="group/link inline-block self-start py-1 text-sm font-bold text-th-link hover:text-th-ink"
                     >
                       Learn more about {g.title} registration
                       <ArrowRight
@@ -375,12 +375,12 @@ export function FaqExplorer({
                   ) : null}
                 </header>
 
-                <ol className="min-w-0 self-start rounded-[1.25rem] border border-[#d9e8cc] bg-[#f1f6ea] p-2">
+                <ol className="min-w-0 self-start rounded-[1.25rem] border border-th-tint2 bg-th-mist p-2">
                   {g.faqs.map((f, k) => {
                     const key = keys[k]!;
                     const open = isOpen(key);
                     return (
-                      <li key={key} hidden={!matches(key)} className={cn("rounded-xl border-t first:border-t-0", open ? "border-transparent bg-white" : "border-[#d9e8cc]")}>
+                      <li key={key} hidden={!matches(key)} className={cn("rounded-xl border-t first:border-t-0", open ? "border-transparent bg-white" : "border-th-tint2")}>
                         <h3>
                           <button
                             type="button"
@@ -392,11 +392,11 @@ export function FaqExplorer({
                           >
                             <span
                               aria-hidden="true"
-                              className="mt-[0.2rem] w-6 flex-none text-xs font-bold tabular-nums text-[#004c3f]"
+                              className="mt-[0.2rem] w-6 flex-none text-xs font-bold tabular-nums text-th-link"
                             >
                               {String(k + 1).padStart(2, "0")}
                             </span>
-                            <span className="flex-1 text-base font-semibold leading-[1.45] text-[#0e211c] transition-colors duration-200 group-hover/q:text-[#004c3f] sm:text-[1.0625rem]">
+                            <span className="flex-1 text-base font-semibold leading-[1.45] text-th-ink transition-colors duration-200 group-hover/q:text-th-link sm:text-[1.0625rem]">
                               {f.q}
                             </span>
                             <span
@@ -404,8 +404,8 @@ export function FaqExplorer({
                               className={cn(
                                 "-mt-0.5 flex h-8 w-8 flex-none items-center justify-center rounded-full border transition-colors duration-200",
                                 open
-                                  ? "border-[#004c3f] bg-[#004c3f] text-white"
-                                  : "border-[#c9d8c6] bg-white text-[#0e211c] group-hover/q:border-[#004c3f]",
+                                  ? "border-th-deep bg-th-deep text-white"
+                                  : "border-th-line2 bg-white text-th-ink group-hover/q:border-th-deep",
                               )}
                             >
                               <ChevronDown
@@ -421,13 +421,13 @@ export function FaqExplorer({
                         <div id={`${key}-a`} data-open={open} className="faq-panel">
                           <div>
                             <div className="flex max-w-[44rem] flex-col gap-3 pb-6 pl-[3.125rem] pr-3 sm:pl-[3.75rem] sm:pr-14">
-                              <p className="text-pretty text-[0.9375rem] leading-[1.8] text-[#47554f] sm:text-base/[1.8]">
+                              <p className="text-pretty text-[0.9375rem] leading-[1.8] text-th-body sm:text-base/[1.8]">
                                 {f.a}
                               </p>
                               {f.link ? (
                                 <Link
                                   href={f.link.href}
-                                  className="group/link link-target gap-1.5 self-start text-sm font-semibold text-[#004c3f] hover:text-[#0e211c]"
+                                  className="group/link link-target gap-1.5 self-start text-sm font-semibold text-th-link hover:text-th-ink"
                                 >
                                   {f.link.label}
                                   <ArrowRight

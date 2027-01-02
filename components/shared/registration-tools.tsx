@@ -90,11 +90,11 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
   const structure = result ? structures.find((s) => s.slug === result.slug) : undefined;
 
   return (
-    <div className="flex min-w-0 flex-col gap-[1.625rem] rounded-[1.125rem] bg-white p-6 text-[#47554f] shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
+    <div className="flex min-w-0 flex-col gap-[1.625rem] rounded-[1.125rem] bg-white p-6 text-th-body shadow-[0_40px_80px_-40px_rgba(0,0,0,0.6)] sm:p-10">
       {QUESTIONS.map((question, n) => (
         <fieldset key={question.key} className="flex flex-col gap-3">
-          <legend className="mb-3 flex items-center gap-2.5 text-base font-bold text-[#0e211c]">
-            <span className="inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#004c3f] text-[0.8125rem] text-white">
+          <legend className="mb-3 flex items-center gap-2.5 text-base font-bold text-th-ink">
+            <span className="inline-flex h-7 w-7 flex-none items-center justify-center rounded-full bg-th-deep text-[0.8125rem] text-white">
               {n + 1}
             </span>
             {question.text}
@@ -109,8 +109,8 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
                   aria-pressed={on}
                   onClick={() => setAnswers((a) => ({ ...a, [question.key]: option }))}
                   className={cn(
-                    "min-h-12 rounded-full border-[1.5px] px-[1.125rem] text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-[#95bf47]",
-                    on ? "border-[#004c3f] bg-[#004c3f] text-white" : "border-[#c9d8c6] bg-white text-[#0e211c]",
+                    "min-h-12 rounded-full border-[1.5px] px-[1.125rem] text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-th-accent",
+                    on ? "border-th-deep bg-th-deep text-white" : "border-th-line2 bg-white text-th-ink",
                   )}
                 >
                   {option}
@@ -125,11 +125,11 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
         aria-live="polite"
         className={cn(
           "flex flex-col gap-2.5 rounded-[1.125rem] border-[1.5px] px-6 py-[1.375rem] transition-colors duration-300",
-          structure ? "border-[#95bf47] bg-[#e6f1d8]" : "border-[#dce6d8] bg-[#f4f8f1]",
+          structure ? "border-th-accent bg-th-tint" : "border-th-line bg-th-mist",
         )}
       >
-        <p className="text-sm font-semibold text-[#004c3f]">Your likely structure</p>
-        <p className="text-2xl font-extrabold text-[#0e211c]">
+        <p className="text-sm font-semibold text-th-link">Your likely structure</p>
+        <p className="text-2xl font-extrabold text-th-ink">
           {structure ? structure.name : "Answer the questions above"}
         </p>
         <p className="text-sm/[1.6] leading-[1.6]">
@@ -144,7 +144,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { label: "structure_finder", registration_type: structure.name })}
-              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-[#004c3f] px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:shadow-[0_10px_22px_-10px_rgba(0,76,63,0.6)]"
+              className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 btn-pill bg-th-deep px-[1.375rem] text-[0.9375rem] font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper hover:shadow-[0_10px_22px_-10px_rgb(var(--th-deep)/0.6)]"
             >
               Confirm with an Expert
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -152,7 +152,7 @@ export function StructureFinder({ structures }: { structures: StructureLink[] })
             <Link
               href={structure.href}
               onClick={() => track("service_card_click", { label: "structure_finder", registration_type: structure.name })}
-              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-[#004c3f] px-5 text-[0.9375rem] font-semibold text-[#0e211c] transition duration-200 hover:-translate-y-0.5 hover:bg-[#00382e] hover:text-white"
+              className="inline-flex min-h-[3.25rem] items-center justify-center btn-pill border-[1.5px] border-th-deep px-5 text-[0.9375rem] font-semibold text-th-ink transition duration-200 hover:-translate-y-0.5 hover:bg-th-deeper hover:text-white"
             >
               About {structure.name}
             </Link>
@@ -183,8 +183,8 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
               aria-pressed={on}
               onClick={() => setCol(on ? -1 : k)}
               className={cn(
-                "min-h-12 rounded-full border-[1.5px] px-[1.125rem] text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-[#95bf47]",
-                on ? "border-[#004c3f] bg-[#004c3f] text-white" : "border-[#c9d8c6] bg-white text-[#0e211c]",
+                "min-h-12 rounded-full border-[1.5px] px-[1.125rem] text-sm font-semibold transition duration-200 hover:-translate-y-0.5 hover:border-th-accent",
+                on ? "border-th-deep bg-th-deep text-white" : "border-th-line2 bg-white text-th-ink",
               )}
             >
               {s.name}
@@ -193,7 +193,7 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
         })}
       </div>
       <div
-        className="overflow-x-auto rounded-[1.125rem] border border-[#dce6d8] bg-white"
+        className="overflow-x-auto rounded-[1.125rem] border border-th-line bg-white"
         tabIndex={0}
         role="region"
         aria-label="Business structure comparison, scrollable"
@@ -206,7 +206,7 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
             <tr>
               <th
                 scope="col"
-                className="sticky left-0 z-10 w-40 bg-[#004c3f] px-5 py-[1.125rem] text-left text-[0.8125rem] text-white"
+                className="sticky left-0 z-10 w-40 bg-th-deep px-5 py-[1.125rem] text-left text-[0.8125rem] text-white"
               >
                 Feature
               </th>
@@ -216,7 +216,7 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
                   scope="col"
                   className={cn(
                     "px-5 py-[1.125rem] text-left text-[0.9375rem] text-white transition-colors duration-300",
-                    col === k ? "bg-[#004c3f]" : "bg-[#004c3f]",
+                    col === k ? "bg-th-deep" : "bg-th-deep",
                   )}
                 >
                   <Link href={s.href} className="text-white hover:underline">
@@ -228,10 +228,10 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
           </thead>
           <tbody>
             {COMPARISON_ROWS.map((row) => (
-              <tr key={row.feature} className="transition-colors hover:bg-[#fafcf8]">
+              <tr key={row.feature} className="transition-colors hover:bg-th-mist">
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 border-t border-[#e9f0e6] bg-white px-5 py-4 text-left align-top font-bold text-[#0e211c]"
+                  className="sticky left-0 z-10 border-t border-th-line bg-white px-5 py-4 text-left align-top font-bold text-th-ink"
                 >
                   {row.feature}
                 </th>
@@ -239,8 +239,8 @@ export function HighlightComparison({ structures }: { structures: StructureLink[
                   <td
                     key={s.slug}
                     className={cn(
-                      "border-t border-[#e9f0e6] px-5 py-4 align-top transition-colors duration-300",
-                      col === k ? "bg-[#e6f1d8] text-[#47554f]" : col > -1 ? "bg-white text-[#6d7c75]" : "text-[#47554f]",
+                      "border-t border-th-line px-5 py-4 align-top transition-colors duration-300",
+                      col === k ? "bg-th-tint text-th-body" : col > -1 ? "bg-white text-th-muted" : "text-th-body",
                     )}
                   >
                     {row[COLUMN_KEY[s.slug]]}

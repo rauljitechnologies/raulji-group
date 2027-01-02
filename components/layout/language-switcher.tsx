@@ -68,7 +68,7 @@ export function LanguageDropdown({ locale, label }: { locale: Locale; label: str
         onClick={() => setOpen((v) => !v)}
         className="inline-flex h-11 items-center gap-1.5 btn-pill border border-white/25 bg-white/10 px-3 text-sm font-semibold text-white transition-colors hover:border-white"
       >
-        <Globe className="h-4 w-4 shrink-0 text-[#b9d87c]" aria-hidden="true" />
+        <Globe className="h-4 w-4 shrink-0 text-th-glow-text" aria-hidden="true" />
         <span className="sr-only">{label}: </span>
         <span className="hidden min-[380px]:inline lg:hidden xl:inline">{LOCALE_META[locale].label}</span>
         <span className="min-[380px]:hidden lg:inline xl:hidden" aria-hidden="true">

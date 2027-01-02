@@ -30,7 +30,7 @@ export function ArticleBody({
   healthCta?: { location: string; trackingLabel: string };
 }) {
   return (
-    <div className="flex flex-col gap-[1.375rem] text-[1.0625rem] leading-[1.8] text-[#47554f]">
+    <div className="flex flex-col gap-[1.375rem] text-[1.0625rem] leading-[1.8] text-th-body">
       {blocks.map((block, i) => (
         <BlockView key={i} block={block} healthCta={healthCta} />
       ))}
@@ -39,9 +39,9 @@ export function ArticleBody({
 }
 
 const H2 =
-  "mt-6 scroll-mt-32 text-balance text-[1.625rem] font-bold leading-[1.2] tracking-[-0.02em] text-[#0e211c] md:text-[2rem]";
-const PANEL = "rounded-[1.125rem] border border-[#c6dba6] bg-[#f7faf3] px-5 py-5 sm:px-[1.625rem] sm:py-[1.375rem]";
-const EYEBROW = "text-sm font-semibold text-[#004c3f]";
+  "mt-6 scroll-mt-32 text-balance text-[1.625rem] font-bold leading-[1.2] tracking-[-0.02em] text-th-ink md:text-[2rem]";
+const PANEL = "rounded-[1.125rem] border border-th-glow-text bg-th-mist px-5 py-5 sm:px-[1.625rem] sm:py-[1.375rem]";
+const EYEBROW = "text-sm font-semibold text-th-link";
 
 function BlockView({
   block,
@@ -69,7 +69,7 @@ function BlockView({
 
     case "h3":
       return (
-        <h3 className="mt-2 text-lg font-bold leading-snug text-[#0e211c] md:text-xl">{block.text}</h3>
+        <h3 className="mt-2 text-lg font-bold leading-snug text-th-ink md:text-xl">{block.text}</h3>
       );
 
     case "p":
@@ -83,8 +83,8 @@ function BlockView({
       /* The direct answer to the heading above, pulled out so a reader, and an
          answer engine, can lift it without reading the section. */
       return (
-        <div className="rounded-[1.125rem] bg-[#f4f8f1] px-5 py-5 sm:px-7 sm:py-6">
-          <p className="text-base font-medium leading-[1.7] text-[#0e211c]">
+        <div className="rounded-[1.125rem] bg-th-mist px-5 py-5 sm:px-7 sm:py-6">
+          <p className="text-base font-medium leading-[1.7] text-th-ink">
             <RichText text={block.text} />
           </p>
         </div>
@@ -92,7 +92,7 @@ function BlockView({
 
     case "list":
       return block.ordered ? (
-        <ol className="flex list-decimal flex-col gap-2.5 pl-[1.375rem] marker:font-semibold marker:text-[#004c3f]">
+        <ol className="flex list-decimal flex-col gap-2.5 pl-[1.375rem] marker:font-semibold marker:text-th-link">
           {block.items.map((item, i) => (
             <li key={i} className="pl-1">
               <RichText text={item} />
@@ -100,7 +100,7 @@ function BlockView({
           ))}
         </ol>
       ) : (
-        <ul className="flex list-disc flex-col gap-2.5 pl-[1.375rem] marker:text-[#95bf47]">
+        <ul className="flex list-disc flex-col gap-2.5 pl-[1.375rem] marker:text-th-accent">
           {block.items.map((item, i) => (
             <li key={i} className="pl-1">
               <RichText text={item} />
@@ -114,14 +114,14 @@ function BlockView({
 
     case "steps":
       return (
-        <ol className="flex flex-col border-t border-[#dce6d8]">
+        <ol className="flex flex-col border-t border-th-line">
           {block.items.map((step, i) => (
-            <li key={step.title} className="flex gap-4 border-b border-[#dce6d8] py-5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#004c3f] text-sm font-bold text-white">
+            <li key={step.title} className="flex gap-4 border-b border-th-line py-5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-th-deep text-sm font-bold text-white">
                 {i + 1}
               </span>
               <div className="min-w-0">
-                <h3 className="text-base font-bold leading-snug text-[#0e211c]">{step.title}</h3>
+                <h3 className="text-base font-bold leading-snug text-th-ink">{step.title}</h3>
                 <p className="mt-1.5 text-base leading-[1.7]">
                   <RichText text={step.body} />
                 </p>
@@ -133,16 +133,16 @@ function BlockView({
 
     case "checklist":
       return (
-        <div className="rounded-[1.125rem] border border-[#dce6d8] px-5 py-5 sm:px-[1.625rem] sm:py-6">
-          <p className="text-[0.9375rem] font-bold text-[#0e211c]">{block.title}</p>
+        <div className="rounded-[1.125rem] border border-th-line px-5 py-5 sm:px-[1.625rem] sm:py-6">
+          <p className="text-[0.9375rem] font-bold text-th-ink">{block.title}</p>
           <ul className="mt-4 flex flex-col gap-3">
             {block.items.map((item, i) => (
               <li key={i} className="flex gap-3 text-base leading-[1.65]">
                 <span
                   aria-hidden="true"
-                  className="mt-[0.1875rem] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#e6f1d8]"
+                  className="mt-[0.1875rem] flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-th-tint"
                 >
-                  <Check className="h-3 w-3 text-[#004c3f]" strokeWidth={3} />
+                  <Check className="h-3 w-3 text-th-link" strokeWidth={3} />
                 </span>
                 <span>
                   <RichText text={item} />
@@ -164,19 +164,19 @@ function BlockView({
 
     case "links":
       return (
-        <aside className="rounded-[1.125rem] border border-[#dce6d8] px-5 py-5 sm:px-[1.625rem] sm:py-6">
+        <aside className="rounded-[1.125rem] border border-th-line px-5 py-5 sm:px-[1.625rem] sm:py-6">
           <p className={EYEBROW}>{block.title}</p>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {block.items.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group flex h-full flex-col rounded-xl border border-[#dce6d8] bg-white px-4 py-3.5 transition-colors duration-200 hover:border-[#95bf47]"
+                  className="group flex h-full flex-col rounded-xl border border-th-line bg-white px-4 py-3.5 transition-colors duration-200 hover:border-th-accent"
                 >
-                  <span className="flex items-center gap-1.5 text-[0.9375rem] font-bold leading-snug text-[#0e211c]">
+                  <span className="flex items-center gap-1.5 text-[0.9375rem] font-bold leading-snug text-th-ink">
                     {item.label}
                     <ArrowRight
-                      className="h-3.5 w-3.5 shrink-0 text-[#004c3f] transition-transform duration-200 group-hover:translate-x-0.5"
+                      className="h-3.5 w-3.5 shrink-0 text-th-link transition-transform duration-200 group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </span>
@@ -195,7 +195,7 @@ function Callout({ eyebrow, title, text }: { eyebrow: string; title: string; tex
   return (
     <aside className={cn(PANEL, "flex flex-col gap-2")}>
       <p className={EYEBROW}>{eyebrow}</p>
-      <p className="text-[0.9375rem] font-bold leading-snug text-[#0e211c]">{title}</p>
+      <p className="text-[0.9375rem] font-bold leading-snug text-th-ink">{title}</p>
       <p className="text-[0.9375rem] leading-[1.7]">
         <RichText text={text} />
       </p>
@@ -220,18 +220,18 @@ function TableBlock({ block }: { block: Extract<Block, { kind: "table" }> }) {
         tabIndex={0}
         role="region"
         aria-label={block.caption ?? "Comparison table"}
-        className="overflow-x-auto rounded-[1.125rem] border border-[#dce6d8]"
+        className="overflow-x-auto rounded-[1.125rem] border border-th-line"
       >
         <table className="w-full min-w-[38.75rem] border-collapse text-left text-sm leading-[1.55]">
           <thead>
-            <tr className="bg-[#004c3f] text-white">
+            <tr className="bg-th-deep text-white">
               {block.columns.map((column, i) => (
                 <th
                   key={i}
                   scope="col"
                   className={cn(
                     "px-4 py-3.5 align-bottom font-semibold",
-                    i === 0 && block.rowHeader && "sticky left-0 z-10 bg-[#004c3f]",
+                    i === 0 && block.rowHeader && "sticky left-0 z-10 bg-th-deep",
                   )}
                 >
                   {column}
@@ -244,15 +244,15 @@ function TableBlock({ block }: { block: Extract<Block, { kind: "table" }> }) {
               /* The zebra stripe is computed rather than written as `even:`,
                  because the sticky first column paints its own opaque
                  background over the row's and the two have to agree. */
-              const zebra = r % 2 === 1 ? "bg-[#fafcf8]" : "bg-white";
+              const zebra = r % 2 === 1 ? "bg-th-mist" : "bg-white";
               return (
-                <tr key={r} className={cn("border-t border-[#dce6d8]", zebra)}>
+                <tr key={r} className={cn("border-t border-th-line", zebra)}>
                   {row.map((cell, c) =>
                     c === 0 && block.rowHeader ? (
                       <th
                         key={c}
                         scope="row"
-                        className={cn("sticky left-0 z-10 px-4 py-3.5 align-top font-bold text-[#0e211c]", zebra)}
+                        className={cn("sticky left-0 z-10 px-4 py-3.5 align-top font-bold text-th-ink", zebra)}
                       >
                         <RichText text={cell} />
                       </th>
@@ -269,7 +269,7 @@ function TableBlock({ block }: { block: Extract<Block, { kind: "table" }> }) {
         </table>
       </div>
       {block.caption ? (
-        <figcaption className="mt-2.5 text-[0.8125rem] text-[#55635c]">{block.caption}</figcaption>
+        <figcaption className="mt-2.5 text-[0.8125rem] text-th-muted">{block.caption}</figcaption>
       ) : null}
     </figure>
   );

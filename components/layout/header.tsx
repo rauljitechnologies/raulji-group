@@ -61,7 +61,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
      * surface renders once. The elevation that the blur was standing in for
      * is in `.header-chrome`, which fades a shadow in on scroll for free.
      */
-    <header className="header-chrome fixed inset-x-0 top-0 z-50 border-b border-white/[0.14] bg-[#004c3f]">
+    <header className="header-chrome fixed inset-x-0 top-0 z-50 border-b border-white/[0.14] bg-th-deep">
       {/*
         Contact bar.
 
@@ -77,7 +77,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         here, because `height` is what the keyframes interpolate and `auto`
         gives them nothing to start from. See app/globals.css.
       */}
-      <div className="header-band overflow-hidden bg-[#00382e] text-secondary-foreground">
+      <div className="header-band overflow-hidden bg-th-deeper text-secondary-foreground">
         <div className="container-wide flex h-full items-center justify-between gap-4 text-xs">
           <div className="flex items-center gap-4">
             <a
@@ -154,7 +154,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
                 className={cn(
                   "relative block whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
                   isActive(chrome.contactHref)
-                    ? "text-white after:bg-[#95bf47]"
+                    ? "text-white after:bg-th-accent"
                     : "text-white/90 after:bg-transparent hover:text-white hover:after:bg-white/30",
                 )}
               >
@@ -182,7 +182,7 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           <Link
             href={chrome.ctaHref}
             onClick={() => track("primary_cta_click", { label: "header" })}
-            className="btn-pill hidden h-11 items-center gap-2 bg-white px-5 text-sm font-semibold text-[#004c3f] transition-colors hover:bg-[#e6f1d8] md:inline-flex lg:px-4 xl:px-5"
+            className="btn-pill hidden h-11 items-center gap-2 bg-white px-5 text-sm font-semibold text-th-link transition-colors hover:bg-th-tint md:inline-flex lg:px-4 xl:px-5"
           >
             {chrome.cta}
             <ArrowRight className="hidden h-4 w-4 xl:block" aria-hidden="true" />
@@ -235,7 +235,7 @@ function MegaMenuItem({
           className={cn(
             "block relative whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
             active
-              ? "text-white after:bg-[#95bf47]"
+              ? "text-white after:bg-th-accent"
               : "text-white/90 after:bg-transparent hover:text-white hover:after:bg-white/30",
           )}
         >
@@ -262,7 +262,7 @@ function MegaMenuItem({
         className={cn(
           "flex items-center gap-1 relative whitespace-nowrap px-2 py-2 text-sm xl:px-3.5 xl:text-[0.9375rem] font-medium transition-colors after:absolute after:inset-x-2 xl:after:inset-x-3.5 after:bottom-0 after:h-[2px] after:transition-colors",
           active || open
-            ? "text-white after:bg-[#95bf47]"
+            ? "text-white after:bg-th-accent"
             : "text-white/90 after:bg-transparent hover:text-white hover:after:bg-white/30",
         )}
       >
@@ -361,7 +361,7 @@ function MobileMenu({ chrome, onNavigate }: { chrome: Chrome; onNavigate: () => 
         <Link
           href={chrome.ctaHref}
           onClick={() => track("primary_cta_click", { label: "mobile_menu" })}
-          className="btn-pill mb-4 flex min-h-[3rem] items-center justify-center bg-[#004c3f] px-5 font-semibold text-white transition-colors hover:bg-[#00382e]"
+          className="btn-pill mb-4 flex min-h-[3rem] items-center justify-center bg-th-deep px-5 font-semibold text-white transition-colors hover:bg-th-deeper"
         >
           {chrome.cta}
         </Link>

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, ClipboardList, Columns3, MessageCircle, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
+import { PhotoBand } from "@/components/shared/photo-band";
+import { PAGE_PHOTOS } from "@/lib/page-photos";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { BTN_GHOST_DARK, BTN_LIGHT, CARD, EYEBROW, EYEBROW_DARK, H2, H2_DARK } from "@/components/pages/service-kit";
 import { FaqExplorer, type FaqGroup } from "@/components/shared/faq-explorer";
@@ -85,13 +87,13 @@ export default function FaqsPage() {
   ];
 
   return (
-    <div className="bg-white text-[#47554f]">
+    <div className="bg-white text-th-body">
       <JsonLd data={graph(breadcrumbSchema(crumbs), faqSchema(allFaqs))} />
 
       <FaqExplorer
         groups={groups}
         breadcrumbs={
-          <div className="faq-fade [&_a:hover]:text-white [&_a]:text-[#cfe3dc] [&_li]:text-[#cfe3dc] [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-[#7fa79a]">
+          <div className="faq-fade [&_a:hover]:text-white [&_a]:text-th-on [&_li]:text-th-on [&_span[aria-current]]:font-semibold [&_span[aria-current]]:text-white [&_svg]:text-th-faint">
             <Breadcrumbs crumbs={crumbs} inline />
           </div>
         }
@@ -101,9 +103,9 @@ export default function FaqsPage() {
               Raulji Group · FAQ Library
             </p>
             <h1 id="faq-h1" className={`faq-rise ${H1} text-white [--d:80ms]`}>
-              Business registration, <span className="text-[#b9d87c]">answered plainly.</span>
+              Business registration, <span className="text-th-glow-text">answered plainly.</span>
             </h1>
-            <p className="faq-rise max-w-[40rem] text-pretty text-base leading-[1.75] text-[#cfe3dc] [--d:160ms] sm:text-lg/[1.75]">
+            <p className="faq-rise max-w-[40rem] text-pretty text-base leading-[1.75] text-th-on [--d:160ms] sm:text-lg/[1.75]">
               Clear answers to common questions about business structures, registration, documents,
               costs, compliance and getting started in India.
             </p>
@@ -113,7 +115,7 @@ export default function FaqsPage() {
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse gap-1">
-                <dt className="text-[0.8125rem] font-medium text-[#cfe3dc]">{s.label}</dt>
+                <dt className="text-[0.8125rem] font-medium text-th-on">{s.label}</dt>
                 <dd className="text-[1.75rem] font-bold leading-none tracking-[-0.02em] text-white sm:text-[2rem]">
                   {s.value}
                 </dd>
@@ -127,8 +129,12 @@ export default function FaqsPage() {
         <StructureCallCta source="faqs" />
       </div>
 
+      <div className={`mx-auto max-w-[1328px] px-5 sm:px-8 pb-16 md:pb-24`}>
+        <PhotoBand photos={PAGE_PHOTOS["/faqs/"] ?? []} />
+      </div>
+
       {/* Where to go next: overview → comparison → guides. */}
-      <section aria-labelledby="res-h" className="border-t border-[#dce6d8] bg-[#f4f8f1] py-16 md:py-24">
+      <section aria-labelledby="res-h" className="border-t border-th-line bg-th-mist py-16 md:py-24">
         <div className="mx-auto flex max-w-[1328px] flex-col gap-10 px-5 sm:px-8">
           <div className="flex max-w-[40rem] flex-col gap-3.5">
             <p className={EYEBROW}>
@@ -143,17 +149,17 @@ export default function FaqsPage() {
                 <li key={r.href} className="faq-reveal">
                   <Link
                     href={r.href}
-                    className={`${CARD} group flex h-full flex-col gap-4 p-6 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-[#95bf47] hover:shadow-[0_18px_36px_-28px_rgba(0,56,46,0.45)] sm:p-7`}
+                    className={`${CARD} group flex h-full flex-col gap-4 p-6 transition duration-300 ease-out hover:-translate-y-0.5 hover:border-th-accent hover:shadow-[0_18px_36px_-28px_rgb(var(--th-deeper)/0.45)] sm:p-7`}
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e6f1d8]">
-                      <Icon className="h-5 w-5 text-[#004c3f]" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-th-tint">
+                      <Icon className="h-5 w-5 text-th-link" strokeWidth={1.8} aria-hidden="true" />
                     </span>
                     <span className="flex flex-1 flex-col gap-2">
-                      <span className="text-lg font-bold text-[#0e211c]">{r.title}</span>
-                      <span className="text-[0.9375rem] leading-[1.65] text-[#47554f]">{r.body}</span>
+                      <span className="text-lg font-bold text-th-ink">{r.title}</span>
+                      <span className="text-[0.9375rem] leading-[1.65] text-th-body">{r.body}</span>
                     </span>
                     <ArrowRight
-                      className="h-5 w-5 text-[#004c3f] transition-transform duration-200 group-hover:translate-x-1"
+                      className="h-5 w-5 text-th-link transition-transform duration-200 group-hover:translate-x-1"
                       aria-hidden="true"
                     />
                   </Link>
@@ -165,9 +171,9 @@ export default function FaqsPage() {
       </section>
 
       {/* Closing CTA. */}
-      <section aria-labelledby="cta-h" className="bg-[#f4f8f1] px-5 pb-16 sm:px-8 md:pb-24">
-        <div className="faq-reveal mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-[#004c3f] text-white">
-          <figure className="relative m-0 min-h-[240px] flex-[1_1_20rem] bg-[#0b5f50]">
+      <section aria-labelledby="cta-h" className="bg-th-mist px-5 pb-16 sm:px-8 md:pb-24">
+        <div className="faq-reveal mx-auto flex max-w-[1264px] flex-wrap items-stretch overflow-hidden rounded-[1.125rem] bg-th-deep text-white">
+          <figure className="relative m-0 min-h-[240px] flex-[1_1_20rem] bg-th-mid2">
             <Image
               src={cta}
               alt={CTA_ALT}
@@ -180,7 +186,7 @@ export default function FaqsPage() {
           <div className="flex min-w-0 flex-[1.6_1_28rem] flex-col justify-center gap-6 p-7 sm:p-12 lg:p-14">
             <div className="flex flex-col gap-3.5">
               <h2 id="cta-h" className={H2_DARK}><TwoTone text="Still have a business question?" dark /></h2>
-              <p className="max-w-[35rem] text-base leading-[1.7] text-[#d9e9e3]">
+              <p className="max-w-[35rem] text-base leading-[1.7] text-th-on2">
                 Every business is different. Tell us what you&apos;re trying to set up or change, and
                 we&apos;ll point you toward the relevant structure, process or service.
               </p>

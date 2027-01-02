@@ -39,6 +39,32 @@ export default {
        * gradients in globals.css, is unaffected.
        */
       colors: {
+        // Page palette, re-coloured per page by data-theme. See globals.css.
+        th: {
+          deep: "rgb(var(--th-deep) / <alpha-value>)",
+          deeper: "rgb(var(--th-deeper) / <alpha-value>)",
+          darkest: "rgb(var(--th-darkest) / <alpha-value>)",
+          mid: "rgb(var(--th-mid) / <alpha-value>)",
+          mid2: "rgb(var(--th-mid2) / <alpha-value>)",
+          accent: "rgb(var(--th-accent) / <alpha-value>)",
+          "glow-text": "rgb(var(--th-glow-text) / <alpha-value>)",
+          tint: "rgb(var(--th-tint) / <alpha-value>)",
+          tint2: "rgb(var(--th-tint2) / <alpha-value>)",
+          mist: "rgb(var(--th-mist) / <alpha-value>)",
+          line: "rgb(var(--th-line) / <alpha-value>)",
+          line2: "rgb(var(--th-line2) / <alpha-value>)",
+          ink: "rgb(var(--th-ink) / <alpha-value>)",
+          body: "rgb(var(--th-body) / <alpha-value>)",
+          muted: "rgb(var(--th-muted) / <alpha-value>)",
+          faint: "rgb(var(--th-faint) / <alpha-value>)",
+          on: "rgb(var(--th-on) / <alpha-value>)",
+          on2: "rgb(var(--th-on2) / <alpha-value>)",
+          on3: "rgb(var(--th-on3) / <alpha-value>)",
+          panel: "rgb(var(--th-panel) / <alpha-value>)",
+          panel2: "rgb(var(--th-panel2) / <alpha-value>)",
+          glow: "rgb(var(--th-glow) / <alpha-value>)",
+          link: "rgb(var(--th-link) / <alpha-value>)",
+        },
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",
