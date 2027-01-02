@@ -1,3 +1,4 @@
+import { LLP_OFFER } from "@/lib/offers";
 import type { Metadata, Viewport } from "next";
 import "@/app/globals.css";
 import { Header } from "@/components/layout/header";
@@ -188,7 +189,7 @@ export function SiteShell({
         <RouteProgress />
         {/* One location drawer for the whole site (spec section 44). */}
         <LocationDrawerProvider>
-          <Header locale={locale} chrome={chrome} />
+          <Header locale={locale} chrome={chrome} offer={LLP_OFFER} />
           <main id="main" className="mobile-bar-gutter">
             {children}
           </main>

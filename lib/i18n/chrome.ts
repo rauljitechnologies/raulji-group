@@ -138,6 +138,7 @@ const en: Chrome = {
       {
         heading: "Group",
         links: [
+          { name: "Offers", href: "/offers/" },
           { name: "About Us", href: "/about/" },
           { name: "Our Team", href: "/team/" },
           { name: "Our Clients", href: "/our-clients/" },

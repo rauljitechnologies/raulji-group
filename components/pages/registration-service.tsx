@@ -34,6 +34,7 @@ import {
 import { TimelineBars } from "@/components/shared/structure-cards";
 import { AFTER_PHOTOS, STEP_PHOTOS } from "@/lib/page-photos";
 import type { SceneName } from "@/components/shared/illustrations";
+import { Until } from "@/components/shared/until";
 import { PageFx } from "@/components/shared/page-fx";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { DocChecklist, ProcessTabs } from "@/components/shared/registration-interactive";
@@ -374,22 +375,24 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                       {service.pricing.note.replace(/^One-time professional fee\.\s*/, "")}
                     </p>
                     {offer ? (
-                      <div className="mt-2 rounded-xl bg-th-tint px-4 py-3.5">
-                        <p className="text-base font-semibold leading-snug text-th-ink">
-                          First LLP: our fee is {offer.now}
-                        </p>
-                        <p className="mt-1 text-[0.8125rem] leading-[1.55]">
-                          You pay only the government fees and stamp duty.{" "}
-                          <a
-                            href={whatsappHref(offer.message)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-th-link underline underline-offset-2"
-                          >
-                            Claim on WhatsApp
-                          </a>
-                        </p>
-                      </div>
+                      <Until ends={offer.ends}>
+                        <div className="mt-2 rounded-xl bg-th-tint px-4 py-3.5">
+                          <p className="text-base font-semibold leading-snug text-th-ink">
+                            First LLP: our fee is {offer.now} until {offer.endsLabel}
+                          </p>
+                          <p className="mt-1 text-[0.8125rem] leading-[1.55]">
+                            You pay only the government fees and stamp duty. Code {offer.code}.{" "}
+                            <a
+                              href={whatsappHref(offer.message)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-th-link underline underline-offset-2"
+                            >
+                              Claim on WhatsApp
+                            </a>
+                          </p>
+                        </div>
+                      </Until>
                     ) : null}
                   </>
                 ) : (

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { GST_FEE } from "@/lib/gst";
-import { LLP_OFFER } from "@/lib/offers";
 import { PROFESSIONAL_FEE } from "@/lib/services";
 import { whatsappHref } from "@/lib/site";
 import photo from "@/public/photos/services/business-consulting-strategy-discussion.webp";
@@ -19,7 +18,7 @@ import photo from "@/public/photos/services/business-consulting-strategy-discuss
  */
 const STARTING_FEES = [
   {
-    name: LLP_OFFER ? "LLP, after your first" : "LLP",
+    name: "LLP",
     fee: PROFESSIONAL_FEE.llp,
     href: "/services/llp-registration/",
   },

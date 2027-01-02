@@ -10,13 +10,23 @@ import type { Chrome } from "@/lib/i18n/chrome";
 import type { Locale } from "@/lib/i18n/config";
 import { LanguageDropdown } from "@/components/layout/language-switcher";
 import { useLocationDrawer } from "@/components/shared/location-drawer";
-import { LLP_OFFER } from "@/lib/offers";
-import { SITE, telHref, mailHref, whatsappHref } from "@/lib/site";
+import type { Offer } from "@/lib/offers";
+import { Until } from "@/components/shared/until";
+import { SITE, telHref, mailHref } from "@/lib/site";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import logo from "@/public/raulji-group-logo-white.png";
 
-export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
+export function Header({
+  locale,
+  chrome,
+  offer,
+}: {
+  locale: Locale;
+  chrome: Chrome;
+  /** Passed in, not read here: the browser's clock and the build's may differ. */
+  offer: Offer | null;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -49,6 +59,12 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
 
   const isActive = (href?: string) =>
     !!href && (href === "/" || href === "/hi/" || href === "/gu/" ? pathname === href : pathname.startsWith(href.replace(/\/$/, "")));
+
+  const strap = (
+    <span className="hidden whitespace-nowrap text-secondary-foreground/75 lg:block">
+      {chrome.strap}
+    </span>
+  );
 
   return (
     /*
@@ -102,24 +118,22 @@ export function Header({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
               `SITE.description`, so the header and the structured data describe
               the same business (master rules 5, 17 and 39: consulting first,
               India-wide). */}
-          {locale === "en" && LLP_OFFER ? (
-            <a
-              href={whatsappHref(LLP_OFFER.message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { label: "header_llp_offer" })}
-              className="inline-flex min-h-[1.75rem] items-center gap-2 whitespace-nowrap rounded-full bg-th-accent px-3 font-semibold text-th-ink transition-colors hover:bg-white sm:px-4 sm:text-[0.8125rem]"
-            >
-              <span className="lg:hidden">First LLP: our fee {LLP_OFFER.now}</span>
-              <span className="hidden lg:inline">
-                First LLP registration: our fee {LLP_OFFER.now}. You pay only government fees and stamp duty
-              </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+          {locale === "en" && offer ? (
+            <Until ends={offer.ends} after={strap}>
+              <Link
+                href="/offers/"
+                onClick={() => track("service_card_click", { label: "header_llp_offer" })}
+                className="inline-flex min-h-[1.75rem] items-center gap-2 whitespace-nowrap rounded-full bg-th-accent px-3 font-semibold text-th-ink transition-colors hover:bg-white sm:px-4 sm:text-[0.8125rem]"
+              >
+                <span className="lg:hidden">First LLP: our fee {offer.now}</span>
+                <span className="hidden lg:inline">
+                  First LLP registration: our fee {offer.now}, until {offer.endsLabel}. Code {offer.code}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </Until>
           ) : (
-            <span className="hidden whitespace-nowrap text-secondary-foreground/75 lg:block">
-              {chrome.strap}
-            </span>
+            strap
           )}
         </div>
       </div>
