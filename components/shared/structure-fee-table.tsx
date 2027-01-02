@@ -1,11 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
-import { Illustration } from "@/components/shared/illustrations";
 import { TrackedLink } from "@/components/ui/tracked-link";
+import { LLP_OFFER } from "@/lib/offers";
 import { PROFESSIONAL_FEE, SERVICES } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { whatsappHref } from "@/lib/site";
+import llpPhoto from "@/public/photos/services/llp-professional-services-partners.webp";
+import partnershipPhoto from "@/public/photos/services/partnership-firm-partners-roles.webp";
+import ownerPhoto from "@/public/photos/services/sole-proprietor-working-independently.webp";
+import companyPhoto from "@/public/photos/services/private-limited-company-startup-team-planning.webp";
 
 /*
  * Structure, timeline and starting-fee summary for the homepage.
@@ -34,6 +39,14 @@ const ORDER = [
   "llp-registration",
   "pvt-registration",
 ] as const;
+
+/** Who each structure is for. None repeats the registration cards above. */
+const PHOTO = {
+  "proprietorship-registration": ownerPhoto,
+  "partnership-registration": partnershipPhoto,
+  "llp-registration": llpPhoto,
+  "pvt-registration": companyPhoto,
+} as const;
 
 const FEE: Record<string, string | undefined> = {
   "pvt-registration": PROFESSIONAL_FEE.pvt,
@@ -72,10 +85,14 @@ export function StructureFeeTable() {
         {rows.map((row) => (
           <li key={row.slug} className="rise-in flex">
             <article className="group flex w-full flex-col overflow-hidden rounded-[1.5rem] border border-th-line bg-white transition-shadow duration-300 hover:shadow-[0_28px_56px_-32px_rgb(var(--th-deeper)/0.55)]">
-              <div className="overflow-hidden">
-                <Illustration
-                  name={row.slug}
-                  className="aspect-[16/10] rounded-none transition-transform duration-500 group-hover:scale-105"
+              <div className="relative h-56 overflow-hidden bg-th-mid2">
+                <Image
+                  src={PHOTO[row.slug]}
+                  alt=""
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1280px) 20rem, (min-width: 640px) 45vw, 100vw"
+                  className="photo-zoom object-cover"
                 />
               </div>
               <div className="flex flex-1 flex-col p-6">
@@ -91,7 +108,14 @@ export function StructureFeeTable() {
                         "*"
                       )}
                     </dd>
-                    <dt className="mb-1 text-sm text-th-muted">Starting fee</dt>
+                    <dt className="mb-1 text-sm text-th-muted">
+                      Starting fee
+                      {row.slug === "llp-registration" && LLP_OFFER ? (
+                        <span className="ml-2 rounded-full bg-th-deep px-2.5 py-1 text-xs font-semibold text-white">
+                          First LLP {LLP_OFFER.now}
+                        </span>
+                      ) : null}
+                    </dt>
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-th-line py-3.5">
                     <dt className="text-sm text-th-muted">Typical timeline</dt>

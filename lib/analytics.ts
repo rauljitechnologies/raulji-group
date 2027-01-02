@@ -139,7 +139,7 @@ export function pageTypeFor(pathname: string): PageType {
   if (first === "contact") return "contact";
   if (first === "faqs") return "faqs";
   if (first === "about" || first === "team" || first === "our-clients") return "about";
-  if (first === "privacy" || first === "terms" || first === "disclaimer" || first === "image-credits") {
+  if (first === "privacy" || first === "terms" || first === "refund-policy" || first === "disclaimer") {
     return "legal";
   }
   return "other";

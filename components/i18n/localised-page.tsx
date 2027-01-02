@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, Compass, FileText, Layers, MapPin, MessageCircle, Phone, Route, ShieldCheck, X } from "lucide-react";
-import aerial from "@/public/photos/cities/rajkot/city-aerial.webp";
+import aerial from "@/public/photos/city-services/check-industrial-unit.webp";
 import giftCity from "@/public/photos/cities/gandhinagar/gift-city.webp";
 import industry from "@/public/photos/city-services/hero-industry.webp";
 import palace from "@/public/photos/cities/vadodara/laxmi-vilas-palace.webp";
@@ -394,6 +394,17 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             {t.english}
           </a>
         </p>
+        {isLegal ? (
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            {[...chrome.footer.legal, ...chrome.footer.legalMore].map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="font-semibold text-th-link underline-offset-4 hover:underline">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </div>
   );

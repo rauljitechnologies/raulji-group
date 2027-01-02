@@ -1,9 +1,15 @@
 import { NAV, PRIMARY_CTA, type NavGroup } from "@/lib/nav";
-import { SERVICES } from "@/lib/services";
+import { findCityBySlug } from "@/lib/city-index";
+import { PROFESSIONAL_FEE, SERVICES } from "@/lib/services";
 import { SITE, AUTHORITY_DISCLAIMER } from "@/lib/site";
 import { NEXT_STEPS } from "@/lib/thank-you";
+import { CITY_NAMES } from "./labels";
 import { FORM_EN, type FormCopy } from "./form-copy";
 import { localePath, type Locale, type TranslatedLocale } from "./config";
+
+/** The cities named in the footer, headquarters first. */
+const FOOTER_CITIES = ["vadodara", "ahmedabad", "surat", "rajkot", "gandhinagar", "anand", "godhra"];
+const cityName = (slug: string) => findCityBySlug(slug)?.name ?? slug;
 
 /**
  * Every string outside the page body: header, footer, action bar, consent
@@ -39,7 +45,11 @@ export interface Chrome {
     statement: string;
     tagline: string;
     columns: { heading: string; links: FooterLink[] }[];
+    /** Short dropdowns on what the group does. English only for now. */
+    more?: { title: string; items: { title: string; body: string; links: FooterLink[] }[] };
     legal: FooterLink[];
+    /** Linked from the legal pages, not the footer (client instruction, 2027-01-02). */
+    legalMore: FooterLink[];
     contact: string;
     place: string;
     hours: string;
@@ -79,53 +89,103 @@ const en: Chrome = {
       "A consulting-focused business group working with entrepreneurs and business owners on structure, registration and the decisions that come before either.",
     statement: "Leadership Built on Relationships. Trust Built for the Long Term.",
     tagline: SITE.tagline,
+    /*
+     * Only raulji.com's own pages (client instruction, 2027-01-02). The seven
+     * cities are the ones the homepage names; the rest stay in the drawer.
+     */
     columns: [
       {
-        heading: "Services",
+        heading: "Registration",
         links: [
-          // Consulting leads, because it is the primary focus of the group.
-          { name: "Business Consulting", href: "/services/business-consulting/" },
-          { name: "Business Registration", href: "/services/business-registration/" },
           ...SERVICES.map((service) => ({
-            name: service.shortName === "Private Limited" ? "Private Limited Company" : service.name,
+            name: service.shortName === "Private Limited" ? "Private Limited Company" : service.name.replace(/ Registration$/, ""),
             href: service.path,
           })),
           // A tax registration, not a fifth structure, so it follows the four
           // rather than sitting among them (client instruction of 2026-12-16).
           { name: "GST Registration", href: "/services/gst-registration/" },
+          { name: "Compare Structures", href: "/compare/" },
+          { name: "All Registration", href: "/services/business-registration/" },
+        ],
+      },
+      {
+        heading: "Services",
+        links: [
+          // Consulting leads, because it is the primary focus of the group.
+          { name: "Business Consulting", href: "/services/business-consulting/" },
+          { name: "Company Compliance", href: "/services/pvt-compliance/" },
+          { name: "LLP Compliance", href: "/services/llp-compliance/" },
           { name: "Insurance Services", href: "/services/insurance/" },
           { name: "All Services", href: "/services/" },
         ],
       },
       {
-        heading: "Group",
-        links: [
-          { name: "About Raulji Group", href: "/about/" },
-          { name: "Our Team", href: "/team/" },
-          { name: "Our Clients", href: "/our-clients/" },
-          { name: "Gujarat", href: "/gujarat/" },
-          { name: "Raulji Technologies", href: SITE.technologies, external: true },
-          { name: "Contact", href: "/contact/" },
-        ],
+        heading: "Gujarat",
+        links: [...FOOTER_CITIES.map((slug) => ({ name: cityName(slug), href: `/${slug}/` })), { name: "All of Gujarat", href: "/gujarat/" }],
       },
       {
-        heading: "Resources",
+        heading: "Guides",
         links: [
-          // /blog/ is the guides index, so it is listed once rather than as
-          // both "Blog" and "Business Guides".
-          { name: "Business Guides", href: "/blog/" },
-          { name: "Compare Business Structures", href: "/compare/" },
+          { name: "Choosing a Structure", href: "/blog/how-to-choose-business-structure-india/" },
+          { name: "Private Limited vs LLP", href: "/blog/private-limited-company-vs-llp/" },
+          { name: "Starting in Gujarat", href: "/blog/starting-business-gujarat-registration-guide/" },
+          { name: "GST in Gujarat", href: "/blog/gst-registration-gujarat-guide/" },
+          { name: "Documents Required", href: "/blog/documents-required-company-registration-india/" },
+          { name: "All Business Guides", href: "/blog/" },
           { name: "FAQs", href: "/faqs/" },
         ],
       },
+      {
+        heading: "Group",
+        links: [
+          { name: "About Us", href: "/about/" },
+          { name: "Our Team", href: "/team/" },
+          { name: "Our Clients", href: "/our-clients/" },
+          { name: "Contact", href: "/contact/" },
+        ],
+      },
     ],
+    more: {
+      title: "See more about Raulji Group",
+      items: [
+        {
+          title: "Business consulting",
+          body: "Advice on business structure, planning, growth and operations. It comes first, because the structure decides the documents, the cost and the filings that follow every year.",
+          links: [{ name: "Business Consulting", href: "/services/business-consulting/" }],
+        },
+        {
+          title: "Company and firm registration",
+          body: `Private Limited Company, LLP, Partnership Firm and Proprietorship. Our professional fee starts at ${PROFESSIONAL_FEE.llp} for an LLP and ${PROFESSIONAL_FEE.pvt} for a Private Limited Company. Government fees and stamp duty are separate.`,
+          links: [
+            { name: "Business Registration", href: "/services/business-registration/" },
+            { name: "Compare Structures", href: "/compare/" },
+          ],
+        },
+        {
+          title: "GST and annual compliance",
+          body: "New GST registration, changes and cancellation, and the annual filings of Private Limited companies and LLPs. We do not file monthly or quarterly GST returns.",
+          links: [
+            { name: "GST Registration", href: "/services/gst-registration/" },
+            { name: "Annual Compliance", href: "/services/pvt-compliance/" },
+          ],
+        },
+        {
+          title: "Where we work",
+          body: "We are based in Vadodara and work across Gujarat and India. Company and LLP incorporation is filed online, so founders in any state can register without visiting us.",
+          links: [
+            { name: "Gujarat", href: "/gujarat/" },
+            { name: "Contact", href: "/contact/" },
+          ],
+        },
+      ],
+    },
     legal: [
       { name: "Privacy Policy", href: "/privacy/" },
       { name: "Terms of Service", href: "/terms/" },
+      { name: "Refund Policy", href: "/refund-policy/" },
+    ],
+    legalMore: [
       { name: "Disclaimer", href: "/disclaimer/" },
-      // Required by the CC BY-SA licence on the Rajkot photographs, not
-      // optional chrome: see lib/image-credits.ts.
-      { name: "Photograph Credits", href: "/image-credits/" },
     ],
     contact: "Contact",
     place: `${SITE.locality}, ${SITE.region}, India`,
@@ -209,7 +269,6 @@ interface Words {
   privacy: string;
   terms: string;
   disclaimerLink: string;
-  credits: string;
   place: string;
   hours: string;
   talk: string;
@@ -276,7 +335,6 @@ const WORDS: Record<TranslatedLocale, Words> = {
     privacy: "गोपनीयता नीति",
     terms: "सेवा की शर्तें",
     disclaimerLink: "अस्वीकरण",
-    credits: "फ़ोटो क्रेडिट",
     place: "वडोदरा, गुजरात, भारत",
     hours: "सोमवार से शनिवार, सुबह 9:00 से शाम 7:00",
     talk: "हमारी टीम से बात करें",
@@ -350,7 +408,6 @@ const WORDS: Record<TranslatedLocale, Words> = {
     privacy: "ગોપનીયતા નીતિ",
     terms: "સેવાની શરતો",
     disclaimerLink: "અસ્વીકરણ",
-    credits: "ફોટો ક્રેડિટ",
     place: "વડોદરા, ગુજરાત, ભારત",
     hours: "સોમવારથી શનિવાર, સવારે 9:00 થી સાંજે 7:00",
     talk: "અમારી ટીમ સાથે વાત કરો",
@@ -447,14 +504,34 @@ function translated(locale: TranslatedLocale): Chrome {
       tagline: w.tagline,
       columns: [
         {
+          heading: w.registration,
+          links: [
+            ...structures.map(({ name, href }) => ({ name, href })),
+            { name: w.gst, href: to("/services/gst-registration/") },
+            { name: w.compare, href: to("/compare/") },
+          ],
+        },
+        {
           heading: w.services,
           links: [
             { name: w.consulting, href: to("/services/business-consulting/") },
             { name: w.registration, href: to("/services/business-registration/") },
-            ...structures.map(({ name, href }) => ({ name, href })),
-            { name: w.gst, href: to("/services/gst-registration/") },
             { name: w.insurance, href: to("/services/insurance/") },
             { name: w.all, href: to("/services/") },
+          ],
+        },
+        {
+          heading: w.gujarat,
+          links: [
+            ...FOOTER_CITIES.map((slug) => ({ name: CITY_NAMES[slug]?.[locale] ?? cityName(slug), href: to(`/${slug}/`) })),
+            { name: w.locations, href: to("/gujarat/") },
+          ],
+        },
+        {
+          heading: w.resources,
+          links: [
+            { name: w.guides, href: to("/blog/") },
+            { name: w.faqs, href: to("/faqs/") },
           ],
         },
         {
@@ -463,25 +540,18 @@ function translated(locale: TranslatedLocale): Chrome {
             { name: w.about, href: to("/about/") },
             { name: w.team, href: to("/team/") },
             { name: w.clients, href: to("/our-clients/") },
-            { name: w.gujarat, href: to("/gujarat/") },
-            technologies,
             { name: w.contact, href: to("/contact/") },
-          ],
-        },
-        {
-          heading: w.resources,
-          links: [
-            { name: w.compare, href: to("/compare/") },
-            { name: w.faqs, href: to("/faqs/") },
-            { name: w.guides, href: to("/blog/") },
           ],
         },
       ],
       legal: [
         { name: w.privacy, href: to("/privacy/") },
         { name: w.terms, href: to("/terms/") },
+        // English only.
+        { name: english(locale === "hi" ? "रिफ़ंड नीति" : "રિફંડ નીતિ"), href: "/refund-policy/" },
+      ],
+      legalMore: [
         { name: w.disclaimerLink, href: to("/disclaimer/") },
-        { name: english(w.credits), href: "/image-credits/" },
       ],
       contact: w.contact,
       place: w.place,

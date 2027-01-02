@@ -57,10 +57,6 @@ const EXCEPTIONS = {
   "/disclaimer/": {
     title: "Legal page, same reason as /privacy/. Recorded as acceptable in the metadata sheet.",
   },
-  "/image-credits/": {
-    description: "noindex utility page (master rule 20, audit TF-18). The sheet records it as the one description deliberately under 120 chars.",
-    breadcrumb: "noindex; kept out of the site tree.",
-  },
   /*
    * The homepage exception for a 165-character description is gone: rule 5
    * was changed on 2026-10-18 and the description is now 155 characters, so

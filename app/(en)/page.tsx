@@ -12,6 +12,7 @@ import {
   Compass,
   FileText,
   Handshake,
+  Landmark,
   Layers,
   Lightbulb,
   Link2,
@@ -27,6 +28,7 @@ import {
   ShoppingBag,
   Target,
   TrendingUp,
+  Truck,
   User,
   Users,
   type LucideIcon,
@@ -40,6 +42,8 @@ import advisePhoto from "@/public/photos/services-hub/consulting.webp";
 import preparePhoto from "@/public/photos/city-services/documents.webp";
 import approvalPhoto from "@/public/photos/services-hub/technology.webp";
 import ongoingPhoto from "@/public/photos/services-hub/pvt-compliance.webp";
+import gstPhoto from "@/public/photos/services/gst-registration-shop-owner-counter.webp";
+import filesPhoto from "@/public/photos/services/private-limited-company-incorporation-documents.webp";
 import pvtPhoto from "@/public/photos/services/private-limited-company-registration-india.webp";
 import llpPhoto from "@/public/photos/services/llp-registration-india.webp";
 import partnershipPhoto from "@/public/photos/services/partnership-firm-registration-india.webp";
@@ -52,6 +56,8 @@ import { getCity } from "@/lib/cities";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { QuestionPicker, type Question } from "@/components/shared/question-picker";
 import { HomeTabs } from "@/components/shared/home-tabs";
+import { LlpOfferCard } from "@/components/shared/llp-offer-card";
+import { HomeOffer } from "@/components/shared/home-offer";
 import { HomeHero } from "@/components/shared/home-hero";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -60,7 +66,6 @@ import { StructureFeeTable } from "@/components/shared/structure-fee-table";
 import { StructureCallCta } from "@/components/shared/structure-call-cta";
 import { Testimonials } from "@/components/shared/testimonials";
 import { JsonLd } from "@/components/ui/json-ld";
-import { Illustration } from "@/components/shared/illustrations";
 import { CITY_CARD_PHOTOS } from "@/lib/city-photos";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import { GuideCards } from "@/components/pages/service-kit";
@@ -402,6 +407,31 @@ const SERVICE_GROUPS: {
   },
 ];
 
+/** What a reader most needs to know about GST, as lib/gst.ts states it. */
+const GST_POINTS = [
+  {
+    title: "Selling to another state?",
+    body: "Registration is compulsory from the first sale for anyone supplying goods to another state.",
+    icon: Truck,
+  },
+  {
+    title: "What we do",
+    body: "New registration, changes to an existing one, and cancellation.",
+    icon: ReceiptText,
+  },
+];
+
+/** The path of a company or LLP application, and who acts at each point. */
+const FILING_ROUTE = [
+  { who: "You", body: "Share the documents and the plan for the business.", icon: User },
+  { who: "Raulji Group", body: "Prepares and files the application on your behalf.", icon: FileText },
+  {
+    who: "Registrar of Companies",
+    body: "Examines and decides, under the Ministry of Corporate Affairs.",
+    icon: Landmark,
+  },
+];
+
 /** One line per structure, drawn from the verified FAQ answers. */
 const STRUCTURE_SUMMARY: Record<string, { body: string; image: typeof pvtPhoto }> = {
   "pvt-registration": {
@@ -562,6 +592,8 @@ export default function HomePage() {
         factsLabel="Key facts"
         facts={KEY_FACTS}
         services={HERO_SERVICES}
+        offer={<HomeOffer />}
+        card={<LlpOfferCard />}
       >
         <p className="max-w-[36rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
@@ -817,50 +849,110 @@ export default function HomePage() {
             })}
           </ScrollRow>
           {/*
-            GST, as one line rather than a fifth card (client instruction of
-            2026-12-16). A card here would read as a fifth business structure,
-            which it is not, and the homepage introduces services rather than
-            detailing them (master rules 2 and 3). The sentence earns its place
-            by naming the confusion it resolves: registering a business and
-            registering for GST are different things, and plenty of businesses
-            need the second before, or without, the first.
+            GST is set apart from the four cards rather than added as a fifth: it
+            is a tax registration, not a business structure (client instruction
+            of 2026-12-16, master rules 2 and 3).
           */}
-          <div className="grid items-center gap-6 rounded-[1.125rem] bg-th-tint p-4 sm:p-6 md:grid-cols-[1fr_1.3fr] md:gap-10">
-            <Illustration name="truck" className="bg-white" />
-            <div className="px-2 pb-3 md:px-0 md:pb-0">
-          <p className="text-base/[1.75] sm:text-lg/[1.7]">
-            Registering a business is not the same as registering for GST.{" "}
-            <TrackedLink
-              href="/services/gst-registration/"
-              event="service_card_click"
-              params={{ label: "home_gst_registration" }}
-              className="font-semibold text-th-link hover:underline"
-            >
-              GST registration and the GST certificate
-            </TrackedLink>{" "}
-            is a tax registration, handled separately, and it is compulsory from the first sale for
-            anyone supplying goods to another state.
-          </p>
+          <div className="rise-in grid overflow-hidden rounded-[1.5rem] bg-th-deep text-white lg:grid-cols-[1.15fr_1fr]">
+            <div className="flex flex-col items-start gap-5 p-6 sm:p-10 lg:p-12">
+              <p className="text-base font-semibold text-th-glow-text">GST registration</p>
+              <h3 className="text-balance text-[1.75rem] font-medium leading-[1.15] tracking-[-0.035em] text-white sm:text-[2.25rem]">
+                Registering a business is not the same as registering for GST.
+              </h3>
+              <p className="text-base/[1.7] text-th-on2">
+                GST is a tax registration, handled separately. It gives the business its GSTIN and the
+                GST certificate.
+              </p>
+              <ul className="grid w-full gap-3 sm:grid-cols-2">
+                {GST_POINTS.map(({ title, body, icon: Icon }) => (
+                  <li key={title} className="flex flex-col gap-2.5 rounded-xl bg-white/10 p-5">
+                    <Icon className="h-6 w-6 text-th-glow-text" strokeWidth={1.6} aria-hidden="true" />
+                    <span className="text-lg font-semibold leading-snug">{title}</span>
+                    <span className="text-[0.9375rem]/[1.55] text-th-on2">{body}</span>
+                  </li>
+                ))}
+              </ul>
+              <TrackedLink
+                href="/services/gst-registration/"
+                event="service_card_click"
+                params={{ label: "home_gst_registration" }}
+                className={BTN_WHITE}
+              >
+                Explore GST Registration
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </TrackedLink>
+            </div>
+            <div className="relative order-first min-h-[16rem] sm:min-h-[22rem] lg:order-none">
+              <Image
+                src={gstPhoto}
+                alt="A shopkeeper behind the counter of a full shop"
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 40rem, 100vw"
+                className="object-cover"
+              />
             </div>
           </div>
-          <p className="max-w-3xl text-sm/[1.625] leading-relaxed text-th-muted">
-            Company and LLP incorporation is filed with the Registrar of Companies under the
-            Ministry of Corporate Affairs. Current forms, fees and rules are published at{" "}
-            <a
-              href="https://www.mca.gov.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-th-link hover:underline"
-            >
-              mca.gov.in
-            </a>
-            . Raulji Group prepares and files these applications on your behalf and is not a
-            government body.{" "}
-            <Link href="/compare/" className="font-semibold text-th-link hover:underline">
-              Compare all four structures
-            </Link>
-            .
-          </p>
+
+          {/* Who does what with a company or LLP application. We must not be taken
+              for a government body, so the authority's part is drawn as its own. */}
+          <div className="rise-in grid overflow-hidden rounded-[1.5rem] border border-th-line bg-th-mist lg:grid-cols-[1fr_1.9fr]">
+            <div className="relative min-h-[14rem] sm:min-h-[18rem]">
+              <Image
+                src={filesPhoto}
+                alt="Shelves of labelled ring binders"
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 28rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-6 p-6 sm:p-10 lg:p-12">
+              <h3 className="text-balance text-[1.75rem] font-medium leading-[1.15] tracking-[-0.035em] text-th-ink sm:text-[2.25rem]">
+                Where a company or LLP application goes
+              </h3>
+              <ol className="grid gap-3 md:grid-cols-3">
+                {FILING_ROUTE.map(({ who, body, icon: Icon }, i) => (
+                  <li key={who} className="relative flex gap-4 rounded-xl border border-th-line bg-white p-5 md:flex-col md:gap-3">
+                    <span
+                      aria-hidden="true"
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${i === 1 ? "bg-th-deep text-white" : "bg-th-tint text-th-link"}`}
+                    >
+                      <Icon className="h-5 w-5" strokeWidth={1.7} />
+                    </span>
+                    <span>
+                      <span className="block text-base font-semibold leading-snug text-th-ink">{who}</span>
+                      <span className="mt-1 block text-[0.9375rem]/[1.55]">{body}</span>
+                    </span>
+                    {i < FILING_ROUTE.length - 1 ? (
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-[1.375rem] top-7 z-10 hidden h-8 w-8 items-center justify-center rounded-full border border-th-line bg-white text-th-link md:flex"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </span>
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
+              <p className="text-[0.9375rem]/[1.65]">
+                Current forms, fees and rules are published at{" "}
+                <a
+                  href="https://www.mca.gov.in/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-th-link underline underline-offset-4"
+                >
+                  mca.gov.in
+                </a>
+                . Raulji Group is not a government body.
+              </p>
+              <Link href="/compare/" className={`${BTN_DARK} self-start`}>
+                Compare All Four Structures
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -45,17 +45,14 @@ import dwkGulls from "@/public/photos/cities/dwarka/boat-and-gulls.webp";
 
 import jndMaqbara from "@/public/photos/cities/junagadh/mahabat-maqbara.webp";
 
-import rjkAerial from "@/public/photos/cities/rajkot/city-aerial.webp";
-import rjkHighStreet from "@/public/photos/cities/rajkot/high-street-ring-road.webp";
-import rjkWatson from "@/public/photos/cities/rajkot/watson-museum.webp";
-import rjkAjiDam from "@/public/photos/cities/rajkot/aji-dam.webp";
-import rjkSkyline from "@/public/photos/cities/rajkot/skyline-dusk.webp";
 
-import gdhLake from "@/public/photos/cities/godhra/ramsagar-lake.webp";
-import gdhRailway from "@/public/photos/cities/godhra/railway-junction.webp";
-import gdhBusStand from "@/public/photos/cities/godhra/bus-stand.webp";
-import gdhTemple from "@/public/photos/cities/godhra/jain-temple.webp";
-import gdhPark from "@/public/photos/cities/godhra/nehru-park.webp";
+
+import tradeEngineer from "@/public/photos/city-services/hero-industry.webp";
+import tradeSparks from "@/public/photos/city-services/market-fabrication.webp";
+import tradeDrawings from "@/public/photos/city-services/suits-engineers.webp";
+import tradeLorries from "@/public/photos/city-services/check-industrial-unit.webp";
+import tradeShop from "@/public/photos/services/gst-registration-shop-owner-counter.webp";
+import tradePapers from "@/public/photos/city-services/documents.webp";
 
 import cardAmreli from "@/public/photos/cities/cards/amreli.webp";
 import cardAnand from "@/public/photos/cities/cards/anand.webp";
@@ -106,12 +103,11 @@ import csProprietorship from "@/public/photos/city-services/structure-proprietor
  * never "our office" or "our team". Master rule 1 prefers real photography;
  * swap a file under public/photos/cities/ when it exists.
  *
- * Rajkot and Godhra are the exception to the sentence above. Unsplash has
- * nothing of either, so their photographs come from Wikimedia Commons under
- * CC BY-SA and were resized, cropped and converted to WebP here. That licence
- * requires the photographer to be credited and the adaptation disclosed, which
- * is what lib/image-credits.ts and /image-credits/ exist for. Add a Commons
- * photograph to this file only together with its entry there.
+ * Rajkot and Godhra have no photographs of the place. Theirs were CC BY-SA,
+ * which needed a public credits page; the client asked for that page to go on
+ * 2027-01-03, so the photographs went with it. Both cities now show TRADE
+ * photographs, captioned by industry and never as the city. Do not add a
+ * photograph whose licence asks for attribution.
  *
  * Two sets:
  * - CITY_PAGE_PHOTOS and OFFICE are generic office and meeting photography,
@@ -174,6 +170,16 @@ const OFFICE = {
   openPlan: { src: officeOpenPlan, alt: "An open office with desks and plants" },
   cabin: { src: officeCabin, alt: "An office with workstations and a glass-walled cabin" },
   boardroom: CITY_PAGE_PHOTOS.structures["pvt-registration"],
+} satisfies Record<string, Photo>;
+
+/** Industry, not places: the alt text and captions must never name a city. */
+const TRADE = {
+  engineer: { src: tradeEngineer, alt: "An engineer working beside factory machinery" },
+  sparks: { src: tradeSparks, alt: "Sparks from a metal grinder in a workshop" },
+  drawings: { src: tradeDrawings, alt: "A person drawing machine parts at a workbench" },
+  lorries: { src: tradeLorries, alt: "Lorries parked at a warehouse, seen from above" },
+  shop: { src: tradeShop, alt: "A shopkeeper behind the counter of a full shop" },
+  papers: { src: tradePapers, alt: "Forms and a calculator on a desk" },
 } satisfies Record<string, Photo>;
 
 const DWK_STREET: Photo = { src: dwkStreet, alt: "Pilgrims crowding a temple street in Dwarka" };
@@ -295,34 +301,15 @@ export const CITY_PLACE_PHOTOS: Record<string, CityPlacePhotos> = {
    * the generic office interiors the other cities use.
    */
   rajkot: {
-    hero: { src: rjkAerial, alt: "Aerial view across central Rajkot" },
+    hero: TRADE.engineer,
     gallery: [
-      { src: rjkAerial, alt: "Aerial view across central Rajkot", caption: "Saurashtra's engineering centre" },
-      {
-        src: rjkHighStreet,
-        alt: "Apartment and commercial towers on the 150 Feet Ring Road, Rajkot",
-        caption: "150 Feet Ring Road",
-      },
-      {
-        src: rjkWatson,
-        alt: "The stone facade of the Watson Museum, Rajkot",
-        caption: "Watson Museum, Jubilee Garden",
-      },
-      {
-        src: rjkAjiDam,
-        alt: "A wading bird on the water at Aji Dam at sunset",
-        caption: "Aji Dam, west of the city",
-      },
+      { ...TRADE.sparks, caption: "Castings and forgings" },
+      { ...TRADE.engineer, caption: "Machine tools" },
+      { ...TRADE.drawings, caption: "Engineering workshops" },
+      { ...TRADE.lorries, caption: "Trade and dispatch" },
     ],
-    environment: [
-      {
-        src: rjkHighStreet,
-        alt: "Apartment and commercial towers on the 150 Feet Ring Road, Rajkot",
-      },
-      { src: rjkWatson, alt: "The stone facade of the Watson Museum, Rajkot" },
-      OFFICE.desks,
-    ],
-    cta: rjkSkyline,
+    environment: [TRADE.sparks, TRADE.drawings, OFFICE.desks],
+    cta: tradeEngineer,
     areas: [
       { kind: "Industrial estate", photo: OFFICE.openPlan },
       { kind: "Industrial estate", photo: OFFICE.cabin },
@@ -331,41 +318,16 @@ export const CITY_PLACE_PHOTOS: Record<string, CityPlacePhotos> = {
       { kind: "Manufacturing", photo: OFFICE.boardroom },
     ],
   },
-  /*
-   * Godhra. The lake is the establishing shot because it is the only one that
-   * shows the town itself rather than a single building, and its open water
-   * carries the hero's text. The junction and the bus stand are the two that
-   * matter commercially: the page's own copy leads on the rail junction and
-   * the distribution economy around it. The business areas are the market,
-   * Station Road, the GIDC and the Halol highway belt, none of which has
-   * usable photography, so they take the generic office interiors.
-   */
   godhra: {
-    hero: { src: gdhLake, alt: "Ramsagar Lake, Godhra, with the town behind it" },
+    hero: TRADE.lorries,
     gallery: [
-      {
-        src: gdhLake,
-        alt: "Ramsagar Lake, Godhra, with the town behind it",
-        caption: "Ramsagar Lake",
-      },
-      {
-        src: gdhRailway,
-        alt: "A train at the platform at Godhra junction railway station",
-        caption: "A rail junction town",
-      },
-      {
-        src: gdhBusStand,
-        alt: "State transport buses lined up at Godhra bus stand",
-        caption: "Transport and distribution",
-      },
-      { ...OFFICE.desks, caption: "Trading and services" },
+      { ...TRADE.shop, caption: "Trading and retail" },
+      { ...TRADE.lorries, caption: "Transport and distribution" },
+      { ...TRADE.papers, caption: "Papers and filings" },
+      { ...OFFICE.desks, caption: "Services" },
     ],
-    environment: [
-      { src: gdhRailway, alt: "A train at the platform at Godhra junction railway station" },
-      { src: gdhTemple, alt: "The marble facade of the Vasupujya Jain temple, Godhra" },
-      OFFICE.desks,
-    ],
-    cta: gdhPark,
+    environment: [TRADE.lorries, TRADE.shop, OFFICE.desks],
+    cta: tradeLorries,
     areas: [
       { kind: "Commercial", photo: OFFICE.desks },
       { kind: "Trade & distribution", photo: OFFICE.workstations },
@@ -380,7 +342,7 @@ export const CITY_PLACE_PHOTOS: Record<string, CityPlacePhotos> = {
  * Photographs on the city cards: the Gujarat hub's city finder and the
  * "Other cities" list at the foot of every city page. Decorative (alt="").
  *
- * Ahmedabad, Vadodara, Gandhinagar, Junagadh, Dwarka, Rajkot and Godhra use
+ * Ahmedabad, Vadodara, Gandhinagar, Junagadh and Dwarka use
  * photographs checked as showing that city. Every other city uses the "Raulji
  * Gujarat v2" design's pick, at the owner's request (2026-10-01), knowing that
  * some of those do not show the named city (Surat, Patan, Kalol and Amreli
@@ -393,7 +355,7 @@ export const CITY_CARD_PHOTOS: Record<string, Photo> = {
   gandhinagar: CITY_PLACE_PHOTOS.gandhinagar.hero,
   junagadh: { src: jndMaqbara, alt: "Mahabat Maqbara, Junagadh" },
   dwarka: CITY_PLACE_PHOTOS.dwarka.gallery[2],
-  rajkot: CITY_PLACE_PHOTOS.rajkot.gallery[1],
+  rajkot: { src: tradeSparks, alt: "" },
   amreli: { src: cardAmreli, alt: "" },
   anand: { src: cardAnand, alt: "" },
   ankleshwar: { src: cardAnkleshwar, alt: "" },
@@ -403,7 +365,7 @@ export const CITY_CARD_PHOTOS: Record<string, Photo> = {
   botad: { src: cardBotad, alt: "" },
   dahod: { src: cardDahod, alt: "" },
   gandhidham: { src: cardGandhidham, alt: "" },
-  godhra: CITY_PLACE_PHOTOS.godhra.gallery[0],
+  godhra: { src: tradeLorries, alt: "" },
   halol: { src: cardHalol, alt: "" },
   himmatnagar: { src: cardHimmatnagar, alt: "" },
   jamnagar: { src: cardJamnagar, alt: "" },

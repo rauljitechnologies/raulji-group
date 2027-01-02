@@ -2,7 +2,7 @@
   "routes": [
     {
       "path": "/",
-      "lastModified": "2027-01-02T17:22:25.000Z"
+      "lastModified": "2027-01-02T19:28:45.000Z"
     },
     {
       "path": "/about/",
@@ -30,7 +30,7 @@
     },
     {
       "path": "/gujarat/",
-      "lastModified": "2027-01-02T12:24:56.000Z"
+      "lastModified": "2027-01-02T19:13:10.000Z"
     },
     {
       "path": "/our-clients/",
@@ -39,6 +39,10 @@
     {
       "path": "/privacy/",
       "lastModified": "2026-10-16T15:58:50.000Z"
+    },
+    {
+      "path": "/refund-policy/",
+      "lastModified": "2027-01-02T19:06:57.000Z"
     },
     {
       "path": "/services/",

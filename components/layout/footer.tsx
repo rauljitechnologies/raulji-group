@@ -3,61 +3,29 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUp, ArrowUpRight, MapPin, Minus, Plus } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, Mail, MapPin, MessageCircle, Minus, Phone, Plus } from "lucide-react";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import type { Chrome, FooterLink } from "@/lib/i18n/chrome";
 import type { Locale } from "@/lib/i18n/config";
-import { LEADERSHIP, SITE, telHref, mailHref } from "@/lib/site";
+import { LEADERSHIP, SITE, telHref, mailHref, whatsappHref } from "@/lib/site";
+import { cn } from "@/lib/utils";
 import { track } from "@/lib/analytics";
 import palace from "@/public/photos/cities/vadodara/laxmi-vilas-palace.webp";
 import logoWhite from "@/public/raulji-group-logo-white.png";
 
 /** Small strings that are only used here. */
-const LABELS: Record<Locale, { talk: string; top: string; social: string }> = {
-  en: { talk: "Talk to us", top: "Back to top", social: "Follow Raulji Technologies" },
-  hi: { talk: "हमसे बात करें", top: "ऊपर जाएँ", social: "Raulji Technologies को फ़ॉलो करें" },
-  gu: { talk: "અમારી સાથે વાત કરો", top: "ઉપર જાઓ", social: "Raulji Technologies ને ફૉલો કરો" },
+const LABELS: Record<Locale, { talk: string; top: string }> = {
+  en: { talk: "Talk to us", top: "Back to top" },
+  hi: { talk: "हमसे बात करें", top: "ऊपर जाएँ" },
+  gu: { talk: "અમારી સાથે વાત કરો", top: "ઉપર જાઓ" },
 };
-
-/**
- * Raulji Technologies' own profiles, as its website links them. Labelled as
- * that brand's, because Raulji Group has supplied no profiles of its own: a
- * bare row of icons here would claim these are the group's (master rule 13).
- */
-const SOCIAL = [
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/company/raulji-technologies",
-    path: "M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6c.6-1 1.9-1.9 3.7-1.9 3.3 0 4.5 2 4.5 5.3V21h-4v-5.6c0-1.6-.5-2.6-1.9-2.6-1.5 0-2.1 1.1-2.1 2.6V21h-4z",
-  },
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/rauljitechnologies/",
-    path: "M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3zm4 2.75a4.25 4.25 0 1 1 0 8.5 4.25 4.25 0 0 1 0-8.5zm0 2a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5zM16.9 6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z",
-  },
-  {
-    name: "Facebook",
-    href: "https://www.facebook.com/rauljitechnologies",
-    path: "M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.2-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z",
-  },
-  {
-    name: "YouTube",
-    href: "https://www.youtube.com/@rauljitechnologies",
-    path: "M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8A26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.800A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.800zM10 15V9l5.2 3z",
-  },
-  {
-    name: "X",
-    href: "https://x.com/rauljitech",
-    path: "M17.5 4h3l-6.6 7.500L21.7 20h-6.100l-4.8-6.200L5.3 20h-3l7.1-8.100L2 4h6.200l4.3 5.700zm-1.1 14.200h1.700L7.3 5.700H5.500z",
-  },
-];
 
 /**
  * Corporate footer (master rule 30), laid out like rauljitechnologies.com's at
  * the client's request (2027-01-02): a picture band with the way in, then on
- * white the contact details beside the link columns, then social profiles and
- * the legal line. No city list, which lives in the shared drawer.
+ * white the contact details beside the link columns, then the legal line,
+ * with more about the group behind a toggle. Everything in it is raulji.com's own. No city list, which lives in the shared drawer.
  *
  * Links and wording come from lib/i18n/chrome.ts, one set per language.
  */
@@ -113,7 +81,7 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
       </div>
 
       {/* 2. Contact details beside the site's links. */}
-      <div className="container-wide grid gap-x-14 gap-y-10 py-12 md:py-16 lg:grid-cols-[1fr_1.75fr]">
+      <div className="container-wide grid gap-x-14 gap-y-10 py-12 md:py-16 lg:grid-cols-[19rem_1fr]">
         <address className="flex flex-col items-start not-italic">
           <h3 className="text-[1.75rem] font-semibold tracking-[-0.03em] text-th-ink">{l.talk}</h3>
           <a
@@ -134,6 +102,26 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
             <span className="block font-semibold text-th-ink">{t.place}</span>
             {t.hours}
           </p>
+          <ul className="mt-5 flex gap-2.5">
+            {[
+              { name: "WhatsApp", href: whatsappHref(chrome.whatsapp.message), event: "whatsapp_click", icon: MessageCircle },
+              { name: SITE.phone.display, href: telHref, event: "phone_click", icon: Phone },
+              { name: SITE.email, href: mailHref, event: "email_click", icon: Mail },
+            ].map(({ name, href, event, icon: Icon }) => (
+              <li key={event}>
+                <a
+                  href={href}
+                  target={event === "whatsapp_click" ? "_blank" : undefined}
+                  rel={event === "whatsapp_click" ? "noopener noreferrer" : undefined}
+                  aria-label={name}
+                  onClick={() => track(event as "whatsapp_click" | "phone_click" | "email_click", { label: "footer_icon" })}
+                  className="flex h-12 w-12 items-center justify-center rounded-full border border-th-line2 text-th-link transition duration-300 hover:-translate-y-1 hover:border-th-deep hover:bg-th-deep hover:text-white"
+                >
+                  <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
           <div className="mt-6 flex items-center gap-3.5">
             <Image
               src={LEADERSHIP.chairman.photo}
@@ -149,44 +137,21 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
           </div>
         </address>
 
-        <div className="grid gap-x-10 md:grid-cols-3">
+        <div className="grid gap-x-8 md:grid-cols-3 md:gap-y-9 xl:grid-cols-5">
           {t.columns.map((column) => (
             <FooterColumn key={column.heading} column={column} />
           ))}
         </div>
       </div>
 
-      {/* 3. Social profiles, language and the legal line. */}
+      {/* 3. The legal line, with more about the group behind it. */}
       <div className="container-wide">
-        <div className="flex flex-col gap-6 border-t border-th-line py-7 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-5">
-            <h3 className="text-base font-semibold text-th-ink">{l.social}</h3>
-            <ul className="flex gap-2.5">
-              {SOCIAL.map(({ name, href, path }) => (
-                <li key={name}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Raulji Technologies, ${name}`}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-th-line2 text-th-link transition duration-300 hover:-translate-y-1 hover:border-th-deep hover:bg-th-deep hover:text-white"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" fillRule="evenodd" aria-hidden="true">
-                      <path d={path} />
-                    </svg>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <LanguageSwitcher locale={locale} label={chrome.language} className="-ml-2.5 md:ml-0" />
-        </div>
-
         <div className="flex flex-col gap-4 border-t border-th-line py-6 text-sm lg:flex-row lg:items-center lg:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {SITE.name}. {t.rights}
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <LanguageSwitcher locale={locale} label={chrome.language} className="-ml-2.5 lg:ml-0" />
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
               {t.legal.map((link) => (
                 <li key={link.href}>
@@ -204,11 +169,56 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         </div>
 
         {/* Kept: we must not be mistaken for a government body (spec section 36). */}
-        <p className="max-w-[70rem] border-t border-th-line pb-10 pt-6 text-[0.8125rem] leading-relaxed text-th-muted">
-          {t.disclaimer}
-        </p>
+        <div className="border-t border-th-line pb-10 pt-6 text-sm leading-relaxed text-th-muted">
+          <p>{t.disclaimer}</p>
+          {t.more ? (
+            <details className="group mt-2">
+              <summary className="inline-flex min-h-[2.75rem] cursor-pointer list-none items-center gap-2 text-[0.9375rem] font-semibold text-th-link marker:hidden [&::-webkit-details-marker]:hidden">
+                <span className="footer-link">{t.more.title}</span>
+                <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="mt-4 grid gap-x-10 gap-y-8 rounded-[1.25rem] bg-th-mist p-6 sm:grid-cols-2 sm:p-8 xl:grid-cols-4">
+                {t.more.items.map((item) => (
+                  <section key={item.title}>
+                    <h3 className="text-base font-semibold text-th-ink">{item.title}</h3>
+                    <p className="mt-2 text-[0.9375rem]/[1.65] text-th-body">{item.body}</p>
+                    <ul className="mt-3 flex flex-col">
+                      {item.links.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-[0.9375rem] font-semibold text-th-link"
+                          >
+                            <span className="footer-link">{link.name}</span>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </details>
+          ) : null}
+        </div>
       </div>
     </footer>
+  );
+}
+
+/** Plus while its `<details>` is closed, minus while it is open. */
+function Toggle({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-th-tint text-th-link transition-colors group-open:bg-th-deep group-open:text-white",
+        className,
+      )}
+    >
+      <Plus className="h-4 w-4 group-open:hidden" />
+      <Minus className="hidden h-4 w-4 group-open:block" />
+    </span>
   );
 }
 
@@ -233,13 +243,7 @@ function FooterColumn({ column }: { column: { heading: string; links: FooterLink
       <details ref={ref} className="group">
         <summary className="flex min-h-[3.75rem] cursor-pointer list-none items-center justify-between text-lg font-semibold text-th-ink marker:hidden md:pointer-events-none md:min-h-0 md:cursor-default">
           {column.heading}
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-th-tint text-th-link transition-colors group-open:bg-th-deep group-open:text-white md:hidden"
-          >
-            <Plus className="h-4 w-4 group-open:hidden" />
-            <Minus className="hidden h-4 w-4 group-open:block" />
-          </span>
+          <Toggle className="md:hidden" />
         </summary>
         <ul className="pb-4 text-[0.9375rem] md:mt-3.5 md:pb-0">
           {column.links.map((link) => (

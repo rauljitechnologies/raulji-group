@@ -656,7 +656,7 @@ Gujarati.
   article. A test fails if a translation states a rupee amount its English
   article does not, so a change to a figure has to be made in all three. A new
   guide needs its slug in `lib/i18n/blog-slugs.ts` and both translations.
-- Not translated: the 25 city + service pages and `/image-credits/`. They carry
+- Not translated: the 25 city + service pages and `/refund-policy/`. They carry
   no hreflang.
 - City pages: each city has its own text in `lib/i18n/content/cities.ts`, and a
   test fails if two cities share any (rule 17).
@@ -711,8 +711,20 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
 - `PhotoBand` and `lib/page-photos.ts` add photographs to the pages that had few. They
   are licensed photographs already on the site. Captions name a subject and never claim
   that the people shown are the group's team or clients (rule 13).
-- The footer follows rauljitechnologies.com's. Its social icons are that brand's profiles
-  and are labelled so; Raulji Group has supplied none of its own.
+- The footer follows rauljitechnologies.com's layout but holds only raulji.com's own
+  pages, at the client's request: no link to, or social profile of, the sister brand.
+  It names seven cities; the full list stays in the drawer. "See more about Raulji Group"
+  under the disclaimer opens four short texts. Disclaimer is off the footer and linked
+  from the legal pages. The photograph credits page was removed on 2027-01-03 along with
+  the ten CC BY-SA photographs that needed it: never add a photograph that requires
+  attribution.
+- Offers live in `lib/offers.ts`. On 2027-01-02 the client set the first: Raulji Group's
+  own fee is free on a customer's first LLP registration, and the customer pays the
+  government fees. Set it to null to end it everywhere: the hero card, the strip
+  at the top of English pages, the LLP page and the fee cards. The client turned down a
+  separate landing page for it. The homepage also shows the free
+  15-minute structure consultation. Add another offer, a limit or a deadline only when the
+  client has set it (rules 12 and 13).
 - New artwork is drawn, in `components/shared/illustrations.tsx`, and takes the page's
   colours. No AI-generated people or offices (rule 1).
 - Dharmendrasinh Raulji is the only person named or pictured as the group's. Do not add
