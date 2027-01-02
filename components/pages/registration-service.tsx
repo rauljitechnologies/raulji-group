@@ -42,6 +42,7 @@ import { CITY_SERVICES, CITY_SERVICE_SLUGS } from "@/lib/city-services";
 import { getCity } from "@/lib/cities";
 import manifest from "@/lib/generated/sitemap-manifest.json";
 import { SERVICES, STEP_ACTOR, getService, type RegistrationService } from "@/lib/services";
+import { LLP_OFFER } from "@/lib/offers";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import {
   AUTHORITY_DISCLAIMER,
@@ -250,6 +251,7 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
   const view = STRUCTURE_VIEW[service.slug];
   const compliance = COMPLIANCE_PAGE[service.slug];
   const trackParams = { registration_type: service.shortName };
+  const offer = service.slug === "llp-registration" ? LLP_OFFER : null;
   const rootId = `svc-${service.slug}`;
 
   const others = SERVICES.filter((s) => s.slug !== service.slug);
@@ -371,6 +373,24 @@ export function RegistrationServicePage({ service }: { service: RegistrationServ
                     <p className="text-[0.8125rem] leading-[1.55] text-th-muted">
                       {service.pricing.note.replace(/^One-time professional fee\.\s*/, "")}
                     </p>
+                    {offer ? (
+                      <div className="mt-2 rounded-xl bg-th-tint px-4 py-3.5">
+                        <p className="text-base font-semibold leading-snug text-th-ink">
+                          First LLP: our fee is {offer.now}
+                        </p>
+                        <p className="mt-1 text-[0.8125rem] leading-[1.55]">
+                          You pay only the government fees and stamp duty.{" "}
+                          <a
+                            href={whatsappHref(offer.message)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-semibold text-th-link underline underline-offset-2"
+                          >
+                            Claim on WhatsApp
+                          </a>
+                        </p>
+                      </div>
+                    ) : null}
                   </>
                 ) : (
                   <>

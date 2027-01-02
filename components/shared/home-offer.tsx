@@ -2,22 +2,28 @@ import Image from "next/image";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { TrackedLink } from "@/components/ui/tracked-link";
 import { GST_FEE } from "@/lib/gst";
+import { LLP_OFFER } from "@/lib/offers";
 import { PROFESSIONAL_FEE } from "@/lib/services";
 import { whatsappHref } from "@/lib/site";
+import llpPhoto from "@/public/photos/services/llp-partners-business-agreement.webp";
 import photo from "@/public/photos/services/business-consulting-strategy-discussion.webp";
 
 /**
  * What the group offers, directly under the homepage hero (client request,
  * 2027-01-02).
  *
- * Only what is real. The free 15-minute structure consultation was confirmed by
+ * Only what is real. The LLP offer is the client's own (lib/offers.ts). The free 15-minute structure consultation was confirmed by
  * the client on 2026-12-19, and the three prices are the published professional
- * fees, read from where the service pages read them. No discount, deadline or
- * "was" price: none exists (master rules 12 and 13). Add one here only when the
+ * fees, read from where the service pages read them. No deadline is shown
+ * because none was given (master rules 12 and 13). Add one here only when the
  * client has confirmed its terms and its end date.
  */
 const STARTING_FEES = [
-  { name: "LLP", fee: PROFESSIONAL_FEE.llp, href: "/services/llp-registration/" },
+  {
+    name: LLP_OFFER ? "LLP, after your first" : "LLP",
+    fee: PROFESSIONAL_FEE.llp,
+    href: "/services/llp-registration/",
+  },
   { name: "Private Limited", fee: PROFESSIONAL_FEE.pvt, href: "/services/pvt-registration/" },
   { name: "GST Registration", fee: GST_FEE.amount, note: GST_FEE.plusGst, href: "/services/gst-registration/" },
 ];
@@ -26,17 +32,69 @@ const COVERS = ["Which of the four structures fits", "The documents you will nee
 
 export function HomeOffer() {
   return (
-    <section id="offer" aria-labelledby="offer-h" className="bg-white pt-12 md:pt-16">
+    <section id="offer" aria-label="Offers" className="bg-white pt-12 md:pt-16">
       <div className="mx-auto max-w-[1328px] px-5 sm:px-8">
+        {LLP_OFFER ? (
+          <div className="mb-3 grid overflow-hidden rounded-[1.5rem] bg-th-deep text-white sm:mb-4 lg:grid-cols-[1.25fr_1fr]">
+            <div className="flex flex-col items-start gap-5 p-6 sm:p-10 lg:p-12">
+              <p className="rounded-full bg-th-accent px-4 py-2 text-sm font-semibold text-th-ink">{LLP_OFFER.tag}</p>
+              <h2
+                id="offer-h"
+                className="text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.04em] text-white sm:text-[3rem]"
+              >
+                {LLP_OFFER.title}
+              </h2>
+              <p className="flex items-baseline gap-4">
+                <span className="text-[3.5rem] font-semibold leading-none tracking-[-0.05em] sm:text-[4.5rem]">{LLP_OFFER.now}</span>
+                <span className="text-xl text-th-on">
+                  <span className="sr-only">instead of </span>
+                  <s>{LLP_OFFER.was}</s>
+                  <span className="block text-sm">professional fee*</span>
+                </span>
+              </p>
+              <p className="max-w-[34rem] text-base/[1.7] text-th-on2 sm:text-lg/[1.65]">{LLP_OFFER.body}</p>
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <TrackedLink
+                  href={whatsappHref(LLP_OFFER.message)}
+                  external
+                  event="whatsapp_click"
+                  params={{ label: "home_llp_offer" }}
+                  className="btn-pill inline-flex min-h-[3.5rem] items-center justify-center gap-2.5 bg-white px-7 text-base font-semibold text-th-link transition-colors hover:bg-th-tint"
+                >
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                  Claim on WhatsApp
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </TrackedLink>
+                <TrackedLink
+                  href="/services/llp-registration/"
+                  event="service_card_click"
+                  params={{ label: "home_llp_offer" }}
+                  className="btn-pill inline-flex min-h-[3.5rem] items-center justify-center border-[1.5px] border-white/50 px-7 text-base font-semibold text-white transition-colors hover:border-white"
+                >
+                  About LLP Registration
+                </TrackedLink>
+              </div>
+              <p className="text-[0.8125rem] leading-relaxed text-th-on">*{LLP_OFFER.terms}</p>
+            </div>
+            <div className="relative order-first min-h-[16rem] sm:min-h-[22rem] lg:order-none">
+              <Image
+                src={llpPhoto}
+                alt="Two people working through papers together at a table"
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 38rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        ) : null}
+
         <div className="grid overflow-hidden rounded-[1.5rem] border border-th-tint2 bg-th-tint lg:grid-cols-[1.25fr_1fr]">
           <div className="flex flex-col items-start gap-5 p-6 sm:p-10 lg:p-12">
             <p className="rounded-full bg-th-deep px-4 py-2 text-sm font-semibold text-white">Free, no obligation</p>
-            <h2
-              id="offer-h"
-              className="text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.04em] text-th-ink sm:text-[2.75rem]"
-            >
+            <h3 className="text-balance text-[1.75rem] font-medium leading-[1.12] tracking-[-0.035em] text-th-ink sm:text-[2.25rem]">
               Free 15-minute structure consultation
-            </h2>
+            </h3>
             <p className="max-w-[34rem] text-base/[1.7]">
               Tell us what you are building. Before you pay for anything, we will talk through:
             </p>

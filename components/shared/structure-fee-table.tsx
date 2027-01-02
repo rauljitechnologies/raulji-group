@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 import { TrackedLink } from "@/components/ui/tracked-link";
+import { LLP_OFFER } from "@/lib/offers";
 import { PROFESSIONAL_FEE, SERVICES } from "@/lib/services";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { whatsappHref } from "@/lib/site";
@@ -107,7 +108,14 @@ export function StructureFeeTable() {
                         "*"
                       )}
                     </dd>
-                    <dt className="mb-1 text-sm text-th-muted">Starting fee</dt>
+                    <dt className="mb-1 text-sm text-th-muted">
+                      Starting fee
+                      {row.slug === "llp-registration" && LLP_OFFER ? (
+                        <span className="ml-2 rounded-full bg-th-deep px-2.5 py-1 text-xs font-semibold text-white">
+                          First LLP {LLP_OFFER.now}
+                        </span>
+                      ) : null}
+                    </dt>
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-th-line py-3.5">
                     <dt className="text-sm text-th-muted">Typical timeline</dt>

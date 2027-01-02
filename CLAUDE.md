@@ -717,9 +717,11 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
   under the disclaimer opens four short texts. Disclaimer and Photograph Credits are off
   the footer and linked from the legal pages; the credits also from the pages that show
   CC BY-SA photographs. Keep that link: the licence needs it.
-- The homepage offer (`home-offer.tsx`) holds only the confirmed free 15-minute structure
-  consultation and the published fees. Add a discount only once the client has confirmed
-  its terms and end date (rules 12 and 13).
+- Offers live in `lib/offers.ts`. On 2027-01-02 the client set the first: Raulji Group's
+  own fee is free on a customer's first LLP registration, and the customer pays the
+  government fees. Set it to null to end it everywhere. The homepage also shows the free
+  15-minute structure consultation. Add another offer, a limit or a deadline only when the
+  client has set it (rules 12 and 13).
 - New artwork is drawn, in `components/shared/illustrations.tsx`, and takes the page's
   colours. No AI-generated people or offices (rule 1).
 - Dharmendrasinh Raulji is the only person named or pictured as the group's. Do not add
