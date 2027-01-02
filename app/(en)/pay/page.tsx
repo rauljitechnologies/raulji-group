@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { PayForm } from "@/components/forms/pay-form";
 import { CONTAINER, H2 } from "@/components/pages/service-kit";
-import { paymentConfig } from "@/lib/payments/razorpay";
+import { paymentConfig } from "@/lib/payments/cashfree";
 import { pageMeta } from "@/lib/seo";
 import { SITE, telHref } from "@/lib/site";
 
@@ -23,7 +23,8 @@ const BEFORE = [
 ];
 
 export default function PayPage() {
-  if (!paymentConfig()) notFound();
+  const config = paymentConfig();
+  if (!config) notFound();
   return (
     <div className="bg-th-mist pb-16 pt-[8.5rem] text-th-body md:pb-24 md:pt-40">
       <div className={`${CONTAINER} grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16`}>
@@ -44,7 +45,7 @@ export default function PayPage() {
             </a>
           </p>
         </div>
-        <PayForm />
+        <PayForm testMode={config.mode !== "production"} />
       </div>
     </div>
   );
