@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle, Minus, Phone, Plus } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowUpRight, ChevronDown, Mail, MapPin, MessageCircle, Minus, Phone, Plus } from "lucide-react";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { LocationDrawerTrigger } from "@/components/shared/location-drawer";
 import type { Chrome, FooterLink } from "@/lib/i18n/chrome";
@@ -24,8 +24,8 @@ const LABELS: Record<Locale, { talk: string; top: string }> = {
 /**
  * Corporate footer (master rule 30), laid out like rauljitechnologies.com's at
  * the client's request (2027-01-02): a picture band with the way in, then on
- * white the contact details beside the link columns, then dropdowns on what
- * the group does and the legal line. Everything in it is raulji.com's own. No city list, which lives in the shared drawer.
+ * white the contact details beside the link columns, then the legal line,
+ * with more about the group behind a toggle. Everything in it is raulji.com's own. No city list, which lives in the shared drawer.
  *
  * Links and wording come from lib/i18n/chrome.ts, one set per language.
  */
@@ -144,39 +144,8 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         </div>
       </div>
 
-      {/* 3. What the group does, in dropdowns, then the legal line. */}
+      {/* 3. The legal line, with more about the group behind it. */}
       <div className="container-wide">
-        {t.more ? (
-          <div className="border-t border-th-line py-8 md:py-10">
-            <h3 className="text-[1.375rem] font-semibold tracking-[-0.02em] text-th-ink">{t.more.title}</h3>
-            <div className="mt-5 grid items-start gap-3 lg:grid-cols-2">
-              {t.more.items.map((item) => (
-                <details key={item.title} className="group rounded-xl border border-th-line bg-th-mist open:bg-white">
-                  <summary className="flex min-h-[3.75rem] cursor-pointer list-none items-center justify-between gap-4 px-5 text-base font-semibold text-th-ink marker:hidden [&::-webkit-details-marker]:hidden">
-                    {item.title}
-                    <Toggle />
-                  </summary>
-                  <div className="px-5 pb-5">
-                    <p className="text-[0.9375rem]/[1.65]">{item.body}</p>
-                    <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
-                      {item.links.map((link) => (
-                        <li key={link.href}>
-                          <Link
-                            href={link.href}
-                            className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-[0.9375rem] font-semibold text-th-link"
-                          >
-                            <span className="footer-link">{link.name}</span>
-                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        ) : null}
         <div className="flex flex-col gap-4 border-t border-th-line py-6 text-sm lg:flex-row lg:items-center lg:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {SITE.name}. {t.rights}
@@ -200,9 +169,38 @@ export function Footer({ locale, chrome }: { locale: Locale; chrome: Chrome }) {
         </div>
 
         {/* Kept: we must not be mistaken for a government body (spec section 36). */}
-        <p className="max-w-[70rem] border-t border-th-line pb-10 pt-6 text-[0.8125rem] leading-relaxed text-th-muted">
-          {t.disclaimer}
-        </p>
+        <div className="border-t border-th-line pb-10 pt-6 text-sm leading-relaxed text-th-muted">
+          <p>{t.disclaimer}</p>
+          {t.more ? (
+            <details className="group mt-2">
+              <summary className="inline-flex min-h-[2.75rem] cursor-pointer list-none items-center gap-2 text-[0.9375rem] font-semibold text-th-link marker:hidden [&::-webkit-details-marker]:hidden">
+                <span className="footer-link">{t.more.title}</span>
+                <ChevronDown className="h-4 w-4 transition-transform duration-300 group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="mt-4 grid gap-x-10 gap-y-8 rounded-[1.25rem] bg-th-mist p-6 sm:grid-cols-2 sm:p-8 xl:grid-cols-4">
+                {t.more.items.map((item) => (
+                  <section key={item.title}>
+                    <h3 className="text-base font-semibold text-th-ink">{item.title}</h3>
+                    <p className="mt-2 text-[0.9375rem]/[1.65] text-th-body">{item.body}</p>
+                    <ul className="mt-3 flex flex-col">
+                      {item.links.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            className="inline-flex min-h-[2.25rem] items-center gap-1.5 text-[0.9375rem] font-semibold text-th-link"
+                          >
+                            <span className="footer-link">{link.name}</span>
+                            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+              </div>
+            </details>
+          ) : null}
+        </div>
       </div>
     </footer>
   );

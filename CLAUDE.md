@@ -713,8 +713,13 @@ picks one with `data-theme` on its root. Never write a hex colour into a page.
   that the people shown are the group's team or clients (rule 13).
 - The footer follows rauljitechnologies.com's layout but holds only raulji.com's own
   pages, at the client's request: no link to, or social profile of, the sister brand.
-  It names seven cities; the full list stays in the drawer. Four dropdowns say what the
-  group does.
+  It names seven cities; the full list stays in the drawer. "See more about Raulji Group"
+  under the disclaimer opens four short texts. Disclaimer and Photograph Credits are off
+  the footer and linked from the legal pages; the credits also from the pages that show
+  CC BY-SA photographs. Keep that link: the licence needs it.
+- The homepage offer (`home-offer.tsx`) holds only the confirmed free 15-minute structure
+  consultation and the published fees. Add a discount only once the client has confirmed
+  its terms and end date (rules 12 and 13).
 - New artwork is drawn, in `components/shared/illustrations.tsx`, and takes the page's
   colours. No AI-generated people or offices (rule 1).
 - Dharmendrasinh Raulji is the only person named or pictured as the group's. Do not add

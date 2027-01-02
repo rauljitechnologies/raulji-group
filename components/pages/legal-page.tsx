@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { PageHeader } from "@/components/ui/page-header";
 import { JsonLd } from "@/components/ui/json-ld";
+import { getChrome } from "@/lib/i18n/chrome";
 import { SITE, telHref, mailHref } from "@/lib/site";
 import { breadcrumbSchema, graph, type Crumb } from "@/lib/schema";
 
@@ -22,6 +24,7 @@ export function LegalPage({
   sections: LegalSection[];
   crumbs: Crumb[];
 }) {
+  const { legal, legalMore } = getChrome("en").footer;
   return (
     <>
       <JsonLd data={graph(breadcrumbSchema(crumbs))} />
@@ -77,6 +80,18 @@ export function LegalPage({
               </p>
             </address>
           </section>
+
+          <nav aria-label="Legal pages" className="border-t border-border pt-6">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+              {[...legal, ...legalMore].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="link-target font-semibold text-primary-ink hover:underline">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </article>
     </>

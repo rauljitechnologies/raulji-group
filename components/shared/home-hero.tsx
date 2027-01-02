@@ -29,6 +29,7 @@ export function HomeHero({
   factsLabel,
   facts,
   services,
+  offer,
 }: {
   eyebrow: string;
   heading: React.ReactNode;
@@ -39,6 +40,8 @@ export function HomeHero({
   /** The first is the headquarters, and is set over the photograph. */
   facts: { label: string; value: string; note?: string; icon: LucideIcon }[];
   services: HeroService[];
+  /** Shown directly under the hero, above the service cards. */
+  offer?: React.ReactNode;
 }) {
   const [base, ...rest] = facts;
   return (
@@ -87,6 +90,8 @@ export function HomeHero({
           </div>
         </div>
       </section>
+
+      {offer}
 
       <div className="bg-white py-12 md:py-16">
         <ul className="mx-auto grid max-w-[1328px] gap-3 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:gap-4">

@@ -583,6 +583,11 @@ export default function GujaratPage() {
             lead="Each page covers all four registration structures alongside the local business context that shapes the decision."
           />
           <GujaratCityFinder cities={finderCities} />
+          <p className="text-right text-[0.8125rem]">
+            <Link href="/image-credits/" className="link-target text-th-muted underline-offset-4 hover:text-th-link hover:underline">
+              Photograph credits
+            </Link>
+          </p>
         </div>
       </section>
 

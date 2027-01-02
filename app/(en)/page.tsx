@@ -56,6 +56,7 @@ import { getCity } from "@/lib/cities";
 import { STRUCTURE_META } from "@/lib/structure-meta";
 import { QuestionPicker, type Question } from "@/components/shared/question-picker";
 import { HomeTabs } from "@/components/shared/home-tabs";
+import { HomeOffer } from "@/components/shared/home-offer";
 import { HomeHero } from "@/components/shared/home-hero";
 import { FaqAccordion } from "@/components/ui/faq-accordion";
 import { TrackedLink } from "@/components/ui/tracked-link";
@@ -590,6 +591,7 @@ export default function HomePage() {
         factsLabel="Key facts"
         facts={KEY_FACTS}
         services={HERO_SERVICES}
+        offer={<HomeOffer />}
       >
         <p className="max-w-[36rem] text-pretty text-base/[1.65] sm:text-lg/[1.65]">
           Raulji Group is a consulting-focused business group. We help entrepreneurs and business
@@ -1293,6 +1295,12 @@ export default function HomePage() {
               );
             })}
           </ul>
+          {/* The Rajkot and Godhra photographs are CC BY-SA, so their credits stay one click away. */}
+          <p className="mt-4 text-right text-[0.8125rem]">
+            <Link href="/image-credits/" className="link-target text-th-on underline-offset-4 hover:text-white hover:underline">
+              Photograph credits
+            </Link>
+          </p>
         </div>
       </section>
 

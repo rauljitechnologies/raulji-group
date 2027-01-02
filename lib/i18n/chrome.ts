@@ -48,6 +48,8 @@ export interface Chrome {
     /** Short dropdowns on what the group does. English only for now. */
     more?: { title: string; items: { title: string; body: string; links: FooterLink[] }[] };
     legal: FooterLink[];
+    /** Linked from the legal pages, not the footer (client instruction, 2027-01-02). */
+    legalMore: FooterLink[];
     contact: string;
     place: string;
     hours: string;
@@ -144,7 +146,7 @@ const en: Chrome = {
       },
     ],
     more: {
-      title: "More about Raulji Group",
+      title: "See more about Raulji Group",
       items: [
         {
           title: "Business consulting",
@@ -180,9 +182,11 @@ const en: Chrome = {
     legal: [
       { name: "Privacy Policy", href: "/privacy/" },
       { name: "Terms of Service", href: "/terms/" },
+    ],
+    legalMore: [
       { name: "Disclaimer", href: "/disclaimer/" },
-      // Required by the CC BY-SA licence on the Rajkot photographs, not
-      // optional chrome: see lib/image-credits.ts.
+      // The CC BY-SA licence on the Rajkot and Godhra photographs requires
+      // this page to be reachable: see lib/image-credits.ts.
       { name: "Photograph Credits", href: "/image-credits/" },
     ],
     contact: "Contact",
@@ -548,6 +552,8 @@ function translated(locale: TranslatedLocale): Chrome {
       legal: [
         { name: w.privacy, href: to("/privacy/") },
         { name: w.terms, href: to("/terms/") },
+      ],
+      legalMore: [
         { name: w.disclaimerLink, href: to("/disclaimer/") },
         { name: english(w.credits), href: "/image-credits/" },
       ],

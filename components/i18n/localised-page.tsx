@@ -394,6 +394,17 @@ export function LocalisedPage({ locale, path }: { locale: TranslatedLocale; path
             {t.english}
           </a>
         </p>
+        {isLegal || city ? (
+          <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+            {(isLegal ? [...chrome.footer.legal, ...chrome.footer.legalMore] : chrome.footer.legalMore.slice(-1)).map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="font-semibold text-th-link underline-offset-4 hover:underline">
+                  {link.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </div>
   );

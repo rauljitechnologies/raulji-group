@@ -257,6 +257,11 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
               </li>
             ))}
           </ul>
+          <p className={`${CONTAINER} mt-3 text-right text-[0.8125rem]`}>
+            <Link href="/image-credits/" className="link-target text-th-muted underline-offset-4 hover:text-th-link hover:underline">
+              Photograph credits
+            </Link>
+          </p>
         </section>
       ) : null}
 
