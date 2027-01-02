@@ -255,7 +255,7 @@ const nextConfig: NextConfig = {
            *    measurement pixels.
            *  - connect-src: GA4 sends its hits by fetch/beacon.
            *  - frame-src: the GTM noscript iframe.
-           *  - razorpay.com: the payment window on /pay/, loaded only there.
+           *  - cashfree.com: the payment window on /pay/, loaded only there.
            *  - style-src 'unsafe-inline': Tailwind is compiled to a stylesheet,
            *    but Next emits inline style attributes for next/image sizing.
            *  - frame-ancestors 'self' mirrors the X-Frame-Options above.
@@ -267,12 +267,12 @@ const nextConfig: NextConfig = {
             key: "Content-Security-Policy-Report-Only",
             value: [
               "default-src 'self'",
-              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://checkout.razorpay.com",
+              "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://sdk.cashfree.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.googletagmanager.com",
               "font-src 'self' data:",
-              "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.razorpay.com",
-              "frame-src https://www.googletagmanager.com https://*.razorpay.com",
+              "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://*.cashfree.com",
+              "frame-src https://www.googletagmanager.com https://*.cashfree.com",
               "object-src 'none'",
               "base-uri 'self'",
               "form-action 'self'",
